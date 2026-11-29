@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>중2 윤정미 8과 영영풀이 암기 훈련</title>
+<style>
+:root{--navy:#1d2b4f;--bur:#8a2240;--gold:#c98a12;--bg:#f4f5f9;--card:#fff;--ink:#1b2133;--muted:#5c6478;--line:#dfe2ea;--soft:#eef0f6;--ok:#1f8a4c;--okbg:#e3f6ea;--no:#c0392b;--nobg:#fbe7e5;--mid:#b7791f;--midbg:#fdf3e1}
+@media (prefers-color-scheme:dark){:root{--bg:#12151f;--card:#1b2030;--ink:#e8eaf1;--muted:#a3a9ba;--line:#2d3346;--soft:#232a3d;--bur:#e0708c;--okbg:#14301f;--ok:#5fd18f;--nobg:#3a1714;--no:#ff8a7a;--midbg:#3a2e14;--mid:#f0b54d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header b{flex:1;font-size:15px}header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:13px}
+#app{max-width:620px;margin:0 auto;padding:14px 14px 60px}
+.eye{display:inline-block;font-size:12px;font-weight:700;color:var(--bur);letter-spacing:.3px;margin-bottom:4px}
+h1{font-size:22px;margin:2px 0 10px}h2{font-size:16px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:var(--navy);color:#fff;margin-top:10px;cursor:pointer}
+.btn.sub{background:var(--soft);color:var(--ink)}.btn.bur{background:var(--bur)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+input[type=text]{width:100%;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus{outline:none;border-color:var(--navy)}
+.muted{color:var(--muted);font-size:13px}
+.set{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);cursor:pointer}
+.set .t{flex:1}.set .t b{display:block;font-size:15px}.set .t span{font-size:12px;color:var(--muted)}
+.pill{font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px}.g{background:var(--okbg);color:var(--ok)}.y{background:var(--midbg);color:var(--mid)}.r{background:var(--nobg);color:var(--no)}.n{background:var(--soft);color:var(--muted)}
+.steps{display:flex;gap:4px;margin:6px 0 10px}.steps span{flex:1;text-align:center;font-size:11px;padding:6px 2px;border-radius:8px;background:var(--soft);color:var(--muted);cursor:pointer}
+.steps span.on{background:var(--navy);color:#fff}.steps span.dn{background:var(--okbg);color:var(--ok)}
+.prog{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--gold)}
+.word{font-size:28px;font-weight:800;color:var(--navy)}@media (prefers-color-scheme:dark){.word{color:#9fb6ff}}
+.pos{font-size:13px;color:var(--bur);font-weight:700;margin-left:6px}
+.ko{font-size:15px;margin:4px 0 10px}
+.def{font-size:18px;line-height:1.6;font-weight:600}.def .ch{border-bottom:3px solid var(--gold);padding:0 2px;margin-right:4px}
+.exs{margin-top:10px;font-size:15px;color:var(--muted);line-height:1.5}.exs u{color:var(--ink);font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px;font-size:16px;margin:7px 0;cursor:pointer;line-height:1.4}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:16px;cursor:pointer}
+.chip.used{visibility:hidden}.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.built{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:10px;font-size:17px;font-weight:600;line-height:1.6}
+.fb{border-radius:12px;padding:12px;margin-top:10px;font-size:15px;line-height:1.5}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{color:var(--ink);font-weight:700}
+.big{font-size:40px;font-weight:800;text-align:center;color:var(--navy)}
+.tiny{font-size:12px}.skip{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:10px;cursor:pointer}
+.mark{text-align:center;font-size:11px;color:var(--muted);margin-top:24px}
+.wl div{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+</style></head><body>
+<header><b>📘 8과 영영풀이 암기 훈련</b><button id="hm" style="display:none">홈</button><button id="lo" style="display:none">로그아웃</button></header>
+<div id="app"></div>
+<script>
+const W=[{"no":1,"w":"appear","pos":"v.","ko":"나타나다","chunks":["to start","to be seen"],"def":"to start to be seen","ex":"The sun will [[appear]] after the rain stops."},{"no":2,"w":"at any time","pos":"","ko":"아무때나, 언제라도","chunks":["at a time","that is not fixed"],"def":"at a time that is not fixed","ex":"The store is open 24 hours, so you can visit [[at any time]]."},{"no":3,"w":"be covered in","pos":"","ko":"~로 덮이다","chunks":["to have a layer","of something","on top"],"def":"to have a layer of something on top","ex":"The streets [[were covered in]] fog."},{"no":4,"w":"breathe","pos":"v.","ko":"숨을 쉬다, 호흡하다","chunks":["to take air","into your body","and let it out again"],"def":"to take air into your body and let it out again","ex":"You need to [[breathe]] through your nose, not your mouth."},{"no":5,"w":"by accident","pos":"","ko":"우연히","chunks":["in a way","that is not planned"],"def":"in a way that is not planned","ex":"They met at the café [[by accident]]."},{"no":6,"w":"cause","pos":"v.","ko":"일으키다, …의 원인이 되다","chunks":["to make","something happen"],"def":"to make something happen","ex":"The bad weather is [[causing]] problems for many farmers."},{"no":7,"w":"confused","pos":"a.","ko":"혼란스러워하는","chunks":["unable to think clearly","or to understand something"],"def":"unable to think clearly or to understand something","ex":"Kate looked [[confused]] after she heard the news."},{"no":8,"w":"dinosaur","pos":"n.","ko":"공룡","chunks":["a very big type of animal","that lived on Earth","millions of years ago"],"def":"a very big type of animal that lived on Earth millions of years ago","ex":"A huge [[dinosaur]] appeared in the movie."},{"no":9,"w":"except","pos":"prep.","ko":"…을 제외하고는","chunks":["not","including"],"def":"not including","ex":"Everyone [[except]] Tom came to the party."},{"no":10,"w":"fog","pos":"n.","ko":"안개","chunks":["cloudy air","near the ground","that is difficult to see through"],"def":"cloudy air near the ground that is difficult to see through","ex":"Because of the thick [[fog]], the airplane couldn't land on time."},{"no":11,"w":"foolish","pos":"a.","ko":"어리석은","chunks":["silly","or not showing good sense"],"def":"silly or not showing good sense","ex":"He made a [[foolish]] mistake during the exam."},{"no":12,"w":"founder","pos":"n.","ko":"설립자, 창립자","chunks":["a person","who starts","an organization, institution, etc."],"def":"a person who starts an organization, institution, etc.","ex":"The [[founder]] of the school gave a speech today."},{"no":13,"w":"instruction","pos":"n.","ko":"지시","chunks":["something","that somebody tells you","to do"],"def":"something that somebody tells you to do","ex":"He gave clear [[instructions]] to his team."},{"no":14,"w":"jungle","pos":"n.","ko":"정글, 밀림 (지대)","chunks":["an area of tropical forest","where trees and plants","grow very thickly"],"def":"an area of tropical forest where trees and plants grow very thickly","ex":"The lion is the king of the [[jungle]]."},{"no":15,"w":"million","pos":"n.","ko":"100만","chunks":["the number","1,000,000"],"def":"the number 1,000,000","ex":"There are over a [[million]] stars in the sky."},{"no":16,"w":"mud","pos":"n.","ko":"진흙","chunks":["wet earth","that is soft and sticky"],"def":"wet earth that is soft and sticky","ex":"He got [[mud]] all over his pants."},{"no":17,"w":"panic","pos":"v.","ko":"겁에 질려 어쩔 줄 모르다","chunks":["to suddenly feel","so frightened and worried"],"def":"to suddenly feel so frightened and worried","ex":"I nearly [[panicked]] when I lost my smartphone."},{"no":18,"w":"path","pos":"n.","ko":"길","chunks":["a narrow road","for people or animals","to walk on"],"def":"a narrow road for people or animals to walk on","ex":"We walked down the narrow [[path]] in the forest."},{"no":19,"w":"present","pos":"n.","ko":"현재, 지금","chunks":["the period of time","that is happening now"],"def":"the period of time that is happening now","ex":"We should focus on the [[present]], not the past."},{"no":20,"w":"president","pos":"n.","ko":"대통령","chunks":["the official leader of a country","that does not have","a king or queen"],"def":"the official leader of a country that does not have a king or queen","ex":"People gathered to hear the [[president]]'s speech."},{"no":21,"w":"put ~ in danger","pos":"","ko":"~을 위험에 빠뜨리다","chunks":["to put something or someone","in a situation","where something bad or harmful","could happen"],"def":"to put something or someone in a situation where something bad or harmful could happen","ex":"Driving too fast can put everyone [[in danger]]."},{"no":22,"w":"roar","pos":"n.","ko":"포효","chunks":["a loud,","deep sound"],"def":"a loud, deep sound","ex":"We heard the [[roar]] of a lion from far away."},{"no":23,"w":"scared","pos":"a.","ko":"무서워하는, 겁먹은","chunks":["feeling","afraid or worried"],"def":"feeling afraid or worried","ex":"I was [[scared]] when I saw the big dog."},{"no":24,"w":"shocked","pos":"a.","ko":"충격을 받은","chunks":["feeling","very upset or surprised"],"def":"feeling very upset or surprised","ex":"She was [[shocked]] when she heard the news."},{"no":25,"w":"silence","pos":"n.","ko":"침묵","chunks":["the state of","not speaking","or making noise"],"def":"the state of not speaking or making noise","ex":"His [[silence]] made me nervous."},{"no":26,"w":"stare","pos":"v.","ko":"빤히 쳐다보다, 응시하다","chunks":["to look directly","at someone or something","for a long time"],"def":"to look directly at someone or something for a long time","ex":"He [[stared]] at the painting for a long time."},{"no":27,"w":"suddenly","pos":"adv.","ko":"갑자기","chunks":["very quickly","and unexpectedly"],"def":"very quickly and unexpectedly","ex":"The weather [[suddenly]] changed from sunny to rainy."},{"no":28,"w":"terrified","pos":"a.","ko":"무서워하는, 겁이 난","chunks":["very","frightened"],"def":"very frightened","ex":"He felt [[terrified]] when he was lost in the forest."},{"no":29,"w":"toward","pos":"prep.","ko":"…을 향하여","chunks":["in the direction of","someone or something"],"def":"in the direction of someone or something","ex":"My dog ran [[toward]] me when I called his name."},{"no":30,"w":"unthinkable","pos":"a.","ko":"상상도 할 수 없는","chunks":["impossible","to imagine or accept"],"def":"impossible to imagine or accept","ex":"In the past, space travel was [[unthinkable]]."},{"no":31,"w":"whisper","pos":"v.","ko":"속삭이다","chunks":["to speak very quietly","so that only the person close to you","can hear you"],"def":"to speak very quietly so that only the person close to you can hear you","ex":"He [[whispered]] to me, but I couldn't understand his words."}];
+const SAVE_URL="https://script.google.com/macros/s/AKfycbw0SDzVf8dPrc-pX0A2g9-R3NY9z2JCZJZuvFGDlVUhRHwFNsQvRMs_2pioyOvUPgLfvA/exec";
+const LOGIN_URL="https://script.google.com/macros/s/AKfycbzOBbdz92h9WjwxTAmOsyQL4DMsk9qiVTKVzzQIOjtojJBxkCTZ-36c6cQCjcP3CUo_/exec";
+const UNIT="중2 윤정미 L8",CAT="영영풀이",MARK="제작: 스텔라원장 · 잉글리시아이 스텔라";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SETS=[[0,8],[8,16],[16,24],[24,31]].map(([a,b],i)=>({i,ws:W.slice(a,b),name:`SET ${i+1}`,range:`${a+1}~${b}`}));
+const STEPS=[["👀","보고 익히기"],["🎯","풀이→단어"],["🔁","단어→풀이"],["🧩","풀이 조립"],["✍️","철자 쓰기"]];
+let U=LS.get("ee8_user"),ST={},cur=null,t0=Date.now();
+const SK=()=>"ee8_st_"+(U?U.key:"x");const save=()=>LS.set(SK(),ST);
+async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return s.replace(/\W/g,"").slice(0,12)}}
+function say(t,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/~/g,"something"));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/~/g," ").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+const exAns=w=>w.ex.match(/\[\[(.+?)\]\]/)[1];
+const exBlank=(w,fill)=>esc(w.ex).replace(/\[\[(.+?)\]\]/,(m,a)=>fill?`<u>${esc(a)}</u>`:`<b>_____</b>`);
+const firstHint=w=>w.w.replace(/~/g,"~").split(" ").map(x=>x==="~"?"~":x[0]+" "+"_ ".repeat(x.length-1).trim()).join("　");
+/* ---------- 로그인 ---------- */
+async function loginFetch(code){if(code.startsWith("이름:"))return {data:{name:code.slice(3).trim(),role:"student"}};let last;for(let i=0;i<3;i++){try{const r=await fetch(LOGIN_URL,{method:"POST",body:JSON.stringify({fn:"login",args:[code]})});if(!r.ok)throw new Error("NET "+r.status);const t=await r.text();try{return JSON.parse(t)}catch(x){throw new Error("NET 응답 오류")}}catch(e){last=e;await new Promise(s=>setTimeout(s,900*(i+1)))}}throw new Error(/^NET/.test(last&&last.message)?last.message:"NET "+(last&&last.message||""))}
+function loginView(){$("#lo").style.display="none";$("#hm").style.display="none";
+ app.innerHTML=`<span class="eye">LESSON 8 · Time Travel</span><h1>영영풀이 암기 훈련</h1><div class="card"><p class="muted" style="margin-top:0">학원에서 받은 <b>로그인 코드</b>를 입력하세요.</p><input type="text" id="code" placeholder="로그인 코드" autocomplete="off"><button class="btn" id="go">입장하기</button><div id="er" class="muted" style="color:var(--no);margin-top:8px"></div></div><div class="mark">${MARK}</div>`;
+ $("#go").onclick=doLogin;$("#code").onkeydown=e=>{if(e.key==="Enter")doLogin()}}
+function loginFail(e){const net=/^NET|Failed to fetch|NetworkError|Load failed/.test(e.message);const er=$("#er");if(!net){er.textContent=e.message;return}
+ er.innerHTML=`학원 로그인 서버에 연결되지 않아요.<br>아래에 <b>이름</b>을 넣고 바로 시작하세요.<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="fbn" placeholder="내 이름" maxlength="10" style="flex:1;min-width:0"><button class="btn" id="fbg" style="width:auto;margin:0;padding:8px 14px">시작</button></div>`;
+ const g=()=>{const n=$("#fbn").value.trim();if(!n)return;$("#code").value="이름:"+n;doLogin()};$("#fbg").onclick=g;$("#fbn").onkeydown=e=>{if(e.key==="Enter")g()}}
+async function doLogin(){const code=$("#code").value.trim();if(!code)return;const b=$("#go");b.disabled=true;b.textContent="확인 중…";$("#er").textContent="";
+ try{const o=await loginFetch(code);if(o.error)throw new Error(o.error);const d=o.data||{};if(d.role==="parent")throw new Error("학부모 코드로는 들어갈 수 없어요. 학생 코드를 입력하세요.");
+  U={name:d.name||"학생",key:await sha(code)};LS.set("ee8_user",U);ST=LS.get(SK())||{};home()}
+ catch(e){b.disabled=false;b.textContent="입장하기";loginFail(e)}}
+$("#lo").onclick=()=>{if(!confirm("로그아웃할까요?"))return;U=null;LS.set("ee8_user",null);loginView()};
+$("#hm").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}home()};
+/* ---------- 홈 ---------- */
+const sst=i=>(ST.s=ST.s||{})[i]=(ST.s||{})[i]||{done:[]};
+function home(){cur=null;$("#lo").style.display="";$("#hm").style.display="none";
+ const fin=ST.final;
+ app.innerHTML=`<span class="eye">LESSON 8 · Time Travel · 사하중 영영풀이 31</span><h1>👋 ${esc(U.name)}</h1>
+ <p class="muted">SET마다 <b>훈련 5단계 → SET 테스트</b>. 4개 SET을 다 하면 <b>전체 테스트</b>로 마무리해요. 단계는 건너뛸 수 있어요.</p>
+ ${SETS.map(s=>{const o=sst(s.i);const tp=o.test?`<span class="pill ${o.test.sc/o.test.n>=.9?"g":o.test.sc/o.test.n>=.7?"y":"r"}">${o.test.sc}/${o.test.n}</span>`:`<span class="pill n">훈련 ${o.done.length}/5</span>`;
+  return `<div class="set" data-i="${s.i}"><div class="t"><b>${s.name} · ${s.range}번</b><span>${s.ws.map(w=>esc(w.w)).join(", ")}</span></div>${tp}</div>`}).join("")}
+ <button class="btn bur" id="fin">🏁 전체 테스트 (31문항)${fin?` · 지난 점수 ${fin.sc}/${fin.n}`:""}</button>
+ <button class="btn sub" id="list">📋 전체 단어·영영풀이 보기</button><div class="mark">${MARK}</div>`;
+ app.querySelectorAll(".set").forEach(d=>d.onclick=()=>setHome(+d.dataset.i));
+ $("#fin").onclick=()=>startTest(null);$("#list").onclick=listView}
+function listView(){$("#hm").style.display="";app.innerHTML=`<span class="eye">전체 목록</span><h1>영영풀이 31</h1>`+W.map(w=>`<div class="card" style="padding:12px"><b>${w.no}. ${esc(w.w)}</b><span class="pos">${w.pos}</span> <span class="muted">${esc(w.ko)}</span><div style="margin-top:4px">${esc(w.def)} <button class="skip" style="margin:0" onclick="say('${esc(w.def).replace(/'/g,"\\'")}')">🔊</button></div><div class="muted">${exBlank(w,1)}</div></div>`).join("")+`<div class="mark">${MARK}</div>`}
+function setHome(i){const s=SETS[i],o=sst(i);$("#hm").style.display="";
+ app.innerHTML=`<span class="eye">${s.name} · ${s.range}번</span><h1>훈련 단계</h1>
+ ${STEPS.map((st,k)=>`<div class="set" data-k="${k}"><div class="t"><b>${st[0]} ${k+1}. ${st[1]}</b><span>${["단어·뜻·영영풀이·예문을 보고 들으며 익혀요","영영풀이를 보고 알맞은 단어 고르기","단어를 보고 알맞은 영영풀이 고르기","영영풀이 덩어리를 순서대로 눌러 완성","영영풀이 + 첫 글자 보고 단어 쓰기"][k]}</span></div><span class="pill ${o.done.includes(k)?"g":"n"}">${o.done.includes(k)?"완료":"시작"}</span></div>`).join("")}
+ <button class="btn bur" id="st">📝 ${s.name} 테스트${o.test?` · 지난 점수 ${o.test.sc}/${o.test.n}`:""}</button>`;
+ app.querySelectorAll(".set").forEach(d=>d.onclick=()=>runStep(i,+d.dataset.k));$("#st").onclick=()=>startTest(i)}
+/* ---------- 훈련 ---------- */
+function stepsBar(i,k){const o=sst(i);return `<div class="steps">${STEPS.map((s,j)=>`<span class="${j===k?"on":o.done.includes(j)?"dn":""}" data-j="${j}">${s[0]} ${j+1}</span>`).join("")}</div>`}
+function bindBar(i){app.querySelectorAll(".steps span").forEach(x=>x.onclick=()=>runStep(i,+x.dataset.j))}
+function finishStep(i,k){const o=sst(i);if(!o.done.includes(k))o.done.push(k);save();
+ if(k<4)runStep(i,k+1);else{app.innerHTML=`<span class="eye">${SETS[i].name}</span><div class="card"><div class="big">🎉</div><p style="text-align:center">훈련 5단계 완료! 바로 테스트로 확인해요.</p><button class="btn bur" id="t">📝 SET 테스트 시작</button><button class="btn sub" id="b">단계 목록</button></div>`;$("#t").onclick=()=>startTest(i);$("#b").onclick=()=>setHome(i)}}
+function runStep(i,k){$("#hm").style.display="";const ws=SETS[i].ws;
+ let q=k===0?ws.slice():shuf(ws),pos=0,miss=new Set();const total=q.length;
+ const top=()=>`<span class="eye">${SETS[i].name} · ${STEPS[k][0]} ${STEPS[k][1]}</span>${stepsBar(i,k)}<div class="prog"><i style="width:${Math.min(100,pos/q.length*100)}%"></i></div>`;
+ const skip=`<button class="skip" id="sk">이 단계 건너뛰기 ⏭</button>`;
+ const next=()=>{pos++;pos>=q.length?finishStep(i,k):show()};
+ const retry=w=>{if(!miss.has(w.no)){miss.add(w.no);q.push(w)}};
+ const fbNext=(ok,html)=>{const f=document.createElement("div");f.className="fb "+(ok?"ok":"no");f.innerHTML=html+`<button class="btn" id="nx" style="margin-top:10px">다음 ▶</button>`;app.querySelector(".card").appendChild(f);$("#nx").onclick=next;$("#nx").focus()};
+ function show(){const w=q[pos];
+  if(k===0){app.innerHTML=top()+`<div class="card"><div><span class="word">${esc(w.w)}</span><span class="pos">${w.pos}</span></div><div class="ko">${esc(w.ko)}</div><div class="def">${w.chunks.map(c=>`<span class="ch">${esc(c)}</span>`).join(" ")}</div><div class="exs">${exBlank(w,1)}</div>
+   <div class="row"><button class="btn sub" id="s1">🔊 단어+풀이</button><button class="btn sub" id="s2">🔊 예문</button></div><button class="btn" id="nx">다음 ▶ (${pos+1}/${q.length})</button>${skip}</div>`;
+   $("#s1").onclick=()=>say(w.w+". "+w.def);$("#s2").onclick=()=>say(w.ex.replace(/\[\[|\]\]/g,""));$("#nx").onclick=next;say(w.w+". "+w.def)}
+  else if(k===1||k===2){const pool=shuf(W.filter(x=>x.no!==w.no&&(x.pos===w.pos||Math.random()<.35))).slice(0,3);while(pool.length<3){const x=W[Math.floor(Math.random()*W.length)];if(x.no!==w.no&&!pool.includes(x))pool.push(x)}
+   const opts=shuf([w,...pool]);
+   app.innerHTML=top()+`<div class="card">${k===1?`<div class="muted">영영풀이를 보고 알맞은 단어를 고르세요</div><div class="def" style="margin:8px 0">${esc(w.def)}</div>`:`<div class="muted">단어의 영영풀이를 고르세요</div><div style="margin:8px 0"><span class="word">${esc(w.w)}</span><span class="pos">${w.pos}</span></div>`}
+   ${opts.map(o=>`<button class="opt" data-n="${o.no}">${esc(k===1?o.w:o.def)}</button>`).join("")}${skip}</div>`;
+   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(app.querySelector(".fb"))return;const ok=+b.dataset.n===w.no;b.classList.add(ok?"ok":"no");app.querySelector(`.opt[data-n="${w.no}"]`).classList.add("ok");if(!ok)retry(w);
+    fbNext(ok,`${ok?"⭕ 정답!":"❌ 다시 나와요"}<br><span class="ans">${esc(w.w)}</span> = ${esc(w.def)} <span class="muted">(${esc(w.ko)})</span>`);say(w.w+". "+w.def)})}
+  else if(k===3){const other=shuf(W.filter(x=>x.no!==w.no))[0];const dis=w.chunks.length>=2?[shuf(other.chunks)[0]]:[];
+   const chips=shuf([...w.chunks.map((c,j)=>({c,j})),...dis.map(c=>({c,j:-1}))]);let need=0,errs=0;
+   app.innerHTML=top()+`<div class="card"><div class="muted">덩어리를 순서대로 눌러 영영풀이를 완성하세요 (가짜 1개 섞여 있음)</div><div style="margin:8px 0"><span class="word">${esc(w.w)}</span><span class="pos">${w.pos}</span> <span class="muted">${esc(w.ko)}</span></div><div class="built" id="bd"></div><div class="chips">${chips.map((x,n)=>`<button class="chip" data-n="${n}">${esc(x.c)}</button>`).join("")}</div>${skip}</div>`;
+   app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=chips[+b.dataset.n];if(x.j===need){b.classList.add("used");$("#bd").textContent+=(need?" ":"")+x.c;need++;
+     if(need===w.chunks.length){app.querySelectorAll(".chip").forEach(c=>c.disabled=true);if(errs>1)retry(w);fbNext(errs<=1,`${errs<=1?"⭕ 완성!":"🔁 한 번 더 나와요"} <span class="ans">${esc(w.def)}</span>`);say(w.def)}}
+    else{errs++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}})}
+  else{app.innerHTML=top()+`<div class="card"><div class="muted">영영풀이를 보고 단어를 쓰세요</div><div class="def" style="margin:8px 0">${esc(w.def)}</div><div class="muted" style="font-size:16px;letter-spacing:1px">${w.pos} ${esc(firstHint(w))}</div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px"><button class="btn" id="ck">확인</button>${skip}</div>`;
+   const ck=()=>{if(app.querySelector(".fb"))return;const v=$("#in").value;if(!v.trim())return;const ok=norm(v)===norm(w.w)||(w.w.includes("~")&&norm(v)===norm(w.w.replace("~","")));if(!ok)retry(w);$("#in").disabled=true;$("#ck").style.display="none";
+    fbNext(ok,`${ok?"⭕ 정답!":"❌ 정답: "}<span class="ans">${esc(w.w)}</span>${ok?"":` <span class="muted">(내 답: ${esc(v)})</span>`}`);say(w.w)};
+   $("#ck").onclick=ck;$("#in").onkeydown=e=>{if(e.key==="Enter")ck()};setTimeout(()=>{const e=$("#in");e&&e.focus()},50)}
+  const sk=$("#sk");if(sk)sk.onclick=()=>finishStep(i,k);bindBar(i)}
+ show()}
+/* ---------- 테스트 ---------- */
+function startTest(i){$("#hm").style.display="";t0=Date.now();
+ const ws=i===null?W:SETS[i].ws;const items=shuf(ws).map((w,n)=>({w,t:i===null?(n%2?"ex":"def"):(Math.random()<.5?"ex":"def")}));
+ let pos=0;const R=[];
+ function show(){const it=items[pos],w=it.w;
+  app.innerHTML=`<span class="eye">${i===null?"전체 테스트":SETS[i].name+" 테스트"} · ${pos+1}/${items.length}</span><div class="prog"><i style="width:${pos/items.length*100}%"></i></div><div class="card">
+  ${it.t==="def"?`<div class="muted">영영풀이에 알맞은 단어를 쓰세요</div><div class="def" style="margin:8px 0">${esc(w.def)}</div><div class="muted" style="font-size:16px">${w.pos} ${esc(firstHint(w))}</div>`
+   :`<div class="muted">빈칸에 알맞은 말을 쓰세요 (필요하면 형태를 바꿔서)</div><div class="def" style="margin:8px 0;font-weight:500">${exBlank(w,0)}</div><div class="muted">힌트: ${esc(w.def)}</div>`}
+  <input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px"><button class="btn" id="ck">${pos+1<items.length?"다음":"제출"}</button></div>`;
+  const ck=()=>{const v=$("#in").value.trim();if(!v&&!confirm("빈칸으로 넘어갈까요?"))return;const ans=it.t==="def"?w.w:exAns(w);
+   const ok=norm(v)===norm(ans)||(it.t==="def"&&w.w.includes("~")&&norm(v)===norm(w.w.replace("~","")));R.push({w,t:it.t,v,ok,ans});pos++;pos<items.length?show():done()};
+  $("#ck").onclick=ck;$("#in").onkeydown=e=>{if(e.key==="Enter")ck()};setTimeout(()=>{const e=$("#in");e&&e.focus()},50)}
+ function done(){const sc=R.filter(r=>r.ok).length,n=R.length;
+  if(i===null)ST.final={sc,n,at:Date.now()};else sst(i).test={sc,n,at:Date.now()};save();
+  const wr=R.filter(r=>!r.ok);
+  const body={name:U.name,unit:UNIT,day:8,title:i===null?"8과 영영풀이 전체 테스트 (사하중 31)":`8과 영영풀이 ${SETS[i].name} 테스트 (${SETS[i].range}번)`,cat:CAT,attempt:i===null?"전체":SETS[i].name,score:sc,total:n,
+   wrongNums:wr.map(r=>r.w.no).join(", ")||"없음",
+   wrongDetail:(`[EE] ${i===null?"ALL":"S"+(i+1)} | `+wr.map(r=>`${r.w.no}.${r.ans}(${r.t==="def"?"풀이":"예문"}) ← ${r.v||"무응답"}`).join(" / ")).slice(0,1900),
+   minutes:Math.max(1,Math.round((Date.now()-t0)/60000)),timestamp:new Date().toISOString()};
+  try{fetch(SAVE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),mode:"no-cors"}).catch(()=>{})}catch(e){}
+  const pc=sc/n;
+  app.innerHTML=`<span class="eye">${body.title} · 결과</span><div class="card"><div class="big">${sc} / ${n}</div><p class="muted" style="text-align:center">${pc>=.9?"🎉 거의 완벽해요!":pc>=.7?"👍 틀린 단어만 다시 훈련해요.":"💪 훈련 단계를 한 번 더 하고 다시 도전해요."} · 결과가 선생님께 전송됐어요</p>
+  ${wr.length?`<h2>틀린 문제</h2><div class="wl">${wr.map(r=>`<div>❌ <b>${esc(r.ans)}</b> <span class="muted">← ${esc(r.v||"무응답")}</span><br><span class="muted">${esc(r.w.def)}</span></div>`).join("")}</div>`:""}
+  <div class="row">${wr.length?`<button class="btn" id="rw">❌ 틀린 것만 훈련</button>`:""}<button class="btn sub" id="hb">홈으로</button></div></div>`;
+  $("#hb").onclick=home;if(wr.length)$("#rw").onclick=()=>{const tmp={i:99,ws:wr.map(r=>r.w),name:"오답",range:"틀린 단어"};SETS[99]=tmp;ST.s=ST.s||{};ST.s[99]={done:[]};runStep(99,1)}}
+ show()}
+if(U){ST=LS.get(SK())||{};home()}else loginView();
+</script></body></html>
