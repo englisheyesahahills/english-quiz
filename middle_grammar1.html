@@ -4212,6 +4212,1132 @@ const U07_MISSIONS=[
 ];
 
 /* ================= 단원 등록 · 불러오기 ================= */
+/* ================= UNIT 08 의문사 (개념 27~30) ================= */
+const U08_CONCEPTS=[
+{ no:'27', title:'who, what, which', short:'who·what·which',
+  student:{
+    core:'의문사는 <b>"누구? 무엇? 어느 것?"</b>처럼 구체적인 정보를 묻는 말이에요. 의문사는 <span style="color:#ffd27a">문장 맨 앞</span>에 오고, Yes / No로 대답하지 않아요!',
+    table:`<table class="t"><tr><th>의문사</th><th>뜻</th><th>예</th></tr>
+      <tr><td><b>who</b></td><td>누구</td><td class="l"><b>Who</b> is that boy? — He is my brother.</td></tr>
+      <tr><td><b>what</b></td><td>무엇</td><td class="l"><b>What</b> do you want? — I want a new bag.</td></tr>
+      <tr><td><b>what</b> + 명사</td><td>무슨 ~</td><td class="l"><b>What color</b> do you like? — Blue.</td></tr>
+      <tr><td><b>which</b></td><td>(정해진 것 중) 어느 것</td><td class="l"><b>Which</b> do you like better, tea or coffee?</td></tr>
+      <tr><td><b>whose</b> + 명사</td><td>누구의 ~</td><td class="l"><b>Whose</b> bag is this? — It's mine.</td></tr></table>
+      <table class="t"><tr><th>어순</th><th>예</th></tr>
+      <tr><td class="l">의문사 + <b>be동사</b> + 주어 ~?</td><td class="l">Who <b>is</b> your teacher?</td></tr>
+      <tr><td class="l">의문사 + <b>do/does/did</b> + 주어 + 동사원형 ~?</td><td class="l">What <b>does</b> she <b>want</b>?</td></tr>
+      <tr><td class="l">의문사가 <b>주어</b>일 때: 의문사 + 동사 ~?</td><td class="l"><b>Who made</b> this cake? (do ✗)</td></tr></table>`,
+    points:[
+      ['who/what이 <b>주어</b>이면 바로 동사! (3인칭 단수 취급)', ['Who likes pizza?','누가 피자를 좋아하니?']],
+      ['정해진 것 중 고를 때는 <b>which</b>', ['Which do you like better, cats or dogs?','고양이와 개 중에 어느 것이 더 좋니?']],
+    ],
+    tips:[
+      '<b>What she wants? ✗</b> → What <b>does</b> she <b>want</b>?',
+      '<b>Who did make this? ✗</b> → <b>Who made</b> this? (의문사가 주어)',
+      '<b>Who like pizza? ✗</b> → Who <b>likes</b> pizza? (3인칭 단수 취급)',
+      '의문사 의문문에 <b>Yes / No로 대답하지 않아요!</b>'
+    ],
+    examples:[
+      ['Who is that tall man?','저 키 큰 남자는 누구니?'],
+      ['Who made this cake?','누가 이 케이크를 만들었니?'],
+      ['Who likes pizza?','누가 피자를 좋아하니?'],
+      ['What do you want for your birthday?','너는 생일에 무엇을 원하니?'],
+      ['What does she do after school?','그녀는 방과 후에 무엇을 하니?'],
+      ['What color is your bag?','네 가방은 무슨 색이니?'],
+      ['What time is it now?','지금 몇 시니?'],
+      ['Which is your bag?','어느 것이 네 가방이니?'],
+      ['Which do you like better, summer or winter?','여름과 겨울 중 어느 것이 더 좋니?'],
+      ['Whose notebook is this?','이것은 누구의 공책이니?']
+    ],
+    ox:[['Who did break the window?',false,'의문사가 주어 → <b>Who broke</b> the window?'],
+        ['What does your dad do?',true,'의문사 + does + 주어 + 동사원형']]
+  },
+  teacher:{
+    board:`의문사 = 구체적인 정보를 묻는 말 (Yes/No ✗)
+
+ who   누구        Who is she?
+ what  무엇        What do you want?
+ what + 명사       What color / What time
+ which 어느 것     Which ~, A or B?
+ whose + 명사      Whose bag is this?
+
+ 어순 ① 의문사 + be + 주어?
+      ② 의문사 + do/does/did + 주어 + 동사원형?
+      ③ 의문사(주어) + 동사?  Who made it?
+
+★ 의문사 주어 = 3인칭 단수 → Who likes ~?`,
+    intro:['교사가 상자에 물건을 숨기고 "Is it a pen?"만 계속 질문하게 한 뒤 → "What is it?" 한 번이면 끝난다는 것을 보여 주기',
+           '"누가 이 케이크를 만들었니?" → Who did make? Who made? 투표로 시작'],
+    script:['① 의문사 의문문은 Yes/No가 아닌 구체적 정보를 묻는다.',
+            '② who(사람) / what(사물·일) / which(정해진 범위에서 선택) / whose + 명사(소유).',
+            '③ what + 명사: What color, What time, What kind of ~.',
+            '④ 어순 2가지: 의문사 + be동사 + 주어 / 의문사 + do·does·did + 주어 + 동사원형.',
+            '⑤ 의문사가 주어일 때는 do 없이 바로 동사, 3인칭 단수 취급 (Who likes ~? Who made ~?).',
+            '⑥ 내신 포인트: 밑줄 친 부분을 묻는 의문문 만들기, 의문사 주어 + 동사 형태, which A or B.'],
+    examples:[
+      ['Who is your homeroom teacher?','너의 담임 선생님은 누구니?'],
+      ['Who called you last night?','어젯밤에 누가 너에게 전화했니?'],
+      ['Who do you live with?','너는 누구와 함께 사니?'],
+      ['What are you doing?','너는 무엇을 하고 있니?'],
+      ['What did you buy at the mall?','너는 쇼핑몰에서 무엇을 샀니?'],
+      ['What kind of music do you like?','너는 어떤 종류의 음악을 좋아하니?'],
+      ['What time do you go to bed?','너는 몇 시에 자니?'],
+      ['What day is it today?','오늘 무슨 요일이니?'],
+      ['Which one is yours?','어느 것이 네 것이니?'],
+      ['Which season do you like best?','너는 어느 계절을 가장 좋아하니?'],
+      ['Whose shoes are these?','이것들은 누구의 신발이니?'],
+      ['What happened?','무슨 일이 있었니? (의문사 주어)']
+    ],
+    mistakes:[['What she wants?','What does she want?','do/does/did 빠뜨림'],
+              ['Who did make this?','Who made this?','의문사 주어 + 동사'],
+              ['Who like cats?','Who likes cats?','의문사 주어 = 3인칭 단수'],
+              ['What does he wants?','What does he want?','does + 동사원형'],
+              ['Who is she? — Yes, she is.','Who is she? — She is my aunt.','Yes/No ✗']],
+    exam:['밑줄 친 부분을 묻는 의문문 만들기','의문사가 주어인 의문문 (do ✗, 3인칭 단수)','which A or B 선택 의문문','what + 명사 (What color / What time)'],
+    activity:'【Mystery Box · 5분】 교사가 상자에 물건을 숨기면 팀별로 Yes/No 질문 대신 What / Which / Who 질문 3개로 추리 → 정답 팀 +1. (What color is it? Which room is it in? Who uses it?)',
+    check:[['___ is that man? — He is my uncle.','Who'],['"그녀는 무엇을 원하니?"를 영어로','What does she want?'],['___ do you like better, tea or coffee?','Which']]
+  }
+},
+{ no:'28', title:'when, where', short:'when·where',
+  student:{
+    core:'<b>when</b>은 <span style="color:#ffd27a">언제</span>(시간·날짜), <b>where</b>는 <span style="color:#ffd27a">어디</span>(장소)를 물어요. 정확한 시각은 <b>What time</b>으로도 물을 수 있어요.',
+    table:`<table class="t"><tr><th>의문사</th><th>묻는 것</th><th>대답 예</th></tr>
+      <tr><td><b>when</b></td><td>시간 · 날짜 · 때</td><td class="l">When is your birthday? — It's <b>on</b> May 5th.</td></tr>
+      <tr><td><b>what time</b></td><td>정확한 시각</td><td class="l">What time do you get up? — <b>At</b> 7.</td></tr>
+      <tr><td><b>where</b></td><td>장소 · 위치</td><td class="l">Where is the restroom? — It's <b>on</b> the 2nd floor.</td></tr>
+      <tr><td><b>where</b> ~ from</td><td>출신</td><td class="l">Where are you from? — I'm from Busan.</td></tr></table>
+      <table class="t"><tr><th>대답에 자주 쓰는 전치사</th><th>예</th></tr>
+      <tr><td class="l"><b>at</b> + 시각 / <b>on</b> + 요일·날짜 / <b>in</b> + 월·연도·계절</td><td class="l">at 7, on Monday, in May</td></tr>
+      <tr><td class="l"><b>at</b> + 좁은 장소 / <b>in</b> + 넓은 장소·안</td><td class="l">at the bus stop, in Seoul</td></tr></table>`,
+    points:[
+      ['When + do/does/did + 주어 + <b>동사원형</b>?', ['When did you meet him?','너는 그를 언제 만났니?']],
+      ['Where + be동사 + 주어? (위치)', ['Where is my phone?','내 휴대폰 어디 있지?']],
+    ],
+    tips:[
+      '<b>Where does you live? ✗</b> → Where <b>do</b> you live?',
+      '<b>When did he came? ✗</b> → When did he <b>come</b>?',
+      '"어디?"에 <b>When</b>으로 대답하면 안 돼요! (In the park. ← Where)',
+      'When은 날짜·때, <b>What time</b>은 정확한 시각!'
+    ],
+    examples:[
+      ['When is your birthday?','너의 생일은 언제니?'],
+      ['When does the class start?','수업은 언제 시작하니?'],
+      ['When did you come home?','너는 언제 집에 왔니?'],
+      ['What time is it?','몇 시니?'],
+      ['Where do you live?','너는 어디에 사니?'],
+      ['Where is the restroom?','화장실은 어디에 있니?'],
+      ['Where did you go yesterday?','너는 어제 어디에 갔니?'],
+      ['Where are you from?','너는 어디 출신이니?'],
+      ['Where is she going?','그녀는 어디에 가고 있니?'],
+      ['When are you going to visit us?','너는 언제 우리를 방문할 거니?']
+    ],
+    ox:[['Where does you live?',false,'you → <b>do</b>: Where do you live?'],
+        ['When did you meet her?',true,'did + 주어 + 동사원형']]
+  },
+  teacher:{
+    board:`when  = 언제 (시간 · 날짜 · 때)
+ what time = 정확한 시각
+where = 어디 (장소 · 위치 · 출신)
+
+ When is the test?        — It's on Friday.
+ What time do you get up? — At 7.
+ Where do you live?       — In Saha.
+ Where are you from?      — I'm from Busan.
+
+ 대답 전치사  at 7 / on Monday / in May
+              at school / in Seoul / on the 2nd floor
+
+★ When/Where + do·does·did + 주어 + 동사원형`,
+    intro:['"When is your birthday?"로 생일 순서 줄서기 (Birthday Line-up)부터 시작',
+           '교실 물건을 숨겨 두고 "Where is my pen?" → 학생들이 위치로 대답'],
+    script:['① when = 시간·날짜·때, what time = 정확한 시각.',
+            '② where = 장소·위치, Where are you from? = 출신.',
+            '③ 어순은 개념 27과 같다: 의문사 + be동사 + 주어 / 의문사 + do·does·did + 주어 + 동사원형.',
+            '④ 대답의 전치사: at(시각·좁은 장소) / on(요일·날짜·층) / in(월·연도·넓은 장소).',
+            '⑤ 미래·진행형도 같은 원리: When are you going to ~? / Where is she going?',
+            '⑥ 내신 포인트: 대답을 보고 의문사 고르기, 대답으로 어색한 것 고르기, 밑줄 친 부분(장소/시간)을 묻는 의문문.'],
+    examples:[
+      ['When do you usually have dinner?','너는 보통 언제 저녁을 먹니?'],
+      ['When did the movie start?','영화는 언제 시작했니?'],
+      ['When will you finish the project?','너는 언제 그 과제를 끝낼 거니?'],
+      ['What time does the store open?','그 가게는 몇 시에 문을 여니?'],
+      ['Where is the nearest bus stop?','가장 가까운 버스 정류장은 어디니?'],
+      ['Where did you buy that cap?','너는 그 모자를 어디에서 샀니?'],
+      ['Where were you born?','너는 어디에서 태어났니?'],
+      ['Where does your father work?','너의 아버지는 어디에서 일하시니?'],
+      ['Where are my glasses?','내 안경 어디 있지?'],
+      ['When was the last time you saw him?','네가 그를 마지막으로 본 게 언제니?'],
+      ['Where can I buy a ticket?','어디에서 표를 살 수 있나요?'],
+      ['When and where did you meet?','너희는 언제, 어디서 만났니?']
+    ],
+    mistakes:[['Where does you live?','Where do you live?','주어에 맞는 do/does'],
+              ['When did he came?','When did he come?','did + 동사원형'],
+              ['Where you are going?','Where are you going?','be동사 + 주어'],
+              ['When is the party? — At the park.','— On Friday.','시간으로 대답'],
+              ['Where did you born?','Where were you born?','be born']],
+    exam:['대답을 보고 when / where / what time 고르기','대답으로 알맞지 않은 것 (시간 ↔ 장소)','밑줄 친 장소·시간을 묻는 의문문 쓰기','did + 동사원형 오류'],
+    activity:'【Birthday Line-up · 5분】 말없이 When is your birthday?로만 서로 묻고 생일 순서대로 줄서기 → 줄 끝에서부터 "It\'s on ___." 발표. 가장 빨리 정확하게 선 팀 +1.',
+    check:[['___ is the party? — It\'s on Friday.','When'],['"너는 어디에 사니?"를 영어로','Where do you live?'],['When did you ___ (meet) him?','meet']]
+  }
+},
+{ no:'29', title:'why, how', short:'why·how',
+  student:{
+    core:'<b>why</b>는 <span style="color:#ffd27a">왜</span>(이유), <b>how</b>는 <span style="color:#ffd27a">어떻게, 어떤</span>(방법·수단·상태)을 물어요. Why 질문에는 보통 <b>Because ~</b>로 대답해요.',
+    table:`<table class="t"><tr><th>의문사</th><th>묻는 것</th><th>예</th></tr>
+      <tr><td rowspan="2"><b>why</b></td><td>이유</td><td class="l">Why were you late? — <b>Because</b> I missed the bus.</td></tr>
+      <tr><td>목적</td><td class="l">Why did you go there? — <b>To</b> buy some milk.</td></tr>
+      <tr><td rowspan="3"><b>how</b></td><td>방법 · 수단</td><td class="l">How do you go to school? — <b>By</b> bus. / I walk.</td></tr>
+      <tr><td>상태 · 안부</td><td class="l">How are you? — I'm fine. / How was the trip? — Great!</td></tr>
+      <tr><td>방법</td><td class="l">How do you make kimchi?</td></tr></table>
+      <table class="t"><tr><th>제안하는 표현</th><th>예</th></tr>
+      <tr><td class="l"><b>Why don't we</b> + 동사원형 ~? (= Let's ~)</td><td class="l">Why don't we go to the park?</td></tr>
+      <tr><td class="l"><b>Why don't you</b> + 동사원형 ~? (~하는 게 어때?)</td><td class="l">Why don't you take a rest?</td></tr></table>`,
+    points:[
+      ['Why ~? → <b>Because</b> + 주어 + 동사', ['Why are you happy? — Because I got an A.','왜 기분이 좋아? — A를 받았거든.']],
+      ['by + 교통수단 (<b>관사 없이!</b>)', ['I go to school by bus.','나는 버스로 학교에 가.']],
+    ],
+    tips:[
+      '<b>Why you are late? ✗</b> → Why <b>are you</b> late?',
+      '<b>How did she found it? ✗</b> → How did she <b>find</b> it?',
+      '<b>by a bus ✗</b> → <b>by bus</b> / 걸어서는 <b>on foot</b> (= I walk.)',
+      '<b>Why don\'t we ~?</b>는 이유가 아니라 <b>제안</b>이에요!'
+    ],
+    examples:[
+      ['Why were you late?','너는 왜 늦었니?'],
+      ['Because I missed the bus.','왜냐하면 버스를 놓쳤기 때문이야.'],
+      ['Why is she crying?','그녀는 왜 울고 있니?'],
+      ['Why did you go to the store? — To buy some bread.','왜 가게에 갔니? — 빵을 사러.'],
+      ['How are you today?','오늘 기분 어때?'],
+      ['How was your weekend?','주말은 어땠니?'],
+      ['How do you go to school?','너는 어떻게 학교에 가니?'],
+      ['I go to school by subway.','나는 지하철로 학교에 가.'],
+      ['How do you spell your name?','네 이름 철자가 어떻게 되니?'],
+      ["Why don't we go to the park?",'우리 공원에 가는 게 어때?']
+    ],
+    ox:[['Why you are so tired?',false,'의문문 어순 → Why <b>are you</b> so tired?'],
+        ['How do you go to school? — By bus.',true,'by + 교통수단 (관사 ✗)']]
+  },
+  teacher:{
+    board:`why = 왜 (이유 · 목적)
+  Why were you late?
+  — Because I missed the bus.   (이유)
+  — To buy some milk.           (목적)
+
+how = 어떻게 / 어떤
+  방법·수단  How do you go to school? — By bus.
+  상태·안부  How are you? / How was the trip?
+
+ 제안  Why don't we ~?  = Let's ~
+       Why don't you ~? = ~하는 게 어때?
+
+★ by + 교통수단 (by bus / by subway), 걸어서 = on foot`,
+    intro:['"You are late!" 상황 카드 → 학생들이 Because ~로 가장 그럴듯한(웃긴) 변명 만들기',
+           '"How do you go to school?" 손들기 조사: by bus / by subway / on foot / by car'],
+    script:['① why = 이유 → Because + 주어 + 동사, 목적 → To + 동사원형.',
+            '② how = 방법·수단(by + 교통수단), 상태·안부(How are you? / How was ~?).',
+            '③ 어순은 같다: Why/How + be동사 + 주어 / Why/How + do·does·did + 주어 + 동사원형.',
+            '④ Why don\'t we ~? = Let\'s ~ (제안), Why don\'t you ~? = ~하는 게 어때? (권유).',
+            '⑤ by bus / by subway / by bike — 관사 없음, 걸어서는 on foot (= I walk to school.).',
+            '⑥ 내신 포인트: 대답(Because/By/상태)을 보고 의문사 고르기, Why don\'t we의 의미, 어순 오류.'],
+    examples:[
+      ['Why are you so happy today?','너 오늘 왜 그렇게 기분이 좋니?'],
+      ['Why did you call me?','너는 왜 나에게 전화했니?'],
+      ["Why didn't you come to the party?",'너는 왜 파티에 오지 않았니?'],
+      ['Why do you want to be a teacher?','너는 왜 선생님이 되고 싶니?'],
+      ['How did you know that?','너는 그걸 어떻게 알았니?'],
+      ['How was the test?','시험은 어땠니?'],
+      ['How does your mom go to work?','너의 엄마는 어떻게 출근하시니?'],
+      ['How can I get to the library?','도서관에 어떻게 가나요?'],
+      ['How do you say "사과" in English?','"사과"를 영어로 어떻게 말하니?'],
+      ["Why don't you ask your teacher?",'선생님께 여쭤보는 게 어때?'],
+      ["Why don't we take a taxi?",'우리 택시 타는 게 어때?'],
+      ['How about going swimming?','수영하러 가는 게 어때? (How about + -ing)']
+    ],
+    mistakes:[['Why you are angry?','Why are you angry?','의문문 어순'],
+              ['How did she found it?','How did she find it?','did + 동사원형'],
+              ['I go to school by a bus.','I go to school by bus.','by + 교통수단 (관사 ✗)'],
+              ['Why were you late? — By bus.','— Because I overslept.','이유로 대답'],
+              ["Why don't we to go out?","Why don't we go out?",'Why don\'t we + 동사원형']],
+    exam:['대답(Because / By / 상태)을 보고 why / how 고르기','Why don\'t we ~? = Let\'s ~','why·how 의문문 어순 및 동사원형','by + 교통수단 (관사 ✗)'],
+    activity:'【Excuse Master 변명왕 · 5분】 교사가 "Why are you late?" "Why didn\'t you do your homework?" 카드를 보여 주면 팀별로 Because ~ 변명 만들기 → 반 투표로 가장 재치 있는 팀 +1.',
+    check:[['A: ___ were you absent? B: Because I was sick.','Why'],['"너는 어떻게 학교에 가니?"를 영어로','How do you go to school?'],['Why don\'t we dance? = ___ dance.','Let\'s']]
+  }
+},
+{ no:'30', title:'How + 형용사[부사] ~?', short:'How + 형용사',
+  student:{
+    core:'how 뒤에 <b>형용사·부사</b>를 붙이면 <span style="color:#ffd27a">"얼마나 ~한?"</span>이라고 정도를 물을 수 있어요. 나이, 키, 개수, 가격, 빈도, 거리 모두 How로!',
+    table:`<table class="t"><tr><th>표현</th><th>묻는 것</th><th>예</th></tr>
+      <tr><td><b>How old</b></td><td>나이 · 오래된 정도</td><td class="l">How old are you? — I'm 14 years old.</td></tr>
+      <tr><td><b>How tall</b></td><td>키 · 높이</td><td class="l">How tall is he? — He is 170 cm tall.</td></tr>
+      <tr><td><b>How many</b> + 복수 명사</td><td>수 (셀 수 있음)</td><td class="l">How many books do you have?</td></tr>
+      <tr><td><b>How much</b> (+ 셀 수 없는 명사)</td><td>양 · 가격</td><td class="l">How much water do you need? / How much is it?</td></tr>
+      <tr><td><b>How long</b></td><td>길이 · 시간</td><td class="l">How long is the movie? — Two hours.</td></tr>
+      <tr><td><b>How often</b></td><td>빈도</td><td class="l">How often do you exercise? — Twice a week.</td></tr>
+      <tr><td><b>How far</b></td><td>거리</td><td class="l">How far is it? — It's about 2 km.</td></tr></table>`,
+    points:[
+      ['<b>How many</b> + 셀 수 있는 복수 명사', ['How many friends do you have?','너는 친구가 몇 명이니?']],
+      ['<b>How much</b> + 셀 수 없는 명사 / 가격', ['How much is this T-shirt?','이 티셔츠는 얼마예요?']],
+    ],
+    tips:[
+      '<b>How much books ✗</b> → How <b>many</b> books',
+      '<b>How many water ✗</b> → How <b>much</b> water',
+      '<b>How many book ✗</b> → How many <b>books</b> (복수형!)',
+      '<b>How often</b> = 빈도 (Once a week) / <b>How long</b> = 기간 (For two hours)'
+    ],
+    examples:[
+      ['How old are you?','너는 몇 살이니?'],
+      ['How tall is your brother?','너의 형은 키가 얼마니?'],
+      ['How many students are there in your class?','너희 반에는 학생이 몇 명 있니?'],
+      ['How much milk do you drink a day?','너는 하루에 우유를 얼마나 마시니?'],
+      ['How much is this bag?','이 가방은 얼마예요?'],
+      ['How long is the bridge?','그 다리는 얼마나 기니?'],
+      ['How long does it take?','시간이 얼마나 걸리니?'],
+      ['How often do you play soccer?','너는 얼마나 자주 축구를 하니?'],
+      ['How far is it from here to the station?','여기서 역까지 얼마나 머니?'],
+      ['How fast can you run?','너는 얼마나 빨리 달릴 수 있니?']
+    ],
+    ox:[['How much books do you have?',false,'셀 수 있는 books → How <b>many</b>'],
+        ['How often do you go swimming?',true,'빈도 → How often']]
+  },
+  teacher:{
+    board:`How + 형용사/부사 = 얼마나 ~한?
+
+ How old     나이        I'm 14 (years old).
+ How tall    키·높이     170 cm (tall).
+ How many  + 복수 명사   (수)
+ How much  + 셀 수 없음  (양) / 가격 How much is it?
+ How long    길이·시간   two hours / 300 m
+ How often   빈도        twice a week
+ How far     거리        about 2 km
+
+★ many ↔ much 구별 = UNIT 07 수량 형용사와 연결!
+★ How + 형/부 + 동사 + 주어? (어순은 그대로)`,
+    intro:['교사 정보 Up & Down: "How old am I?" "How tall am I?" → 학생 숫자 추측, 교사 Up/Down',
+           'How many / How much 카드 분류: friends, water, money, books → 지난 단원 수량 형용사 복습'],
+    script:['① How + 형용사/부사 = 정도를 묻는 의문문.',
+            '② How old(나이), How tall(키·높이), How long(길이·시간), How far(거리), How often(빈도).',
+            '③ How many + 셀 수 있는 복수 명사 / How much + 셀 수 없는 명사.',
+            '④ How much is ~? = 가격 묻기.',
+            '⑤ 어순: How + 형/부 (+ 명사) + be동사/do + 주어 ~? (How many books do you have?)',
+            '⑥ 내신 포인트: 대답을 보고 How ___ 빈칸, many/much 오류, How often vs How long 구별.'],
+    examples:[
+      ['How old is your grandfather?','너의 할아버지는 연세가 어떻게 되시니?'],
+      ['How tall is the tower?','그 탑은 얼마나 높니?'],
+      ['How many brothers and sisters do you have?','너는 형제자매가 몇 명이니?'],
+      ['How many people came to the party?','파티에 몇 명이 왔니?'],
+      ['How much money do you need?','너는 돈이 얼마나 필요하니?'],
+      ['How much are these shoes?','이 신발은 얼마예요?'],
+      ['How long did you stay in Jeju?','너는 제주에 얼마나 오래 머물렀니?'],
+      ['How long does it take to get there?','거기까지 가는 데 얼마나 걸리니?'],
+      ['How often does the bus come?','버스는 얼마나 자주 오니?'],
+      ['How far is your school from your house?','너희 집에서 학교까지 얼마나 머니?'],
+      ['How well do you know him?','너는 그를 얼마나 잘 아니?'],
+      ['How big is your room?','네 방은 얼마나 크니?']
+    ],
+    mistakes:[['How much books do you have?','How many books do you have?','셀 수 있음 → many'],
+              ['How many water do you need?','How much water do you need?','셀 수 없음 → much'],
+              ['How many book do you have?','How many books do you have?','복수 명사'],
+              ['How old your sister is?','How old is your sister?','의문문 어순'],
+              ['How long do you swim? — Twice a week.','How often do you swim?','빈도 → How often']],
+    exam:['대답을 보고 How ___ 빈칸 (old / tall / many / much / long / often / far)','How many + 복수 명사 / How much + 셀 수 없는 명사','How much is ~? 가격','How often(빈도) vs How long(기간)'],
+    activity:'【Up & Down · 5분】 교사(또는 학생 1명)에 대해 팀별로 How old / How tall / How many 질문 → 숫자로 추측 → Up/Down 힌트로 3번 안에 맞히면 +1.',
+    check:[['How ___ is this pen? — 1,000 won.','much'],['"너는 얼마나 자주 운동하니?"를 영어로','How often do you exercise?'],['How ___ students are there? (수)','many']]
+  }
+}];
+
+const U08_RUN={
+'27':[
+ {k:'prompt',who:'S',min:4,icon:'📦',title:'Warm-up · Mystery Box 미스터리 박스',guide:'교사가 상자에 물건을 숨기면 팀별로 Yes/No 질문 대신 What / Which / Who 질문으로 추리하기. 3번 안에 맞히면 팀 +1. 아직 규칙 전이니 틀을 보며 자유롭게!',
+  frames:['Q: <b>What</b> color is it?','Q: <b>What</b> do we use it for?','Q: <b>Which</b> room is it in, the kitchen or my room?','Q: <b>Who</b> uses it every day?'],model:['Q: What color is it? — It is black.','Q: Which room is it in? — The kitchen.','Q: Who uses it every day? — My mom does.','A: Is it a frying pan? — Yes!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Mystery Box 질문을 판서하고 "Who uses it?"처럼 의문사가 주어인 문장(do 없음)을 따로 표시하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 의문사는 크게, 끝은 내려 읽기 ↘',
+  items:[['너는 무엇을 원하니?','What do you want?'],['저 소년은 누구니?','Who is that boy?'],['누가 이 케이크를 만들었니?','Who made this cake?'],['너는 무슨 색을 좋아하니?','What color do you like?'],['그녀는 방과 후에 무엇을 하니?','What does she do after school?'],['차와 커피 중 어느 것이 더 좋니?','Which do you like better, tea or coffee?'],['어느 것이 네 가방이니?','Which is your bag?'],['이것은 누구의 공책이니?','Whose notebook is this?']]},
+ {k:'cards',who:'S',min:5,icon:'🧩',title:'Game · 대답 보고 질문 만들기',guide:'대답이 뜨면 팀별로 알맞은 질문을 외치기 → 어순까지 맞으면 +1. 🎲로 뽑힌 학생이 다시 말하기 (보너스).',
+  hint:'Who = 사람 / What = 무엇 / Which = 정해진 것 중 어느 것',
+  items:[['Q: ______? — She is my sister.','Who is she?'],['Q: ______? — I want a new phone.','What do you want?'],['Q: ______? — I like summer better.','Which do you like better, summer or winter?'],['Q: ______? — Minho broke it.','Who broke it? (의문사 주어!)'],['Q: ______? — It is blue.','What color is it?'],['Q: ______? — I had pizza for lunch.','What did you have for lunch?'],['Q: ______? — The red one is mine.','Which one is yours?'],['Q: ______? — My mom cooks dinner.','Who cooks dinner? (cooks!)']]},
+ {k:'prompt',who:'S',min:5,icon:'⚖️',title:'Pair Talk · This or That? 골라 골라',guide:'짝에게 Which 질문 2개 + What 질문 1개 → 대답 메모 → 🎲로 뽑힌 학생이 짝의 취향 발표.',
+  frames:['A: <b>Which</b> do you like better, ______ or ______?','B: I like ______ better.','A: <b>What</b> is your favorite ______?','B: My favorite ______ is ______.','A: <b>Who</b> is your favorite ______?','B: ______ is.'],model:['A: Which do you like better, chicken or pizza?','B: I like chicken better.','A: What is your favorite subject?','B: My favorite subject is P.E.','A: Who is your favorite singer?','B: IU is.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['Who did make this? 고치기','Who made this?'],['What she wants? 고치기','What does she want?'],['정해진 것 중에서 고를 때 쓰는 의문사','which'],['"저 사람은 누구니?"를 영어로','Who is that person?']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 27 문제 + Writing Mission 1 (스타 인터뷰).',
+  items:['___ is your teacher? — Ms. Park.','"너는 무엇을 원하니?"를 영어로 쓰기','___ do you like better, cats or dogs?'],answers:['Who','What do you want?','Which']}
+],
+'28':[
+ {k:'prompt',who:'S',min:4,icon:'🎂',title:'Warm-up · Birthday Line-up',guide:'말없이 When is your birthday?로만 서로 묻고 생일 순서대로 줄서기 → 줄 끝에서부터 발표. 가장 빨리 정확하게 선 팀 +1.',
+  frames:['A: <b>When</b> is your birthday?','B: It\'s <b>in</b> ______. / It\'s <b>on</b> ______ ______th.','A: <b>Where</b> were you born?','B: I was born <b>in</b> ______.'],model:['A: When is your birthday?','B: It\'s on March 3rd.','A: Where were you born?','B: I was born in Busan.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Line-up 대답(on March 3rd, in Busan)을 시간/장소로 나누어 판서하고 at·on·in을 정리하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). When은 손목시계 ⌚, Where는 손가락으로 가리키며!',
+  items:[['너의 생일은 언제니?','When is your birthday?'],['너는 어디에 사니?','Where do you live?'],['화장실은 어디에 있니?','Where is the restroom?'],['너는 언제 일어나니?','When do you get up?'],['너는 어제 어디에 갔니?','Where did you go yesterday?'],['그 시험은 언제니?','When is the test?'],['너는 몇 시에 자니?','What time do you go to bed?'],['그는 어디 출신이니?','Where is he from?']]},
+ {k:'cards',who:'S',min:5,icon:'⏰',title:'Game · 시간일까? 장소일까?',guide:'대답이 뜨면 팀별로 When ⌚ / Where 📍를 외치고 → 질문까지 완성하면 보너스 +1.',
+  hint:'when = 시간·날짜 / where = 장소 / what time = 정확한 시각',
+  items:[['At the library.','Where 📍'],['Next Monday.','When ⌚'],['At 7:30.','What time / When ⌚ (시각)'],['In Busan.','Where 📍'],['On May 5th.','When ⌚'],['Under the desk.','Where 📍'],['After school.','When ⌚'],['In my room.','Where 📍'],['In 2012.','When ⌚']]},
+ {k:'prompt',who:'S',min:5,icon:'🗺️',title:'Pair Talk · Weekend Detective',guide:'짝의 지난 주말을 When / Where / Who로 수사하기 → 🎲로 뽑힌 학생이 짝의 주말 발표 (3인칭!).',
+  frames:['A: <b>Where</b> did you go last weekend?','B: I went to ______.','A: <b>When</b> did you go there?','B: On ______ ______. (Saturday afternoon)','A: <b>Who</b> did you go with?','B: With my ______.'],model:['A: Where did you go last weekend?','B: I went to Haeundae.','A: When did you go there?','B: On Sunday morning.','A: Who did you go with?','B: With my family.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['Where does you live? 고치기','Where do you live?'],['When did he came? 고치기','When did he come?'],['"It\'s on the 3rd floor."에 알맞은 질문','Where is it?'],['정확한 시각을 물을 때 쓰는 말','What time']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 28 문제.',
+  items:['___ is the party? — It\'s on Friday.','"너는 어디에 사니?"를 영어로 쓰기','When did you ___ (meet) him?'],answers:['When','Where do you live?','meet']}
+],
+'29':[
+ {k:'prompt',who:'S',min:4,icon:'🤔',title:'Warm-up · Excuse Master 변명왕',guide:'교사가 상황 카드를 보여 주며 Why 질문 → 팀별로 Because ~ 변명 만들기 → 반 투표로 가장 재치 있는 팀 +1.',
+  frames:['T: <b>Why</b> are you late?','S: <b>Because</b> ______.','T: <b>Why</b> didn\'t you do your homework?','S: <b>Because</b> my dog ______!'],model:['T: Why are you late?','S: Because I helped an old lady.','T: Why didn\'t you do your homework?','S: Because my dog ate it!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'변명왕 문장으로 Why → Because를 정리하고, "How did you come to school?" 질문으로 how(수단·상태)로 넘어가세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). Why는 어깨 으쓱 🤷, How는 손바닥 펼치며!',
+  items:[['너는 왜 늦었니?','Why were you late?'],['왜냐하면 버스를 놓쳤기 때문이야.','Because I missed the bus.'],['그녀는 왜 울고 있니?','Why is she crying?'],['너는 어떻게 학교에 가니?','How do you go to school?'],['나는 버스로 학교에 가.','I go to school by bus.'],['여행은 어땠니?','How was your trip?'],['네 이름 철자가 어떻게 되니?','How do you spell your name?'],['우리 공원에 가는 게 어때?',"Why don't we go to the park?"]]},
+ {k:'cards',who:'S',min:5,icon:'❓',title:'Game · Why or How?',guide:'대답이 뜨면 팀별로 Why / How를 외치기 → 맞힌 팀 +1. 질문 문장까지 완성하면 보너스!',
+  hint:'Why → Because ~ / To ~ &nbsp; How → by ~ / 상태 / 방법',
+  items:[['Because I was sick.','Why'],['By subway.','How (수단)'],['It was fantastic!','How (상태)'],['To buy some bread.','Why (목적)'],['I\'m great, thanks.','How (안부)'],['Because it\'s raining.','Why'],['Mix flour and water.','How (방법)'],['On foot. (= I walk.)','How (수단)']]},
+ {k:'prompt',who:'S',min:5,icon:'🚌',title:'Pair Talk · Commute Survey 등굣길 조사',guide:'짝에게 How / Why 질문 → 대답 메모 → 🎲로 뽑힌 학생이 "Minji goes to school by bus because ~" 발표.',
+  frames:['A: <b>How</b> do you go to school?','B: I go to school <b>by</b> ______. / I walk.','A: <b>How</b> long does it take?','B: It takes about ______ minutes.','A: <b>Why</b> do you like it?','B: <b>Because</b> it\'s ______.'],model:['A: How do you go to school?','B: I go to school by bike.','A: How long does it take?','B: It takes about 10 minutes.','A: Why do you like it?','B: Because it\'s fast and fun.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['Why you are angry? 고치기','Why are you angry?'],['How did she found it? 고치기','How did she find it?'],['"Why don\'t we ~?"와 같은 뜻의 표현','Let\'s ~'],['I go to school by a bus. 고치기','I go to school by bus.']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 29 문제 + Writing Mission 2 (탐정 수사 일지).',
+  items:['A: ___ were you absent? B: Because I was sick.','"너는 어떻게 학교에 가니?"를 영어로 쓰기','Why don\'t we dance? = ___ dance.'],answers:['Why','How do you go to school?','Let\'s']}
+],
+'30':[
+ {k:'prompt',who:'S',min:4,icon:'📏',title:'Warm-up · Up & Down',guide:'교사에 대해 팀별로 How 질문 → 숫자로 추측 → 교사가 Up! / Down! 힌트. 3번 안에 맞히면 +1.',
+  frames:['Q: <b>How old</b> are you?','Q: <b>How tall</b> are you?','Q: <b>How many</b> ______ do you have?','T: Up! / Down! / Bingo!'],model:['Q: How tall are you? — Guess!','S: 165 cm? — Up!','S: 168 cm? — Bingo!','Q: How many cats do you have? — Two!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Up & Down 질문을 표로 정리하고 many/much는 UNIT 07 수량 형용사와 연결하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). How 다음 단어에 강세!',
+  items:[['너는 몇 살이니?','How old are you?'],['너는 키가 얼마니?','How tall are you?'],['너는 책이 몇 권 있니?','How many books do you have?'],['이 가방은 얼마예요?','How much is this bag?'],['너는 얼마나 자주 운동하니?','How often do you exercise?'],['그 영화는 얼마나 기니?','How long is the movie?'],['여기서 역까지 얼마나 머니?','How far is it from here to the station?'],['물이 얼마나 필요하니?','How much water do you need?']]},
+ {k:'cards',who:'S',min:5,icon:'⚡',title:'Game · How ___? 빈칸 스피드',guide:'질문과 대답이 뜨면 빈칸 단어를 가장 먼저 외친 팀 +1.',
+  hint:'old 나이 · tall 키 · many 수 · much 양/가격 · long 길이/시간 · often 빈도 · far 거리',
+  items:[['How ___ are you? — I\'m 14.','old'],['How ___ pens do you have? — Three.','many'],['How ___ is it? — It\'s 5,000 won.','much'],['How ___ do you swim? — Once a week.','often'],['How ___ is the river? — 500 km long.','long'],['How ___ is your school? — 1 km from here.','far'],['How ___ is your dad? — 180 cm.','tall'],['How ___ milk do you drink? — A glass a day.','much'],['How ___ does it take? — 20 minutes.','long']]},
+ {k:'prompt',who:'S',min:5,icon:'📊',title:'Pair Talk · Profile Interview',guide:'짝에게 How 질문 4개 → 대답 메모 → 🎲로 뽑힌 학생이 짝의 프로필을 3인칭으로 발표.',
+  frames:['A: <b>How tall</b> are you?','B: I\'m ______ cm tall.','A: <b>How many</b> ______ do you have?','B: I have ______.','A: <b>How often</b> do you ______?','B: ______ a week. / Every day.'],model:['A: How tall are you?','B: I\'m 158 cm tall.','A: How many pets do you have?','B: I have one dog.','A: How often do you walk your dog?','B: Every day!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['How much books do you have? 고치기','How many books do you have?'],['How often you play soccer? 고치기','How often do you play soccer?'],['"Two hours."라고 대답할 질문의 How ___','How long'],['"그것은 얼마예요?"를 영어로','How much is it?']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 실전 모의고사 + Writing Mission 3 (프로필 Q&A).',
+  items:['How ___ is this pen? — 1,000 won.','"너는 얼마나 자주 운동하니?"를 영어로 쓰기','How ___ students are there? (수)'],answers:['much','How often do you exercise?','many']}
+]};
+
+const U08_Q=[
+{id:'hm01',c:'27',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ is that tall man?<br>B: He is my uncle.',opts:['What','Who','Which','Where','How'],ans:1,
+ exp:'사람(my uncle)을 묻고 있으므로 <b>Who</b>.'},
+{id:'hm02',c:'27',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ do you want for your birthday?<br>B: I want a new bike.',opts:['Who','When','What','Where','Why'],ans:2,
+ exp:'원하는 "것"(a new bike)을 묻고 있으므로 <b>What</b>.'},
+{id:'hm03',c:'27',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ season do you like, summer or winter?<br>B: I like winter.',opts:['Who','Which','Where','How','Why'],ans:1,
+ exp:'정해진 범위(summer or winter) 중에서 고르므로 <b>Which</b>.'},
+{id:'hm04',c:'27',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:['What you want?','Who did broke the cup?','What does he want?','Which do you like color?','What she is doing?'],ans:2,
+ exp:'③ 의문사 + does + 주어 + 동사원형 (O).<br>① What do you want? ② Who broke the cup? ④ Which color do you like? ⑤ What is she doing?'},
+{id:'hm05',c:'28',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: ______ is the concert?<br>B: It's next Friday.",opts:['Where','When','Who','What','Why'],ans:1,
+ exp:'날짜(next Friday)를 묻고 있으므로 <b>When</b>.'},
+{id:'hm06',c:'28',type:'mc',q:'다음 질문에 대한 대답으로 알맞은 것은?',box:'Where did you go last weekend?',opts:['I went there by bus.','I went to Busan.','Yes, I did.','Last Sunday.','With my family.'],ans:1,
+ exp:'Where(어디) → 장소로 대답 → <b>I went to Busan.</b>'},
+{id:'hm07',c:'28',type:'mc',q:'다음 질문에 대한 대답으로 알맞지 <u>않은</u> 것은?',box:'When do you usually have dinner?',opts:['At 7.','Around 6:30.','After my piano lesson.','In the kitchen.','Usually at 8.'],ans:3,
+ exp:'When(언제) → 시간으로 대답해야 해요. In the kitchen은 <b>장소</b>(Where)에 대한 대답.'},
+{id:'hm08',c:'29',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ were you absent yesterday?<br>B: Because I had a cold.',opts:['How','Why','When','Where','What'],ans:1,
+ exp:'Because(이유)로 대답 → <b>Why</b>.'},
+{id:'hm09',c:'29',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ do you go to school?<br>B: I walk to school.',opts:['Why','How','Who','What','Which'],ans:1,
+ exp:'가는 방법·수단을 묻고 있으므로 <b>How</b>.'},
+{id:'hm10',c:'29',type:'mc',q:'빈칸에 공통으로 들어갈 말로 알맞은 것은? (대·소문자 무시)',box:"• ______ are you today? — I'm fine, thanks.<br>• ______ do you make kimchi?",opts:['What','Why','How','Who','Which'],ans:2,
+ exp:'안부(상태)와 방법을 묻는 의문사 → <b>How</b>.'},
+{id:'hm11',c:'30',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: How ______ is your sister?<br>B: She is 12 years old.',opts:['tall','many','old','long','much'],ans:2,
+ exp:'나이(12 years old)를 묻는 말 → How <b>old</b>.'},
+{id:'hm12',c:'30',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: How ______ books do you read a month?<br>B: About five.',opts:['much','many','long','often','old'],ans:1,
+ exp:'books는 셀 수 있는 복수 명사 → How <b>many</b>.'},
+{id:'hm13',c:'30',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ do you play soccer?<br>B: Twice a week.',opts:['How long','How often','How much','How far','How many'],ans:1,
+ exp:'Twice a week(일주일에 두 번) = 빈도 → <b>How often</b>.'},
+{id:'hm14',c:'30',type:'mc',q:'다음 중 대화가 <u>어색한</u> 것은?',opts:['A: How tall are you? B: I am 160 cm tall.','A: How much is this pen? B: It is 2,000 won.','A: How long is the movie? B: It is two hours long.',"A: How far is it from here? B: It's about 2 km.",'A: How old is your dog? B: It is very cute.'],ans:4,
+ exp:'How old(나이)에는 나이로 대답 → It is <b>three years old</b>. 등.'},
+{id:'ho01',c:'27',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'너는 어떤 색을 가장 좋아하니?',words:['what color','do','you','like','best'],end:'?',ans:'what color do you like best',exp:'<b>What + 명사</b> + do + 주어 + 동사원형?'},
+{id:'ho02',c:'27',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'누가 창문을 깼니?',words:['the window','who','broke'],end:'?',ans:'who broke the window',exp:'의문사 Who가 <b>주어</b> → 바로 동사 broke (did ✗).'},
+{id:'ho03',c:'28',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'너는 어디에서 그 가방을 샀니?',words:['did','where','buy','you','the bag'],end:'?',ans:'where did you buy the bag',exp:'Where + did + 주어 + <b>동사원형</b>?'},
+{id:'ho04',c:'29',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그는 왜 화가 났었니?',words:['he','angry','why','was'],end:'?',ans:'why was he angry',exp:'Why + <b>be동사 + 주어</b>?'},
+{id:'ho05',c:'30',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'너는 얼마나 자주 운동하니?',words:['do','often','exercise','how','you'],end:'?',ans:'how often do you exercise',exp:'<b>How often</b>(빈도) + do + 주어 + 동사원형?'},
+{id:'ho06',c:'30',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그 다리는 얼마나 기니?',words:['is','long','the bridge','how'],end:'?',ans:'how long is the bridge',exp:'<b>How long</b>(길이) + be동사 + 주어?'},
+{id:'hf01',c:'27',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'What does she wants for lunch?',w:3,fix:['want'],full:'What does she want for lunch?',exp:'does 뒤에는 <b>동사원형</b> → want.'},
+{id:'hf02',c:'27',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Who play the piano every day?',w:1,fix:['plays'],full:'Who plays the piano every day?',exp:'의문사 Who가 주어 → <b>3인칭 단수</b> 취급 → plays.'},
+{id:'hf03',c:'28',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Where does you live?',w:1,fix:['do'],full:'Where do you live?',exp:'주어 you → <b>do</b>.'},
+{id:'hf04',c:'28',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'When did he came home?',w:3,fix:['come'],full:'When did he come home?',exp:'did 뒤에는 <b>동사원형</b> → come.'},
+{id:'hf05',c:'29',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Why did she cried last night?',w:3,fix:['cry'],full:'Why did she cry last night?',exp:'did 뒤에는 <b>동사원형</b> → cry.'},
+{id:'hf06',c:'29',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'How do she go to school?',w:1,fix:['does'],full:'How does she go to school?',exp:'주어 she(3인칭 단수) → <b>does</b>.'},
+{id:'hf07',c:'30',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'How many water do you drink a day?',w:1,fix:['much'],full:'How much water do you drink a day?',exp:'water는 셀 수 없는 명사 → How <b>much</b>.'},
+{id:'hf08',c:'30',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'How much books do you have?',w:1,fix:['many'],full:'How many books do you have?',exp:'books는 셀 수 있는 복수 명사 → How <b>many</b>.'},
+{id:'hw01',c:'27',type:'blank',q:'빈칸에 who / what / which 중 알맞은 말을 쓰시오.',text:'• [0] is your favorite singer? — IU.<br>• [1] do you have in your hand? — A pen.<br>• [2] do you like better, tea or coffee? — Coffee.',accept:[['who'],['what'],['which']],
+ exp:'① 사람 → <b>Who</b> ② 물건 → <b>What</b> ③ 둘 중 선택 → <b>Which</b>'},
+{id:'hw02',c:'27',type:'write',q:'밑줄 친 부분을 묻는 의문문을 쓰시오.',box:'<u>Mina</u> made this cake.',cond:'의문사로 시작할 것',accept:['Who made this cake'],
+ exp:'사람(Mina)이 <b>주어</b> → Who + 동사(made) ~? (did ✗)'},
+{id:'hw03',c:'28',type:'blank',q:'빈칸에 when / where 중 알맞은 말을 쓰시오.',text:"• A: [0] is your birthday? B: It's May 5th.<br>• A: [1] is the restroom? B: It's on the second floor.<br>• A: [2] did you meet him? B: At the bus stop.",accept:[['when'],['where'],['where']],
+ exp:'① 날짜 → <b>When</b> ② 위치 → <b>Where</b> ③ 장소(at the bus stop) → <b>Where</b>'},
+{id:'hw04',c:'28',type:'write',q:'밑줄 친 부분을 묻는 의문문을 쓰시오.',box:'He gets up <u>at 7</u> every day.',cond:'When을 사용할 것',accept:['When does he get up every day','When does he get up'],
+ exp:'When + <b>does</b> + he + <b>get</b>(동사원형) up ~?'},
+{id:'hw05',c:'29',type:'write',q:'밑줄 친 부분을 묻는 의문문을 쓰시오.',box:'I was late <u>because I missed the bus</u>.',cond:'you를 주어로 할 것',accept:['Why were you late'],
+ exp:'이유 → Why + <b>were you</b> late?'},
+{id:'hw06',c:'29',type:'blank',q:'빈칸에 why / how 중 알맞은 말을 쓰시오.',text:'• A: [0] do you go to school? B: By bike.<br>• A: [1] are you so happy? B: Because I got an A.<br>• A: [2] was your trip? B: It was great.',accept:[['how'],['why'],['how']],
+ exp:'① 수단 → <b>How</b> ② 이유 → <b>Why</b> ③ 상태 → <b>How</b>'},
+{id:'hw07',c:'30',type:'blank',q:'대답을 보고 빈칸에 알맞은 말을 쓰시오.',text:"• How [0] is your brother? — He is 15 years old.<br>• How [1] is the tower? — It is 300 meters tall.<br>• How [2] is this T-shirt? — It's 10 dollars.",accept:[['old'],['tall','high'],['much']],
+ exp:'① 나이 → <b>old</b> ② 높이 → <b>tall</b> ③ 가격 → <b>much</b>'},
+{id:'hw08',c:'30',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'너는 하루에 물을 얼마나 많이 마시니?',cond:'water, a day를 사용할 것',accept:['How much water do you drink a day'],
+ exp:'water는 셀 수 없는 명사 → <b>How much water</b> + do you drink ~?'}
+];
+
+const U08_ADV=[
+{id:'hx01',c:'27',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장을 모두 고른 것은?',box:'ⓐ Who wants some juice?<br>ⓑ Who want some juice?<br>ⓒ What did you buy?<br>ⓓ Which do you like better, cats or dogs?<br>ⓔ What does she likes?',opts:['ⓐ, ⓒ','ⓐ, ⓒ, ⓓ','ⓑ, ⓒ','ⓑ, ⓓ, ⓔ','ⓒ, ⓓ, ⓔ'],ans:1,
+ exp:'ⓑ 의문사 주어 = 3인칭 단수 → Who <b>wants</b> ⓔ does + 동사원형 → What does she <b>like</b>?'},
+{id:'hx02',c:'27',type:'mc',q:'밑줄 친 부분을 묻는 의문문으로 알맞은 것은?',box:'Jisu broke <u>the vase</u>.',opts:['Who broke the vase?','What did Jisu break?','What Jisu broke?','Who did Jisu break?','What did Jisu broke?'],ans:1,
+ exp:'목적어(the vase, 사물) → What + did + 주어 + <b>동사원형</b>? ① 은 Jisu를 묻는 질문.'},
+{id:'hx03',c:'27',type:'mc',q:'빈칸에 들어갈 말이 나머지 넷과 <u>다른</u> 것은?',opts:['______ is your name?','______ time is it now?','______ do you do after school?','______ is your English teacher? — Ms. Kim.','______ color is your bag?'],ans:3,
+ exp:'④ 사람(Ms. Kim) → <b>Who</b>. 나머지는 모두 <b>What</b>.'},
+{id:'hx04',c:'28',type:'mc',q:'대화의 빈칸 (A)~(C)에 들어갈 말이 바르게 짝지어진 것은?',box:'A: (A) ______ did you lose your phone?<br>B: (B) ______ the library.<br>A: (C) ______ did you lose it?<br>B: Yesterday afternoon.',opts:['Where – At – When','When – In – Where','Where – In – Why','Where – At – How','What – At – When'],ans:0,
+ exp:'(A) 장소 → <b>Where</b> (B) 장소 전치사 → <b>At</b> the library (C) Yesterday afternoon(시간) → <b>When</b>'},
+{id:'hx05',c:'28',type:'mc',q:'다음 중 질문과 대답이 <u>자연스러운</u> 것은?',opts:['A: When is your birthday? B: It is in the park.','A: Where are you from? B: I am 14 years old.','A: What time does the movie start? B: At 4:30.','A: Where do you live? B: Every day.','A: When did you meet her? B: At the library.'],ans:2,
+ exp:'③ What time(시각) → At 4:30 (O).<br>① 날짜로 대답 ② 출신 지역 ④ 장소 ⑤ 시간으로 대답해야 해요.'},
+{id:'hx06',c:'29',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: ______ go to the movies tonight?<br>B: Sounds great!',opts:['Why do we',"Why don't we",'How do we',"Why we don't",'Why did we'],ans:1,
+ exp:"<b>Why don't we</b> + 동사원형 ~? = Let's ~ (제안). Sounds great!로 수락했어요."},
+{id:'hx07',c:'29',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:'A: Why did you go to the store?<br>B: ______',opts:['Because I go there.','To buy some milk.','By car.','Yesterday.','Yes, I did.'],ans:1,
+ exp:'Why(목적) → <b>To + 동사원형</b>(~하기 위해)으로도 대답할 수 있어요. ① 시제 오류 ③ How ④ When'},
+{id:'hx08',c:'30',type:'mc',q:'빈칸에 much가 들어갈 수 <u>없는</u> 것은?',opts:['How ______ is this cap?','How ______ money do you have?','How ______ time do we have?','How ______ students are there?','How ______ milk is in the bottle?'],ans:3,
+ exp:'students는 셀 수 있는 복수 명사 → How <b>many</b>. ① 가격 ②③⑤ 셀 수 없는 명사 → much'},
+{id:'hx09',c:'30',type:'mc',q:'표의 내용과 대화가 <u>일치하지 않는</u> 것은?',box:'<table><tr><th>Tom</th><th>정보</th></tr><tr><td>나이</td><td>14살</td></tr><tr><td>키</td><td>165 cm</td></tr><tr><td>운동</td><td>일주일에 세 번</td></tr><tr><td>집 → 학교</td><td>1 km</td></tr></table>',opts:['How old is Tom? — He is 14.','How tall is Tom? — He is 165 cm tall.','How often does Tom exercise? — Three times a week.',"How far is Tom's school from his house? — It's 1 km.",'How long does Tom exercise? — Three times a week.'],ans:4,
+ exp:'Three times a week는 <b>빈도</b> → How <b>often</b>에 대한 대답. How long은 기간·시간을 물어요.'},
+{id:'hx10',c:'30',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장의 개수는?',box:'ⓐ How many brothers do you have?<br>ⓑ Where does your father works?<br>ⓒ Why was he so angry?<br>ⓓ How much people came?<br>ⓔ Who did call you last night?',opts:['1개','2개','3개','4개','5개'],ans:2,
+ exp:'ⓑ does + <b>work</b> ⓓ people(복수) → How <b>many</b> ⓔ 의문사 주어 → Who <b>called</b> you? → 틀린 것 <b>3개</b>'},
+{id:'hy01',c:'27',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'너는 저녁으로 무엇을 먹었니?',
+ conds:[{t:'what, eat을 활용할 것 (필요하면 형태 변형)',re:'\\bwhat\\b.*\\beat\\b'},{t:'for dinner를 포함할 것',re:'for dinner'},{t:'6단어로 쓸 것',w:6}],
+ core:[['^what did you eat for dinner\\s*\\?','What did you eat for dinner?'],['\\bate\\b','did 뒤에는 동사원형 eat!','not']],model:['What did you eat for dinner?'],
+ exp:'What + did + you + <b>eat</b>(동사원형) + for dinner? → 6단어.'},
+{id:'hy02',c:'27',type:'cwrite',q:'밑줄 친 부분을 묻는 의문문을 <조건>에 맞게 쓰시오.',box:'<u>My dad</u> cooks dinner on Sundays.',
+ conds:[{t:'알맞은 의문사로 시작할 것',re:'^who\\b'},{t:'on Sundays를 포함할 것',re:'on sundays'}],
+ core:[['^who cooks dinner on sundays','Who cooks dinner on Sundays?'],['\\bwho (does|do|did)\\b','의문사가 주어일 때는 do/does 없이!','not']],model:['Who cooks dinner on Sundays?'],
+ exp:'사람(My dad)이 <b>주어</b> → Who + <b>cooks</b>(3인칭 단수) ~?'},
+{id:'hy03',c:'27',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'너는 축구와 야구 중에서 어느 것을 더 좋아하니?',
+ conds:[{t:'which, better를 사용할 것',re:'\\bwhich\\b.*\\bbetter\\b'},{t:'soccer or baseball을 포함할 것',re:'soccer or baseball'}],
+ core:[['^which (sport )?do you like better,? soccer or baseball\\s*\\?','Which do you like better, soccer or baseball?']],
+ model:['Which do you like better, soccer or baseball?'],
+ exp:'정해진 범위(A or B)에서 선택 → <b>Which</b> do you like better, A or B?'},
+{id:'hy04',c:'28',type:'cwrite',q:'밑줄 친 두 부분을 각각 묻는 의문문 2개를 쓰시오.',box:'Mina went <u>to the library</u> <u>last Saturday</u>.',
+ conds:[{t:'의문문 2개를 쓸 것',sent:2},{t:'과거 시제로 쓸 것 (did)',re:'\\bdid\\b'}],
+ core:[['^where did mina go','장소 → Where did Mina go last Saturday?'],['^when did mina go to the library','시간 → When did Mina go to the library?'],['\\bwent\\b','did 뒤에는 동사원형 go!','not']],
+ model:['Where did Mina go last Saturday?','When did Mina go to the library?'],
+ exp:'장소 → <b>Where</b>, 시간 → <b>When</b>. 둘 다 did + 주어 + <b>go</b>(동사원형).'},
+{id:'hy05',c:'28',type:'cwrite',q:'다음 글에서 어법상 <u>틀린 문장 2개</u>를 찾아 바르게 고쳐 쓰시오.',box:'ⓐ Where do you live? ⓑ When does the class starts? ⓒ Where did you went yesterday? ⓓ When is your birthday?',
+ conds:[{t:'틀린 문장 2개를 모두 고쳐 쓸 것 (기호 없이 문장만)',sent:2}],
+ core:[['when does the class start\\s*\\?','ⓑ When does the class start?'],['where did you go yesterday','ⓒ Where did you go yesterday?']],
+ model:['When does the class start?','Where did you go yesterday?'],
+ exp:'does / did 뒤에는 <b>동사원형</b> → ⓑ start ⓒ go'},
+{id:'hy06',c:'29',type:'cwrite',q:'다음 대화를 <조건>에 맞게 영작하시오.',box:'A: 너는 왜 그렇게 피곤하니?<br>B: 어젯밤에 늦게 잤기 때문이야.',
+ conds:[{t:'질문과 대답 2문장으로 쓸 것',sent:2},{t:'Because를 사용할 것',re:'\\bbecause\\b'},{t:'so tired, late last night을 포함할 것',re:'so tired[\\s\\S]*late last night'}],
+ core:[['^why are you so tired','Why are you so tired?'],['^because i (went to bed|slept) late last night','Because I went to bed late last night.'],['^why you are','의문문 어순: Why are you ~?','not']],
+ model:['Why are you so tired?','Because I went to bed late last night.'],
+ exp:'Why + <b>be동사 + 주어</b> ~? → Because + 주어 + 동사 (과거 went/slept).'},
+{id:'hy07',c:'29',type:'cwrite',q:'다음 대화를 <조건>에 맞게 영작하시오.',box:'A: 너는 어떻게 학교에 가니?<br>B: 나는 지하철로 학교에 가.',
+ conds:[{t:'질문과 대답 2문장으로 쓸 것',sent:2},{t:'by를 사용할 것',re:'\\bby (the |a )?subway\\b'}],
+ core:[['^how do you go to school','How do you go to school?'],['^i go (to school )?by subway','I go to school by subway.'],['by (the|a) subway','by + 교통수단은 관사 없이!','not']],
+ model:['How do you go to school?','I go to school by subway.'],
+ exp:'수단 → <b>How</b>. by + 교통수단은 <b>관사 없이</b> → by subway.'},
+{id:'hy08',c:'30',type:'cwrite',q:'표를 보고, Ben에게 할 질문 3개를 How로 시작하여 쓰시오.',box:'<table><tr><th>나이</th><td>13살</td></tr><tr><th>키</th><td>170 cm</td></tr><tr><th>반려동물 수</th><td>2마리</td></tr></table>',
+ conds:[{t:'How로 시작하는 질문 3개를 쓸 것',sent:3,re:'^how'}],
+ core:[['how old are you','나이 → How old are you?'],['how tall are you','키 → How tall are you?'],['how many pets do you have','반려동물 수 → How many pets do you have?'],['how much pets','pets는 셀 수 있음 → How many!','not']],
+ model:['How old are you?','How tall are you?','How many pets do you have?'],
+ exp:'나이 <b>How old</b> / 키 <b>How tall</b> / 수 <b>How many</b> + 복수 명사'},
+{id:'hy09',c:'30',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'서울에서 부산까지 얼마나 머니?',
+ conds:[{t:'How far를 사용할 것',re:'\\bhow far\\b'},{t:'it을 주어로 쓸 것',re:'how far is it'}],
+ core:[['^how far is it from seoul to busan','How far is it from Seoul to Busan?']],model:['How far is it from Seoul to Busan?'],
+ exp:'거리 → <b>How far</b> + is + it(비인칭 주어) + from A to B?'},
+{id:'hy10',c:'30',type:'cwrite',q:'다음 글에서 어법상 <u>틀린 문장 2개</u>를 찾아 바르게 고쳐 쓰시오.',box:'ⓐ How much water do you need? ⓑ How many money do you have? ⓒ How often do you go swimming? ⓓ How old your sister is?',
+ conds:[{t:'틀린 문장 2개를 모두 고쳐 쓸 것 (기호 없이 문장만)',sent:2}],
+ core:[['how much money do you have','ⓑ How much money do you have?'],['how old is your sister','ⓓ How old is your sister?']],
+ model:['How much money do you have?','How old is your sister?'],
+ exp:'ⓑ money는 셀 수 없음 → How <b>much</b> ⓓ 의문문 어순 → How old <b>is your sister</b>?'}
+].map(q=>(q.set='adv',q));
+
+const U08_MISSIONS=[
+{id:'m1',icon:'🎤',title:'스타 인터뷰',desc:'who / what / which / when / where로 인터뷰 질문지를 만들어요 (개념 27·28)',steps:[
+ {inst:'"당신이 가장 좋아하는 음식은 무엇인가요?"',given:['what','your favorite food'],must:[['^what is your favorite food','What is your favorite food?']],not:[['^what your favorite food is','의문문 어순: 의문사 + be동사 + 주어']],model:'What is your favorite food?'},
+ {inst:'"누가 당신의 롤모델인가요?"',given:['who','your role model'],must:[['^who is your role model','Who is your role model?']],not:[['^who your role model is','의문문 어순: 의문사 + be동사 + 주어']],model:'Who is your role model?'},
+ {inst:'"당신은 어디에서 태어났나요?"',given:['where','be born'],must:[['^where were you born','Where were you born?']],not:[['where did you born','"태어나다" = be born → Where were you born?']],model:'Where were you born?'},
+ {inst:'"당신은 언제 처음 노래를 시작했나요?"',given:['when','start singing','first'],must:[['^when did you (first )?start singing','When did you first start singing?']],not:[['did you (first )?started','did 뒤에는 동사원형!']],model:'When did you first start singing?'},
+ {free:true,inst:'자유 영작: 내가 좋아하는 스타(또는 친구)에게 할 질문을 3개 이상 써 보세요.',cond:'who/what/which 1번, when/where 1번 이상 · 물음표(?) 사용',minSent:3,
+  must:[['\\b(who|what|which)\\b','who / what / which 질문을 넣어 주세요.'],['\\b(when|where)\\b','when / where 질문을 넣어 주세요.'],['\\?','질문이니까 물음표(?)를 찍어요!']],not:[['\\bdid (you|he|she|they) (went|ate|saw|came|got|made|bought|wrote|sang|started|liked|played)\\b','did 뒤에는 동사원형!']],
+  model:'Who is your best friend? What do you do on weekends? Where do you live? When is your birthday?'}
+]},
+{id:'m2',icon:'🔍',title:'탐정 수사 일지',desc:'why / how로 용의자를 조사해요 (개념 29)',steps:[
+ {inst:'"당신은 왜 어젯밤에 거기에 있었나요?"',given:['why','be there','last night'],must:[['^why were you there last night','Why were you there last night?']],not:[['^why you were','의문문 어순: Why were you ~?']],model:'Why were you there last night?'},
+ {inst:'"왜냐하면 내 고양이를 찾고 있었기 때문이에요."',given:['Because','look for','my cat'],must:[['^because i was looking for my cat','Because I was looking for my cat.']],not:[],model:'Because I was looking for my cat.'},
+ {inst:'"당신은 어떻게 그 집에 들어갔나요?"',given:['how','get into','the house'],must:[['^how did you get into the house','How did you get into the house?']],not:[['did you got','did 뒤에는 동사원형!']],model:'How did you get into the house?'},
+ {inst:'"우리 함께 도둑을 찾는 게 어때요?"',given:["Why don't we",'find','the thief','together'],must:[["^why don't we find the thief",'Why don\'t we find the thief (together)?']],not:[["why we don't",'Why don\'t we + 동사원형 ~?'],["don't we to find",'Why don\'t we + 동사원형!']],model:"Why don't we find the thief together?"},
+ {free:true,inst:'자유 영작: 내가 탐정이 되어 용의자에게 할 질문을 3개 이상 써 보세요.',cond:'why 1번, how 1번 이상',minSent:3,
+  must:[['\\bwhy\\b','why 질문을 넣어 주세요.'],['\\bhow\\b','how 질문을 넣어 주세요.']],not:[['(^|[.!?]\\s*)why (you|he|she|they) (are|is|were|was)\\b','의문문 어순: Why + be동사 + 주어'],['\\bdid (you|he|she|they) (went|ate|saw|came|got|took|knew|called)\\b','did 뒤에는 동사원형!']],
+  model:'Why did you call the police? How did you know the thief? Why were you so nervous?'}
+]},
+{id:'m3',icon:'📏',title:'프로필 Q&A',desc:'How + 형용사[부사]로 친구의 프로필 질문지를 만들어요 (개념 30)',steps:[
+ {inst:'"너는 몇 살이니?"',given:['how','old'],must:[['^how old are you','How old are you?']],not:[['^how old you are','의문문 어순: How old are you?']],model:'How old are you?'},
+ {inst:'"너는 키가 얼마니?"',given:['how','tall'],must:[['^how tall are you','How tall are you?']],not:[],model:'How tall are you?'},
+ {inst:'"너는 형제자매가 몇 명이니?"',given:['how many','brothers and sisters'],must:[['^how many brothers and sisters do you have','How many brothers and sisters do you have?']],not:[['how much brothers','셀 수 있는 명사 → How many!']],model:'How many brothers and sisters do you have?'},
+ {inst:'"너는 얼마나 자주 게임을 하니?"',given:['how often','play games'],must:[['^how often do you play games','How often do you play games?']],not:[['^how often you play','의문문 어순: How often do you ~?']],model:'How often do you play games?'},
+ {free:true,inst:'자유 영작: 친구의 프로필을 알아보는 질문을 3개 이상 써 보세요.',cond:'How + 형용사/부사 질문 2가지 이상 (old, tall, many, much, long, often, far …)',minSent:3,
+  must:[['\\bhow (old|tall|many|much|long|often|far|big|fast)\\b[\\s\\S]*\\bhow (old|tall|many|much|long|often|far|big|fast)\\b','How + 형용사/부사 질문을 2개 이상 넣어 주세요.']],not:[['how much (books|friends|pets|people|students|brothers|sisters|games|cats|dogs)\\b','셀 수 있는 명사 → How many!'],['how many (water|money|time|milk|homework)\\b','셀 수 없는 명사 → How much!']],
+  model:'How old is your dog? How many friends do you have? How often do you go to the gym? How long do you sleep?'}
+]}
+];
+
+/* ================= UNIT 09 문장의 종류 (개념 31~34) ================= */
+const U09_CONCEPTS=[
+{ no:'31', title:"명령문 / Let's 청유문", short:"명령문·Let's",
+  student:{
+    core:'명령문은 <b>"~해라, ~하지 마라"</b>라고 시키는 문장이에요. 주어 you를 빼고 <span style="color:#ffd27a">동사원형</span>으로 시작해요. <b>Let\'s</b> + 동사원형은 <span style="color:#ffd27a">"~하자"</span>라고 제안해요.',
+    table:`<table class="t"><tr><th>종류</th><th>형태</th><th>예</th></tr>
+      <tr><td>긍정 명령문</td><td class="l"><b>동사원형</b> ~.</td><td class="l"><b>Open</b> the window, please.</td></tr>
+      <tr><td>be동사 명령문</td><td class="l"><b>Be</b> + 형용사 ~.</td><td class="l"><b>Be</b> quiet. / <b>Be</b> careful!</td></tr>
+      <tr><td>부정 명령문</td><td class="l"><b>Don't</b> (<b>Never</b>) + 동사원형 ~.</td><td class="l"><b>Don't run</b> in the hallway.</td></tr>
+      <tr><td>청유문</td><td class="l"><b>Let's</b> + 동사원형 ~.</td><td class="l"><b>Let's go</b> to the park.</td></tr>
+      <tr><td>부정 청유문</td><td class="l"><b>Let's not</b> + 동사원형 ~.</td><td class="l"><b>Let's not be</b> late.</td></tr></table>
+      <table class="t"><tr><th>명령문 + and / or</th><th>예</th></tr>
+      <tr><td class="l">명령문, <b>and</b> ~ (그러면)</td><td class="l">Study hard, <b>and</b> you will pass.</td></tr>
+      <tr><td class="l">명령문, <b>or</b> ~ (그렇지 않으면)</td><td class="l">Hurry up, <b>or</b> you will be late.</td></tr></table>`,
+    points:[
+      ['형용사 앞에서는 <b>Be</b>로 시작!', ['Be kind to your friends.','친구들에게 친절하게 대해라.']],
+      ["Let's + <b>동사원형</b> / 대답은 Yes, let's. / Sorry, I can't.", ["Let's play soccer. — Sounds good!",'축구 하자. — 좋아!']],
+    ],
+    tips:[
+      '<b>Opens the window. ✗</b> → <b>Open</b> the window. (동사원형)',
+      '<b>Don\'t runs. ✗ / Not run. ✗</b> → <b>Don\'t run.</b>',
+      "<b>Let's goes / Let's going ✗</b> → Let's <b>go</b>.",
+      "<b>Let's don't ✗</b> → <b>Let's not</b> + 동사원형"
+    ],
+    examples:[
+      ['Open the window, please.','창문 좀 열어 주세요.'],
+      ['Be quiet in class.','수업 시간에 조용히 해라.'],
+      ['Be careful!','조심해!'],
+      ["Don't run in the hallway.",'복도에서 뛰지 마라.'],
+      ["Don't be late.",'늦지 마라.'],
+      ['Never give up.','절대 포기하지 마라.'],
+      ["Let's go to the movies.",'영화 보러 가자.'],
+      ["Let's not fight.",'싸우지 말자.'],
+      ['Hurry up, or you will miss the bus.','서둘러, 그렇지 않으면 버스를 놓칠 거야.'],
+      ['Study hard, and you will pass the test.','열심히 공부해, 그러면 시험에 합격할 거야.']
+    ],
+    ox:[["Let's going home.",false,"Let's + <b>동사원형</b> → Let's go home."],
+        ["Don't be noisy.",true,"Don't + be + 형용사"]]
+  },
+  teacher:{
+    board:`명령문 = 상대(you)에게 시키는 말 → 주어 생략!
+
+ ① 동사원형 ~.         Open the door.
+ ② Be + 형용사 ~.      Be quiet.
+ ③ Don't / Never + 동사원형   Don't run.
+ + please → 공손하게 (앞이나 뒤)
+
+ 청유문  Let's + 동사원형 ~.   (~하자)
+         Let's not + 동사원형  (~하지 말자)
+   대답  Yes, let's. / OK. / Sorry, I can't.
+
+ 명령문, and ~ (그러면)  /  명령문, or ~ (그렇지 않으면)`,
+    intro:['"Simon says" 게임: 교사가 Stand up. Touch your nose. Don\'t smile! → 동작으로 명령문 체감',
+           '교실 규칙 포스터를 보여 주고 "규칙 문장의 공통점은?" → 주어가 없고 동사로 시작'],
+    script:['① 명령문은 주어 you를 생략하고 동사원형으로 시작한다.',
+            '② 형용사가 오면 Be + 형용사 (Be quiet. Be careful.).',
+            '③ 부정 명령문: Don\'t + 동사원형, 강한 금지는 Never + 동사원형.',
+            '④ Let\'s + 동사원형 = ~하자 / Let\'s not + 동사원형 = ~하지 말자. 대답: Yes, let\'s. / Sorry, I can\'t.',
+            '⑤ 명령문, and ~ (그러면) / 명령문, or ~ (그렇지 않으면) → If 문장으로 바꾸기 출제.',
+            '⑥ 내신 포인트: 동사원형·Be 시작, Don\'t + be, Let\'s not 어순, and/or 구별.'],
+    examples:[
+      ['Raise your hand before you speak.','말하기 전에 손을 들어라.'],
+      ['Please sit down.','앉으세요.'],
+      ['Be nice to your sister.','여동생에게 잘해 줘라.'],
+      ["Don't touch the painting.",'그림을 만지지 마라.'],
+      ["Don't be afraid.",'두려워하지 마.'],
+      ['Never tell a lie.','절대 거짓말하지 마라.'],
+      ["Let's take a picture.",'사진 찍자.'],
+      ["Let's not waste water.",'물을 낭비하지 말자.'],
+      ["Let's meet at 5. — Sorry, I can't. I have a piano lesson.",'5시에 만나자. — 미안, 안 돼. 피아노 레슨이 있어.'],
+      ['Leave now, and you will catch the train.','지금 떠나, 그러면 기차를 탈 거야.'],
+      ['Wear a coat, or you will catch a cold.','코트를 입어, 그렇지 않으면 감기에 걸릴 거야.'],
+      ["Why don't we go out? = Let's go out.",'나가는 게 어때? = 나가자.']
+    ],
+    mistakes:[['Opens the window.','Open the window.','동사원형으로 시작'],
+              ['Is quiet.','Be quiet.','형용사 앞 Be'],
+              ["Don't runs in the hallway.","Don't run in the hallway.",'Don\'t + 동사원형'],
+              ["Let's going home.","Let's go home.",'Let\'s + 동사원형'],
+              ["Let's don't fight.","Let's not fight.",'Let\'s not']],
+    exam:['명령문은 동사원형 / Be + 형용사로 시작','Don\'t(Never) + 동사원형','Let\'s / Let\'s not + 동사원형, 대답 표현','명령문 + and(그러면) / or(그렇지 않으면) ↔ If 문장'],
+    activity:'【Stella Says · 5분】 "Stella says, stand up!"처럼 Stella says가 붙은 명령만 따르기. 틀리면 앉기 → 마지막까지 남은 학생이 교사 대신 명령문 말하기 (Don\'t ~, Let\'s ~ 포함).',
+    check:[['___ quiet, please. (조용히 해 주세요)','Be'],['"복도에서 뛰지 마라"를 영어로','Don\'t run in the hallway.'],["Hurry up, ___ you will be late. (and / or)",'or']]
+  }
+},
+{ no:'32', title:'감탄문', short:'감탄문',
+  student:{
+    core:'감탄문은 <b>"정말 ~하구나!"</b>라고 놀람·기쁨을 나타내는 문장이에요. 명사가 있으면 <span style="color:#ffd27a">What</span>, 형용사·부사만 있으면 <span style="color:#ffd27a">How</span>로 시작하고 느낌표(!)를 붙여요.',
+    table:`<table class="t"><tr><th>종류</th><th>형태</th><th>예</th></tr>
+      <tr><td><b>What</b></td><td class="l">What + <b>a/an</b> + 형용사 + 명사 (+ 주어 + 동사)!</td><td class="l">What <b>a</b> beautiful day (it is)!</td></tr>
+      <tr><td><b>What</b> (복수 · 셀 수 없음)</td><td class="l">What + 형용사 + 명사 (+ 주어 + 동사)! — <b>a ✗</b></td><td class="l">What cute puppies (they are)!</td></tr>
+      <tr><td><b>How</b></td><td class="l">How + <b>형용사/부사</b> (+ 주어 + 동사)!</td><td class="l">How tall (he is)! / How fast (she runs)!</td></tr></table>
+      <table class="t"><tr><th>평서문 → 감탄문 바꾸기</th></tr>
+      <tr><td class="l">It is <b>a very big</b> house. → <b>What a big house</b> it is!</td></tr>
+      <tr><td class="l">The house is <b>very big</b>. → <b>How big</b> the house is!</td></tr>
+      <tr><td class="l">She sings <b>very well</b>. → <b>How well</b> she sings!</td></tr></table>`,
+    points:[
+      ['명사가 있으면 <b>What</b>, 없으면 <b>How</b>', ['What a nice car! / How nice!','정말 멋진 차다! / 정말 멋지다!']],
+      ['감탄문의 주어 + 동사는 <b>순서 그대로</b> (의문문 어순 ✗)', ['How kind she is!','그녀는 정말 친절하구나!']],
+    ],
+    tips:[
+      '<b>How a beautiful day! ✗</b> → <b>What</b> a beautiful day!',
+      '<b>What kind she is! ✗</b> → <b>How</b> kind she is!',
+      '<b>What a cute babies! ✗</b> → What cute babies! (복수 → a ✗)',
+      '<b>How tall is he! ✗</b> → How tall <b>he is</b>! (주어 + 동사)'
+    ],
+    examples:[
+      ['What a beautiful day it is!','정말 아름다운 날이구나!'],
+      ['What an old house it is!','정말 오래된 집이구나!'],
+      ['What cute puppies they are!','정말 귀여운 강아지들이구나!'],
+      ['What good news!','정말 좋은 소식이구나! (news는 셀 수 없음)'],
+      ['What a smart boy he is!','그는 정말 똑똑한 소년이구나!'],
+      ['How tall the tree is!','그 나무는 정말 키가 크구나!'],
+      ['How cute your puppy is!','네 강아지 정말 귀엽구나!'],
+      ['How fast he runs!','그는 정말 빨리 달리는구나!'],
+      ['How well she sings!','그녀는 정말 노래를 잘하는구나!'],
+      ['How delicious!','정말 맛있다!']
+    ],
+    ox:[['How a nice car it is!',false,'명사(car)가 있으면 → <b>What</b> a nice car it is!'],
+        ['How kind she is!',true,'How + 형용사 + 주어 + 동사!']]
+  },
+  teacher:{
+    board:`감탄문 = 정말 ~하구나!  (끝은 !)
+
+ What + a/an + 형용사 + 명사 (+ 주어 + 동사)!
+   What a nice car (it is)!
+   What an old house (it is)!
+ What + 형용사 + 복수/셀 수 없는 명사!  (a ✗)
+   What cute puppies (they are)!
+
+ How + 형용사/부사 (+ 주어 + 동사)!
+   How tall (he is)!   How fast (she runs)!
+
+★ 명사 있음 → What / 명사 없음 → How
+★ 주어 + 동사 순서 (is he ✗), 생략 가능`,
+    intro:['사진(거대한 피자, 귀여운 강아지)을 보여 주고 "Wow! ___!" 반응을 영어로 → What/How 감탄 표현 모으기',
+           '"It is a very big pizza."와 "What a big pizza it is!"를 나란히 쓰고 차이 찾기'],
+    script:['① 감탄문 = 놀람·기쁨, 끝은 느낌표.',
+            '② What + a/an + 형용사 + 명사 + 주어 + 동사! (명사가 핵심)',
+            '③ 복수 명사·셀 수 없는 명사 앞에는 a/an을 쓰지 않는다 (What cute puppies! What good news!).',
+            '④ How + 형용사/부사 + 주어 + 동사! (명사 없음)',
+            '⑤ 주어 + 동사는 평서문 순서 그대로, 생략 가능.',
+            '⑥ 내신 포인트: What/How 고르기, a/an 유무, 평서문 → 감탄문 전환, very 삭제.'],
+    examples:[
+      ['What a wonderful party it is!','정말 멋진 파티구나!'],
+      ['What an amazing idea!','정말 놀라운 생각이다!'],
+      ['What a long day it was!','정말 긴 하루였어!'],
+      ['What tall buildings they are!','정말 높은 건물들이구나!'],
+      ['What delicious food!','정말 맛있는 음식이다!'],
+      ['What a great job you did!','정말 잘했구나!'],
+      ['How beautiful the flowers are!','꽃들이 정말 아름답구나!'],
+      ['How hot it is today!','오늘 정말 덥다!'],
+      ['How happy I am!','나는 정말 행복해!'],
+      ['How slowly the turtle walks!','거북이는 정말 천천히 걷는구나!'],
+      ['How hard he studies!','그는 정말 열심히 공부하는구나!'],
+      ['How interesting!','정말 흥미롭다!']
+    ],
+    mistakes:[['How a beautiful day it is!','What a beautiful day it is!','명사 → What'],
+              ['What kind she is!','How kind she is!','형용사만 → How'],
+              ['What a cute babies they are!','What cute babies they are!','복수 → a ✗'],
+              ['What a exciting game!','What an exciting game!','모음 소리 → an'],
+              ['How tall is he!','How tall he is!','주어 + 동사 순서']],
+    exam:['What / How 고르기 (명사 유무)','a / an 유무 (복수·셀 수 없는 명사)','평서문 ↔ 감탄문 전환 (very 삭제)','주어 + 동사 어순'],
+    activity:'【Wow Gallery · 5분】 화면에 사진이 뜨면 팀별로 What 감탄문 1개 + How 감탄문 1개를 가장 빨리 외치기 → 둘 다 맞으면 +2.',
+    check:[['___ a big dog it is! (What / How)','What'],['"그는 정말 빨리 달리는구나!"를 영어로','How fast he runs!'],['It is a very old house. → What으로 시작하는 감탄문','What an old house it is!']]
+  }
+},
+{ no:'33', title:'부가 의문문', short:'부가 의문문',
+  student:{
+    core:'부가 의문문은 문장 끝에 붙여 <b>"그렇지?, 그렇지 않니?"</b>라고 확인하는 짧은 질문이에요. <span style="color:#ffd27a">앞이 긍정 → 부정</span>, <span style="color:#ffd27a">앞이 부정 → 긍정</span>으로 붙여요!',
+    table:`<table class="t"><tr><th>앞 문장</th><th>부가 의문문</th><th>예</th></tr>
+      <tr><td>be동사 긍정</td><td class="l"><b>isn't / aren't / wasn't</b> + 대명사?</td><td class="l">Tom is kind, <b>isn't he</b>?</td></tr>
+      <tr><td>일반동사 긍정</td><td class="l"><b>don't / doesn't / didn't</b> + 대명사?</td><td class="l">You like K-pop, <b>don't you</b>?</td></tr>
+      <tr><td>조동사 긍정</td><td class="l"><b>can't / won't</b> + 대명사?</td><td class="l">She can swim, <b>can't she</b>?</td></tr>
+      <tr><td>부정문</td><td class="l"><b>긍정</b> + 대명사?</td><td class="l">He didn't come, <b>did he</b>?</td></tr>
+      <tr><td>명령문</td><td class="l"><b>will you</b>?</td><td class="l">Close the door, <b>will you</b>?</td></tr>
+      <tr><td>Let's ~</td><td class="l"><b>shall we</b>?</td><td class="l">Let's go, <b>shall we</b>?</td></tr></table>`,
+    points:[
+      ['주어는 <b>대명사</b>로, 동사는 <b>앞 문장에 맞춰서</b>!', ["Your sister plays the violin, doesn't she?",'너의 언니는 바이올린을 연주하지, 그렇지 않니?']],
+      ['대답은 <b>사실</b>대로: 맞으면 Yes, 아니면 No', ["You like pizza, don't you? — Yes, I do.",'너 피자 좋아하지? — 응, 좋아해.']],
+    ],
+    tips:[
+      "<b>You are hungry, are you? ✗</b> → ~, <b>aren't you</b>? (긍정 → 부정)",
+      "<b>She likes pizza, isn't she? ✗</b> → ~, <b>doesn't she</b>? (일반동사)",
+      "<b>Tom is tall, isn't Tom? ✗</b> → ~, isn't <b>he</b>? (대명사)",
+      "<b>Let's play, will we? ✗</b> → ~, <b>shall we</b>?"
+    ],
+    examples:[
+      ["Tom is your friend, isn't he?",'Tom은 네 친구지, 그렇지 않니?'],
+      ["You are tired, aren't you?",'너 피곤하지, 그렇지 않니?'],
+      ["It was cold yesterday, wasn't it?",'어제 추웠지, 그렇지 않니?'],
+      ["You like K-pop, don't you?",'너 K-pop 좋아하지, 그렇지 않니?'],
+      ["She went to the concert, didn't she?",'그녀는 콘서트에 갔지, 그렇지 않니?'],
+      ["You can swim, can't you?",'너 수영할 수 있지, 그렇지 않니?'],
+      ["Minsu can't swim, can he?",'민수는 수영 못 하지, 그렇지?'],
+      ["They didn't come, did they?",'그들은 오지 않았지, 그렇지?'],
+      ['Close the door, will you?','문 좀 닫아 줄래?'],
+      ["Let's take a picture, shall we?",'사진 찍자, 그럴래?']
+    ],
+    ox:[["She likes pizza, isn't she?",false,"일반동사 likes → <b>doesn't she</b>?"],
+        ["They didn't come, did they?",true,'부정문 → 긍정 부가의문문']]
+  },
+  teacher:{
+    board:`부가 의문문 = 문장 끝 "그렇지(않니)?"
+
+ ① 긍정 → 부정 / 부정 → 긍정
+ ② 동사는 앞 문장에 맞춰서
+    be동사  → isn't / aren't / wasn't
+    일반동사 → don't / doesn't / didn't
+    조동사  → can't / won't
+ ③ 주어는 대명사로  (Tom → he, Mina and I → we)
+
+ 명령문 ~, will you?
+ Let's ~, shall we?
+
+★ 대답: 사실이면 Yes, 아니면 No
+   He is tall, isn't he? — Yes, he is.`,
+    intro:['교사가 학생에 대해 일부러 맞는 말·틀린 말을 하며 "You like chicken, don\'t you?" → 학생은 Yes/No로만 대답',
+           '"Tom is tall, isn\'t he?" 문장을 3칸(앞 문장 / 동사 / 대명사)으로 나눠 색칠 판서'],
+    script:['① 부가 의문문 = 확인·동의를 구하는 짧은 의문문, 쉼표 뒤에 붙인다.',
+            '② 앞 긍정 → 뒤 부정(축약형), 앞 부정 → 뒤 긍정.',
+            '③ 동사 선택: be동사는 be동사, 일반동사는 do/does/did, 조동사는 그 조동사, 시제도 맞춘다.',
+            '④ 주어는 대명사로 바꾼다 (Your mom → she, There is ~ → there).',
+            '⑤ 명령문 → will you?, Let\'s → shall we?',
+            '⑥ 내신 포인트: 동사·시제·대명사 일치, 명령문/Let\'s 부가의문문, 대답 Yes/No.'],
+    examples:[
+      ["Your mom is a nurse, isn't she?",'너의 엄마는 간호사시지, 그렇지 않니?'],
+      ["Jiho and Mina are classmates, aren't they?",'지호와 미나는 반 친구지, 그렇지 않니?'],
+      ["You weren't at home, were you?",'너 집에 없었지, 그렇지?'],
+      ["He plays tennis well, doesn't he?",'그는 테니스를 잘 치지, 그렇지 않니?'],
+      ["You didn't call me, did you?",'너 나한테 전화 안 했지, 그렇지?'],
+      ["Your parents will come, won't they?",'너의 부모님은 오실 거지, 그렇지 않니?'],
+      ["She can't drive, can she?",'그녀는 운전 못 하지, 그렇지?'],
+      ["There is a bank near here, isn't there?",'이 근처에 은행이 있지, 그렇지 않니?'],
+      ["Don't be late, will you?",'늦지 마, 알았지?'],
+      ["Let's not tell him, shall we?",'그에게 말하지 말자, 그럴래?'],
+      ["It's a nice day, isn't it? — Yes, it is.",'날씨 좋지? — 응, 좋아.'],
+      ["Mina has a cat, doesn't she? — No, she doesn't. She has a dog.",'미나는 고양이를 키우지? — 아니, 개를 키워.']
+    ],
+    mistakes:[["You are hungry, are you?","You are hungry, aren't you?",'긍정 → 부정'],
+              ["She likes pizza, isn't she?","She likes pizza, doesn't she?",'일반동사 → does'],
+              ["Tom is tall, isn't Tom?","Tom is tall, isn't he?",'대명사로'],
+              ["It rained yesterday, doesn't it?","It rained yesterday, didn't it?",'시제 일치'],
+              ["Let's play soccer, will we?","Let's play soccer, shall we?",'Let\'s → shall we']],
+    exam:['긍정 ↔ 부정 반대로','동사(be / do / 조동사)와 시제 일치','주어 → 대명사 (There is → there)','명령문 will you? / Let\'s shall we?','부가의문문의 대답 Yes / No'],
+    activity:'【Tag Ping-Pong · 5분】 A팀이 문장을 말하면 B팀이 3초 안에 부가 의문문을 붙여 받아치기 (You like games → don\'t you?). 맞으면 +1, 공수 교대.',
+    check:[['You like K-pop, ___ ___?',"don't you"],['Minsu can\'t swim, ___ ___?','can he'],["Let's go, ___ ___?",'shall we']]
+  }
+},
+{ no:'34', title:'부정 의문문', short:'부정 의문문',
+  student:{
+    core:'부정 의문문은 <b>"~하지 않니?"</b>라고 묻는 의문문이에요. <span style="color:#ffd27a">Isn\'t / Aren\'t / Don\'t / Doesn\'t / Didn\'t / Can\'t</span> 등으로 시작해요. 대답은 우리말과 반대처럼 느껴지니 조심!',
+    table:`<table class="t"><tr><th>형태</th><th>예</th></tr>
+      <tr><td class="l"><b>Isn't / Aren't / Wasn't</b> + 주어 ~?</td><td class="l">Aren't you hungry? (배고프지 않니?)</td></tr>
+      <tr><td class="l"><b>Don't / Doesn't / Didn't</b> + 주어 + 동사원형 ~?</td><td class="l">Don't you like spicy food? (매운 음식 안 좋아하니?)</td></tr>
+      <tr><td class="l"><b>Can't / Won't</b> + 주어 + 동사원형 ~?</td><td class="l">Can't you swim? (수영 못 하니?)</td></tr></table>
+      <table class="t"><tr><th>대답 (사실 기준!)</th><th>예: Aren't you hungry?</th></tr>
+      <tr><td class="l">사실이 <b>긍정</b>이면 → <b>Yes</b>, 긍정</td><td class="l">Yes, I am. (아니, 배고파.)</td></tr>
+      <tr><td class="l">사실이 <b>부정</b>이면 → <b>No</b>, 부정</td><td class="l">No, I'm not. (응, 안 고파.)</td></tr></table>`,
+    points:[
+      ['질문 모양과 상관없이 <b>사실이 긍정이면 Yes</b>', ["Don't you like pizza? — Yes, I do. I love it!",'피자 안 좋아해? — 아니, 좋아해!']],
+      ['사실이 부정이면 <b>No</b> + 부정', ["Didn't you eat breakfast? — No, I didn't.",'아침 안 먹었어? — 응, 안 먹었어.']],
+    ],
+    tips:[
+      "<b>Yes, I don't. ✗ / No, I do. ✗</b> → Yes는 긍정, No는 부정끼리!",
+      "<b>Isn't he like cats? ✗</b> → <b>Doesn't</b> he like cats? (일반동사)",
+      "<b>Doesn't he likes ~? ✗</b> → Doesn't he <b>like</b> ~? (동사원형)",
+      '우리말 "응/아니"로 생각하지 말고 <b>사실</b>을 보세요!'
+    ],
+    examples:[
+      ["Aren't you hungry?",'너는 배고프지 않니?'],
+      ["Isn't he your brother?",'그는 너의 오빠 아니니?'],
+      ["Wasn't it fun?",'재미있지 않았니?'],
+      ["Don't you like spicy food?",'너는 매운 음식을 좋아하지 않니?'],
+      ["Doesn't she live near here?",'그녀는 이 근처에 살지 않니?'],
+      ["Didn't you see the movie?",'너는 그 영화를 보지 않았니?'],
+      ["Can't you come to the party?",'너는 파티에 올 수 없니?'],
+      ["Aren't you tired? — No, I'm not.",'피곤하지 않니? — 응, 안 피곤해.'],
+      ["Don't you like music? — Yes, I do.",'음악 안 좋아해? — 아니, 좋아해.'],
+      ["Didn't he call you? — No, he didn't.",'그가 전화 안 했니? — 응, 안 했어.']
+    ],
+    ox:[["Isn't she a singer? — Yes, she isn't.",false,'Yes는 긍정끼리 → Yes, she <b>is</b>. / No, she isn\'t.'],
+        ["Don't you like music? — Yes, I do.",true,'사실이 긍정(좋아함) → Yes, I do.']]
+  },
+  teacher:{
+    board:`부정 의문문 = ~하지 않니?
+
+ Isn't / Aren't / Wasn't + 주어 ~?
+ Don't / Doesn't / Didn't + 주어 + 동사원형 ~?
+ Can't / Won't + 주어 + 동사원형 ~?
+
+ 대답 = 질문 모양 ✗, 사실 기준 ○
+   Aren't you hungry?
+   배고픔  → Yes, I am.     (우리말: 아니, 배고파)
+   안 고픔 → No, I'm not.   (우리말: 응, 안 고파)
+
+★ Yes + 긍정 / No + 부정 (섞으면 ✗)`,
+    intro:['교사가 학생의 실제 사실을 보고 "Don\'t you have a pencil?"을 질문 → 학생 대답 후 우리말 "응/아니"와 비교',
+           '판서에 사실 ○ / × 표를 두고 Yes/No를 고르게 하기'],
+    script:['① 부정 의문문 = 부정 축약형으로 시작하는 의문문 (Isn\'t, Don\'t, Didn\'t, Can\'t …).',
+            '② 동사 고르기는 부가 의문문과 같은 원리: be동사 / do·does·did / 조동사.',
+            '③ 대답은 사실 기준: 사실이 긍정 → Yes + 긍정, 사실이 부정 → No + 부정.',
+            '④ 우리말 "응/아니"와 반대로 느껴지는 것에 주의.',
+            '⑤ 부가 의문문 대답도 같은 원리 (You don\'t like it, do you? — No, I don\'t.).',
+            '⑥ 내신 포인트: 대답 고르기, 대답이 뜻하는 사실 고르기, Doesn\'t + 동사원형.'],
+    examples:[
+      ["Isn't this your bag?",'이거 네 가방 아니니?'],
+      ["Aren't they your classmates?",'그들은 너의 반 친구들 아니니?'],
+      ["Weren't you at the library?",'너 도서관에 있지 않았니?'],
+      ["Don't you remember me?",'너 나 기억 안 나니?'],
+      ["Doesn't your brother play the guitar?",'너의 형은 기타를 치지 않니?'],
+      ["Didn't you finish your homework?",'너 숙제 안 끝냈니?'],
+      ["Won't you join us?",'우리랑 함께하지 않을래?'],
+      ["Can't you see the board?",'칠판이 안 보이니?'],
+      ["Isn't it cold? — Yes, it is. Let's go inside.",'춥지 않니? — 아니, 추워. 안으로 들어가자.'],
+      ["Didn't you sleep well? — No, I didn't.",'잘 못 잤니? — 응, 못 잤어.'],
+      ["Don't you have a pen? — Yes, I do. Here it is.",'펜 없니? — 아니, 있어. 여기.'],
+      ["Aren't you excited? — Of course I am!",'신나지 않니? — 당연히 신나지!']
+    ],
+    mistakes:[["Isn't she a singer? — Yes, she isn't.","— Yes, she is. / No, she isn't.",'Yes + 긍정'],
+              ["Doesn't he likes cats?","Doesn't he like cats?",'동사원형'],
+              ["Isn't he like cats?","Doesn't he like cats?",'일반동사 → does'],
+              ["Didn't you eat? (안 먹음) — Yes, I didn't.","— No, I didn't.",'No + 부정'],
+              ["Don't she know?","Doesn't she know?",'3인칭 단수']],
+    exam:['부정 의문문 대답 고르기 (사실 기준)','대답이 뜻하는 사실(우리말) 고르기','Don\'t / Doesn\'t / Didn\'t + 동사원형','부가 의문문과 대답 원리 통합'],
+    activity:'【Yes-No Trap · 5분】 교사가 학생 사실에 대해 부정 의문문으로 질문 (Don\'t you have a sister?) → 학생은 사실대로 Yes/No + 짧은 대답. 우리말에 속아 틀리면 탈락, 끝까지 남은 팀 +1.',
+    check:[["Aren't you tired? (안 피곤함) → 대답","No, I'm not."],['"너는 그 영화를 보지 않았니?"를 영어로',"Didn't you see the movie?"],["Don't you like pizza? (좋아함) → 대답",'Yes, I do.']]
+  }
+}];
+
+const U09_RUN={
+'31':[
+ {k:'prompt',who:'S',min:4,icon:'🙋',title:'Warm-up · Stella Says',guide:'"Stella says ~"가 붙은 명령만 따르기! 틀리면 앉기 → 마지막까지 남은 학생이 교사 대신 명령하기. 남은 학생은 틀의 표현을 사용해요.',
+  frames:['Stella says, <b>stand up</b>!','Stella says, <b>touch</b> your nose!','<b>Don\'t</b> smile! (Stella says 없음 → 따르면 탈락)','<b>Let\'s</b> clap together!'],model:['Stella says, raise your hand!','Stella says, be quiet!',"Don't laugh!","Stella says, let's dance!"]},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Stella Says에서 나온 명령을 판서하고 "주어가 없다 / 동사원형으로 시작"을 학생이 찾게 하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 명령문은 단호하게, Let\'s는 신나게!',
+  items:[['창문 좀 열어 주세요.','Open the window, please.'],['수업 시간에 조용히 해라.','Be quiet in class.'],['조심해!','Be careful!'],['복도에서 뛰지 마라.',"Don't run in the hallway."],['늦지 마라.',"Don't be late."],['절대 포기하지 마라.','Never give up.'],['영화 보러 가자.',"Let's go to the movies."],['싸우지 말자.',"Let's not fight."]]},
+ {k:'cards',who:'S',min:5,icon:'🪧',title:'Game · 교실 표지판 만들기',guide:'그림 표지판(상황)이 뜨면 팀별로 명령문 / Don\'t / Let\'s 문장을 외치기 → 맞힌 팀 +1.',
+  hint:"동사원형 ~. / Be + 형용사 / Don't + 동사원형 / Let's + 동사원형",
+  items:[['🚫🏃 복도','Don\'t run in the hallway.'],['🤫 도서관','Be quiet in the library.'],['🗑️ 쓰레기','Don\'t throw trash here. / Put trash in the bin.'],['🙋 발표 전','Raise your hand.'],['📵 수업 중','Don\'t use your phone in class.'],['🧹 청소 시간','Let\'s clean the classroom together.'],['⚠️ 젖은 바닥','Be careful!'],['🎉 시험 끝!',"Let's have a party!"]]},
+ {k:'prompt',who:'S',min:5,icon:'🎯',title:"Pair Talk · Let's Plan 주말 계획",guide:"짝에게 Let's로 3가지 제안 → 짝은 수락/거절 → 🎲로 뽑힌 팀이 최종 계획 발표.",
+  frames:["A: <b>Let's</b> ______ this weekend.","B: <b>Sounds good!</b> / <b>Sorry, I can't.</b> I have to ______.","A: Then <b>let's</b> ______.","B: OK! <b>Don't be</b> late!"],model:["A: Let's go to the movies this weekend.","B: Sorry, I can't. I have to visit my grandma.","A: Then let's play badminton on Sunday.","B: OK! Don't be late!"]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[["Let's going home. 고치기","Let's go home."],["Don't runs. 고치기","Don't run."],['Is quiet, please. 고치기','Be quiet, please.'],['Hurry up, ___ you will be late. (and / or)','or']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 31 문제 + Writing Mission 1 (우리 반 규칙 포스터).',
+  items:['___ quiet, please. (조용히 해 주세요)','"복도에서 뛰지 마라"를 영어로 쓰기',"Let's ___ (go) to the park."],answers:['Be',"Don't run in the hallway.",'go']}
+],
+'32':[
+ {k:'prompt',who:'S',min:4,icon:'😲',title:'Warm-up · Wow Reaction',guide:'교사가 놀라운 사진(거대한 피자, 귀여운 강아지, 높은 건물)을 보여 주면 팀별로 "Wow!" 반응을 영어로 → 틀을 보며 자유롭게!',
+  frames:['Wow! <b>What a</b> ______ ______!','Wow! <b>How</b> ______!','<b>What</b> ______ ______s! (복수)','<b>How</b> ______ it is!'],model:['Wow! What a big pizza!','Wow! How cute!','What tall buildings!','How delicious it looks!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'학생 반응을 What 그룹 / How 그룹으로 나누어 판서 → "명사가 있나?" 기준을 학생이 찾게 하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 감탄문은 표정까지 감탄하며!',
+  items:[['정말 아름다운 날이구나!','What a beautiful day it is!'],['정말 오래된 집이구나!','What an old house it is!'],['정말 귀여운 강아지들이구나!','What cute puppies they are!'],['그 나무는 정말 키가 크구나!','How tall the tree is!'],['네 강아지 정말 귀엽구나!','How cute your puppy is!'],['그는 정말 빨리 달리는구나!','How fast he runs!'],['그녀는 정말 노래를 잘하는구나!','How well she sings!'],['정말 좋은 소식이구나!','What good news!']]},
+ {k:'cards',who:'S',min:5,icon:'🔀',title:'Game · What? How? 변신',guide:'평서문이 뜨면 팀별로 감탄문으로 바꿔 외치기 → 맞힌 팀 +1. a/an 함정 주의!',
+  hint:'명사 있음 → What (a/an) ~ / 명사 없음 → How ~ / very 빼기!',
+  items:[['It is a very big dog.','What a big dog it is!'],['The movie is very funny.','How funny the movie is!'],['They are very kind people.','What kind people they are!'],['He runs very fast.','How fast he runs!'],['It is a very old castle.','What an old castle it is!'],['She is very smart.','How smart she is!'],['It is very good news.','What good news it is! (a ✗)'],['You dance very well.','How well you dance!']]},
+ {k:'prompt',who:'S',min:5,icon:'🎁',title:'Pair Talk · Gift Reaction 선물 리액션',guide:'짝이 상상 속 선물을 건네면 감탄문으로 리액션 2개 + 감사 표현 → 역할 교대 → 🎲로 뽑힌 팀이 가장 실감 나는 리액션 발표.',
+  frames:['A: This is for you!','B: Wow! <b>What a</b> ______ ______!','B: <b>How</b> ______ it is!','B: Thank you so much!'],model:['A: This is for you!','B: Wow! What a pretty scarf!','B: How soft it is!','B: Thank you so much!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['How a nice car it is! 고치기','What a nice car it is!'],['What a cute babies! 고치기','What cute babies!'],['She sings very well. → 감탄문','How well she sings!'],['What ___ exciting game! (a / an)','an']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 32 문제 + Writing Mission 2 (깜짝 생일 파티).',
+  items:['___ a big dog it is! (What / How)','"그는 정말 빨리 달리는구나!"를 영어로 쓰기','It is a very old house. → What으로 시작하는 감탄문'],answers:['What','How fast he runs!','What an old house it is!']}
+],
+'33':[
+ {k:'prompt',who:'S',min:4,icon:'🕵️',title:'Warm-up · Do I Know You? 나 너 알아!',guide:'짝에 대해 아는(또는 추측하는) 사실을 말하고 끝에 "그렇지?"를 붙여 확인 → 짝은 Yes/No로만 대답. 맞힌 개수가 많은 짝 +1.',
+  frames:['You like ______, <b>don\'t you</b>?','You are ______, <b>aren\'t you</b>?','You can ______, <b>can\'t you</b>?','B: Yes, I do. / No, I don\'t.'],model:["A: You like chicken, don't you?","B: Yes, I do!","A: You can swim, can't you?","B: No, I can't."]},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Warm-up 문장을 앞 문장 / 동사 / 대명사 3칸으로 나누어 색칠 판서 → 긍정↔부정 규칙을 학생이 찾게 하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 부가 의문문 앞에서 잠깐 쉬고, 끝을 올려 확인하듯 ↗',
+  items:[['Tom은 네 친구지, 그렇지 않니?',"Tom is your friend, isn't he?"],['너 피곤하지, 그렇지 않니?',"You are tired, aren't you?"],['너 K-pop 좋아하지, 그렇지 않니?',"You like K-pop, don't you?"],['그녀는 콘서트에 갔지, 그렇지 않니?',"She went to the concert, didn't she?"],['너 수영할 수 있지, 그렇지 않니?',"You can swim, can't you?"],['그들은 오지 않았지, 그렇지?',"They didn't come, did they?"],['문 좀 닫아 줄래?','Close the door, will you?'],['사진 찍자, 그럴래?',"Let's take a picture, shall we?"]]},
+ {k:'cards',who:'S',min:5,icon:'🏓',title:'Game · Tag Ping-Pong',guide:'문장이 뜨면 3초 안에 팀별로 부가 의문문을 외치기 → 맞힌 팀 +1.',
+  hint:'긍정 ↔ 부정 · 동사 맞추기 · 대명사로 · 명령문 will you · Let\'s shall we',
+  items:[['Mina is kind, ___?',"isn't she"],['You play the piano, ___?',"don't you"],['He went to Seoul, ___?',"didn't he"],["They aren't busy, ___?",'are they'],['Your dad can cook, ___?',"can't he"],["It wasn't hot, ___?",'was it'],['Sit down, ___?','will you'],["Let's dance, ___?",'shall we'],['There is a cat, ___?',"isn't there"]]},
+ {k:'prompt',who:'S',min:5,icon:'📝',title:'Pair Talk · Fact Check 팩트 체크',guide:'교과서 캐릭터(또는 연예인)에 대해 부가 의문문으로 확인 → 짝이 사실대로 대답 → 🎲로 뽑힌 팀 발표.',
+  frames:['A: ______ is ______, <b>isn\'t he/she</b>?','B: Yes, he/she <b>is</b>. / No, he/she <b>isn\'t</b>.','A: ______ likes ______, <b>doesn\'t he/she</b>?','B: Yes, he/she <b>does</b>. / No, he/she <b>doesn\'t</b>.'],model:["A: Sonny is a soccer player, isn't he?","B: Yes, he is.","A: He likes kimchi, doesn't he?","B: Yes, he does."]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['You are hungry, are you? 고치기',"You are hungry, aren't you?"],["She likes pizza, isn't she? 고치기","She likes pizza, doesn't she?"],["Let's play soccer, will we? 고치기","Let's play soccer, shall we?"],["Tom is tall, isn't Tom? 고치기","Tom is tall, isn't he?"]]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 33 문제.',
+  items:['You like K-pop, ___ ___?',"Minsu can't swim, ___ ___?","Let's go, ___ ___?"],answers:["don't you",'can he','shall we']}
+],
+'34':[
+ {k:'prompt',who:'S',min:4,icon:'⚠️',title:'Warm-up · Yes-No Trap',guide:'교사가 학생의 실제 사실에 대해 부정 의문문으로 질문 → 학생은 사실대로 Yes/No + 짧은 대답. 우리말에 속아 틀리면 앉기!',
+  frames:["T: <b>Don't</b> you have a sister?","S: <b>Yes</b>, I do. (있음) / <b>No</b>, I don't. (없음)","T: <b>Aren't</b> you sleepy?","S: <b>Yes</b>, I am. (졸림) / <b>No</b>, I'm not. (안 졸림)"],model:["T: Don't you have a sister?","S: Yes, I do. I have one sister.","T: Aren't you sleepy?","S: No, I'm not. I'm fine."]},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'사실 ○ / × 표로 대답을 정리하고, "질문 모양이 아니라 사실을 본다"를 강조하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 대답할 때 사실이 맞으면 👍 Yes, 아니면 👎 No 손동작!',
+  items:[['너는 배고프지 않니?',"Aren't you hungry?"],['그는 너의 오빠 아니니?',"Isn't he your brother?"],['너는 매운 음식을 좋아하지 않니?',"Don't you like spicy food?"],['너는 그 영화를 보지 않았니?',"Didn't you see the movie?"],['너는 파티에 올 수 없니?',"Can't you come to the party?"],['(배 안 고픔) 응, 안 고파.',"No, I'm not."],['(음악 좋아함) 아니, 좋아해.','Yes, I do.'],['(전화 안 함) 응, 안 했어.',"No, he didn't."]]},
+ {k:'cards',who:'S',min:5,icon:'👍',title:'Game · Yes or No? 사실 판정',guide:'질문과 사실(○/×)이 뜨면 팀별로 알맞은 대답 외치기 → 맞힌 팀 +1.',
+  hint:'사실 ○ → Yes + 긍정 / 사실 × → No + 부정',
+  items:[["Aren't you tired? (피곤함 ○)",'Yes, I am.'],["Don't you like cats? (좋아함 ×)","No, I don't."],["Isn't it your pen? (내 것 ○)",'Yes, it is.'],["Didn't she come? (안 옴)","No, she didn't."],["Can't he swim? (수영 가능 ○)",'Yes, he can.'],["Wasn't it fun? (재미없었음)","No, it wasn't."],["Doesn't he live here? (여기 삶 ○)",'Yes, he does.'],["Aren't they twins? (쌍둥이 아님)","No, they aren't."]]},
+ {k:'prompt',who:'S',min:5,icon:'🤝',title:'Pair Talk · Surprise Check',guide:'짝에게 부정 의문문으로 놀라움 표현하기 → 짝은 사실대로 대답 + 한 문장 더 → 역할 교대.',
+  frames:["A: <b>Don't</b> you like ______? Really?","B: Yes, I do. / No, I don't. ______.","A: <b>Didn't</b> you ______ yesterday?","B: Yes, I did. / No, I didn't. ______."],model:["A: Don't you like chocolate? Really?","B: No, I don't. It's too sweet.","A: Didn't you watch the game yesterday?","B: Yes, I did. It was exciting!"]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[["Isn't she a singer? (가수 ○) → 대답",'Yes, she is.'],["Doesn't he likes cats? 고치기","Doesn't he like cats?"],["Didn't you eat? (안 먹음) → 대답","No, I didn't."],['"너 춥지 않니?"를 영어로',"Aren't you cold?"]]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 실전 모의고사 + Writing Mission 3 (친구와 확인 대화).',
+  items:["Aren't you tired? (안 피곤함) → 대답 쓰기",'"너는 그 영화를 보지 않았니?"를 영어로 쓰기',"Don't you like pizza? (좋아함) → 대답 쓰기"],answers:["No, I'm not.","Didn't you see the movie?",'Yes, I do.']}
+]};
+
+const U09_Q=[
+{id:'sm01',c:'31',type:'mc',q:'다음 중 명령문으로 알맞은 것은?',opts:['Is quiet, please.','Be quiet, please.','Are quiet, please.','Quiet be, please.','To be quiet, please.'],ans:1,
+ exp:'형용사(quiet) 앞에서는 <b>Be</b>로 시작해요.'},
+{id:'sm02',c:'31',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: Let's play badminton after school.<br>B: ______ I have to study.",opts:['Sounds good.',"Sorry, I can't.","Yes, let's.",'Good idea.','Okay.'],ans:1,
+ exp:'뒤에 "공부해야 해"가 오므로 거절 → <b>Sorry, I can\'t.</b>'},
+{id:'sm03',c:'31',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:"______ run in the classroom. It's dangerous.",opts:['Not',"Don't","Doesn't",'No',"Aren't"],ans:1,
+ exp:'부정 명령문 → <b>Don\'t</b> + 동사원형.'},
+{id:'sm04',c:'31',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:["Let's not be late.","Let's don't be late.","Don't let's late.","Let's not late.","Let's not to be late."],ans:0,
+ exp:"~하지 말자 → <b>Let's not</b> + 동사원형. late는 형용사라 be가 필요해요."},
+{id:'sm05',c:'32',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'______ a wonderful day it is!',opts:['How','What','Which','Who','Why'],ans:1,
+ exp:'a wonderful <b>day</b>(명사) → <b>What</b> a ~!'},
+{id:'sm06',c:'32',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'______ cute your puppy is!',opts:['What','What a','How','How a','Which'],ans:2,
+ exp:'형용사 cute만 있음(명사 ✗) → <b>How</b> cute ~!'},
+{id:'sm07',c:'32',type:'mc',q:'다음 문장을 감탄문으로 바르게 바꾼 것은?',box:'He is a very smart boy.',opts:['How smart boy he is!','What smart a boy he is!','What a smart boy he is!','How a smart boy he is!','What a smart boy is he!'],ans:2,
+ exp:'What + <b>a</b> + 형용사 + 명사 + <b>주어 + 동사</b>! (very는 빼요)'},
+{id:'sm08',c:'33',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'You like K-pop, ______?',opts:["don't you","aren't you",'do you',"didn't you","isn't it"],ans:0,
+ exp:'일반동사 현재 긍정(like) → <b>don\'t you</b>?'},
+{id:'sm09',c:'33',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:"Minsu can't swim, ______?",opts:["can't he",'can he','does he','is he',"can't Minsu"],ans:1,
+ exp:"조동사 부정(can't) → 긍정 <b>can</b> + 대명사 <b>he</b>?"},
+{id:'sm10',c:'33',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'It was cold yesterday, ______?',opts:["wasn't it",'was it',"isn't it","didn't it","weren't it"],ans:0,
+ exp:'be동사 과거 긍정(was) → <b>wasn\'t it</b>? (시제 일치)'},
+{id:'sm11',c:'33',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Close the door, ______?',opts:['do you','will you',"don't you",'shall we','are you'],ans:1,
+ exp:'명령문의 부가 의문문 → <b>will you</b>?'},
+{id:'sm12',c:'34',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: Isn't he your brother?<br>B: ______ He's my cousin.",opts:['Yes, he is.',"No, he isn't.",'No, he is.',"Yes, he isn't.","No, I'm not."],ans:1,
+ exp:'사실: 오빠가 아님(사촌) → <b>No, he isn\'t.</b>'},
+{id:'sm13',c:'34',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: Didn't you eat breakfast?<br>B: ______ I'm so hungry.",opts:['Yes, I did.',"No, I didn't.","Yes, I didn't.",'No, I did.',"No, I wasn't."],ans:1,
+ exp:'사실: 아침을 안 먹음(배고픔) → <b>No, I didn\'t.</b>'},
+{id:'sm14',c:'34',type:'mc',q:'주어진 단어를 이용하여 부정 의문문을 바르게 만든 것은?',box:'(he / not / like / cats)',opts:["Isn't he like cats?","Doesn't he like cats?","Don't he like cats?","Doesn't he likes cats?",'Not he likes cats?'],ans:1,
+ exp:'일반동사 + 3인칭 단수 → <b>Doesn\'t</b> he + <b>like</b>(동사원형) ~?'},
+{id:'so01',c:'31',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'수업 시간에 조용히 해라.',words:['quiet','in class','be'],end:'.',ans:'be quiet in class',exp:'형용사 quiet 앞 → <b>Be</b>로 시작.'},
+{id:'so02',c:'31',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'오늘 밤에 영화 보러 가자.',words:['tonight',"Let's",'go to the movies'],end:'.',ans:"let's go to the movies tonight",exp:"<b>Let's + 동사원형</b> → Let's go."},
+{id:'so03',c:'32',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그것은 정말 멋진 차구나!',words:['a','it is','nice','what','car'],end:'!',ans:'what a nice car it is',exp:'<b>What + a + 형용사 + 명사 + 주어 + 동사</b>!'},
+{id:'so04',c:'32',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그는 정말 빨리 달리는구나!',words:['runs','he','fast','how'],end:'!',ans:'how fast he runs',exp:'<b>How + 부사 + 주어 + 동사</b>!'},
+{id:'so05',c:'33',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'너는 피곤하지, 그렇지 않니?',words:['tired',"aren't",'you','are','you'],end:'?',ans:"you are tired aren't you",exp:'긍정문(You are tired) + 부정 부가의문문 <b>aren\'t you</b>?'},
+{id:'so06',c:'34',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'너는 배고프지 않니?',words:['hungry','you',"aren't"],end:'?',ans:"aren't you hungry",exp:"부정 의문문: <b>Aren't</b> + 주어 + 형용사?"},
+{id:'sf01',c:'31',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Opens the window, please.',w:0,fix:['open'],full:'Open the window, please.',exp:'명령문은 <b>동사원형</b>으로 시작 → Open.'},
+{id:'sf02',c:'31',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:"Don't runs in the hallway.",w:1,fix:['run'],full:"Don't run in the hallway.",exp:"Don't 뒤에는 <b>동사원형</b> → run."},
+{id:'sf03',c:'31',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:"Let's goes to the park.",w:1,fix:['go'],full:"Let's go to the park.",exp:"Let's 뒤에는 <b>동사원형</b> → go."},
+{id:'sf04',c:'32',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'How a beautiful day it is!',w:0,fix:['what'],full:'What a beautiful day it is!',exp:'a beautiful <b>day</b>(명사)가 있으므로 → <b>What</b>.'},
+{id:'sf05',c:'32',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'What kind he is!',w:0,fix:['how'],full:'How kind he is!',exp:'명사 없이 형용사 kind만 → <b>How</b>.'},
+{id:'sf06',c:'33',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'You are hungry, are you?',w:3,fix:["aren't"],full:"You are hungry, aren't you?",exp:'긍정문 → <b>부정</b> 부가의문문 aren\'t you?'},
+{id:'sf07',c:'33',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:"She likes pizza, isn't she?",w:3,fix:["doesn't"],full:"She likes pizza, doesn't she?",exp:'일반동사 likes → <b>doesn\'t</b> she?'},
+{id:'sf08',c:'33',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:"Let's play soccer, will we?",w:3,fix:['shall'],full:"Let's play soccer, shall we?",exp:"Let's ~의 부가 의문문 → <b>shall we</b>?"},
+{id:'sw01',c:'31',type:'write',q:'다음 문장을 부정 명령문으로 바꿔 쓰시오.',box:'Touch the painting.',cond:"Don't를 사용할 것",accept:["Don't touch the painting"],
+ exp:"<b>Don't + 동사원형</b> ~."},
+{id:'sw02',c:'31',type:'write',q:'다음 문장과 같은 뜻이 되도록 바꿔 쓰시오.',box:"Why don't we eat out tonight?",cond:"Let's로 시작할 것",accept:["Let's eat out tonight"],
+ exp:"Why don't we ~? = <b>Let's</b> + 동사원형 ~."},
+{id:'sw03',c:'32',type:'blank',q:'빈칸에 What / How 중 알맞은 말을 쓰시오.',text:'• [0] a big dog it is!<br>• [1] tall the tree is!<br>• [2] delicious cookies they are!',accept:[['what'],['how'],['what']],
+ exp:'① 명사 dog → <b>What</b> ② 형용사만 → <b>How</b> ③ 복수 명사 cookies → <b>What</b> (a ✗)'},
+{id:'sw04',c:'32',type:'write',q:'다음 문장을 감탄문으로 바꿔 쓰시오.',box:'It is a very old house.',cond:'What으로 시작할 것',accept:['What an old house it is'],
+ exp:'What + <b>an</b>(old는 모음 소리) + old + house + it is! (very 삭제)'},
+{id:'sw05',c:'32',type:'write',q:'다음 문장을 감탄문으로 바꿔 쓰시오.',box:'The girl sings very well.',cond:'How로 시작할 것',accept:['How well the girl sings'],
+ exp:'How + 부사(well) + 주어 + 동사! (very 삭제)'},
+{id:'sw06',c:'33',type:'blank',q:'빈칸에 알맞은 부가 의문문을 쓰시오.',text:"• Tom is your friend, [0]?<br>• You can swim, [1]?<br>• They didn't come, [2]?",accept:[["isn't he"],["can't you"],['did they']],
+ exp:"① be동사 긍정 → <b>isn't he</b> ② 조동사 긍정 → <b>can't you</b> ③ 부정문 → <b>did they</b>"},
+{id:'sw07',c:'33',type:'write',q:'빈칸에 알맞은 부가 의문문을 쓰시오.',box:'Your sister plays the violin, ______?',cond:'부가 의문문만 쓸 것',accept:["doesn't she"],
+ exp:'일반동사 3인칭 단수 현재(plays) + Your sister → <b>doesn\'t she</b>?'},
+{id:'sw08',c:'34',type:'write',q:'대화를 읽고, B의 대답을 완성하시오.',box:"A: Don't you like spicy food?<br>B: ______. I love it!",cond:'3단어로 쓸 것',accept:['Yes, I do'],
+ exp:'사실: 좋아함(I love it!) → <b>Yes, I do.</b>'}
+];
+
+const U09_ADV=[
+{id:'sx01',c:'31',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장을 모두 고른 것은?',box:"ⓐ Be careful!<br>ⓑ Don't be noisy.<br>ⓒ Let's going home.<br>ⓓ Please sits down.<br>ⓔ Never give up.",opts:['ⓐ, ⓑ','ⓐ, ⓑ, ⓔ','ⓑ, ⓒ','ⓒ, ⓓ','ⓐ, ⓓ, ⓔ'],ans:1,
+ exp:"ⓒ Let's <b>go</b> ⓓ Please <b>sit</b> down (명령문은 동사원형)"},
+{id:'sx02',c:'31',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Hurry up, ______ you will miss the bus.',opts:['and','or','but','so','because'],ans:1,
+ exp:'"서둘러, <b>그렇지 않으면</b> 버스를 놓칠 거야" → 명령문, <b>or</b> ~'},
+{id:'sx03',c:'31',type:'mc',q:'다음 문장과 의미가 같은 것은?',box:'If you study hard, you will pass the test.',opts:['Study hard, or you will pass the test.','Study hard, and you will pass the test.',"Don't study hard, and you will pass the test.","Let's study hard, or you will pass the test.",'Studying hard, and you will pass the test.'],ans:1,
+ exp:'If ~ (~하면) = 명령문, <b>and</b> ~ (그러면)'},
+{id:'sx04',c:'32',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장은?',opts:['What a tall building it is!','How fast the car runs!','What beautiful flowers they are!','What a good news it is!','How kind she is!'],ans:3,
+ exp:'news는 셀 수 없는 명사 → a를 쓰지 않아요 → <b>What good news</b> it is!'},
+{id:'sx05',c:'32',type:'mc',q:'감탄문으로 바르게 바꾸지 <u>않은</u> 것은?',opts:['She is very pretty. → How pretty she is!','They are very nice people. → What nice people they are!','It is a very big apple. → What big an apple it is!','He runs very fast. → How fast he runs!','It is a very exciting game. → What an exciting game it is!'],ans:2,
+ exp:'What + <b>a/an + 형용사 + 명사</b> → What <b>a big apple</b> it is!'},
+{id:'sx06',c:'33',type:'mc',q:'부가 의문문이 <u>틀린</u> 것은?',opts:["Jane is kind, isn't she?","You didn't call me, did you?","Let's go out, shall we?","Your parents will come, won't they?","Tom and Ann are twins, isn't it?"],ans:4,
+ exp:"Tom and Ann(복수) + are → <b>aren't they</b>?"},
+{id:'sx07',c:'33',type:'mc',q:'빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?',box:"• There is a bank near here, (A) ______?<br>• Don't be late, (B) ______?",opts:["isn't there – will you","isn't it – will you",'is there – shall we',"isn't there – shall we","doesn't it – will you"],ans:0,
+ exp:"(A) There is ~ → <b>isn't there</b>? (B) 명령문(부정 명령문도) → <b>will you</b>?"},
+{id:'sx08',c:'33',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: Mina has a cat, doesn't she?<br>B: ______ She has a dog.",opts:['Yes, she does.',"No, she doesn't.","Yes, she doesn't.",'No, she does.',"No, she isn't."],ans:1,
+ exp:'사실: 고양이가 없음(개를 키움) → <b>No, she doesn\'t.</b>'},
+{id:'sx09',c:'34',type:'mc',q:'대화에서 B의 대답이 의미하는 것은?',box:"A: Aren't you tired?<br>B: No, I'm not.",opts:['B는 피곤하다.','B는 피곤하지 않다.','B는 졸리다.','B는 아프다.','알 수 없다.'],ans:1,
+ exp:"No, I'm not. = 나는 피곤하지 <b>않다</b>. (우리말로는 \"응, 안 피곤해.\")"},
+{id:'sx10',c:'34',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장의 개수는?',box:"ⓐ Don't you like music? — Yes, I do.<br>ⓑ Isn't it your bag? — No, it is.<br>ⓒ You can't drive, can you?<br>ⓓ What an exciting game!<br>ⓔ Let's not to fight.",opts:['1개','2개','3개','4개','5개'],ans:2,
+ exp:"ⓑ No + 부정 → No, it <b>isn't</b>. / Yes, it is. ⓔ Let's not + <b>fight</b> → 옳은 것 ⓐ ⓒ ⓓ <b>3개</b>"},
+{id:'sy01',c:'31',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'수업 시간에 휴대폰을 사용하지 마라.',
+ conds:[{t:"Don't로 시작할 것",re:"^don't"},{t:'use, your phone, in class를 사용할 것',re:'use your phone in class'}],
+ core:[["^don't use your phone in class","Don't use your phone in class."],['\\buses\\b|\\busing\\b','명령문은 동사원형!','not']],model:["Don't use your phone in class."],
+ exp:"부정 명령문 → <b>Don't + 동사원형</b> ~."},
+{id:'sy02',c:'31',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'일찍 자라, 그러면 너는 기분이 좋을 것이다.',
+ conds:[{t:'명령문, and ~ 형태로 쓸 것 (go to bed early)',re:'^go to bed early,? and'},{t:'will을 사용할 것',re:'\\bwill\\b'}],
+ core:[['^go to bed early,? and you will feel (good|better|great)','Go to bed early, and you will feel good.'],['\\bor\\b','"그러면" = and! (or는 "그렇지 않으면")','not']],
+ model:['Go to bed early, and you will feel good.'],
+ exp:'명령문, <b>and</b> ~ = ~해라, 그러면 …할 것이다.'},
+{id:'sy03',c:'31',type:'cwrite',q:'다음 대화를 <조건>에 맞게 영작하시오.',box:'A: 같이 점심 먹자.<br>B: 좋아, 그러자.',
+ conds:[{t:"Let's를 사용할 것",re:"\\blet's\\b"},{t:'대화 2문장으로 쓸 것',sent:2}],
+ core:[["^let's (have|eat) lunch together","Let's have lunch together."],["^(yes|ok|okay|sure|sounds good|good idea)\\b","대답: Yes, let's. / OK."],["let's (having|eating|to)\\b","Let's + 동사원형!",'not']],
+ model:["Let's have lunch together.","Yes, let's."],
+ exp:"<b>Let's + 동사원형</b> ~. 수락 대답: Yes, let's. / OK. / Sounds good."},
+{id:'sy04',c:'32',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'정말 흥미진진한 경기구나!',
+ conds:[{t:'What으로 시작할 것',re:'^what'},{t:'exciting, game을 사용할 것',re:'exciting game'}],
+ core:[['^what an exciting game( it (is|was))?\\s*!','What an exciting game (it is)!'],['what a exciting','exciting은 모음 소리로 시작 → an!','not']],
+ model:['What an exciting game it is!'],
+ exp:'What + <b>an</b> + exciting + game (+ it is)! — exciting은 모음 소리로 시작해요.'},
+{id:'sy05',c:'32',type:'cwrite',q:'다음 두 문장을 How로 시작하는 감탄문으로 바꿔 쓰시오.',box:'ⓐ The baby is very cute.<br>ⓑ She dances very beautifully.',
+ conds:[{t:'두 문장 모두 How로 시작할 것',sent:2,re:'^how'}],
+ core:[['how cute the baby is','ⓐ How cute the baby is!'],['how beautifully she dances','ⓑ How beautifully she dances!'],['\\bvery\\b','감탄문에서는 very를 빼요!','not']],
+ model:['How cute the baby is!','How beautifully she dances!'],
+ exp:'How + 형용사/부사 + <b>주어 + 동사</b>! (very 삭제)'},
+{id:'sy06',c:'32',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',box:'ⓐ 정말 큰 수박이구나!<br>ⓑ 그것은 정말 무겁구나!',
+ conds:[{t:'ⓐ는 What, ⓑ는 How로 시작하는 감탄문 2개를 쓸 것',sent:2},{t:'big, watermelon, heavy를 사용할 것',re:'big watermelon[\\s\\S]*heavy'}],
+ core:[['^what a big watermelon( it is)?','ⓐ What a big watermelon (it is)!'],['^how heavy it is','ⓑ How heavy it is!']],
+ model:['What a big watermelon it is!','How heavy it is!'],
+ exp:'명사 watermelon → <b>What a</b> ~ / 형용사만 → <b>How</b> heavy it is!'},
+{id:'sy07',c:'33',type:'cwrite',q:'알맞은 부가 의문문을 넣어 세 문장을 완성하여 쓰시오.',box:"ⓐ Your brother is a doctor, ______?<br>ⓑ You went to the concert, ______?<br>ⓒ Sumi won't come, ______?",
+ conds:[{t:'세 문장을 모두 완전한 문장으로 쓸 것',sent:3}],
+ core:[["your brother is a doctor,? isn't he","ⓐ ~, isn't he?"],["you went to the concert,? didn't you","ⓑ ~, didn't you?"],["sumi won't come,? will she",'ⓒ ~, will she?']],
+ model:["Your brother is a doctor, isn't he?","You went to the concert, didn't you?","Sumi won't come, will she?"],
+ exp:"ⓐ be동사 → <b>isn't he</b> ⓑ 일반동사 과거 → <b>didn't you</b> ⓒ won't(부정) → <b>will she</b>"},
+{id:'sy08',c:'33',type:'cwrite',q:'각 문장에 알맞은 부가 의문문을 붙여 다시 쓰시오.',box:"ⓐ Let's take a picture.<br>ⓑ Turn off the light.",
+ conds:[{t:'두 문장 모두 쓸 것',sent:2}],
+ core:[["let's take a picture,? shall we","ⓐ Let's take a picture, shall we?"],['turn off the light,? will you','ⓑ Turn off the light, will you?']],
+ model:["Let's take a picture, shall we?",'Turn off the light, will you?'],
+ exp:"Let's ~ → <b>shall we</b>? / 명령문 → <b>will you</b>?"},
+{id:'sy09',c:'34',type:'cwrite',q:'다음 대화를 <조건>에 맞게 영작하시오.',box:'A: 너는 그 영화를 보지 않았니?<br>B: 응, 안 봤어.',
+ conds:[{t:'질문과 대답 2문장으로 쓸 것',sent:2},{t:'축약형을 사용할 것',re:"didn't[\\s\\S]*didn't"}],
+ core:[["^didn't you (see|watch) the movie","Didn't you see the movie?"],["^no,? i didn't","사실이 부정(안 봤음) → No, I didn't."],['^yes\\b','안 봤으면 Yes가 아니라 No!','not']],
+ model:["Didn't you see the movie?","No, I didn't."],
+ exp:"부정 의문문 <b>Didn't</b> you + 동사원형 ~? / 사실이 부정 → <b>No, I didn't.</b>"},
+{id:'sy10',c:'34',type:'cwrite',q:'괄호 안의 사실을 보고, 틀린 대답 2개를 찾아 바르게 고쳐 쓰시오. (대답만 쓸 것)',box:"ⓐ Don't you like pizza? — Yes, I do. (좋아함)<br>ⓑ Isn't she a singer? — Yes, she isn't. (가수임)<br>ⓒ Doesn't he play tennis? — No, he does. (치지 않음)<br>ⓓ Aren't you cold? — No, I'm not. (춥지 않음)",
+ conds:[{t:'틀린 대답 2개를 모두 고쳐 쓸 것 (기호 없이 대답만)',sent:2}],
+ core:[['^yes,? she is\\b','ⓑ Yes, she is.'],["^no,? he doesn't","ⓒ No, he doesn't."]],
+ model:['Yes, she is.',"No, he doesn't."],
+ exp:"사실이 긍정 → <b>Yes + 긍정</b>, 사실이 부정 → <b>No + 부정</b>. 섞어 쓰면 틀려요!"}
+].map(q=>(q.set='adv',q));
+
+const U09_MISSIONS=[
+{id:'m1',icon:'🏫',title:'우리 반 규칙 포스터',desc:"명령문과 Let's로 우리 반 규칙을 만들어요 (개념 31)",steps:[
+ {inst:'"수업 시간에 조용히 해라."',given:['be','quiet','in class'],must:[['^be quiet in class','Be quiet in class.']],not:[['^(is|are) quiet','형용사 앞에는 Be!']],model:'Be quiet in class.'},
+ {inst:'"복도에서 뛰지 마라."',given:["Don't",'run','in the hallway'],must:[["^don't run in the hallway","Don't run in the hallway."]],not:[["don't runs|doesn't run","Don't + 동사원형!"]],model:"Don't run in the hallway."},
+ {inst:'"친구들에게 친절하게 대해라."',given:['be','kind to','your friends'],must:[['^be kind to your friends','Be kind to your friends.']],not:[['^kind to','형용사 앞에는 Be!']],model:'Be kind to your friends.'},
+ {inst:'"함께 교실을 청소하자."',given:["Let's",'clean','the classroom','together'],must:[["^let's clean the classroom","Let's clean the classroom (together)."]],not:[["let's (cleaning|cleans|to clean)","Let's + 동사원형!"]],model:"Let's clean the classroom together."},
+ {free:true,inst:"자유 영작: 우리 반 규칙을 3문장 이상 써 보세요.",cond:"긍정 명령문 1번, Don't(Never) 1번, Let's 1번 이상",minSent:3,
+  must:[["\\bdon't\\b|\\bnever\\b","Don't(Never) 명령문을 넣어 주세요."],["\\blet's\\b","Let's 문장을 넣어 주세요."]],not:[["let's (not )?to\\b|let's [a-z]+ing\\b","Let's + 동사원형!"],["\\bdon't (runs|uses|talks|eats|plays|brings)\\b","Don't + 동사원형!"]],
+  model:"Raise your hand before you speak. Don't use your phone in class. Let's help each other."}
+]},
+{id:'m2',icon:'🎉',title:'깜짝 생일 파티',desc:'What / How 감탄문으로 파티 현장을 생생하게 표현해요 (개념 32)',steps:[
+ {inst:'"정말 멋진 파티구나!"',given:['what','wonderful','party'],must:[['^what a wonderful party','What a wonderful party (it is)!']],not:[['^how a ','명사가 있으면 What a ~!']],model:'What a wonderful party it is!'},
+ {inst:'"케이크가 정말 맛있구나!"',given:['how','delicious','the cake'],must:[['^how delicious the cake is','How delicious the cake is!']],not:[['^how delicious is the cake','감탄문은 주어 + 동사 순서!']],model:'How delicious the cake is!'},
+ {inst:'"정말 예쁜 풍선들이구나!"',given:['what','pretty','balloons'],must:[['^what pretty balloons','What pretty balloons (they are)!']],not:[['what a pretty balloons','복수 명사 → a 없이!']],model:'What pretty balloons they are!'},
+ {inst:'"불 좀 꺼 줄래?" (명령문 + 부가 의문문)',given:['turn off','the light','will you'],must:[['^turn off the light,? will you','Turn off the light, will you?']],not:[['shall we','명령문의 부가 의문문 → will you?']],model:'Turn off the light, will you?'},
+ {free:true,inst:'자유 영작: 파티(또는 여행) 장면을 감탄문 3문장 이상으로 표현해 보세요.',cond:'What 감탄문 1번, How 감탄문 1번 이상 · 느낌표(!) 사용',minSent:3,
+  must:[['(^|[.!?]\\s*)what\\b','What 감탄문을 넣어 주세요.'],['(^|[.!?]\\s*)how\\b','How 감탄문을 넣어 주세요.'],['!','감탄문은 느낌표(!)로 끝내요.']],not:[['what a [a-z]+ (balloons|flowers|cookies|gifts|presents|friends|people|cakes)\\b','복수 명사 앞에는 a를 쓰지 않아요!'],['(^|[.!?]\\s*)how a\\b','명사가 있으면 What a ~!']],
+  model:'What a big cake it is! How happy my mom looks! What beautiful flowers they are!'}
+]},
+{id:'m3',icon:'💬',title:'친구와 확인 대화',desc:'부가 의문문과 부정 의문문으로 친구에 대해 확인해요 (개념 33·34)',steps:[
+ {inst:'"너는 중학생이지, 그렇지 않니?"',given:['a middle school student',"aren't you"],must:[["^you('re| are) a middle school student,? aren't you","You are a middle school student, aren't you?"]],not:[['are you\\s*\\?$','긍정문 뒤에는 부정 부가의문문!']],model:"You are a middle school student, aren't you?"},
+ {inst:'"너는 피자를 좋아하지, 그렇지 않니?"',given:['like','pizza'],must:[["^you like pizza,? don't you","You like pizza, don't you?"]],not:[["aren't you","일반동사 like → don't you!"]],model:"You like pizza, don't you?"},
+ {inst:'"너는 어제 숙제를 안 했지, 그렇지?"',given:['do your homework','yesterday'],must:[["^you didn't do your homework yesterday,? did you","You didn't do your homework yesterday, did you?"]],not:[["didn't you\\s*\\?$","부정문 뒤에는 긍정 부가의문문!"]],model:"You didn't do your homework yesterday, did you?"},
+ {inst:'"너는 배고프지 않니? — 응, 배 안 고파." (질문 + 대답)',given:["Aren't you",'hungry'],must:[["^aren't you hungry","Aren't you hungry?"],["no,? i('m| am) not","배가 안 고프면 → No, I'm not."]],not:[["yes,? i('m| am) not","Yes + 부정은 틀려요!"]],model:"Aren't you hungry? No, I'm not."},
+ {free:true,inst:'자유 영작: 친구에 대해 확인하는 질문을 3문장 이상 써 보세요.',cond:'부가 의문문 1번, 부정 의문문(Don\'t you ~? 등) 1번 이상',minSent:3,
+  must:[["\\b(isn't|aren't|don't|doesn't|didn't|can't|won't|wasn't|weren't|is|are|do|does|did|can|will|was|were) (he|she|you|they|it|we|there)\\s*\\?","부가 의문문(~, don't you?)을 넣어 주세요."],["(^|[.!?]\\s*)(isn't|aren't|don't|doesn't|didn't|can't|won't|wasn't|weren't) ","부정 의문문(Don't you ~?)을 넣어 주세요."]],not:[["\\blet's [^.!?]*, will we","Let's ~ → shall we?"]],
+  model:"You live in Saha, don't you? You can swim, can't you? Don't you like spicy food?"}
+]}
+];
+
 const UNIT_DATA={
  '01':{title:'be동사',range:'개념 01~04',CONCEPTS:U01_CONCEPTS,RUN:U01_RUN,Q:U01_Q,ADV:U01_ADV,MISSIONS:U01_MISSIONS,
    plan:[['1','01 be동사 현재형','개념 01 문제 + Mission 3 (우리 반 소개)'],['2','02 be동사 과거형','개념 02 문제 + Mission 2 (어제 일기)'],['3','03 be동사 부정문','개념 03 문제 + 오답노트 정리'],['4','04 be동사 의문문','실전 모의고사 20문항 + Mission 1 (친구 소개)']]},
@@ -4226,7 +5352,11 @@ const UNIT_DATA={
  '06':{title:'to부정사와 동명사',range:'개념 19~22',CONCEPTS:U06_CONCEPTS,RUN:U06_RUN,Q:U06_Q,ADV:U06_ADV,MISSIONS:U06_MISSIONS,
    plan:[['1','19 to부정사와 동명사','개념 19 문제 + Mission 1 (나의 꿈 발표)'],['2','20 to부정사의 명사적 용법','개념 20 문제'],['3','21 형용사적 · 부사적 용법','개념 21 문제 + Mission 2 (심부름 리포트)'],['4','22 목적어로 쓰는 동사','실전 모의고사 20문항 + Mission 3 (주말 설문)']]},
  '07':{title:'형용사와 부사',range:'개념 23~26',CONCEPTS:U07_CONCEPTS,RUN:U07_RUN,Q:U07_Q,ADV:U07_ADV,MISSIONS:U07_MISSIONS,
-   plan:[['1','23 형용사의 쓰임과 형태','개념 23 문제 + Mission 1 (맛집 리뷰)'],['2','24 수량 형용사','개념 24 문제'],['3','25 부사의 쓰임과 형태','개념 25 문제 + Mission 2 (스포츠 중계)'],['4','26 빈도부사','실전 모의고사 20문항 + Mission 3 (생활 습관 보고서)']]}
+   plan:[['1','23 형용사의 쓰임과 형태','개념 23 문제 + Mission 1 (맛집 리뷰)'],['2','24 수량 형용사','개념 24 문제'],['3','25 부사의 쓰임과 형태','개념 25 문제 + Mission 2 (스포츠 중계)'],['4','26 빈도부사','실전 모의고사 20문항 + Mission 3 (생활 습관 보고서)']]},
+ '08':{title:'의문사',range:'개념 27~30',CONCEPTS:U08_CONCEPTS,RUN:U08_RUN,Q:U08_Q,ADV:U08_ADV,MISSIONS:U08_MISSIONS,
+   plan:[['1','27 who, what, which','개념 27 문제 + Mission 1 (스타 인터뷰)'],['2','28 when, where','개념 28 문제'],['3','29 why, how','개념 29 문제 + Mission 2 (탐정 수사 일지)'],['4','30 How + 형용사[부사]','실전 모의고사 20문항 + Mission 3 (프로필 Q&A)']]},
+ '09':{title:'문장의 종류',range:'개념 31~34',CONCEPTS:U09_CONCEPTS,RUN:U09_RUN,Q:U09_Q,ADV:U09_ADV,MISSIONS:U09_MISSIONS,
+   plan:[['1',"31 명령문 / Let's 청유문",'개념 31 문제 + Mission 1 (우리 반 규칙 포스터)'],['2','32 감탄문','개념 32 문제 + Mission 2 (깜짝 생일 파티)'],['3','33 부가 의문문','개념 33 문제'],['4','34 부정 의문문','실전 모의고사 20문항 + Mission 3 (친구와 확인 대화)']]}
 };
 let CONCEPTS,RUN,Q,ADV,MISSIONS,UNIT_ID,UNIT;
 function loadUnit(id){
