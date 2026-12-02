@@ -5338,6 +5338,1122 @@ const U09_MISSIONS=[
 ]}
 ];
 
+/* ================= UNIT 10 문장의 형식 (개념 35~38) ================= */
+const U10_CONCEPTS=[
+{ no:'35', title:'1형식과 There + be동사', short:'1형식·There',
+  student:{
+    core:'<b>1형식</b>은 <span style="color:#ffd27a">주어 + 동사</span>만으로 뜻이 완성되는 문장이에요. 장소·시간 같은 꾸며 주는 말(수식어)이 붙을 수 있어요. <b>There is / There are</b>는 "~이 있다"라는 1형식 문장이에요.',
+    table:`<table class="t"><tr><th>1형식</th><th>예</th></tr>
+      <tr><td class="l">주어 + 동사</td><td class="l">The baby <b>sleeps</b>. / She <b>smiles</b>.</td></tr>
+      <tr><td class="l">주어 + 동사 + 수식어</td><td class="l">He <b>lives</b> <u>in Busan</u>. / Birds <b>fly</b> <u>high</u>.</td></tr></table>
+      <table class="t"><tr><th>There + be동사</th><th>예</th></tr>
+      <tr><td class="l"><b>There is</b> + 단수 / 셀 수 없는 명사</td><td class="l">There is a cat. / There is some milk.</td></tr>
+      <tr><td class="l"><b>There are</b> + 복수 명사</td><td class="l">There are two cats. / There are many people.</td></tr>
+      <tr><td class="l">부정: There <b>isn't / aren't</b> ~</td><td class="l">There aren't any eggs.</td></tr>
+      <tr><td class="l">의문: <b>Is / Are there</b> ~?</td><td class="l">Is there a bank? — Yes, <b>there is</b>.</td></tr></table>`,
+    points:[
+      ['There is/are 뒤의 <b>명사</b>에 be동사를 맞춰요', ['There are three apples in the box.','상자 안에 사과가 세 개 있다.']],
+      ['대답도 there로! <b>Yes, there is.</b>', ['Is there a park near here? — Yes, there is.','이 근처에 공원이 있나요? — 네, 있어요.']],
+    ],
+    tips:[
+      '<b>There is many books. ✗</b> → There <b>are</b> many books.',
+      '<b>There are a lot of water. ✗</b> → There <b>is</b> a lot of water. (셀 수 없음)',
+      '<b>Is there a pen? — Yes, it is. ✗</b> → Yes, <b>there is</b>.',
+      'there는 "거기"가 아니라 문장을 여는 말! (해석하지 않아요)'
+    ],
+    examples:[
+      ['The baby is sleeping.','아기가 자고 있다.'],
+      ['She smiles a lot.','그녀는 많이 웃는다.'],
+      ['He lives in Busan.','그는 부산에 산다.'],
+      ['Birds fly in the sky.','새들이 하늘을 난다.'],
+      ['There is a pen on the desk.','책상 위에 펜이 하나 있다.'],
+      ['There are many children in the park.','공원에 아이들이 많이 있다.'],
+      ['There is a little water in the bottle.','병에 물이 조금 있다.'],
+      ["There aren't any eggs in the fridge.",'냉장고에 달걀이 하나도 없다.'],
+      ['Is there a bank near here?','이 근처에 은행이 있나요?'],
+      ['There were many people at the concert.','콘서트에 사람들이 많았다.']
+    ],
+    ox:[['There is two dogs in the yard.',false,'복수 명사 two dogs → There <b>are</b>'],
+        ['There is some juice in the cup.',true,'셀 수 없는 명사 juice → There is']]
+  },
+  teacher:{
+    board:`문장의 형식 = 문장을 이루는 뼈대
+
+ 1형식  주어(S) + 동사(V)  (+ 수식어)
+        The baby sleeps.
+        He lives in Busan.   ← in Busan = 수식어
+
+ There + be동사 + 명사 (+ 장소)  = ~이 있다
+   There is  + 단수 / 셀 수 없는 명사
+   There are + 복수 명사
+   부정  There isn't / aren't ~
+   의문  Is / Are there ~?  — Yes, there is.
+
+★ be동사는 뒤의 명사(진짜 주어)에 맞춘다`,
+    intro:['교실을 1분간 둘러보고 팀별로 "There is / There are" 문장을 가장 많이 만든 팀 +1',
+           '"The baby sleeps."와 "The baby is cute." 비교 → 동사만으로 끝나는 문장 = 1형식'],
+    script:['① 문장의 형식 = 주어·동사·목적어·보어로 이루어진 문장 뼈대 (수식어는 형식에 포함 ✗).',
+            '② 1형식 = 주어 + 동사. 장소·시간·방법의 수식어가 붙어도 1형식 (He lives in Busan.).',
+            '③ There is/are + 명사 = ~이 있다. there는 해석하지 않는 유도부사, 진짜 주어는 뒤의 명사.',
+            '④ 단수·셀 수 없는 명사 → is / 복수 → are, 과거는 was / were.',
+            '⑤ 부정 There isn\'t / aren\'t, 의문 Is / Are there ~? → Yes, there is. / No, there aren\'t.',
+            '⑥ 내신 포인트: is/are 수 일치(a lot of, people), 대답 there, 1형식 고르기.'],
+    examples:[
+      ['The sun rises in the east.','해는 동쪽에서 뜬다.'],
+      ['My dad works at a bank.','나의 아빠는 은행에서 일하신다.'],
+      ['The bus arrived late.','버스가 늦게 도착했다.'],
+      ['We walked to the park.','우리는 공원까지 걸어갔다.'],
+      ['There is a big tree in my school.','우리 학교에 큰 나무가 하나 있다.'],
+      ['There are thirty students in my class.','우리 반에는 학생이 30명 있다.'],
+      ['There is a lot of snow on the road.','길에 눈이 많이 있다.'],
+      ['There was a concert last night.','어젯밤에 콘서트가 있었다.'],
+      ["There isn't a cloud in the sky.",'하늘에 구름 한 점 없다.'],
+      ['Are there any questions?','질문 있나요?'],
+      ['How many people are there in your family?','너희 가족은 몇 명이니?'],
+      ['There are no seats left.','남은 자리가 없다.']
+    ],
+    mistakes:[['There is many books.','There are many books.','복수 → are'],
+              ['There are a lot of water.','There is a lot of water.','셀 수 없음 → is'],
+              ['Are there a pen?','Is there a pen?','단수 → Is'],
+              ['Is there a bank? — Yes, it is.','— Yes, there is.','대답도 there'],
+              ['There is a lot of people.','There are a lot of people.','people = 복수']],
+    exam:['There is / are 수 일치 (a lot of, people, 셀 수 없는 명사)','There 의문문의 대답','1형식 문장 고르기 (수식어 구별)','How many ~ are there?'],
+    activity:'【Classroom Detective · 5분】 1분 동안 교실을 둘러보고 팀별로 There is / There are 문장 쓰기 → 발표하면서 겹치지 않는 문장 1개당 +1. is/are가 틀리면 0점!',
+    check:[['There ___ five pencils in my case.','are'],['"이 근처에 서점이 있나요?"를 영어로','Is there a bookstore near here?'],['There ___ some juice in the cup.','is']]
+  }
+},
+{ no:'36', title:'2형식', short:'2형식',
+  student:{
+    core:'<b>2형식</b>은 <span style="color:#ffd27a">주어 + 동사 + 보어</span>예요. 보어는 주어가 <b>누구인지, 어떤 상태인지</b> 설명해 줘요. 보어 자리에는 <b>명사</b>나 <b>형용사</b>가 와요 (부사 ✗).',
+    table:`<table class="t"><tr><th>2형식 동사</th><th>뜻</th><th>예</th></tr>
+      <tr><td><b>be</b></td><td>~이다</td><td class="l">She <b>is</b> <u>a teacher</u>. / He <b>is</b> <u>tall</u>.</td></tr>
+      <tr><td><b>become</b></td><td>~이 되다</td><td class="l">He <b>became</b> <u>a doctor</u>. / She <b>became</b> <u>famous</u>.</td></tr>
+      <tr><td><b>get · turn · go</b></td><td>~해지다 (변화)</td><td class="l">It <b>got</b> <u>dark</u>. / The leaves <b>turned</b> <u>red</u>.</td></tr>
+      <tr><td><b>look · sound · smell · taste · feel</b></td><td>~하게 보이다/들리다…</td><td class="l">You <b>look</b> <u>tired</u>. / It <b>tastes</b> <u>sweet</u>.</td></tr>
+      <tr><td><b>look like</b> + 명사</td><td>~처럼 보이다</td><td class="l">He <b>looks like</b> <u>a model</u>.</td></tr></table>`,
+    points:[
+      ['보어 자리에는 <b>형용사</b> (부사 ✗)', ['The soup tastes salty.','그 수프는 짠맛이 난다.']],
+      ['감각동사 + <b>명사</b>는 <b>like</b>가 필요해요', ['She looks like an angel.','그녀는 천사처럼 보인다.']],
+    ],
+    tips:[
+      '<b>It smells nicely. ✗</b> → It smells <b>nice</b>.',
+      '<b>She got angrily. ✗</b> → She got <b>angry</b>.',
+      '<b>He looks a doctor. ✗</b> → He looks <b>like</b> a doctor.',
+      '<b>become</b>은 명사·형용사 둘 다 OK: became <b>a singer</b> / became <b>rich</b>'
+    ],
+    examples:[
+      ['She is a nurse.','그녀는 간호사이다.'],
+      ['He became a famous singer.','그는 유명한 가수가 되었다.'],
+      ['It is getting cold.','날씨가 추워지고 있다.'],
+      ['The leaves turned red.','나뭇잎이 빨갛게 변했다.'],
+      ['The milk went bad.','우유가 상했다.'],
+      ['You look tired today.','너 오늘 피곤해 보인다.'],
+      ['The song sounds good.','그 노래는 좋게 들린다.'],
+      ['This flower smells sweet.','이 꽃은 달콤한 냄새가 난다.'],
+      ['I feel happy.','나는 행복하다.'],
+      ['He looks like his father.','그는 그의 아버지를 닮았다.']
+    ],
+    ox:[['The pizza smells deliciously.',false,'보어 자리 → 형용사 <b>delicious</b>'],
+        ['The weather got warm.',true,'get + 형용사 = ~해지다']]
+  },
+  teacher:{
+    board:`2형식  주어(S) + 동사(V) + 보어(C)
+        보어 = 주어를 설명 (명사 / 형용사)
+
+ be      ~이다       She is a teacher. / He is kind.
+ become  ~이 되다    He became a doctor.
+ get · turn · go  ~해지다   It got dark. / The milk went bad.
+ 감각동사  look · sound · smell · taste · feel + 형용사
+ look like + 명사
+
+★ 보어 자리에 부사 ✗  (smells nicely ✗ → nice)
+★ 주어 = 보어 관계 (She = a teacher)`,
+    intro:['눈 가린 학생이 상자 속 물건을 만지고 냄새 맡으며 "It feels soft. It smells sweet." → 감각동사 + 형용사',
+           '"She is a teacher." / "She became a teacher." → 주어 = 보어 관계를 화살표로 표시'],
+    script:['① 2형식 = 주어 + 동사 + 주격 보어. 보어는 주어의 신분·상태를 설명한다 (주어 = 보어).',
+            '② 보어 자리: 명사 또는 형용사. 부사는 올 수 없다.',
+            '③ 상태 동사 be, 변화 동사 become · get · turn · go, 감각동사 look · sound · smell · taste · feel.',
+            '④ 감각동사 뒤에 명사가 오려면 like가 필요 (look like + 명사).',
+            '⑤ UNIT 07 형용사의 보어 쓰임과 연결해서 복습.',
+            '⑥ 내신 포인트: 보어 자리 형용사 vs 부사, look vs look like, 2형식 동사 찾기.'],
+    examples:[
+      ['My brother is a middle school student.','나의 형은 중학생이다.'],
+      ['She became a lawyer.','그녀는 변호사가 되었다.'],
+      ['He became very rich.','그는 매우 부유해졌다.'],
+      ['It gets dark early in winter.','겨울에는 일찍 어두워진다.'],
+      ['Her face turned red.','그녀의 얼굴이 빨개졌다.'],
+      ['Everything went wrong.','모든 것이 잘못되었다.'],
+      ['You look great in that dress.','너 그 드레스 입으니 멋져 보인다.'],
+      ['Your plan sounds interesting.','너의 계획은 흥미롭게 들린다.'],
+      ['This towel feels soft.','이 수건은 부드럽다.'],
+      ['The medicine tastes bitter.','그 약은 쓴맛이 난다.'],
+      ['That cloud looks like a rabbit.','저 구름은 토끼처럼 보인다.'],
+      ['Stay calm.','침착해. (stay + 형용사)']
+    ],
+    mistakes:[['It smells nicely.','It smells nice.','보어 → 형용사'],
+              ['She got angrily.','She got angry.','get + 형용사'],
+              ['He looks a doctor.','He looks like a doctor.','look like + 명사'],
+              ['The soup tastes well.','The soup tastes good.','good (형용사)'],
+              ['The leaves turned yellowly.','The leaves turned yellow.','turn + 형용사']],
+    exam:['보어 자리 형용사 vs 부사','감각동사 + 형용사 / look like + 명사','become · get · turn의 의미','문장 형식이 같은 것 고르기'],
+    activity:'【Mystery Bag 감각 퀴즈 · 5분】 팀 대표가 눈을 가리고 물건을 만지거나 냄새 맡은 뒤 "It feels ___. It smells ___."로 설명 → 팀원이 맞히면 +1. 부사를 쓰면 무효!',
+    check:[['You look ___. (happy / happily)','happy'],['"그는 가수가 되었다"를 영어로','He became a singer.'],['It is getting ___. (dark / darkly)','dark']]
+  }
+},
+{ no:'37', title:'3형식과 4형식', short:'3형식·4형식',
+  student:{
+    core:'<b>3형식</b>은 <span style="color:#ffd27a">주어 + 동사 + 목적어(~을)</span>, <b>4형식</b>은 <span style="color:#ffd27a">주어 + 동사 + 간접목적어(~에게) + 직접목적어(~을)</span>예요. 4형식은 전치사 to / for / of를 써서 3형식으로 바꿀 수 있어요.',
+    table:`<table class="t"><tr><th>형식</th><th>예</th></tr>
+      <tr><td>3형식 S + V + O</td><td class="l">I <b>like</b> <u>music</u>. / She <b>bought</b> <u>a bag</u>.</td></tr>
+      <tr><td>4형식 S + V + IO + DO</td><td class="l">She <b>gave</b> <u>me</u> <u>a pen</u>. (나에게 펜을)</td></tr></table>
+      <table class="t"><tr><th>4형식 → 3형식</th><th>동사</th><th>예</th></tr>
+      <tr><td><b>to</b> + 사람</td><td class="l">give, send, show, tell, teach, lend, write, bring</td><td class="l">She gave a pen <b>to</b> me.</td></tr>
+      <tr><td><b>for</b> + 사람</td><td class="l">buy, make, cook, get, find</td><td class="l">Mom made a cake <b>for</b> me.</td></tr>
+      <tr><td><b>of</b> + 사람</td><td class="l">ask</td><td class="l">He asked a question <b>of</b> me.</td></tr></table>`,
+    points:[
+      ['4형식 순서: 동사 + <b>사람</b> + <b>물건</b>', ['He showed us his pictures.','그는 우리에게 그의 사진들을 보여 주었다.']],
+      ['3형식 순서: 동사 + 물건 + <b>to/for/of</b> + 사람', ['He showed his pictures to us.','그는 그의 사진들을 우리에게 보여 주었다.']],
+    ],
+    tips:[
+      '<b>He gave to me a book. ✗</b> → He gave <b>me a book</b>. / He gave a book <b>to me</b>.',
+      '<b>I bought a cap to him. ✗</b> → I bought a cap <b>for</b> him.',
+      '<b>He asked a question to me. ✗</b> → He asked a question <b>of</b> me.',
+      'to = 상대에게 <b>전달</b> / for = 상대를 <b>위해</b> 해 줌'
+    ],
+    examples:[
+      ['I like music.','나는 음악을 좋아한다.'],
+      ['She gave me a pen.','그녀는 나에게 펜을 주었다.'],
+      ['She gave a pen to me.','그녀는 펜을 나에게 주었다.'],
+      ['He showed us his pictures.','그는 우리에게 그의 사진들을 보여 주었다.'],
+      ['Mr. Kim teaches us math.','김 선생님은 우리에게 수학을 가르치신다.'],
+      ['Mom made me a cake.','엄마는 나에게 케이크를 만들어 주셨다.'],
+      ['Mom made a cake for me.','엄마는 나를 위해 케이크를 만들어 주셨다.'],
+      ['Dad bought a bike for my brother.','아빠는 남동생에게 자전거를 사 주셨다.'],
+      ['He asked a question of me.','그는 나에게 질문을 했다.'],
+      ['Can you lend me your pen?','펜 좀 빌려줄 수 있니?']
+    ],
+    ox:[['I bought a cap to my brother.',false,'buy는 전치사 <b>for</b>'],
+        ['She sent a card to her friend.',true,'send는 전치사 to']]
+  },
+  teacher:{
+    board:`3형식  S + V + O(목적어 ~을/를)
+        I like music.
+
+4형식  S + V + IO(~에게) + DO(~을)
+        She gave  me  a pen.
+                 사람  물건
+
+4형식 → 3형식  S + V + DO + 전치사 + IO
+  to  give send show tell teach lend write bring
+  for buy make cook get find
+  of  ask
+
+★ 수여동사 = "~에게 ~을 주다" 류의 동사
+★ to = 전달 / for = ~을 위해`,
+    intro:['Secret Santa: 상상 선물을 주고받으며 "I give you a ___." → 동사 뒤에 사람 + 물건 두 개',
+           '같은 뜻 두 문장 She gave me a pen. / She gave a pen to me. 비교 → 순서와 to 찾기'],
+    script:['① 3형식 = 주어 + 동사 + 목적어. 목적어는 동사의 대상(~을/를).',
+            '② 4형식 = 주어 + 수여동사 + 간접목적어(~에게) + 직접목적어(~을). 사람 → 물건 순서.',
+            '③ 4형식 → 3형식: 물건을 앞으로, 사람 앞에 전치사.',
+            '④ to: give, send, show, tell, teach, lend, write, bring / for: buy, make, cook, get, find / of: ask.',
+            '⑤ 3형식 전치사를 4형식 순서에 같이 쓰면 오류 (gave to me a book ✗).',
+            '⑥ 내신 포인트: 전치사 to/for/of 고르기, 4형식 ↔ 3형식 전환, 형식 구별.'],
+    examples:[
+      ['She reads a lot of books.','그녀는 많은 책을 읽는다.'],
+      ['He told us a funny story.','그는 우리에게 재미있는 이야기를 해 주었다.'],
+      ['He told a funny story to us.','그는 재미있는 이야기를 우리에게 해 주었다.'],
+      ['I sent my grandma a letter.','나는 할머니께 편지를 보냈다.'],
+      ['Please bring me some water.','저에게 물 좀 가져다주세요.'],
+      ['Can you show me the way?','저에게 길을 알려 주시겠어요?'],
+      ['Dad cooked us spaghetti.','아빠는 우리에게 스파게티를 요리해 주셨다.'],
+      ['Dad cooked spaghetti for us.','아빠는 우리를 위해 스파게티를 요리해 주셨다.'],
+      ['She found me a good seat.','그녀는 나에게 좋은 자리를 찾아 주었다.'],
+      ['Can I ask you a favor?','부탁 하나 해도 될까?'],
+      ['May I ask a favor of you?','부탁 하나 드려도 될까요? (3형식)'],
+      ['My uncle got me a ticket.','삼촌이 나에게 표를 구해 주셨다.']
+    ],
+    mistakes:[['He gave to me a book.','He gave me a book.','4형식에 to ✗'],
+              ['I bought a cap to him.','I bought a cap for him.','buy → for'],
+              ['He asked a question to me.','He asked a question of me.','ask → of'],
+              ['Mom made for me a cake.','Mom made me a cake.','4형식 순서'],
+              ['She showed to us her room.','She showed us her room.','4형식 순서']],
+    exam:['4형식 ↔ 3형식 전환','전치사 to / for / of 구별','3형식·4형식 문장 고르기','4형식 어순 (사람 + 물건)'],
+    activity:'【to? for? of? 스피드 · 5분】 교사가 동사 카드를 들면 팀별로 to / for / of 손 신호(✌️ to, ✊ for, 🤟 of)를 동시에 들기 → 맞힌 팀 +1, 대표가 3형식 문장까지 말하면 보너스.',
+    check:[['Dad bought a bike ___ me. (to / for)','for'],['"그녀는 나에게 편지를 보냈다"를 4형식으로','She sent me a letter.'],['He asked a question ___ me.','of']]
+  }
+},
+{ no:'38', title:'5형식', short:'5형식',
+  student:{
+    core:'<b>5형식</b>은 <span style="color:#ffd27a">주어 + 동사 + 목적어 + 목적격 보어</span>예요. 목적격 보어는 <b>목적어가 어떤 상태인지, 무엇인지</b> 설명해요. 명사나 형용사가 와요 (부사 ✗).',
+    table:`<table class="t"><tr><th>동사</th><th>목적격 보어</th><th>예</th></tr>
+      <tr><td><b>make</b></td><td>형용사 / 명사</td><td class="l">The movie <b>made</b> <u>me</u> <u>sad</u>. (나를 슬프게)</td></tr>
+      <tr><td><b>keep</b></td><td>형용사</td><td class="l"><b>Keep</b> <u>your room</u> <u>clean</u>.</td></tr>
+      <tr><td><b>find</b></td><td>형용사</td><td class="l">I <b>found</b> <u>the book</u> <u>easy</u>.</td></tr>
+      <tr><td><b>call · name</b></td><td>명사</td><td class="l">We <b>call</b> <u>him</u> <u>Captain</u>. / They <b>named</b> <u>the dog</u> <u>Max</u>.</td></tr>
+      <tr><td><b>want · tell · ask</b></td><td>to부정사</td><td class="l">My mom <b>wants</b> <u>me</u> <u>to study</u>.</td></tr></table>`,
+    points:[
+      ['목적어 = 목적격 보어 관계 (<b>me</b> → <b>sad</b>)', ['Music makes me happy.','음악은 나를 행복하게 만든다.']],
+      ['want / tell / ask + 목적어 + <b>to부정사</b>', ['The teacher told us to be quiet.','선생님은 우리에게 조용히 하라고 말씀하셨다.']],
+    ],
+    tips:[
+      '<b>The song makes me happily. ✗</b> → makes me <b>happy</b>',
+      '<b>Keep your room cleanly. ✗</b> → Keep your room <b>clean</b>.',
+      '<b>My mom wants me study. ✗</b> → wants me <b>to study</b>',
+      '<b>make me a cake</b>(4형식, 나에게 케이크를) vs <b>make me happy</b>(5형식, 나를 행복하게)'
+    ],
+    examples:[
+      ['The movie made me sad.','그 영화는 나를 슬프게 만들었다.'],
+      ['Music makes me happy.','음악은 나를 행복하게 만든다.'],
+      ['People call him a genius.','사람들은 그를 천재라고 부른다.'],
+      ['We named our dog Max.','우리는 우리 개를 Max라고 이름 지었다.'],
+      ['Keep your room clean.','방을 깨끗하게 유지해라.'],
+      ['This coat keeps me warm.','이 코트는 나를 따뜻하게 해 준다.'],
+      ['I found the test difficult.','나는 그 시험이 어렵다는 것을 알았다.'],
+      ['They elected her class president.','그들은 그녀를 반장으로 선출했다.'],
+      ['My mom wants me to study.','엄마는 내가 공부하기를 원하신다.'],
+      ['The teacher told us to be quiet.','선생님은 우리에게 조용히 하라고 말씀하셨다.']
+    ],
+    ox:[['Keep the door openly.',false,'목적격 보어 → 형용사 <b>open</b>'],
+        ['They call me Jin.',true,'call + 목적어 + 명사']]
+  },
+  teacher:{
+    board:`5형식  S + V + O + OC(목적격 보어)
+        목적격 보어 = 목적어를 설명 (O = OC)
+
+ make  + O + 형용사/명사   made me sad
+ keep  + O + 형용사        keep the room clean
+ find  + O + 형용사        found the book easy
+ call / name / elect + O + 명사   call him Tom
+ want / tell / ask + O + to부정사  want me to study
+
+★ 목적격 보어 자리에 부사 ✗
+★ make me a cake (4형식) vs make me happy (5형식)`,
+    intro:['학생들 별명 짓기: "We call him ___ because ___." → call + 목적어 + 명사',
+           '"Music makes me ___." 빈칸 채우기 → happy / sleepy / excited 모으기'],
+    script:['① 5형식 = 주어 + 동사 + 목적어 + 목적격 보어. 목적어와 보어는 "목적어가 ~이다/~하다" 관계.',
+            '② make / keep / find + 목적어 + 형용사, call / name / elect + 목적어 + 명사.',
+            '③ 목적격 보어 자리에 부사는 올 수 없다 (made me happily ✗).',
+            '④ want / tell / ask + 목적어 + to부정사 = (목적어)가 ~하기를 원하다/~하라고 말하다/요청하다.',
+            '⑤ 4형식과 5형식 구별: make me a cake(나 ≠ 케이크) vs make me happy(나 = 행복).',
+            '⑥ 내신 포인트: 목적격 보어 형용사 vs 부사, want + O + to V, 4·5형식 구별.'],
+    examples:[
+      ['The news made everyone surprised.','그 소식은 모두를 놀라게 했다.'],
+      ['His jokes always make us laugh.','그의 농담은 항상 우리를 웃게 한다. (사역: 동사원형)'],
+      ['Exercise keeps you healthy.','운동은 너를 건강하게 유지해 준다.'],
+      ['Please leave the window open.','창문을 열어 두세요.'],
+      ['I found the movie boring.','나는 그 영화가 지루하다는 것을 알았다.'],
+      ['We call New York the Big Apple.','우리는 뉴욕을 빅애플이라고 부른다.'],
+      ['They named their baby Hana.','그들은 아기를 하나라고 이름 지었다.'],
+      ['We elected Minho our class leader.','우리는 민호를 반장으로 뽑았다.'],
+      ['I want you to come to my party.','나는 네가 내 파티에 오기를 원해.'],
+      ['Mom told me to clean my room.','엄마는 나에게 방을 청소하라고 말씀하셨다.'],
+      ['He asked me to help him.','그는 나에게 도와 달라고 요청했다.'],
+      ['The rain made the road wet.','비가 길을 젖게 만들었다.']
+    ],
+    mistakes:[['The song makes me happily.','The song makes me happy.','목적격 보어 → 형용사'],
+              ['Keep your room cleanly.','Keep your room clean.','keep + O + 형용사'],
+              ['My mom wants me study.','My mom wants me to study.','want + O + to V'],
+              ['We call him as Tom.','We call him Tom.','call + O + 명사 (as ✗)'],
+              ['I found the book easily.','I found the book easy.','find + O + 형용사']],
+    exam:['목적격 보어 자리 형용사 vs 부사','want / tell / ask + 목적어 + to부정사','4형식(make me a cake) vs 5형식(make me happy)','call / name + 목적어 + 명사'],
+    activity:'【Mood Makers · 5분】 교사가 상황 카드(시험 끝, 비 오는 날, 숙제 많음)를 보여 주면 팀별로 "___ makes me ___." 문장을 외치기 → 형용사가 맞고 창의적인 팀 +1.',
+    check:[['The movie made me ___. (sad / sadly)','sad'],['"우리는 그를 Tom이라고 부른다"를 영어로','We call him Tom.'],['Keep the room ___. (warm / warmly)','warm']]
+  }
+}];
+
+const U10_RUN={
+'35':[
+ {k:'prompt',who:'S',min:4,icon:'🏫',title:'Warm-up · Classroom Detective',guide:'1분 동안 교실을 둘러보고 팀별로 There is / There are 문장을 최대한 많이 말하기. 아직 규칙 전이니 틀을 보며 자유롭게!',
+  frames:['There <b>is</b> a ______ in our classroom.','There <b>are</b> ______ ______s.',"There <b>isn't</b> a ______.",'Q: <b>Is there</b> a ______? — Yes, there is.'],model:['There is a big TV in our classroom.','There are twenty desks.',"There isn't a sofa.",'Q: Is there a clock? — Yes, there is.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'학생들이 만든 There 문장을 is / are로 분류해 판서하고, 1형식 문장(The baby sleeps.)과 함께 "동사로 끝나는 뼈대"를 정리하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). There is는 손가락 하나 ☝️, There are는 손 펼치기 🖐️!',
+  items:[['아기가 자고 있다.','The baby is sleeping.'],['그녀는 많이 웃는다.','She smiles a lot.'],['그는 부산에 산다.','He lives in Busan.'],['새들이 하늘을 난다.','Birds fly in the sky.'],['책상 위에 펜이 하나 있다.','There is a pen on the desk.'],['공원에 아이들이 많이 있다.','There are many children in the park.'],['병에 물이 조금 있다.','There is a little water in the bottle.'],['이 근처에 은행이 있나요?','Is there a bank near here?']]},
+ {k:'cards',who:'S',min:5,icon:'🧩',title:'Game · is or are?',guide:'문장이 뜨면 팀별로 ☝️ is / 🖐️ are를 동시에 들기 → 맞힌 팀 +1.',
+  hint:'There is + 단수 / 셀 수 없는 명사 · There are + 복수 명사',
+  items:[['There ___ a cat on the sofa.','is'],['There ___ three cats on the sofa.','are'],['There ___ some milk in the fridge.','is (셀 수 없음)'],['There ___ a lot of people.','are (people = 복수)'],['There ___ much snow.','is'],['There ___ two windows.','are'],['___ there any eggs?','Are'],['There ___ no time.','is']]},
+ {k:'prompt',who:'S',min:5,icon:'🏠',title:'Pair Talk · My Dream Room',guide:'짝에게 꿈의 방을 There is / are로 설명 → 짝은 Is there ~?로 질문 → 🎲로 뽑힌 학생이 짝의 방 발표.',
+  frames:['A: What is there in your dream room?','B: There <b>is</b> a big ______.','B: There <b>are</b> many ______s.','A: <b>Is there</b> a ______?',"B: Yes, there is. / No, there isn't."],model:['A: What is there in your dream room?','B: There is a big bed.','B: There are many comic books.','A: Is there a TV?',"B: Yes, there is. It's huge!"]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['There is many books. 고치기','There are many books.'],['There are a dog. 고치기','There is a dog.'],['Are there a pen? 고치기','Is there a pen?'],['Is there a bank? — Yes, it is. 고치기','Yes, there is.']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 35 문제 + Writing Mission 1 (우리 동네 소개).',
+  items:['There ___ five pencils in my case.','"이 근처에 서점이 있나요?"를 영어로 쓰기','There ___ some juice in the cup.'],answers:['are','Is there a bookstore near here?','is']}
+],
+'36':[
+ {k:'prompt',who:'S',min:4,icon:'🎭',title:'Warm-up · Mystery Bag 감각 퀴즈',guide:'팀 대표가 눈을 가리고 상자 속 물건을 만지거나 냄새 맡은 뒤 감각동사로 설명 → 팀원이 맞히면 +1.',
+  frames:['It <b>feels</b> ______. (soft / hard / cold)','It <b>smells</b> ______. (sweet / bad)','It <b>looks</b> ______.','Q: Is it a ______?'],model:['It feels soft.','It smells sweet.','It looks round.','Q: Is it a peach? — Yes!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'감각 퀴즈 문장으로 "주어 = 보어" 관계를 화살표로 보여 주고 be · become · get을 추가해 2형식 동사를 정리하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 보어 단어에 강세!',
+  items:[['그는 의사가 되었다.','He became a doctor.'],['너 피곤해 보여.','You look tired.'],['그 노래는 좋게 들린다.','The song sounds good.'],['이 수프는 짠맛이 난다.','This soup tastes salty.'],['날씨가 추워지고 있다.','It is getting cold.'],['나뭇잎이 빨갛게 변했다.','The leaves turned red.'],['나는 행복하다.','I feel happy.'],['그녀는 유명해졌다.','She became famous.']]},
+ {k:'cards',who:'S',min:5,icon:'🔗',title:'Game · Complement Match 보어 고르기',guide:'두 선택지 중 알맞은 보어를 먼저 외친 팀 +1.',
+  hint:'2형식 동사 + 형용사 (부사 ✗) / become + 명사 OK / look like + 명사',
+  items:[['The cake looks ___. (delicious / deliciously)','delicious'],['He became ___. (a teacher / teacherly)','a teacher'],['It got ___. (dark / darkly)','dark'],['The music sounds ___. (loud / loudly)','loud'],['The milk went ___. (bad / badly)','bad'],['She looks ___ a model. (– / like)','like (look like + 명사)'],['The leaves turn ___ in fall. (yellow / yellowly)','yellow'],['I feel ___. (good / goodly)','good']]},
+ {k:'prompt',who:'S',min:5,icon:'😊',title:'Pair Talk · How do you feel?',guide:'짝의 표정을 보고 2형식으로 묻고 답하기 → 역할 교대 → 🎲로 뽑힌 학생이 짝의 기분 발표.',
+  frames:['A: How do you feel today?','B: I feel ______.','A: You look ______. Why?','B: Because ______.','A: That sounds ______!'],model:['A: How do you feel today?','B: I feel a little tired.','A: You look sleepy. Why?','B: Because I went to bed late.','A: That sounds hard!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['The soup tastes well. 고치기','The soup tastes good.'],['She got angrily. 고치기','She got angry.'],['He looks a doctor. 고치기','He looks like a doctor.'],['The leaves turned yellowly. 고치기','The leaves turned yellow.']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 36 문제.',
+  items:['You look ___. (happy / happily)','"그는 가수가 되었다"를 영어로 쓰기','It is getting ___. (dark / darkly)'],answers:['happy','He became a singer.','dark']}
+],
+'37':[
+ {k:'prompt',who:'S',min:4,icon:'🎁',title:'Warm-up · Secret Santa',guide:'짝에게 상상 선물을 주고받으며 give / show / lend / send 문장 말하기 → 가장 기발한 선물 팀 +1.',
+  frames:['I <b>give</b> you a ______.',"Thank you! I'll <b>show</b> you my ______.",'Can you <b>lend</b> me your ______?',"Sure. I'll <b>send</b> you a ______."],model:['I give you a golden ticket.',"Thank you! I'll show you my secret room.",'Can you lend me your umbrella?',"Sure. I'll send you a photo."]},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Secret Santa 문장을 4형식(사람 + 물건)으로 판서하고, 같은 문장을 3형식(물건 + to + 사람)으로 바꾸며 to / for / of 동사를 분류하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 4형식은 사람 → 물건 순서로 손가락 두 개 ✌️!',
+  items:[['나는 음악을 좋아한다.','I like music.'],['그녀는 나에게 펜을 주었다.','She gave me a pen.'],['그녀는 나에게 펜을 주었다. (to 사용)','She gave a pen to me.'],['그는 우리에게 그의 사진들을 보여 주었다.','He showed us his pictures.'],['엄마는 나에게 케이크를 만들어 주셨다.','Mom made me a cake.'],['엄마는 나에게 케이크를 만들어 주셨다. (for 사용)','Mom made a cake for me.'],['그는 나에게 질문을 했다. (of 사용)','He asked a question of me.'],['펜 좀 빌려줄 수 있니?','Can you lend me your pen?']]},
+ {k:'cards',who:'S',min:5,icon:'✌️',title:'Game · to? for? of?',guide:'문장이 뜨면 팀별로 손 신호(✌️ to / ✊ for / 🤟 of)를 동시에 들기 → 맞힌 팀 +1.',
+  hint:'to: give send show tell teach lend write bring / for: buy make cook get find / of: ask',
+  items:[['He gave a book ___ me.','to'],['Mom bought a hat ___ me.','for'],['She sent a card ___ her friend.','to'],['Dad cooked dinner ___ us.','for'],['He asked a question ___ me.','of'],['She showed her room ___ us.','to'],['I made a bracelet ___ my sister.','for'],['Mr. Kim teaches math ___ us.','to'],['Can you get a coffee ___ me?','for']]},
+ {k:'prompt',who:'S',min:5,icon:'🎂',title:'Pair Talk · Birthday Gifts',guide:'지난 생일에 받은 선물과 준 선물을 4형식·3형식으로 묻고 답하기 → 🎲로 뽑힌 학생 발표.',
+  frames:['A: What did your ______ give you for your birthday?','B: My ______ gave me ______.','A: What did you buy for your ______?','B: I bought ______ for him/her.'],model:['A: What did your parents give you for your birthday?','B: My parents gave me a new phone.','A: What did you buy for your best friend?','B: I bought a cute keyring for her.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['He gave to me a book. 고치기','He gave me a book. / He gave a book to me.'],['I bought a cap to him. 고치기','I bought a cap for him.'],['She told me a story. → 3형식','She told a story to me.'],['4형식 순서: 동사 + ___ + ___','사람(~에게) + 물건(~을)']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 37 문제 + Writing Mission 2 (선물 일기).',
+  items:['Dad bought a bike ___ me. (to / for)','"그녀는 나에게 편지를 보냈다"를 4형식으로 쓰기','He asked a question ___ me.'],answers:['for','She sent me a letter.','of']}
+],
+'38':[
+ {k:'prompt',who:'S',min:4,icon:'💬',title:'Warm-up · Nickname Time 별명 짓기',guide:'팀별로 반 친구(또는 연예인)에게 긍정적인 별명을 지어 주고 이유와 함께 발표하기. 틀을 보며 자유롭게!',
+  frames:['People <b>call</b> me ______.','We <b>call</b> him/her ______ because ______.','______ <b>makes</b> me happy.','______ <b>makes</b> me ______.'],model:['People call me Smiley.','We call Minho "Walking Dictionary" because he knows everything.','Pizza makes me happy.','Math tests make me nervous.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'별명 문장(call + 목적어 + 명사)과 "makes me happy"를 판서 → 목적어 = 보어 관계를 화살표로 표시하고 want + O + to V를 추가하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 목적격 보어에서 표정 연기!',
+  items:[['그 영화는 나를 슬프게 만들었다.','The movie made me sad.'],['음악은 나를 행복하게 만든다.','Music makes me happy.'],['사람들은 그를 천재라고 부른다.','People call him a genius.'],['우리는 우리 개를 Max라고 이름 지었다.','We named our dog Max.'],['방을 깨끗하게 유지해라.','Keep your room clean.'],['나는 그 책이 쉽다는 것을 알았다.','I found the book easy.'],['엄마는 내가 공부하기를 원하신다.','My mom wants me to study.'],['선생님은 우리에게 조용히 하라고 말씀하셨다.','The teacher told us to be quiet.']]},
+ {k:'cards',who:'S',min:5,icon:'🌈',title:'Game · 목적격 보어 고르기',guide:'두 선택지 중 알맞은 말을 먼저 외친 팀 +1. 🎲로 뽑힌 학생이 문장 전체를 말하면 보너스!',
+  hint:'make / keep / find + O + 형용사 · call / name + O + 명사 · want / tell + O + to V',
+  items:[['The news made me ___. (sad / sadly)','sad'],['Keep the door ___. (open / openly)','open'],['They call him ___. (Captain / as Captain)','Captain'],['I found the test ___. (difficult / difficultly)','difficult'],['The blanket keeps me ___. (warm / warmly)','warm'],['She named her cat ___. (Coco / to Coco)','Coco'],['Mom wants me ___ home early. (come / to come)','to come'],['The song makes me ___. (sleepy / sleepily)','sleepy']]},
+ {k:'prompt',who:'S',min:5,icon:'🎨',title:'Pair Talk · Mood Makers',guide:'짝에게 무엇이 나를 어떻게 만드는지 묻고 답하기 → 🎲로 뽑힌 학생이 짝에 대해 발표 (3인칭!).',
+  frames:['A: What makes you happy?','B: ______ makes me happy.','A: What makes you angry?','B: ______ makes me angry.','A: What keeps you busy?','B: ______ keeps me busy.'],model:['A: What makes you happy?','B: Sleeping makes me happy.','A: What makes you angry?','B: My little brother makes me angry.','A: What keeps you busy?','B: Homework keeps me busy.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['The song makes me happily. 고치기','The song makes me happy.'],['Keep your room cleanly. 고치기','Keep your room clean.'],['My mom wants me study. 고치기','My mom wants me to study.'],['Mom made me a cake. 은 몇 형식?','4형식 (나에게 케이크를)']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 실전 모의고사 + Writing Mission 3 (감정 리포트).',
+  items:['The movie made me ___. (sad / sadly)','"우리는 그를 Tom이라고 부른다"를 영어로 쓰기','Keep the room ___. (warm / warmly)'],answers:['sad','We call him Tom.','warm']}
+]};
+
+const U10_Q=[
+{id:'fm01',c:'35',type:'mc',q:'다음 중 문장의 형식이 나머지 넷과 <u>다른</u> 것은?',opts:['The baby is sleeping.','She smiles a lot.','Birds fly in the sky.','He lives in Seoul.','She is a teacher.'],ans:4,
+ exp:'⑤ 주어 + 동사 + 보어(a teacher) → <b>2형식</b>. 나머지는 주어 + 동사 (+ 수식어) → 1형식.'},
+{id:'fm02',c:'35',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'There ______ many people in the park.',opts:['is','are','be','was','has'],ans:1,
+ exp:'people은 복수 → There <b>are</b>.'},
+{id:'fm03',c:'35',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'There ______ some milk in the cup.',opts:['is','are','were','have','be'],ans:0,
+ exp:'milk는 셀 수 없는 명사 → There <b>is</b>.'},
+{id:'fm04',c:'35',type:'mc',q:'대화의 빈칸에 들어갈 말로 알맞은 것은?',box:"A: Is there a bank near here?<br>B: ______ It's next to the school.",opts:['Yes, it is.','Yes, there is.',"No, there aren't.",'Yes, there are.',"No, it isn't."],ans:1,
+ exp:'Is there ~? → <b>Yes, there is.</b> (it ✗)'},
+{id:'fm05',c:'36',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'She looks ______ today.',opts:['happily','happy','happiness','to be happily','sadly'],ans:1,
+ exp:'감각동사 look + <b>형용사</b>(보어) → happy.'},
+{id:'fm06',c:'36',type:'mc',q:'다음 빈칸에 들어갈 수 <u>없는</u> 것은?',box:'He became ______.',opts:['a doctor','famous','rich','happily','tired'],ans:3,
+ exp:'become + 명사 / 형용사. 부사 happily는 보어가 될 수 없어요.'},
+{id:'fm07',c:'36',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:['This soup tastes well.','The leaves turned red.','It smells nicely.','You sound greatly.','He got angrily.'],ans:1,
+ exp:'② turn + 형용사 (O).<br>① tastes good ③ smells nice ④ sound great ⑤ got angry'},
+{id:'fm08',c:'37',type:'mc',q:'다음 중 4형식 문장은?',opts:['I like music.','She gave me a pen.','He is tall.','They run fast.','Mom made me happy.'],ans:1,
+ exp:'② gave + me(간접목적어) + a pen(직접목적어) → <b>4형식</b>. ⑤는 5형식.'},
+{id:'fm09',c:'37',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'He showed his photos ______ me.',opts:['to','for','of','with','at'],ans:0,
+ exp:'show → 3형식에서 전치사 <b>to</b>.'},
+{id:'fm10',c:'37',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'My dad bought a bike ______ me.',opts:['to','for','of','on','at'],ans:1,
+ exp:'buy → 3형식에서 전치사 <b>for</b>.'},
+{id:'fm11',c:'37',type:'mc',q:'다음 문장을 3형식으로 바르게 바꾼 것은?',box:'She asked me a question.',opts:['She asked a question to me.','She asked a question for me.','She asked a question of me.','She asked me to a question.','She asked of me a question.'],ans:2,
+ exp:'ask → 전치사 <b>of</b> → She asked a question of me.'},
+{id:'fm12',c:'38',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'The news made me ______.',opts:['sadly','sad','sadness','to sad','sads'],ans:1,
+ exp:'make + 목적어 + <b>형용사</b>(목적격 보어) → sad.'},
+{id:'fm13',c:'38',type:'mc',q:'다음 중 5형식 문장은?',opts:['She bought me a cake.','They named the dog Max.','I gave him a book.','He looks tired.','There is a cat.'],ans:1,
+ exp:'② the dog(목적어) = Max(목적격 보어) → <b>5형식</b>. ①③ 4형식 ④ 2형식 ⑤ 1형식'},
+{id:'fm14',c:'38',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Please keep the door ______.',opts:['open','openly','opening to','opens','to opened'],ans:0,
+ exp:'keep + 목적어 + <b>형용사</b> → open(열린).'},
+{id:'fo01',c:'35',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'책상 위에 책이 두 권 있다.',words:['are','on the desk','there','two books'],end:'.',ans:'there are two books on the desk',exp:'복수 two books → <b>There are</b>.'},
+{id:'fo02',c:'36',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그 노래는 아름답게 들린다.',words:['beautiful','sounds','the song'],end:'.',ans:'the song sounds beautiful',exp:'감각동사 sounds + <b>형용사</b> beautiful (2형식).'},
+{id:'fo03',c:'37',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그는 나에게 그의 사진들을 보여 주었다.',words:['his pictures','me','he','showed'],end:'.',ans:'he showed me his pictures',exp:'4형식: 동사 + <b>사람 + 물건</b>.'},
+{id:'fo04',c:'37',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'엄마는 나를 위해 샌드위치를 만들어 주셨다.',words:['for','a sandwich','me','my mom','made'],end:'.',ans:'my mom made a sandwich for me',exp:'3형식: 동사 + 물건 + <b>for</b> + 사람 (make → for).'},
+{id:'fo05',c:'38',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그 영화는 나를 슬프게 만들었다.',words:['made','sad','the movie','me'],end:'.',ans:'the movie made me sad',exp:'5형식: make + 목적어 + <b>형용사</b>.'},
+{id:'fo06',c:'38',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'우리는 그 고양이를 Nabi라고 부른다.',words:['Nabi','the cat','call','we'],end:'.',ans:'we call the cat Nabi',exp:'5형식: call + 목적어 + <b>명사</b>.'},
+{id:'ff01',c:'35',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'There is many students in the classroom.',w:1,fix:['are'],full:'There are many students in the classroom.',exp:'복수 명사 students → There <b>are</b>.'},
+{id:'ff02',c:'35',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'There are a cat under the table.',w:1,fix:['is'],full:'There is a cat under the table.',exp:'단수 명사 a cat → There <b>is</b>.'},
+{id:'ff03',c:'36',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'The pizza smells deliciously.',w:3,fix:['delicious'],full:'The pizza smells delicious.',exp:'감각동사 뒤 보어 자리 → <b>형용사</b> delicious.'},
+{id:'ff04',c:'36',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'She got angrily at me.',w:2,fix:['angry'],full:'She got angry at me.',exp:'get + <b>형용사</b> = ~해지다 → angry.'},
+{id:'ff05',c:'37',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'He gave a present for me.',w:4,fix:['to'],full:'He gave a present to me.',exp:'give → 전치사 <b>to</b>.'},
+{id:'ff06',c:'37',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'I bought a cap to my brother.',w:4,fix:['for'],full:'I bought a cap for my brother.',exp:'buy → 전치사 <b>for</b>.'},
+{id:'ff07',c:'38',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'The song makes me happily.',w:4,fix:['happy'],full:'The song makes me happy.',exp:'목적격 보어 자리 → <b>형용사</b> happy.'},
+{id:'ff08',c:'38',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Keep your room cleanly.',w:3,fix:['clean'],full:'Keep your room clean.',exp:'keep + 목적어 + <b>형용사</b> → clean.'},
+{id:'fw01',c:'35',type:'blank',q:'빈칸에 There is / There are 중 알맞은 말을 쓰시오.',text:'• [0] a park near my house.<br>• [1] five apples in the box.<br>• [2] a lot of water in the bottle.',accept:[['there is'],['there are'],['there is']],
+ exp:'① 단수 → <b>There is</b> ② 복수 → <b>There are</b> ③ water(셀 수 없음) → <b>There is</b>'},
+{id:'fw02',c:'35',type:'write',q:'다음 문장을 의문문으로 바꿔 쓰시오.',box:'There are some cookies in the jar.',cond:'any를 사용할 것',accept:['Are there any cookies in the jar'],
+ exp:'<b>Are there</b> any ~? (의문문에서는 some → any)'},
+{id:'fw03',c:'36',type:'blank',q:'괄호 안에서 알맞은 말을 골라 쓰시오.',text:'• You look [0]. (tired / tiredly)<br>• The milk went [1]. (bad / badly)<br>• It is getting [2]. (dark / darkly)',accept:[['tired'],['bad'],['dark']],
+ exp:'2형식 동사(look, go, get) 뒤 보어 자리 → 모두 <b>형용사</b>!'},
+{id:'fw04',c:'36',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그녀의 목소리는 슬프게 들렸다.',cond:'sound, sad를 사용할 것 (필요하면 형태 변형)',accept:['Her voice sounded sad'],
+ exp:'sound의 과거형 sounded + <b>형용사</b> sad.'},
+{id:'fw05',c:'37',type:'write',q:'다음 문장을 3형식으로 바꿔 쓰시오.',box:'He sent me an email.',cond:'전치사를 사용할 것',accept:['He sent an email to me'],
+ exp:'send → 물건 + <b>to</b> + 사람.'},
+{id:'fw06',c:'37',type:'write',q:'다음 문장을 4형식으로 바꿔 쓰시오.',box:'My grandma cooked dinner for us.',cond:'4형식 문장으로 쓸 것',accept:['My grandma cooked us dinner'],
+ exp:'4형식: cooked + <b>사람(us) + 물건(dinner)</b>.'},
+{id:'fw07',c:'38',type:'blank',q:'괄호 안에서 알맞은 말을 골라 쓰시오.',text:'• The gift made her [0]. (happy / happily)<br>• We named our baby [1]. (Minji / to Minji)<br>• Please keep the room [2]. (warm / warmly)',accept:[['happy'],['minji'],['warm']],
+ exp:'5형식 목적격 보어 → ① 형용사 <b>happy</b> ② 명사 <b>Minji</b> ③ 형용사 <b>warm</b>'},
+{id:'fw08',c:'38',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그 소식은 우리를 놀라게 만들었다.',cond:'make, surprised를 사용할 것 (필요하면 형태 변형)',accept:['The news made us surprised'],
+ exp:'make의 과거형 made + 목적어 us + <b>형용사</b> surprised.'}
+];
+
+const U10_ADV=[
+{id:'fx01',c:'35',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장을 모두 고른 것은?',box:"ⓐ There is a lot of books.<br>ⓑ There are two dogs.<br>ⓒ There isn't any milk.<br>ⓓ Are there a pen?<br>ⓔ Is there a library near here?",opts:['ⓐ, ⓑ','ⓑ, ⓒ, ⓔ','ⓒ, ⓓ','ⓐ, ⓓ, ⓔ','ⓑ, ⓓ'],ans:1,
+ exp:'ⓐ books(복수) → There <b>are</b> ⓓ a pen(단수) → <b>Is</b> there'},
+{id:'fx02',c:'36',type:'mc',q:'다음 중 문장의 형식이 &lt;보기&gt;와 같은 것은?',box:'&lt;보기&gt; The leaves turned yellow.',opts:['He turned the page.','She looks sad.','I gave her a pen.','They call me Jin.','He runs fast.'],ans:1,
+ exp:'&lt;보기&gt; turn + 형용사 = <b>2형식</b>. ② look + 형용사도 2형식. ① 3형식 ③ 4형식 ④ 5형식 ⑤ 1형식'},
+{id:'fx03',c:'36',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장은?',opts:['He became a famous actor.','The soup tastes salty.','You look like a model.','It got dark outside.','The story sounds strangely.'],ans:4,
+ exp:'감각동사 sounds + <b>형용사</b> → The story sounds <b>strange</b>.'},
+{id:'fx04',c:'37',type:'mc',q:'빈칸에 들어갈 전치사가 나머지 넷과 <u>다른</u> 것은?',opts:['He gave the key ______ me.','She told the story ______ us.','I sent a card ______ my teacher.','Mom made a cake ______ me.','He showed the map ______ them.'],ans:3,
+ exp:'④ make → <b>for</b>. 나머지(give, tell, send, show) → to'},
+{id:'fx05',c:'37',type:'mc',q:'4형식을 3형식으로 <u>잘못</u> 바꾼 것은?',opts:['She gave me a pen. → She gave a pen to me.','He bought me a hat. → He bought a hat for me.','I asked him a question. → I asked a question of him.','Dad cooked us pasta. → Dad cooked pasta to us.','She teaches us English. → She teaches English to us.'],ans:3,
+ exp:'cook → 전치사 <b>for</b> → Dad cooked pasta <b>for</b> us.'},
+{id:'fx06',c:'37',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:['He gave to me a book.','She bought for me a cake.','Can you lend me your pen?','I will send a letter for you.','He showed to us his room.'],ans:2,
+ exp:'③ lend + 사람 + 물건 (O).<br>①⑤ 4형식에 to ✗ ② 4형식에 for ✗ ④ send → to'},
+{id:'fx07',c:'38',type:'mc',q:'밑줄 친 made의 쓰임이 나머지 넷과 <u>다른</u> 것은?',opts:['The movie <u>made</u> me sad.','Her words <u>made</u> him angry.','Mom <u>made</u> me a sandwich.','The news <u>made</u> us happy.','The rain <u>made</u> the road wet.'],ans:2,
+ exp:'③ 나에게 샌드위치를 만들어 주었다 → <b>4형식</b>. 나머지는 목적어를 ~하게 만들었다 → 5형식.'},
+{id:'fx08',c:'38',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'My mom wants me ______ my room.',opts:['clean','to clean','cleaning','cleaned','cleans'],ans:1,
+ exp:'want + 목적어 + <b>to부정사</b> → to clean.'},
+{id:'fx09',c:'38',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장은?',opts:['They elected him captain.','I found the book easy.','Keep your hands clean.','She told me to wait.','He made me happily.'],ans:4,
+ exp:'목적격 보어 자리 → <b>형용사</b> → He made me <b>happy</b>.'},
+{id:'fx10',c:'37',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장의 개수는?',box:'ⓐ There are a lot of water.<br>ⓑ She gave a card to me.<br>ⓒ The bread smells good.<br>ⓓ He bought a bag to his sister.<br>ⓔ The song makes me sad.',opts:['1개','2개','3개','4개','5개'],ans:1,
+ exp:'ⓐ water(셀 수 없음) → There <b>is</b> ⓓ buy → <b>for</b> → 틀린 것 <b>2개</b>'},
+{id:'fy01',c:'35',type:'cwrite',q:'표를 보고, There로 시작하는 문장 3개를 쓰시오.',box:'<table><tr><th colspan="2">우리 교실</th></tr><tr><th>students</th><td>20명</td></tr><tr><th>teacher</th><td>1명</td></tr><tr><th>clock</th><td>없음</td></tr></table>',
+ conds:[{t:'There로 시작하는 문장 3개를 쓸 것',sent:3,re:'^there'}],
+ core:[['there are (twenty|20) students','students → There are 20 students in the classroom.'],['there is (a|one) teacher','teacher → There is a teacher in the classroom.'],["there (isn't|is not) (a|any) clock|there is no clock",'clock → There isn\'t a clock in the classroom.']],
+ model:['There are 20 students in the classroom.','There is a teacher in the classroom.',"There isn't a clock in the classroom."],
+ exp:'복수 → <b>There are</b> / 단수 → <b>There is</b> / 없음 → <b>There isn\'t</b> (= There is no ~)'},
+{id:'fy02',c:'35',type:'cwrite',q:'다음 대화를 <조건>에 맞게 영작하시오.',box:'A: 이 근처에 서점이 있나요?<br>B: 네, 있어요.',
+ conds:[{t:'질문과 대답 2문장으로 쓸 것',sent:2},{t:'near here를 포함할 것',re:'near here'}],
+ core:[['^is there a (bookstore|book store) near here','Is there a bookstore near here?'],['^yes,? there is','Yes, there is.'],['^yes,? it is','There 의문문의 대답 → Yes, there is.','not']],
+ model:['Is there a bookstore near here?','Yes, there is.'],
+ exp:'<b>Is there</b> + 단수 명사 ~? → 대답도 <b>there</b>로: Yes, there is.'},
+{id:'fy03',c:'36',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그 아이디어는 흥미롭게 들린다.',
+ conds:[{t:'sound, interesting을 사용할 것 (필요하면 형태 변형)',re:'sounds interesting'},{t:'4단어로 쓸 것',w:4}],
+ core:[['^the idea sounds interesting','The idea sounds interesting.'],['interestingly','감각동사 뒤에는 형용사!','not']],model:['The idea sounds interesting.'],
+ exp:'감각동사 sounds + <b>형용사</b> interesting. The(1) idea(2) sounds(3) interesting(4).'},
+{id:'fy04',c:'36',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',box:'ⓐ 날씨가 추워지고 있다.<br>ⓑ 그는 의사가 되었다.',
+ conds:[{t:'ⓐ get, ⓑ become을 사용하여 2문장으로 쓸 것 (필요하면 형태 변형)',sent:2}],
+ core:[["(it('s| is) getting cold|the weather is getting cold)",'ⓐ It is getting cold.'],['he became a doctor','ⓑ He became a doctor.'],['getting coldly','get 뒤에는 형용사!','not']],
+ model:['It is getting cold.','He became a doctor.'],
+ exp:'ⓐ get + 형용사 (진행형 is getting) ⓑ become의 과거형 <b>became</b> + 명사'},
+{id:'fy05',c:'37',type:'cwrite',q:'다음 두 문장을 3형식으로 바꿔 쓰시오.',box:'ⓐ Jina sent me a text message.<br>ⓑ Dad bought us ice cream.',
+ conds:[{t:'두 문장 모두 3형식으로 쓸 것',sent:2}],
+ core:[['jina sent a text message to me','ⓐ Jina sent a text message to me.'],['dad bought ice cream for us','ⓑ Dad bought ice cream for us.']],
+ model:['Jina sent a text message to me.','Dad bought ice cream for us.'],
+ exp:'ⓐ send → <b>to</b> ⓑ buy → <b>for</b>'},
+{id:'fy06',c:'37',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'선생님은 우리에게 재미있는 이야기를 해 주셨다.',
+ conds:[{t:'tell, an interesting story를 사용할 것 (필요하면 형태 변형)',re:'told'},{t:'4형식으로 쓸 것',re:'told us an interesting story'}],
+ core:[['^(our |the |my )?teacher told us an interesting story','Our teacher told us an interesting story.']],
+ model:['Our teacher told us an interesting story.'],
+ exp:'4형식: told + <b>us(사람) + an interesting story(물건)</b>.'},
+{id:'fy07',c:'37',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그는 나에게 부탁 하나를 했다.',
+ conds:[{t:'ask, a favor를 사용할 것 (필요하면 형태 변형)',re:'asked'},{t:'3형식(전치사 사용)으로 쓸 것',re:'asked a favor (of|to|for) me'}],
+ core:[['^he asked a favor of me','He asked a favor of me.'],['asked a favor (to|for) me','ask는 전치사 of!','not']],
+ model:['He asked a favor of me.'],
+ exp:'ask를 3형식으로 쓸 때는 전치사 <b>of</b> → asked a favor of me.'},
+{id:'fy08',c:'38',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'이 담요는 너를 따뜻하게 유지해 줄 것이다.',
+ conds:[{t:'keep, warm, will을 사용할 것',re:'will keep you warm'}],
+ core:[['^this blanket will keep you warm','This blanket will keep you warm.'],['warmly','목적격 보어는 형용사!','not']],
+ model:['This blanket will keep you warm.'],
+ exp:'will + keep + 목적어(you) + <b>형용사</b>(warm).'},
+{id:'fy09',c:'38',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',box:'ⓐ 사람들은 그를 걸어 다니는 사전이라고 부른다.<br>ⓑ 나는 그 시험이 어렵다는 것을 알았다.',
+ conds:[{t:'ⓐ call, ⓑ find를 사용하여 2문장으로 쓸 것 (필요하면 형태 변형)',sent:2}],
+ core:[['people call him (a |the )?walking dictionary','ⓐ People call him a walking dictionary.'],['i found the test (difficult|hard)','ⓑ I found the test difficult.'],['(difficultly|hardly)','목적격 보어는 형용사!','not']],
+ model:['People call him a walking dictionary.','I found the test difficult.'],
+ exp:'ⓐ call + 목적어 + <b>명사</b> ⓑ find의 과거형 found + 목적어 + <b>형용사</b>'},
+{id:'fy10',c:'38',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'엄마는 내가 일찍 자기를 원하신다.',
+ conds:[{t:'want, go to bed early를 사용할 것 (필요하면 형태 변형)',re:'wants me to go to bed early'}],
+ core:[['^(my )?mom wants me to go to bed early','My mom wants me to go to bed early.'],['wants that i|wants me go','want + 목적어 + to부정사!','not']],
+ model:['My mom wants me to go to bed early.'],
+ exp:'want + 목적어(me) + <b>to부정사</b>(to go). 주어 Mom → wants.'}
+].map(q=>(q.set='adv',q));
+
+const U10_MISSIONS=[
+{id:'m1',icon:'🏘️',title:'우리 동네 소개',desc:'There is/are와 2형식으로 우리 동네를 소개해요 (개념 35·36)',steps:[
+ {inst:'"우리 동네에는 큰 공원이 하나 있다."',given:['There is','a big park','in my town'],must:[['^there is a big park in my (town|neighborhood)','There is a big park in my town.']],not:[['^there are a ','단수 명사 → There is!']],model:'There is a big park in my town.'},
+ {inst:'"공원에는 나무가 많이 있다."',given:['There are','a lot of trees','in the park'],must:[['^there are (a lot of|lots of|many) trees','There are a lot of trees in the park.']],not:[['^there is (a lot of|lots of|many) trees','복수 명사 → There are!']],model:'There are a lot of trees in the park.'},
+ {inst:'"그 공원은 봄에 아름다워 보인다."',given:['look','beautiful','in spring'],must:[['^(the park|it) looks beautiful in spring','The park looks beautiful in spring.']],not:[['beautifully','look 뒤에는 형용사!']],model:'The park looks beautiful in spring.'},
+ {inst:'"저녁에는 조용해진다."',given:['It','get','quiet','in the evening'],must:[['^(it|the park) gets quiet in the evening','It gets quiet in the evening.']],not:[['quietly','get 뒤에는 형용사!']],model:'It gets quiet in the evening.'},
+ {free:true,inst:'자유 영작: 우리 동네(또는 학교)를 3문장 이상으로 소개해 보세요.',cond:'There is/are 1번, 2형식 동사(look, smell, get, become …) + 형용사 1번 이상',minSent:3,
+  must:[['\\bthere (is|are|was|were)\\b','There is / There are 문장을 넣어 주세요.'],['\\b(looks?|sounds?|smells?|tastes?|feels?|gets?|becomes?|turns?|looked|got|became|turned) [a-z]+','2형식 동사(look, get, become …) 문장을 넣어 주세요.']],not:[['\\bthere is (many|a lot of|lots of|two|three|some) [a-z]+s\\b','복수 명사 → There are!'],['\\b(looks?|sounds?|smells?|tastes?|feels?|gets?) (beautifully|nicely|quietly|greatly|deliciously|happily|sweetly)\\b','2형식 동사 뒤에는 형용사!']],
+  model:'There is a small library near my house. There are many cafes on my street. The bakery smells sweet in the morning.'}
+]},
+{id:'m2',icon:'🎁',title:'선물 일기',desc:'4형식과 3형식(to / for)으로 주고받은 선물을 기록해요 (개념 37)',steps:[
+ {inst:'"엄마가 나에게 새 운동화를 사 주셨다." (4형식)',given:['my mom','buy','me','new sneakers'],must:[['^(my )?mom bought me new sneakers','My mom bought me new sneakers.']],not:[['bought to me|bought for me new','4형식: bought + 사람 + 물건']],model:'My mom bought me new sneakers.'},
+ {inst:'"나는 할머니께 편지를 보냈다." (3형식)',given:['send','a letter','to','my grandma'],must:[['^i sent a letter to my grandma','I sent a letter to my grandma.']],not:[['sent a letter for','send는 전치사 to!']],model:'I sent a letter to my grandma.'},
+ {inst:'"아빠는 우리를 위해 피자를 만들어 주셨다." (3형식)',given:['my dad','make','pizza','for','us'],must:[['^(my )?dad made pizza for us','My dad made pizza for us.']],not:[['made pizza to us','make는 전치사 for!']],model:'My dad made pizza for us.'},
+ {inst:'"선생님께서 우리에게 영어를 가르쳐 주신다." (4형식)',given:['our teacher','teach','us','English'],must:[['^(my |our )?teacher teaches us english','Our teacher teaches us English.']],not:[['\\bteach us english','주어가 3인칭 단수 → teaches!'],['teaches to us english','4형식에는 to를 쓰지 않아요!']],model:'Our teacher teaches us English.'},
+ {free:true,inst:'자유 영작: 고마운 사람에게 받은 것, 내가 해 준 것을 3문장 이상 써 보세요.',cond:'4형식(동사 + 사람 + 물건) 1번, 3형식(to / for + 사람) 1번 이상',minSent:3,
+  must:[['\\b(gave|sent|showed|told|taught|bought|made|cooked|lent|brought|wrote|gives|sends|shows|tells|teaches|buys|makes|cooks) (me|us|him|her|them)\\b','4형식(동사 + 사람 + 물건) 문장을 넣어 주세요.'],['\\b(to|for) (me|us|him|her|them|my)\\b','3형식(to / for + 사람) 문장을 넣어 주세요.']],not:[['\\b(bought|made|cooked|got|buys|makes|cooks) [a-z ]+ to (me|us|him|her|them|my)\\b','buy / make / cook은 전치사 for!']],
+  model:'My friend gave me a birthday card. I bought a cake for her. My sister made me a bracelet.'}
+]},
+{id:'m3',icon:'😊',title:'감정 리포트',desc:'5형식으로 나의 감정과 생활을 표현해요 (개념 38)',steps:[
+ {inst:'"그 영화는 나를 슬프게 만들었다."',given:['the movie','make','me','sad'],must:[['^the movie made me sad','The movie made me sad.']],not:[['made me sadly','목적격 보어는 형용사!']],model:'The movie made me sad.'},
+ {inst:'"친구들은 나를 Happy라고 부른다."',given:['my friends','call','me','Happy'],must:[['^my friends call me happy','My friends call me Happy.']],not:[['call me as','call + 목적어 + 명사 (as ✗)']],model:'My friends call me Happy.'},
+ {inst:'"나는 항상 내 방을 깨끗하게 유지한다."',given:['always','keep','my room','clean'],must:[['^i always keep my room clean','I always keep my room clean.']],not:[['cleanly','목적격 보어는 형용사!'],['keep always','빈도부사는 일반동사 앞!']],model:'I always keep my room clean.'},
+ {inst:'"엄마는 내가 운동하기를 원하신다."',given:['my mom','want','me','exercise'],must:[['^my mom wants me to exercise','My mom wants me to exercise.']],not:[['wants me exercise','want + 목적어 + to부정사!']],model:'My mom wants me to exercise.'},
+ {free:true,inst:'자유 영작: 나를 기쁘게·바쁘게·피곤하게 만드는 것을 3문장 이상 써 보세요.',cond:'make / keep / find / call + 목적어 + 보어 문장 2개 이상',minSent:3,
+  must:[['\\b(makes?|made|keeps?|kept|finds?|found|calls?|called|names?|named) (me|us|him|her|them|it|my [a-z]+)\\b[\\s\\S]*\\b(makes?|made|keeps?|kept|finds?|found|calls?|called|names?|named) (me|us|him|her|them|it|my [a-z]+)\\b','5형식(make/keep/call + 목적어 + 보어) 문장을 2개 이상 넣어 주세요.']],not:[['\\b(makes?|made|keeps?|kept) (me|us|him|her|them) (happily|sadly|angrily|nervously|warmly|excitedly|busily)\\b','목적격 보어는 형용사!']],
+  model:'Music makes me happy. Rainy days make me sleepy. My puppy keeps me busy.'}
+]}
+];
+
+/* ================= UNIT 11 비교 구문 (개념 39~42) ================= */
+const U11_CONCEPTS=[
+{ no:'39', title:'비교급과 최상급 만드는 방법', short:'비교급·최상급',
+  student:{
+    core:'형용사·부사는 <b>원급 → 비교급(더 ~한) → 최상급(가장 ~한)</b>으로 모양이 바뀌어요. 짧은 단어는 <span style="color:#ffd27a">-er / -est</span>, 긴 단어는 <span style="color:#ffd27a">more / most</span>를 붙여요.',
+    table:`<table class="t"><tr><th>규칙</th><th>예</th></tr>
+      <tr><td class="l">대부분 + <b>-er / -est</b></td><td class="l">tall – taller – tallest</td></tr>
+      <tr><td class="l">-e로 끝나면 + <b>-r / -st</b></td><td class="l">large – larger – largest</td></tr>
+      <tr><td class="l">자음 + y → <b>-ier / -iest</b></td><td class="l">happy – happier – happiest</td></tr>
+      <tr><td class="l">단모음 + 단자음 → <b>자음 한 번 더</b></td><td class="l">big – bigger – biggest, hot – hotter – hottest</td></tr>
+      <tr><td class="l">긴 단어 (3음절 이상, -ful, -ous, -ive 등) → <b>more / most</b></td><td class="l">beautiful – more beautiful – most beautiful</td></tr></table>
+      <table class="t"><tr><th>불규칙</th><th>비교급</th><th>최상급</th></tr>
+      <tr><td>good / well</td><td><b>better</b></td><td><b>best</b></td></tr>
+      <tr><td>bad / ill</td><td><b>worse</b></td><td><b>worst</b></td></tr>
+      <tr><td>many / much</td><td><b>more</b></td><td><b>most</b></td></tr>
+      <tr><td>little</td><td><b>less</b></td><td><b>least</b></td></tr></table>`,
+    points:[
+      ['짧은 단어 -er / -est, 긴 단어 more / most', ['This box is bigger. / This book is more interesting.','이 상자가 더 크다. / 이 책이 더 재미있다.']],
+      ['good · well → <b>better · best</b>', ['She is the best singer.','그녀는 최고의 가수이다.']],
+    ],
+    tips:[
+      '<b>biger / bigest ✗</b> → bi<b>gg</b>er / bi<b>gg</b>est',
+      '<b>happyer ✗</b> → happ<b>ier</b> (y → i)',
+      '<b>gooder / goodest ✗</b> → <b>better / best</b>',
+      '<b>more taller ✗</b> → more와 -er을 함께 쓰지 않아요!'
+    ],
+    examples:[
+      ['tall – taller – tallest','키가 큰 – 더 큰 – 가장 큰'],
+      ['nice – nicer – nicest','좋은 – 더 좋은 – 가장 좋은'],
+      ['easy – easier – easiest','쉬운 – 더 쉬운 – 가장 쉬운'],
+      ['big – bigger – biggest','큰 – 더 큰 – 가장 큰'],
+      ['thin – thinner – thinnest','마른 – 더 마른 – 가장 마른'],
+      ['famous – more famous – most famous','유명한 – 더 유명한 – 가장 유명한'],
+      ['good – better – best','좋은 – 더 좋은 – 가장 좋은'],
+      ['bad – worse – worst','나쁜 – 더 나쁜 – 가장 나쁜'],
+      ['many – more – most','많은 – 더 많은 – 가장 많은'],
+      ['little – less – least','적은 – 더 적은 – 가장 적은']
+    ],
+    ox:[['hot – hoter – hotest',false,'단모음 + 단자음 → <b>hotter – hottest</b>'],
+        ['bad – worse – worst',true,'불규칙 변화']]
+  },
+  teacher:{
+    board:`원급 → 비교급(더 ~) → 최상급(가장 ~)
+
+ ① + er / est        tall  taller  tallest
+ ② e로 끝남 + r / st  large larger largest
+ ③ 자음 + y → ier / iest   happy happier happiest
+ ④ 단모음 + 단자음 → 자음 ×2  big bigger biggest
+ ⑤ 긴 단어 → more / most   more beautiful
+ ⑥ 불규칙  good/well  better  best
+           bad/ill    worse   worst
+           many/much  more    most
+           little     less    least
+
+★ more + -er ✗ / the + 최상급`,
+    intro:['모둠별로 키 순서대로 줄서기 → "I am taller than ___." "___ is the tallest."',
+           '칠판에 big, happy, beautiful, good 네 단어 → 비교급 맞히기 투표로 규칙 도입'],
+    script:['① 비교급 = 둘을 비교(더 ~한), 최상급 = 셋 이상 중 최고(가장 ~한).',
+            '② 1·2음절 짧은 단어: -er / -est. e로 끝나면 -r / -st.',
+            '③ 자음 + y → y를 i로 바꾸고 -er / -est (happy → happier).',
+            '④ 단모음 + 단자음 → 마지막 자음을 한 번 더 (big → bigger, hot → hotter).',
+            '⑤ 3음절 이상, -ful · -ous · -ive · -ing 등으로 끝나는 단어 → more / most.',
+            '⑥ 불규칙: good/well – better – best, bad/ill – worse – worst, many/much – more – most, little – less – least.'],
+    examples:[
+      ['fast – faster – fastest','빠른 – 더 빠른 – 가장 빠른'],
+      ['wise – wiser – wisest','현명한 – 더 현명한 – 가장 현명한'],
+      ['busy – busier – busiest','바쁜 – 더 바쁜 – 가장 바쁜'],
+      ['heavy – heavier – heaviest','무거운 – 더 무거운 – 가장 무거운'],
+      ['fat – fatter – fattest','뚱뚱한 – 더 뚱뚱한 – 가장 뚱뚱한'],
+      ['sad – sadder – saddest','슬픈 – 더 슬픈 – 가장 슬픈'],
+      ['useful – more useful – most useful','유용한 – 더 유용한 – 가장 유용한'],
+      ['difficult – more difficult – most difficult','어려운 – 더 어려운 – 가장 어려운'],
+      ['slowly – more slowly – most slowly','천천히 – 더 천천히 – 가장 천천히 (-ly 부사)'],
+      ['well – better – best','잘 – 더 잘 – 가장 잘'],
+      ['much – more – most','많은 – 더 많은 – 가장 많은'],
+      ['ill – worse – worst','아픈 – 더 아픈 – 가장 아픈']
+    ],
+    mistakes:[['biger / bigest','bigger / biggest','자음 한 번 더'],
+              ['happyer','happier','y → ier'],
+              ['gooder / goodest','better / best','불규칙'],
+              ['beautifuller','more beautiful','긴 단어 → more'],
+              ['more taller','taller','more + -er ✗']],
+    exam:['비교급·최상급 형태 변화 (자음 중복, y → i)','불규칙 변화 (good, bad, many, little)','more / most가 붙는 단어','원급-비교급-최상급 짝이 틀린 것 고르기'],
+    activity:'【Line Up! · 5분】 모둠별로 키·생일·신발 크기 순서로 줄서기 → 줄 선 순서대로 "I am taller than ___." "___ is the tallest." 말하기. 가장 빨리 정확하게 말한 모둠 +1.',
+    check:[['hot → 비교급','hotter'],['easy → 최상급','easiest'],['bad → 비교급 / 최상급','worse / worst']]
+  }
+},
+{ no:'40', title:'원급 비교', short:'원급 비교',
+  student:{
+    core:'두 대상이 <b>같은 정도</b>일 때는 <span style="color:#ffd27a">as + 원급 + as</span>(~만큼 …한)를 써요. 부정은 <span style="color:#ffd27a">not as(so) + 원급 + as</span>(~만큼 …하지 않은)예요.',
+    table:`<table class="t"><tr><th>형태</th><th>뜻</th><th>예</th></tr>
+      <tr><td class="l"><b>as</b> + 원급 + <b>as</b></td><td>~만큼 …한</td><td class="l">I am <b>as tall as</b> my sister.</td></tr>
+      <tr><td class="l"><b>not as(so)</b> + 원급 + <b>as</b></td><td>~만큼 …하지 않은</td><td class="l">I am <b>not as old as</b> my brother.</td></tr>
+      <tr><td class="l">as + <b>부사</b> + as</td><td>~만큼 …하게</td><td class="l">He runs <b>as fast as</b> his dad.</td></tr></table>
+      <table class="t"><tr><th>같은 뜻으로 바꾸기</th></tr>
+      <tr><td class="l">Jun is taller than Ben. = Ben is <b>not as tall as</b> Jun.</td></tr></table>`,
+    points:[
+      ['as와 as 사이에는 <b>원급</b> (비교급 ✗)', ['This bag is as heavy as that one.','이 가방은 저것만큼 무겁다.']],
+      ['not as ~ as = 더 ~하지 않다 (반대쪽이 더 ~하다)', ["Today isn't as cold as yesterday.",'오늘은 어제만큼 춥지 않다.']],
+    ],
+    tips:[
+      '<b>as taller as ✗</b> → as <b>tall</b> as',
+      '<b>as good as</b>(형용사) vs <b>as well as</b>(부사): She sings <b>as well as</b> me.',
+      '<b>not so tall than ✗</b> → not so tall <b>as</b>',
+      'A is not as ~ as B = <b>B가 더 ~하다</b>'
+    ],
+    examples:[
+      ['I am as tall as you.','나는 너만큼 키가 크다.'],
+      ['He runs as fast as his dad.','그는 그의 아빠만큼 빨리 달린다.'],
+      ['This bag is as heavy as that one.','이 가방은 저것만큼 무겁다.'],
+      ['I am not as old as my brother.','나는 형만큼 나이가 많지 않다.'],
+      ["Today isn't as cold as yesterday.",'오늘은 어제만큼 춥지 않다.'],
+      ['She speaks English as well as a native speaker.','그녀는 원어민만큼 영어를 잘한다.'],
+      ['This movie is as interesting as the book.','이 영화는 그 책만큼 재미있다.'],
+      ['He is as busy as a bee.','그는 벌처럼 바쁘다.'],
+      ['My hands are as cold as ice.','내 손은 얼음처럼 차갑다.'],
+      ['Math is not so easy as English.','수학은 영어만큼 쉽지 않다.']
+    ],
+    ox:[['She is as taller as her mom.',false,'as + <b>원급</b> + as → as tall as'],
+        ["Jisu isn't as tall as Mina.",true,'not as + 원급 + as (= Mina가 더 크다)']]
+  },
+  teacher:{
+    board:`원급 비교 = 같은 정도
+
+ as + 원급 + as        ~만큼 …한
+   I am as tall as you.
+   He runs as fast as his dad.   (부사도 OK)
+
+ not as(so) + 원급 + as   ~만큼 …하지 않은
+   I am not as old as my brother.
+   = My brother is older than me.
+
+★ as ~ as 사이에는 원급만! (taller ✗)
+★ good(형용사) / well(부사) 구별
+★ 비유 표현  as busy as a bee / as cold as ice`,
+    intro:['"Find Your Twin": 나와 키·나이·신발 사이즈가 같은 친구 찾기 → "I am as tall as ___."',
+           '키 차이 나는 두 학생 → "Minho is taller than Jun." = "Jun is not as tall as Minho." 비교'],
+    script:['① as + 원급 + as = ~만큼 …한 (두 대상이 같은 정도).',
+            '② 형용사뿐 아니라 부사도 가능: as fast as, as well as, as early as.',
+            '③ not as(so) + 원급 + as = ~만큼 …하지 않은 → 상대가 더 ~하다.',
+            '④ A is not as tall as B. = B is taller than A. = A is shorter than B. (전환 출제)',
+            '⑤ 비유 표현: as busy as a bee, as cold as ice, as light as a feather, as white as snow.',
+            '⑥ 내신 포인트: as ~ as 사이 원급, good vs well, not as ~ as ↔ 비교급 전환.'],
+    examples:[
+      ['My sister is as smart as me.','내 여동생은 나만큼 똑똑하다.'],
+      ['This phone is as expensive as a laptop.','이 휴대폰은 노트북만큼 비싸다.'],
+      ['I got up as early as my mom.','나는 엄마만큼 일찍 일어났다.'],
+      ['Your idea is as good as mine.','너의 아이디어는 내 것만큼 좋다.'],
+      ['He plays the piano as well as a pianist.','그는 피아니스트만큼 피아노를 잘 친다.'],
+      ["This test wasn't as difficult as the last one.",'이번 시험은 지난번만큼 어렵지 않았다.'],
+      ["I can't run as fast as you.",'나는 너만큼 빨리 달리지 못한다.'],
+      ['Busan is not so big as Seoul.','부산은 서울만큼 크지 않다.'],
+      ['= Seoul is bigger than Busan.','= 서울이 부산보다 크다.'],
+      ['The baby is as light as a feather.','그 아기는 깃털처럼 가볍다.'],
+      ['Her skin is as white as snow.','그녀의 피부는 눈처럼 하얗다.'],
+      ['Come home as soon as possible.','가능한 한 빨리 집에 와라.']
+    ],
+    mistakes:[['He is as taller as me.','He is as tall as me.','as + 원급 + as'],
+              ['She sings as good as me.','She sings as well as me.','동사 수식 → well'],
+              ['I am not so tall than you.','I am not so tall as you.','as ~ as'],
+              ['This box is as heavier as that.','This box is as heavy as that.','원급'],
+              ['Ben is not as tall as Jun. = Ben is taller than Jun.','= Jun is taller than Ben.','의미 반대 주의']],
+    exam:['as + 원급 + as (비교급 ✗)','not as ~ as ↔ 비교급 문장 전환','as good as vs as well as','표를 보고 원급 비교 문장 고르기'],
+    activity:'【Find Your Twin · 5분】 2분 동안 돌아다니며 How tall are you? / When is your birthday?로 나와 같은 친구 찾기 → "I am as tall as ___." 발표. 문장 1개당 +1.',
+    check:[['Tom is as ___ as Jim. (tall / taller)','tall'],['"나는 너만큼 나이가 많지 않다"를 영어로',"I'm not as old as you."],['Jun is taller than Ben. = Ben is not as ___ as Jun.','tall']]
+  }
+},
+{ no:'41', title:'비교급 비교', short:'비교급',
+  student:{
+    core:'두 대상 중 하나가 <b>더 ~할 때</b>는 <span style="color:#ffd27a">비교급 + than</span>(~보다 더 …한)을 써요. "훨씬 더"는 <span style="color:#ffd27a">much, even, far, a lot</span>으로 강조해요 (very ✗).',
+    table:`<table class="t"><tr><th>형태</th><th>예</th></tr>
+      <tr><td class="l">비교급 + <b>than</b></td><td class="l">My bag is <b>heavier than</b> yours.</td></tr>
+      <tr><td class="l"><b>more</b> + 원급 + <b>than</b></td><td class="l">This book is <b>more interesting than</b> that one.</td></tr>
+      <tr><td class="l">부사의 비교급 + than</td><td class="l">He runs <b>faster than</b> me.</td></tr>
+      <tr><td class="l">강조 <b>much / even / far / a lot</b> + 비교급</td><td class="l">Today is <b>much colder</b> than yesterday.</td></tr></table>`,
+    points:[
+      ['비교급 + <b>than</b> (~보다)', ['Seoul is bigger than Busan.','서울은 부산보다 크다.']],
+      ['"훨씬" = <b>much</b> + 비교급 (very ✗)', ['Math is much more difficult than English.','수학은 영어보다 훨씬 더 어렵다.']],
+    ],
+    tips:[
+      '<b>very taller ✗</b> → <b>much</b> taller',
+      '<b>more cheaper ✗</b> → cheaper (more와 -er 함께 ✗)',
+      '<b>smarter as ✗</b> → smarter <b>than</b>',
+      '<b>yours</b> = your bag처럼 반복되는 명사는 대명사로!'
+    ],
+    examples:[
+      ['My bag is heavier than yours.','내 가방은 네 것보다 무겁다.'],
+      ['This book is more interesting than that one.','이 책은 저것보다 더 재미있다.'],
+      ['Today is much colder than yesterday.','오늘은 어제보다 훨씬 더 춥다.'],
+      ['He runs faster than me.','그는 나보다 빨리 달린다.'],
+      ['She speaks English better than me.','그녀는 나보다 영어를 잘한다.'],
+      ['Math is more difficult than English.','수학은 영어보다 어렵다.'],
+      ['My score was worse than yours.','나의 점수는 너의 것보다 나빴다.'],
+      ['Seoul is bigger than Busan.','서울은 부산보다 크다.'],
+      ['A cheetah is even faster than a horse.','치타는 말보다 훨씬 더 빠르다.'],
+      ['I have more books than my brother.','나는 남동생보다 책이 더 많다.']
+    ],
+    ox:[['He is very taller than me.',false,'비교급 강조 → <b>much</b> taller'],
+        ['This phone is newer than mine.',true,'비교급 + than']]
+  },
+  teacher:{
+    board:`비교급 비교 = A가 B보다 더 ~하다
+
+ A + be + 비교급 + than + B
+   My bag is heavier than yours.
+   This book is more interesting than that one.
+ A + 동사 + 부사의 비교급 + than + B
+   He runs faster than me.
+
+ 강조 (훨씬)  much / even / far / a lot + 비교급
+   much colder (very colder ✗)
+
+★ more + -er 동시 ✗ (more cheaper)
+★ than 뒤 비교 대상의 형태 맞추기 (yours = your bag)`,
+    intro:['물건 두 개(휴대폰 vs 노트북) 가격·무게 비교: "Which is more expensive?" 투표',
+           '"Today is very cold." vs "Today is very colder than yesterday."? → 강조 부사 문제 제기'],
+    script:['① A + 비교급 + than + B = A가 B보다 더 ~하다.',
+            '② 짧은 단어 -er, 긴 단어 more + 원급 (개념 39 형태 복습).',
+            '③ 부사도 비교 가능: runs faster, speaks better, works harder.',
+            '④ 비교급 강조: much, even, far, a lot / very는 원급만 강조.',
+            '⑤ than 뒤 대상은 앞과 같은 종류로: my bag ↔ yours(your bag).',
+            '⑥ 내신 포인트: 비교급 형태, very ✗, more + -er ✗, 표/그래프 비교 문장.'],
+    examples:[
+      ['An elephant is bigger than a horse.','코끼리는 말보다 크다.'],
+      ['Summer is hotter than spring.','여름은 봄보다 덥다.'],
+      ['Health is more important than money.','건강이 돈보다 더 중요하다.'],
+      ['This question is easier than that one.','이 문제가 저것보다 쉽다.'],
+      ['My dad gets up earlier than me.','아빠는 나보다 일찍 일어나신다.'],
+      ['She works harder than anyone else.','그녀는 다른 누구보다 열심히 일한다.'],
+      ['I feel much better today.','오늘은 훨씬 기분이 좋다.'],
+      ['This road is far more dangerous than that one.','이 길은 저 길보다 훨씬 더 위험하다.'],
+      ['My brother is a lot taller than me.','형은 나보다 훨씬 키가 크다.'],
+      ['I ate less food than you.','나는 너보다 음식을 덜 먹었다.'],
+      ['Which is faster, a plane or a train?','비행기와 기차 중 어느 것이 더 빠르니?'],
+      ['The weather is getting warmer and warmer.','날씨가 점점 더 따뜻해지고 있다.']
+    ],
+    mistakes:[['He is very taller than me.','He is much taller than me.','강조 much'],
+              ['This is more cheaper than that.','This is cheaper than that.','more + -er ✗'],
+              ['He is smarter as his brother.','He is smarter than his brother.','than'],
+              ['Tom is more tall than Jim.','Tom is taller than Jim.','짧은 단어 -er'],
+              ['My bag is bigger than you.','My bag is bigger than yours.','비교 대상 일치']],
+    exam:['비교급 + than 형태','비교급 강조 much / even / far / a lot (very ✗)','표·그림을 보고 비교 문장 고르기','not as ~ as ↔ 비교급 전환'],
+    activity:'【Bigger or Smaller? · 5분】 화면에 두 대상과 형용사가 뜨면(an elephant / a mouse, big) 팀별로 비교급 문장 외치기 → much를 넣어 강조하면 보너스 +1.',
+    check:[['My bag is ___ than yours. (heavy)','heavier'],['"오늘은 어제보다 훨씬 더 춥다"를 영어로','Today is much colder than yesterday.'],['This book is ___ interesting than that one.','more']]
+  }
+},
+{ no:'42', title:'최상급 비교', short:'최상급',
+  student:{
+    core:'셋 이상 중에서 <b>가장 ~할 때</b>는 <span style="color:#ffd27a">the + 최상급</span>을 써요. 범위는 <b>in</b> + 장소·집단, <b>of</b> + 복수 대상으로 나타내요.',
+    table:`<table class="t"><tr><th>형태</th><th>예</th></tr>
+      <tr><td class="l"><b>the</b> + 최상급 + <b>in</b> + 장소·집단(단수)</td><td class="l">She is <b>the tallest in</b> her class.</td></tr>
+      <tr><td class="l"><b>the</b> + 최상급 + <b>of</b> + 복수 대상</td><td class="l">This is <b>the cheapest of</b> the three.</td></tr>
+      <tr><td class="l"><b>one of the</b> + 최상급 + <b>복수 명사</b></td><td class="l">He is <b>one of the best players</b> in Korea.</td></tr>
+      <tr><td class="l"><b>the most</b> + 긴 단어</td><td class="l">It is <b>the most popular</b> song.</td></tr></table>`,
+    points:[
+      ['in + 장소·집단 / of + 복수(the three, all)', ['Mt. Everest is the highest mountain in the world.','에베레스트산은 세계에서 가장 높은 산이다.']],
+      ['one of the + 최상급 + <b>복수 명사</b> (가장 ~한 것들 중 하나)', ['She is one of the most famous singers in Korea.','그녀는 한국에서 가장 유명한 가수 중 한 명이다.']],
+    ],
+    tips:[
+      '<b>the tallest boy of his class ✗</b> → <b>in</b> his class',
+      '<b>one of the best singer ✗</b> → one of the best <b>singers</b>',
+      '<b>the most fastest ✗</b> → the <b>fastest</b>',
+      '최상급 앞에는 보통 <b>the</b>를 붙여요!'
+    ],
+    examples:[
+      ['Mt. Everest is the highest mountain in the world.','에베레스트산은 세계에서 가장 높은 산이다.'],
+      ['She is the smartest student in our class.','그녀는 우리 반에서 가장 똑똑한 학생이다.'],
+      ['Today is the coldest day of the year.','오늘은 올해 중 가장 추운 날이다.'],
+      ['This is the cheapest of the three.','이것이 셋 중에서 가장 싸다.'],
+      ['He is one of the most famous singers in Korea.','그는 한국에서 가장 유명한 가수 중 한 명이다.'],
+      ['It was the best movie of all.','그것은 모든 영화 중에서 최고였다.'],
+      ['He runs the fastest in his team.','그는 팀에서 가장 빨리 달린다.'],
+      ['It was the worst day of my life.','그날은 내 인생 최악의 날이었다.'],
+      ['Who is the youngest in your family?','너희 가족 중 누가 가장 어리니?'],
+      ['What is the most popular sport in Korea?','한국에서 가장 인기 있는 스포츠는 무엇이니?']
+    ],
+    ox:[['He is the tallest boy of his class.',false,'집단(his class) → <b>in</b> his class'],
+        ['She is one of the best dancers in our school.',true,'one of the + 최상급 + 복수 명사']]
+  },
+  teacher:{
+    board:`최상급 비교 = 셋 이상 중 가장 ~한
+
+ the + 최상급 + in + 장소·집단 (단수)
+   the tallest in my class / in the world
+ the + 최상급 + of + 복수 대상
+   the cheapest of the three / of all
+
+ one of the + 최상급 + 복수 명사
+   one of the best players
+
+★ the most + 긴 단어 (the most popular)
+★ the most + -est ✗ (the most fastest)
+★ 같은 뜻: 비교급 + than any other + 단수 명사`,
+    intro:['우리 반 시상식: "___ is the funniest student in our class." 투표로 최상급 문장 만들기',
+           '세계 기록 퀴즈: What is the longest river in the world? → in the world 강조'],
+    script:['① 셋 이상 중 최고 → the + 최상급.',
+            '② 범위: in + 장소·집단(단수 명사: class, family, the world) / of + 복수(the three, all, my friends).',
+            '③ one of the + 최상급 + 복수 명사 = 가장 ~한 것들 중 하나.',
+            '④ 부사 최상급도 가능: He runs (the) fastest.',
+            '⑤ 같은 의미 표현: Jisu is taller than any other girl in her class. (비교급 + than any other + 단수)',
+            '⑥ 내신 포인트: in vs of, one of + 복수 명사, the most + -est ✗, 표 보고 최상급.'],
+    examples:[
+      ['The Nile is the longest river in the world.','나일강은 세계에서 가장 긴 강이다.'],
+      ['Seoul is the biggest city in Korea.','서울은 한국에서 가장 큰 도시이다.'],
+      ['My grandpa is the oldest in my family.','할아버지는 우리 가족 중 가장 연세가 많으시다.'],
+      ['This is the most expensive bag in this store.','이것은 이 가게에서 가장 비싼 가방이다.'],
+      ['Winter is the coldest of the four seasons.','겨울은 사계절 중 가장 춥다.'],
+      ['She is the youngest of my friends.','그녀는 내 친구들 중 가장 어리다.'],
+      ['He is one of the greatest scientists in history.','그는 역사상 가장 위대한 과학자 중 한 명이다.'],
+      ['It is one of the oldest buildings in Seoul.','그것은 서울에서 가장 오래된 건물 중 하나이다.'],
+      ['That was the happiest moment of my life.','그것은 내 인생에서 가장 행복한 순간이었다.'],
+      ['Who sings the best in your class?','너희 반에서 누가 노래를 가장 잘하니?'],
+      ['Jisu is taller than any other girl in her class.','지수는 반의 다른 어떤 여학생보다 키가 크다. (= 가장 크다)'],
+      ['I like summer (the) best.','나는 여름을 가장 좋아한다.']
+    ],
+    mistakes:[['He is the tallest boy of his class.','He is the tallest boy in his class.','집단 → in'],
+              ['one of the best singer','one of the best singers','복수 명사'],
+              ['the most fastest','the fastest','most + -est ✗'],
+              ['She is tallest girl in our school.','She is the tallest girl in our school.','the 빠뜨림'],
+              ['It is the most big city.','It is the biggest city.','짧은 단어 → -est']],
+    exam:['the + 최상급 + in / of 구별','one of the + 최상급 + 복수 명사','표를 보고 최상급 문장 쓰기','최상급과 같은 의미의 비교급 표현'],
+    activity:'【Class Awards 우리 반 시상식 · 5분】 팀별로 반 친구에게 줄 긍정적인 상 3개를 최상급으로 만들어 발표 (the kindest, the best singer, the most creative) → 반 투표로 가장 멋진 상장 팀 +1.',
+    check:[['Mt. Everest is the ___ mountain in the world. (high)','highest'],['"그녀는 우리 반에서 가장 똑똑한 학생이다"를 영어로','She is the smartest student in our class.'],['He is one of the most famous ___. (singer)','singers']]
+  }
+}];
+
+const U11_RUN={
+'39':[
+ {k:'prompt',who:'S',min:4,icon:'📏',title:'Warm-up · Line Up! 키 순서 줄서기',guide:'모둠별로 키 순서대로 줄서기 → 줄 선 순서대로 틀을 보며 비교 문장 말하기. 아직 규칙 전이니 자유롭게!',
+  frames:['I am <b>taller</b> than ______.','______ is <b>shorter</b> than me.','______ is the <b>tallest</b> in our group.','______ is the <b>youngest</b>.'],model:['I am taller than Jiho.','Mina is shorter than me.','Junho is the tallest in our group.','Yuna is the youngest.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Line Up 문장(taller, tallest)에서 출발해 규칙 ①~⑥을 판서하고, 불규칙 4개는 큰 글씨로 박스 처리하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 원급 – 비교급 – 최상급',guide:'반 전체 → 개인(🎲). 세 단어를 계단 오르듯 점점 크게!',
+  items:[['키 큰 – 더 키 큰 – 가장 키 큰','tall – taller – tallest'],['큰 – 더 큰 – 가장 큰','big – bigger – biggest'],['쉬운 – 더 쉬운 – 가장 쉬운','easy – easier – easiest'],['좋은 – 더 좋은 – 가장 좋은','good – better – best'],['나쁜 – 더 나쁜 – 가장 나쁜','bad – worse – worst'],['아름다운 – 더 아름다운 – 가장 아름다운','beautiful – more beautiful – most beautiful'],['많은 – 더 많은 – 가장 많은','many – more – most'],['적은(양) – 더 적은 – 가장 적은','little – less – least']]},
+ {k:'cards',who:'S',min:5,icon:'⚡',title:'Game · 비교급·최상급 스피드',guide:'원급이 뜨면 팀별로 비교급과 최상급을 외치기 → 철자까지 맞으면 +1 (화이트보드에 써서 들기).',
+  hint:'+er/est · e+r/st · y→ier/iest · 자음 한 번 더 · more/most · 불규칙',
+  items:[['fast','faster – fastest'],['large','larger – largest'],['happy','happier – happiest'],['hot','hotter – hottest'],['famous','more famous – most famous'],['good / well','better – best'],['bad','worse – worst'],['thin','thinner – thinnest'],['useful','more useful – most useful'],['little','less – least']]},
+ {k:'prompt',who:'S',min:5,icon:'🐘',title:'Pair Talk · Animal Battle',guide:'짝과 동물 두 마리를 골라 Which is ~er? 질문하고 비교하기 → 🎲로 뽑힌 팀이 가장 재미있는 대결 발표.',
+  frames:['A: Which is <b>bigger</b>, a ______ or a ______?','B: A ______ is bigger.','A: Which is <b>faster</b>?','B: A ______ is faster than a ______.'],model:['A: Which is bigger, a tiger or a lion?','B: A tiger is bigger.','A: Which is faster?','B: A lion is faster than a tiger.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['big → 비교급','bigger'],['happy → 최상급','happiest'],['good → 비교급 / 최상급','better / best'],['interesting → 비교급','more interesting']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 39 문제 + 비교급·최상급 형태 암기.',
+  items:['hot → 비교급','easy → 최상급','bad → 비교급 / 최상급'],answers:['hotter','easiest','worse / worst']}
+],
+'40':[
+ {k:'prompt',who:'S',min:4,icon:'👯',title:'Warm-up · Find Your Twin',guide:'2분 동안 돌아다니며 질문으로 나와 같은 친구 찾기 → "I am as ___ as ___." 발표. 다른 점은 not as ~ as로!',
+  frames:['Q: How tall are you? / How old are you?','I am <b>as</b> tall <b>as</b> ______.','I am <b>as</b> old <b>as</b> ______.',"I am <b>not as</b> ______ <b>as</b> ______."],model:['Q: How tall are you? — I\'m 160 cm.','I am as tall as Mina.','I am as old as Junho.',"I am not as tall as Jiho."]},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Find Your Twin 문장을 판서하고 not as ~ as ↔ 비교급 전환을 화살표로 보여 주세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). as ~ as는 양손을 같은 높이로 ✋✋!',
+  items:[['나는 너만큼 키가 크다.','I am as tall as you.'],['그는 그의 아빠만큼 빨리 달린다.','He runs as fast as his dad.'],['이 가방은 저것만큼 무겁다.','This bag is as heavy as that one.'],['나는 형만큼 나이가 많지 않다.','I am not as old as my brother.'],['오늘은 어제만큼 춥지 않다.',"Today isn't as cold as yesterday."],['그녀는 원어민만큼 영어를 잘한다.','She speaks English as well as a native speaker.'],['이 영화는 그 책만큼 재미있다.','This movie is as interesting as the book.'],['그는 벌처럼 바쁘다.','He is as busy as a bee.']]},
+ {k:'cards',who:'S',min:5,icon:'🐝',title:'Game · as ~ as 비유 표현',guide:'빈칸이 뜨면 팀별로 알맞은 말을 외치기 → 맞힌 팀 +1. 우리말 뜻까지 말하면 보너스!',
+  hint:'as + 원급 + as (비교급 ✗)',
+  items:[['as busy as a ___','bee (벌처럼 바쁜)'],['as cold as ___','ice (얼음처럼 차가운)'],['as light as a ___','feather (깃털처럼 가벼운)'],['as white as ___','snow (눈처럼 하얀)'],['as strong as an ___','ox (황소처럼 힘센)'],['as quiet as a ___','mouse (쥐처럼 조용한)'],['as easy as ___','pie (아주 쉬운)'],['I am as ___ as you. (tall / taller)','tall']]},
+ {k:'prompt',who:'S',min:5,icon:'🤝',title:'Pair Talk · Same or Different?',guide:'짝과 키·달리기·기상 시간 등을 비교하기 → 🎲로 뽑힌 학생이 "Jiho is not as tall as me." 형태로 발표.',
+  frames:['A: How tall are you?',"B: I'm ______ cm.",'A: You are <b>as tall as</b> me! / You are <b>not as tall as</b> me.','A: What time do you get up?','B: At ______. I get up <b>as early as</b> ______.'],model:['A: How tall are you?',"B: I'm 158 cm.",'A: You are not as tall as me. I\'m 163 cm.','A: What time do you get up?','B: At 7. I get up as early as you!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['He is as taller as me. 고치기','He is as tall as me.'],['Jun is older than Ben. → Ben is not as ~ as','Ben is not as old as Jun.'],['She sings as good as me. 고치기','She sings as well as me.'],['"너만큼 빨리"를 영어로','as fast as you']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 40 문제.',
+  items:['Tom is as ___ as Jim. (tall / taller)','"나는 너만큼 나이가 많지 않다"를 영어로 쓰기','Jun is taller than Ben. = Ben is not as ___ as Jun.'],answers:['tall',"I'm not as old as you.",'tall']}
+],
+'41':[
+ {k:'prompt',who:'S',min:4,icon:'🛒',title:'Warm-up · Price Check 어느 게 더 비쌀까?',guide:'교사가 물건 두 개 사진을 보여 주면 팀별로 가격·무게·크기를 비교하는 문장 외치기 → 실제 가격 공개!',
+  frames:['A ______ is <b>more expensive than</b> a ______.','A ______ is <b>cheaper than</b> a ______.','A ______ is <b>heavier than</b> a ______.','Q: Which is ______er?'],model:['A laptop is more expensive than a phone.','A pencil is cheaper than a pen.','A watermelon is heavier than an apple.','Q: Which is bigger?']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Price Check 문장을 판서하고 "훨씬 더 비싸다"를 학생이 말하게 해서 much / even / far / a lot (very ✗)을 정리하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). much를 말할 때 두 팔을 크게 벌리기!',
+  items:[['내 가방은 네 것보다 무겁다.','My bag is heavier than yours.'],['이 책은 저것보다 더 재미있다.','This book is more interesting than that one.'],['오늘은 어제보다 훨씬 더 춥다.','Today is much colder than yesterday.'],['그는 나보다 빨리 달린다.','He runs faster than me.'],['그녀는 나보다 영어를 잘한다.','She speaks English better than me.'],['수학은 영어보다 어렵다.','Math is more difficult than English.'],['나의 점수는 너의 것보다 나빴다.','My score was worse than yours.'],['서울은 부산보다 크다.','Seoul is bigger than Busan.']]},
+ {k:'cards',who:'S',min:5,icon:'⚖️',title:'Game · Bigger or Smaller?',guide:'두 대상과 형용사가 뜨면 팀별로 비교급 문장 외치기 → 맞힌 팀 +1, much를 넣어 강조하면 보너스!',
+  hint:'비교급 + than / 강조: much · even · far · a lot (very ✗)',
+  items:[['an elephant / a mouse (big)','An elephant is much bigger than a mouse.'],['summer / winter (hot)','Summer is hotter than winter.'],['a plane / a bus (fast)','A plane is faster than a bus.'],['a diamond / a stone (expensive)','A diamond is more expensive than a stone.'],['math / P.E. (difficult)','Math is more difficult than P.E.'],['a cheetah / a horse (fast)','A cheetah is faster than a horse.'],['my phone / your phone (new)','My phone is newer than yours.'],['Seoul / Busan (big)','Seoul is bigger than Busan.']]},
+ {k:'prompt',who:'S',min:5,icon:'🤔',title:'Pair Talk · This or That Debate',guide:'짝과 두 가지 중 무엇이 더 나은지 비교급으로 의견 나누기 → 🎲로 뽑힌 팀 발표.',
+  frames:['A: Which is better, ______ or ______?','B: I think ______ is better than ______.','A: Why?','B: Because it is <b>more ______</b> / <b>______er</b>.'],model:['A: Which is better, cats or dogs?','B: I think dogs are better than cats.','A: Why?','B: Because they are friendlier and more active.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['He is very taller than me. 고치기','He is much taller than me.'],['This is more cheaper. 고치기','This is cheaper.'],['good → 비교급','better'],['"훨씬 더 어려운"을 영어로','much more difficult']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 41 문제 + Writing Mission 2 (비교 리뷰).',
+  items:['My bag is ___ than yours. (heavy)','"오늘은 어제보다 훨씬 더 춥다"를 영어로 쓰기','This book is ___ interesting than that one.'],answers:['heavier','Today is much colder than yesterday.','more']}
+],
+'42':[
+ {k:'prompt',who:'S',min:4,icon:'🏅',title:'Warm-up · Class Awards 우리 반 시상식',guide:'팀별로 반 친구에게 줄 긍정적인 상 3개를 만들어 발표 → 반 투표로 가장 멋진 상장 팀 +1.',
+  frames:['______ is the <b>tallest</b> in our class.','______ is the <b>funniest</b> student.','______ is the <b>best</b> ______ player.','______ has the <b>most beautiful</b> voice.'],model:['Junho is the tallest in our class.','Mina is the funniest student.','Jiho is the best soccer player.','Yuna has the most beautiful voice.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'시상식 문장에 in our class를 붙여 판서 → in vs of, one of the + 복수 명사로 확장하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). the + 최상급에서 엄지척 👍!',
+  items:[['에베레스트산은 세계에서 가장 높은 산이다.','Mt. Everest is the highest mountain in the world.'],['그녀는 우리 반에서 가장 똑똑한 학생이다.','She is the smartest student in our class.'],['오늘은 올해 중 가장 추운 날이다.','Today is the coldest day of the year.'],['이것이 셋 중에서 가장 싸다.','This is the cheapest of the three.'],['그는 한국에서 가장 유명한 가수 중 한 명이다.','He is one of the most famous singers in Korea.'],['그것은 최고의 영화였다.','It was the best movie.'],['그는 팀에서 가장 빨리 달린다.','He runs the fastest in his team.'],['그날은 최악의 날이었다.','It was the worst day.']]},
+ {k:'cards',who:'S',min:5,icon:'🔎',title:'Game · in or of?',guide:'빈칸이 뜨면 팀별로 in / of를 외치기 → 맞힌 팀 +1.',
+  hint:'in + 장소·집단(단수) / of + 복수 대상 (the three, all, my friends)',
+  items:[['the tallest ___ my family','in'],['the youngest ___ the three','of'],['the best ___ all','of'],['the highest mountain ___ the world','in'],['the fastest ___ our team','in'],['the oldest ___ my friends','of'],['the coldest day ___ the year','of'],['the biggest city ___ Korea','in']]},
+ {k:'prompt',who:'S',min:5,icon:'🌏',title:'Pair Talk · World Records Quiz',guide:'짝에게 최상급 퀴즈 내기 → 맞히면 1점 → 🎲로 뽑힌 팀이 가장 어려운 문제 출제.',
+  frames:['A: What is the <b>______est</b> ______ in the world?',"B: I think it's ______.",'A: Who is the <b>most ______</b> person in Korea?','B: I think ______ is.'],model:['A: What is the longest river in the world?',"B: I think it's the Nile.",'A: Who is the most famous singer in Korea?','B: I think IU is.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['He is the tallest boy of his class. 고치기','He is the tallest boy in his class.'],['one of the best singer 고치기','one of the best singers'],['the most fastest 고치기','the fastest'],['"셋 중에서 가장 싼"을 영어로','the cheapest of the three']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 실전 모의고사 + Writing Mission 1·3.',
+  items:['Mt. Everest is the ___ mountain in the world. (high)','"그녀는 우리 반에서 가장 똑똑한 학생이다"를 영어로 쓰기','He is one of the most famous ___. (singer)'],answers:['highest','She is the smartest student in our class.','singers']}
+]};
+
+const U11_Q=[
+{id:'km01',c:'39',type:'mc',q:'원급 – 비교급 – 최상급이 <u>잘못</u> 짝지어진 것은?',opts:['tall – taller – tallest','big – biger – bigest','happy – happier – happiest','good – better – best','famous – more famous – most famous'],ans:1,
+ exp:'big은 단모음 + 단자음 → 자음 한 번 더 → <b>bigger – biggest</b>.'},
+{id:'km02',c:'39',type:'mc',q:'원급과 비교급이 <u>잘못</u> 짝지어진 것은?',opts:['hot – hotter','easy – easier','bad – worse','beautiful – beautifuller','large – larger'],ans:3,
+ exp:'긴 단어 beautiful → <b>more beautiful</b>.'},
+{id:'km03',c:'39',type:'mc',q:'many의 비교급과 최상급이 바르게 짝지어진 것은?',opts:['manier – maniest','more – most','better – best','much – most','less – least'],ans:1,
+ exp:'many / much → <b>more – most</b> (불규칙).'},
+{id:'km04',c:'39',type:'mc',q:'최상급 형태가 <u>틀린</u> 것은?',opts:['the hottest','the prettiest','the most interesting','the goodest','the worst'],ans:3,
+ exp:'good → better → <b>best</b>.'},
+{id:'km05',c:'40',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Tom is as ______ as his brother.',opts:['tall','taller','tallest','more tall','the tallest'],ans:0,
+ exp:'as + <b>원급</b> + as → as tall as.'},
+{id:'km06',c:'40',type:'mc',q:'다음 문장과 의미가 같은 것은?',box:'Mina is not as old as Jisu.',opts:['Mina is older than Jisu.','Jisu is younger than Mina.','Jisu is older than Mina.','Mina is as old as Jisu.','Jisu is not older than Mina.'],ans:2,
+ exp:'Mina가 Jisu만큼 나이가 많지 않다 = <b>Jisu가 Mina보다 나이가 많다</b>.'},
+{id:'km07',c:'40',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:['She is as taller as me.','He runs as fast as his dad.','This box is as heavier as that one.','I am not so tall than you.','It is as cold so ice.'],ans:1,
+ exp:'② as + 부사 원급 + as (O).<br>①③ 원급 tall / heavy ④ not so tall as ⑤ as cold as ice'},
+{id:'km08',c:'41',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'My bag is ______ than yours.',opts:['heavy','heavier','heaviest','more heavy','the heaviest'],ans:1,
+ exp:'than 앞 → 비교급, 자음 + y → <b>heavier</b>.'},
+{id:'km09',c:'41',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'This book is ______ interesting than that one.',opts:['much','more','most','very','as'],ans:1,
+ exp:'긴 단어 interesting의 비교급 → <b>more</b> interesting.'},
+{id:'km10',c:'41',type:'mc',q:'다음 빈칸에 들어갈 수 <u>없는</u> 것은?',box:'Today is ______ colder than yesterday.',opts:['much','even','far','a lot','very'],ans:4,
+ exp:'비교급 강조: much, even, far, a lot. <b>very</b>는 원급만 꾸며요.'},
+{id:'km11',c:'41',type:'mc',q:'표의 내용과 일치하는 것은?',box:'<table><tr><th></th><th>키</th><th>몸무게</th></tr><tr><td>Jiho</td><td>160 cm</td><td>50 kg</td></tr><tr><td>Minsu</td><td>170 cm</td><td>45 kg</td></tr></table>',opts:['Jiho is taller than Minsu.','Minsu is heavier than Jiho.','Minsu is taller than Jiho.','Jiho is lighter than Minsu.','Minsu is as tall as Jiho.'],ans:2,
+ exp:'Minsu 170 cm > Jiho 160 cm → <b>Minsu is taller than Jiho.</b> 몸무게는 Jiho가 더 무거워요.'},
+{id:'km12',c:'42',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Mt. Everest is ______ mountain in the world.',opts:['high','higher','the highest','highest than','the most high'],ans:2,
+ exp:'세계에서 가장 높은 → <b>the highest</b>.'},
+{id:'km13',c:'42',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'She is the smartest student ______ her class.',opts:['of','in','than','as','at'],ans:1,
+ exp:'장소·집단(her class) → <b>in</b>.'},
+{id:'km14',c:'42',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'He is one of the ______ in Korea.',opts:['most famous singer','most famous singers','more famous singers','famousest singers','famous singer'],ans:1,
+ exp:'one of the + 최상급 + <b>복수 명사</b> → most famous singers.'},
+{id:'ko01',c:'40',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'나는 너만큼 키가 크다.',words:['tall','as','I','as you','am'],end:'.',ans:'I am as tall as you',exp:'<b>as + 원급 + as</b>.'},
+{id:'ko02',c:'40',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'이 사과는 저것만큼 달지 않다.',words:['sweet','is not','that one','this apple','as','as'],end:'.',ans:'this apple is not as sweet as that one',exp:'<b>not as + 원급 + as</b> = ~만큼 …하지 않은.'},
+{id:'ko03',c:'41',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'내 방은 네 방보다 크다.',words:['than','bigger','my room','yours','is'],end:'.',ans:'my room is bigger than yours',exp:'<b>비교급 + than</b>. yours = your room.'},
+{id:'ko04',c:'41',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'수학은 영어보다 훨씬 더 어렵다.',words:['more difficult','is','than English','much','math'],end:'.',ans:'math is much more difficult than english',exp:'비교급 강조 <b>much</b> + more difficult + than.'},
+{id:'ko05',c:'42',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그는 우리 반에서 가장 빠른 학생이다.',words:['student','in our class','is','he','the fastest'],end:'.',ans:'he is the fastest student in our class',exp:'<b>the + 최상급 + 명사 + in + 집단</b>.'},
+{id:'ko06',c:'42',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'그녀는 세계에서 가장 유명한 가수 중 한 명이다.',words:['singers','in the world','the most famous','she','one of','is'],end:'.',ans:'she is one of the most famous singers in the world',exp:'<b>one of the + 최상급 + 복수 명사</b>.'},
+{id:'kf01',c:'39',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'This is the goodest pizza in town.',w:3,fix:['best'],full:'This is the best pizza in town.',exp:'good의 최상급 → <b>best</b>.'},
+{id:'kf02',c:'39',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'My bag is biger than yours.',w:3,fix:['bigger'],full:'My bag is bigger than yours.',exp:'big → 자음 한 번 더 → <b>bigger</b>.'},
+{id:'kf03',c:'40',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'He is as taller as his father.',w:3,fix:['tall'],full:'He is as tall as his father.',exp:'as + <b>원급</b> + as → tall.'},
+{id:'kf04',c:'40',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'This bike is not as cheaper as that one.',w:5,fix:['cheap'],full:'This bike is not as cheap as that one.',exp:'not as + <b>원급</b> + as → cheap.'},
+{id:'kf05',c:'41',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'This movie is interestinger than that one.',w:3,fix:['more interesting'],full:'This movie is more interesting than that one.',exp:'긴 단어 → <b>more interesting</b>.'},
+{id:'kf06',c:'41',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Today is very hotter than yesterday.',w:2,fix:['much','even','far','a lot','still'],full:'Today is much hotter than yesterday.',exp:'비교급 강조 → <b>much</b> (even, far, a lot). very ✗'},
+{id:'kf07',c:'42',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'He is the tallest boy of his class.',w:5,fix:['in'],full:'He is the tallest boy in his class.',exp:'집단(his class) → <b>in</b>.'},
+{id:'kf08',c:'42',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'She is one of the best singer in Korea.',w:6,fix:['singers'],full:'She is one of the best singers in Korea.',exp:'one of the + 최상급 + <b>복수 명사</b> → singers.'},
+{id:'kw01',c:'39',type:'blank',q:'주어진 단어의 비교급을 쓰시오.',text:'• hot → [0]<br>• easy → [1]<br>• bad → [2]',accept:[['hotter'],['easier'],['worse']],
+ exp:'① 자음 한 번 더 <b>hotter</b> ② y → i <b>easier</b> ③ 불규칙 <b>worse</b>'},
+{id:'kw02',c:'39',type:'blank',q:'주어진 단어의 최상급을 쓰시오.',text:'• large → [0]<br>• good → [1]<br>• popular → [2]',accept:[['largest','the largest'],['best','the best'],['most popular','the most popular']],
+ exp:'① e로 끝남 + st <b>largest</b> ② 불규칙 <b>best</b> ③ 긴 단어 <b>most popular</b>'},
+{id:'kw03',c:'40',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'내 여동생은 나만큼 영리하다.',cond:'as, smart를 사용할 것',accept:['My sister is as smart as I am','My sister is as smart as I','My sister is as smart as me'],
+ exp:'<b>as + 원급(smart) + as</b>.'},
+{id:'kw04',c:'40',type:'write',q:'다음 문장과 같은 뜻이 되도록 바꿔 쓰시오.',box:'Jun is taller than Ben.',cond:'Ben is not as ~ as를 사용할 것',accept:["Ben isn't as tall as Jun",'Ben is not as tall as Jun'],
+ exp:'A is taller than B = <b>B is not as tall as A</b>.'},
+{id:'kw05',c:'41',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'이 상자가 저 상자보다 더 무겁다.',cond:'heavy, that one을 사용할 것 (필요하면 형태 변형)',accept:['This box is heavier than that one'],
+ exp:'heavy → <b>heavier</b> + than.'},
+{id:'kw06',c:'41',type:'blank',q:'괄호 안의 단어를 알맞은 형태로 바꿔 쓰시오.',text:'• A cheetah runs [0] than a horse. (fast)<br>• This question is [1] than that one. (difficult)<br>• My score is [2] than yours. (good)',accept:[['faster'],['more difficult'],['better']],
+ exp:'① <b>faster</b> ② <b>more difficult</b> ③ <b>better</b>'},
+{id:'kw07',c:'42',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그것은 이 가게에서 가장 비싼 가방이다.',cond:'expensive, bag, in this store를 사용할 것',accept:["It's the most expensive bag in this store",'It is the most expensive bag in this store'],
+ exp:'<b>the most expensive</b> + bag + in this store.'},
+{id:'kw08',c:'42',type:'blank',q:'빈칸에 in / of 중 알맞은 말을 쓰시오.',text:'• She is the youngest [0] her family.<br>• This is the longest [1] the three rivers.<br>• He is the best player [2] his team.',accept:[['in'],['of'],['in','on']],
+ exp:'① 집단(her family) → <b>in</b> ② 복수 대상(the three rivers) → <b>of</b> ③ 집단 → <b>in</b>'}
+];
+
+const U11_ADV=[
+{id:'kx01',c:'39',type:'mc',q:'원급 – 비교급 – 최상급이 바르게 짝지어진 것을 모두 고른 것은?',box:'ⓐ thin – thiner – thinest<br>ⓑ busy – busier – busiest<br>ⓒ little – less – least<br>ⓓ useful – usefuller – usefullest<br>ⓔ well – better – best',opts:['ⓐ, ⓑ','ⓑ, ⓒ, ⓔ','ⓒ, ⓓ','ⓐ, ⓓ, ⓔ','ⓑ, ⓓ'],ans:1,
+ exp:'ⓐ thinner – thinnest (자음 한 번 더) ⓓ more useful – most useful'},
+{id:'kx02',c:'40',type:'mc',q:'다음 문장과 의미가 같은 것은?',box:'This bag is cheaper than that one.',opts:['That bag is not as expensive as this one.','This bag is as cheap as that one.','That bag is not as cheap as this one.','This bag is more expensive than that one.','That bag is cheaper than this one.'],ans:2,
+ exp:'이 가방이 더 싸다 = 저 가방은 이것만큼 <b>싸지 않다</b>.'},
+{id:'kx03',c:'40',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'He speaks English as ______ as a native speaker.',opts:['good','well','better','best','nicely than'],ans:1,
+ exp:'동사 speaks를 꾸미는 <b>부사</b> 원급 → as <b>well</b> as.'},
+{id:'kx04',c:'41',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장은?',opts:['She is very taller than me.','This is more cheaper than that.','My phone is much newer than yours.','He is smarter as his brother.','Tom is more tall than Jim.'],ans:2,
+ exp:'③ much + 비교급 + than (O).<br>① much taller ② cheaper ④ than ⑤ taller'},
+{id:'kx05',c:'41',type:'mc',q:'표의 내용과 일치하지 <u>않는</u> 것은?',box:'<table><tr><th>펜</th><th>가격</th></tr><tr><td>Pen A</td><td>1,000원</td></tr><tr><td>Pen B</td><td>1,500원</td></tr><tr><td>Pen C</td><td>3,000원</td></tr></table>',opts:['Pen B is more expensive than Pen A.','Pen A is cheaper than Pen C.','Pen C is the most expensive.','Pen B is not as cheap as Pen A.','Pen A is more expensive than Pen B.'],ans:4,
+ exp:'Pen A(1,000원)는 Pen B(1,500원)보다 <b>싸요</b>.'},
+{id:'kx06',c:'42',type:'mc',q:'다음 문장과 의미가 같은 것은?',box:'Jisu is the tallest girl in her class.',opts:['Jisu is taller than any other girl in her class.','Jisu is as tall as other girls.','No girl in her class is shorter than Jisu.','Jisu is shorter than any other girl.','Jisu is one of the tallest girls.'],ans:0,
+ exp:'최상급 = 비교급 + than <b>any other + 단수 명사</b>.'},
+{id:'kx07',c:'42',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장은?',opts:['It is the coldest day of the year.','He is the most diligent student in my school.','This is one of the oldest building in Seoul.','She is the best dancer in our team.','That was the worst movie of all.'],ans:2,
+ exp:'one of the + 최상급 + <b>복수 명사</b> → oldest <b>buildings</b>.'},
+{id:'kx08',c:'41',type:'mc',q:'빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?',box:'• Health is (A) ______ important than money.<br>• Love is the (B) ______ important thing in life.',opts:['more – most','much – most','more – more','most – more','very – most'],ans:0,
+ exp:'(A) than 앞 비교급 <b>more</b> (B) the + 최상급 <b>most</b>'},
+{id:'kx09',c:'40',type:'mc',q:'표의 내용과 일치하지 <u>않는</u> 것은?',box:'<table><tr><th>도시</th><th>기온</th></tr><tr><td>Seoul</td><td>32°C</td></tr><tr><td>Busan</td><td>28°C</td></tr><tr><td>Jeju</td><td>28°C</td></tr></table>',opts:['Busan is as hot as Jeju.','Seoul is hotter than Busan.','Busan is not as hot as Seoul.','Jeju is hotter than Seoul.','Seoul is the hottest of the three.'],ans:3,
+ exp:'Jeju(28°C)는 Seoul(32°C)보다 <b>덜 더워요</b>.'},
+{id:'kx10',c:'41',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장의 개수는?',box:'ⓐ He is as busy as a bee.<br>ⓑ This box is heavyer than that one.<br>ⓒ She is the most beautiful in the world.<br>ⓓ My dog is very smaller than yours.<br>ⓔ Minho is the fastest of all.',opts:['1개','2개','3개','4개','5개'],ans:1,
+ exp:'ⓑ <b>heavier</b> (y → i) ⓓ <b>much</b> smaller → 틀린 것 <b>2개</b>'},
+{id:'ky01',c:'39',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',box:'ⓐ 오늘은 어제보다 더 덥다.<br>ⓑ 오늘은 올해 중 가장 더운 날이다.',
+ conds:[{t:'hot을 알맞은 형태로 바꾸어 2문장으로 쓸 것',sent:2}],
+ core:[['today is hotter than yesterday','ⓐ Today is hotter than yesterday.'],['today is the hottest day of (the|this) year','ⓑ Today is the hottest day of the year.'],['hoter|hotest','hot은 t를 한 번 더! hotter, hottest','not']],
+ model:['Today is hotter than yesterday.','Today is the hottest day of the year.'],
+ exp:'단모음 + 단자음 → <b>hotter, hottest</b>. 기간(the year) → of'},
+{id:'ky02',c:'40',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그녀는 그녀의 엄마만큼 요리를 잘한다.',
+ conds:[{t:'as ~ as를 사용할 것',re:'\\bas \\w+ as\\b'},{t:'cook을 동사로 쓸 것',re:'\\bcooks\\b'}],
+ core:[['^she cooks as well as her mom','She cooks as well as her mom (does).'],['as good as','동사 cook을 꾸미니까 부사 well!','not']],
+ model:['She cooks as well as her mom.'],
+ exp:'동사 cooks를 꾸미는 부사 → as <b>well</b> as.'},
+{id:'ky03',c:'40',type:'cwrite',q:'표를 보고, <조건>에 맞게 문장을 쓰시오.',box:"<table><tr><th>My room</th><td>15 ㎡</td></tr><tr><th>My sister's room</th><td>20 ㎡</td></tr></table>",
+ conds:[{t:'My room으로 시작할 것',re:'^my room'},{t:'not as ~ as를 사용할 것',re:"(not|isn't) (as|so) \\w+ as"}],
+ core:[["^my room (is not|isn't) (as|so) (big|large) as my sister's( room)?","My room is not as big as my sister's (room)."]],
+ model:["My room is not as big as my sister's room."],
+ exp:"내 방이 더 작다 → My room is <b>not as big as</b> my sister's."},
+{id:'ky04',c:'41',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'이 문제는 저 문제보다 훨씬 더 쉽다.',
+ conds:[{t:'easy를 알맞은 형태로 바꿀 것',re:'\\beasier\\b'},{t:'much를 사용할 것',re:'\\bmuch easier\\b'}],
+ core:[['^this (question|problem) is much easier than that (one|question|problem)','This question is much easier than that one.'],['very easier','비교급 강조는 much (very ✗)!','not']],
+ model:['This question is much easier than that one.'],
+ exp:'<b>much</b> + 비교급(easier) + than.'},
+{id:'ky05',c:'41',type:'cwrite',q:'표를 보고, Ann을 주어로 하여 비교하는 문장 2개를 쓰시오.',box:'<table><tr><th></th><th>나이</th><th>키</th></tr><tr><td>Ann</td><td>14살</td><td>155 cm</td></tr><tr><td>Kate</td><td>12살</td><td>160 cm</td></tr></table>',
+ conds:[{t:'Ann으로 시작하는 비교급 문장 2개를 쓸 것',sent:2,re:'^ann'}],
+ core:[['ann is older than kate','나이 → Ann is older than Kate.'],['ann is shorter than kate','키 → Ann is shorter than Kate.']],
+ model:['Ann is older than Kate.','Ann is shorter than Kate.'],
+ exp:'나이 많음 → <b>older</b> / 키 작음 → <b>shorter</b> + than Kate.'},
+{id:'ky06',c:'41',type:'cwrite',q:'다음 글에서 어법상 <u>틀린 문장 2개</u>를 찾아 바르게 고쳐 쓰시오.',box:'ⓐ My dad is busier than my mom. ⓑ This coat is more warmer than that one. ⓒ Soccer is more popular than baseball. ⓓ Your idea is gooder than mine.',
+ conds:[{t:'틀린 문장 2개를 모두 고쳐 쓸 것 (기호 없이 문장만)',sent:2}],
+ core:[['this coat is warmer than that one','ⓑ This coat is warmer than that one.'],['your idea is better than mine','ⓓ Your idea is better than mine.']],
+ model:['This coat is warmer than that one.','Your idea is better than mine.'],
+ exp:'ⓑ more + -er ✗ → <b>warmer</b> ⓓ good의 비교급 → <b>better</b>'},
+{id:'ky07',c:'42',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그것은 우리 학교에서 가장 오래된 건물이다.',
+ conds:[{t:'old, building을 사용할 것 (필요하면 형태 변형)',re:'oldest building'},{t:'in our school을 포함할 것',re:'in our school'}],
+ core:[["^(it is|it's) the oldest building in our school","It is the oldest building in our school."],['most old','old → oldest!','not']],
+ model:['It is the oldest building in our school.'],
+ exp:'<b>the oldest</b> + building + <b>in</b> our school.'},
+{id:'ky08',c:'42',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그는 한국에서 가장 인기 있는 배우들 중 한 명이다.',
+ conds:[{t:'one of, popular, actor를 사용할 것 (필요하면 형태 변형)',re:'one of the most popular actors'},{t:'in Korea를 포함할 것',re:'in korea'}],
+ core:[['^he is one of the most popular actors in korea','He is one of the most popular actors in Korea.'],['popular actor\\b','one of the + 최상급 + 복수 명사!','not']],
+ model:['He is one of the most popular actors in Korea.'],
+ exp:'<b>one of the most popular actors</b> (복수 명사).'},
+{id:'ky09',c:'42',type:'cwrite',q:'표를 보고, Minsu와 Yuna를 주어로 하여 최상급 문장 2개를 쓰시오.',box:'<table><tr><th colspan="2">50 m 달리기 기록</th></tr><tr><td>Jiho</td><td>8초</td></tr><tr><td>Minsu</td><td>7초</td></tr><tr><td>Yuna</td><td>9초</td></tr></table>',
+ conds:[{t:'최상급 문장 2개를 쓸 것',sent:2},{t:'of the three를 사용할 것',re:'of the three'}],
+ core:[['^minsu (is the fastest|runs (the )?fastest)','Minsu is the fastest of the three.'],['^yuna (is the slowest|runs (the )?slowest)','Yuna is the slowest of the three.'],['in the three','복수 대상(the three) → of!','not']],
+ model:['Minsu is the fastest of the three.','Yuna is the slowest of the three.'],
+ exp:'7초가 가장 빠름 → <b>the fastest</b>, 9초가 가장 느림 → <b>the slowest</b> + <b>of</b> the three.'},
+{id:'ky10',c:'42',type:'cwrite',q:'우리 가족을 비교하는 문장을 <조건>에 맞게 3문장 이상 쓰시오.',
+ conds:[{t:'as ~ as 문장',re:'\\bas \\w+ as\\b'},{t:'비교급 + than 문장',re:'\\b(\\w+er|more \\w+|better|worse|less \\w+) than\\b'},{t:'the + 최상급 문장',re:'\\bthe (\\w+est|most \\w+|best|worst)\\b'},{t:'3문장 이상 쓸 것',sent:3}],
+ core:[['\\bvery \\w+er than\\b','비교급 강조는 much (very ✗)!','not'],['\\bmore \\w+er than\\b','more와 -er을 함께 쓰지 않아요!','not'],['\\bthe most \\w+est\\b','most와 -est를 함께 쓰지 않아요!','not']],
+ model:['My dad is as tall as my uncle.','My mom is younger than my dad.','I am the youngest in my family.'],
+ exp:'정답이 정해지지 않은 자유 영작. 원급(as ~ as) · 비교급(-er than) · 최상급(the -est)을 모두 써 보세요.'}
+].map(q=>(q.set='adv',q));
+
+const U11_MISSIONS=[
+{id:'m1',icon:'🏆',title:'우리 반 기네스북',desc:'최상급으로 우리 반 최고 기록을 소개해요 (개념 39·42)',steps:[
+ {inst:'"지호는 우리 반에서 가장 키가 큰 학생이다."',given:['Jiho','tall','student','in our class'],must:[['^jiho is the tallest( student| boy)? in our class','Jiho is the tallest student in our class.']],not:[['tallest (student |boy )?of our class','집단 → in!'],['most tall','tall → tallest']],model:'Jiho is the tallest student in our class.'},
+ {inst:'"미나는 우리 반에서 가장 빨리 달린다."',given:['Mina','run','fast','in our class'],must:[['^mina runs (the )?fastest','Mina runs the fastest in our class.']],not:[['most fast|fastly','fast → fastest']],model:'Mina runs the fastest in our class.'},
+ {inst:'"유나는 우리 반에서 가장 재미있는 학생이다."',given:['Yuna','funny','student'],must:[['^yuna is the funniest student','Yuna is the funniest student in our class.']],not:[['funnyest|most funny','funny → funniest (y → iest)']],model:'Yuna is the funniest student in our class.'},
+ {inst:'"민호는 우리 반에서 가장 인기 있는 학생 중 한 명이다."',given:['Minho','one of','popular','students'],must:[['^minho is one of the most popular students','Minho is one of the most popular students in our class.']],not:[['popular student\\b','one of the + 최상급 + 복수 명사!']],model:'Minho is one of the most popular students in our class.'},
+ {free:true,inst:'자유 영작: 우리 반(또는 우리 가족) 기네스북을 3문장 이상 써 보세요.',cond:'the + 최상급 문장 2개 이상',minSent:3,
+  must:[['\\bthe (\\w+est|most \\w+|best|worst)\\b[\\s\\S]*\\bthe (\\w+est|most \\w+|best|worst)\\b','최상급(the -est / the most ~) 문장을 2개 이상 넣어 주세요.']],not:[['\\bthe most \\w+est\\b','most와 -est를 함께 쓰지 않아요!'],['\\b(goodest|baddest|bigest|hotest|funnyest|happyest|busyest)\\b','최상급 형태를 확인해요!']],
+  model:'Jisu is the tallest girl in our class. Junho is the best soccer player. Hana has the most beautiful voice.'}
+]},
+{id:'m2',icon:'🍜',title:'비교 리뷰: 짜장면 vs 짬뽕',desc:'원급 비교와 비교급으로 음식 리뷰를 써요 (개념 40·41)',steps:[
+ {inst:'"짬뽕은 짜장면보다 더 맵다."',given:['jjamppong','spicy','jjajangmyeon'],must:[['^jjamppong is (much |even |a lot )?spicier than jjajangmyeon','Jjamppong is spicier than jjajangmyeon.']],not:[['more spicy|spicyer','spicy → spicier']],model:'Jjamppong is spicier than jjajangmyeon.'},
+ {inst:'"짜장면은 짬뽕만큼 비싸지 않다."',given:['not as ~ as','expensive'],must:[["^jjajangmyeon (is not|isn't) (as|so) expensive as jjamppong","Jjajangmyeon isn't as expensive as jjamppong."]],not:[['expensiver|more expensive as','as + 원급 + as!']],model:"Jjajangmyeon isn't as expensive as jjamppong."},
+ {inst:'"짜장면은 짬뽕만큼 인기 있다."',given:['as ~ as','popular'],must:[['^jjajangmyeon is as popular as jjamppong','Jjajangmyeon is as popular as jjamppong.']],not:[['as more popular','as + 원급 + as!']],model:'Jjajangmyeon is as popular as jjamppong.'},
+ {inst:'"나에게는 짜장면이 훨씬 더 맛있다."',given:['for me','much','delicious'],must:[['(^for me,? jjajangmyeon is much more delicious|^jjajangmyeon is much more delicious)','For me, jjajangmyeon is much more delicious.']],not:[['very more','비교급 강조는 much!'],['deliciouser','delicious → more delicious']],model:'For me, jjajangmyeon is much more delicious.'},
+ {free:true,inst:'자유 영작: 두 가지(음식·과목·계절 등)를 비교하는 리뷰를 3문장 이상 써 보세요.',cond:'as ~ as 1번, 비교급 + than 1번 이상',minSent:3,
+  must:[['\\bas \\w+ as\\b','as ~ as 문장을 넣어 주세요.'],['\\b(\\w+er|more \\w+|better|worse|less \\w+) than\\b','비교급 + than 문장을 넣어 주세요.']],not:[['\\bvery (\\w+er|more \\w+) than\\b','비교급 강조는 much (very ✗)!'],['\\bmore \\w+er than\\b','more와 -er을 함께 쓰지 않아요!'],['\\bas \\w+er as\\b','as + 원급 + as!']],
+  model:'Summer is hotter than spring. Spring is not as hot as summer. For me, winter is much more fun than summer.'}
+]},
+{id:'m3',icon:'🏙️',title:'우리 도시 자랑하기',desc:'원급·비교급·최상급으로 부산과 우리 동네를 소개해요 (개념 40~42)',steps:[
+ {inst:'"서울은 부산보다 더 크다."',given:['Seoul','big','Busan'],must:[['^seoul is (much )?bigger than busan','Seoul is bigger than Busan.']],not:[['\\bbiger\\b','big → bigger (g 한 번 더!)']],model:'Seoul is bigger than Busan.'},
+ {inst:'"부산의 바다는 제주의 바다만큼 아름답다."',given:['the sea in Busan','as ~ as','beautiful','Jeju'],must:[['^the sea in busan is as beautiful as (the sea in )?jeju','The sea in Busan is as beautiful as the sea in Jeju.']],not:[['as more beautiful','as + 원급 + as!']],model:'The sea in Busan is as beautiful as the sea in Jeju.'},
+ {inst:'"부산은 한국에서 가장 큰 항구 도시이다."',given:['the largest','port city','in Korea'],must:[['^busan is the (largest|biggest) port city in korea','Busan is the largest port city in Korea.']],not:[['of korea','장소 → in!']],model:'Busan is the largest port city in Korea.'},
+ {inst:'"사하구는 해운대만큼 붐비지 않는다."',given:['Saha-gu','not as ~ as','crowded','Haeundae'],must:[["^saha(-gu| gu)? (is not|isn't) (as|so) crowded as haeundae","Saha-gu isn't as crowded as Haeundae."]],not:[['more crowded as','as + 원급 + as!']],model:"Saha-gu isn't as crowded as Haeundae."},
+ {free:true,inst:'자유 영작: 우리 동네(또는 학교)를 3문장 이상으로 자랑해 보세요.',cond:'원급(as ~ as) · 비교급(than) · 최상급(the -est) 중 2가지 이상',minSent:3,
+  must:[['(\\bas \\w+ as\\b[\\s\\S]*\\b(\\w+er|more \\w+|better|worse) than\\b)|(\\b(\\w+er|more \\w+|better|worse) than\\b[\\s\\S]*\\bas \\w+ as\\b)|(\\bthe (\\w+est|most \\w+|best)\\b[\\s\\S]*\\b(as \\w+ as|(\\w+er|more \\w+|better) than)\\b)|(\\b(as \\w+ as|(\\w+er|more \\w+|better) than)\\b[\\s\\S]*\\bthe (\\w+est|most \\w+|best)\\b)','원급·비교급·최상급 중 2가지 이상을 넣어 주세요.']],not:[['\\bvery (\\w+er|more \\w+) than\\b','비교급 강조는 much (very ✗)!'],['\\bthe most \\w+est\\b','most와 -est를 함께 쓰지 않아요!']],
+  model:'Our school is bigger than my old school. The library is the quietest place in our school. The cafeteria is as noisy as a market.'}
+]}
+];
+
 const UNIT_DATA={
  '01':{title:'be동사',range:'개념 01~04',CONCEPTS:U01_CONCEPTS,RUN:U01_RUN,Q:U01_Q,ADV:U01_ADV,MISSIONS:U01_MISSIONS,
    plan:[['1','01 be동사 현재형','개념 01 문제 + Mission 3 (우리 반 소개)'],['2','02 be동사 과거형','개념 02 문제 + Mission 2 (어제 일기)'],['3','03 be동사 부정문','개념 03 문제 + 오답노트 정리'],['4','04 be동사 의문문','실전 모의고사 20문항 + Mission 1 (친구 소개)']]},
@@ -5356,7 +6472,11 @@ const UNIT_DATA={
  '08':{title:'의문사',range:'개념 27~30',CONCEPTS:U08_CONCEPTS,RUN:U08_RUN,Q:U08_Q,ADV:U08_ADV,MISSIONS:U08_MISSIONS,
    plan:[['1','27 who, what, which','개념 27 문제 + Mission 1 (스타 인터뷰)'],['2','28 when, where','개념 28 문제'],['3','29 why, how','개념 29 문제 + Mission 2 (탐정 수사 일지)'],['4','30 How + 형용사[부사]','실전 모의고사 20문항 + Mission 3 (프로필 Q&A)']]},
  '09':{title:'문장의 종류',range:'개념 31~34',CONCEPTS:U09_CONCEPTS,RUN:U09_RUN,Q:U09_Q,ADV:U09_ADV,MISSIONS:U09_MISSIONS,
-   plan:[['1',"31 명령문 / Let's 청유문",'개념 31 문제 + Mission 1 (우리 반 규칙 포스터)'],['2','32 감탄문','개념 32 문제 + Mission 2 (깜짝 생일 파티)'],['3','33 부가 의문문','개념 33 문제'],['4','34 부정 의문문','실전 모의고사 20문항 + Mission 3 (친구와 확인 대화)']]}
+   plan:[['1',"31 명령문 / Let's 청유문",'개념 31 문제 + Mission 1 (우리 반 규칙 포스터)'],['2','32 감탄문','개념 32 문제 + Mission 2 (깜짝 생일 파티)'],['3','33 부가 의문문','개념 33 문제'],['4','34 부정 의문문','실전 모의고사 20문항 + Mission 3 (친구와 확인 대화)']]},
+ '10':{title:'문장의 형식',range:'개념 35~38',CONCEPTS:U10_CONCEPTS,RUN:U10_RUN,Q:U10_Q,ADV:U10_ADV,MISSIONS:U10_MISSIONS,
+   plan:[['1','35 1형식과 There + be동사','개념 35 문제 + Mission 1 (우리 동네 소개)'],['2','36 2형식','개념 36 문제'],['3','37 3형식과 4형식','개념 37 문제 + Mission 2 (선물 일기)'],['4','38 5형식','실전 모의고사 20문항 + Mission 3 (감정 리포트)']]},
+ '11':{title:'비교 구문',range:'개념 39~42',CONCEPTS:U11_CONCEPTS,RUN:U11_RUN,Q:U11_Q,ADV:U11_ADV,MISSIONS:U11_MISSIONS,
+   plan:[['1','39 비교급과 최상급 만드는 방법','개념 39 문제 + 형태 변화 암기'],['2','40 원급 비교','개념 40 문제'],['3','41 비교급 비교','개념 41 문제 + Mission 2 (비교 리뷰)'],['4','42 최상급 비교','실전 모의고사 20문항 + Mission 1·3 (기네스북 · 도시 자랑)']]}
 };
 let CONCEPTS,RUN,Q,ADV,MISSIONS,UNIT_ID,UNIT;
 function loadUnit(id){
