@@ -45,6 +45,29 @@ h2{color:#fff;font-size:min(5.6vw,24px);margin:22px 4px 10px}
 .app.soon{opacity:.6;pointer-events:none}
 .tip{margin-top:22px;background:rgba(255,255,255,.12);color:#E8E9FB;border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.6}
 .made{text-align:center;color:#B8BCE0;font-size:12px;margin-top:22px}
+.stampBox{background:rgba(255,255,255,.96);border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.stampTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stampTop .big{font-family:'Baloo 2';font-weight:800;font-size:min(9vw,40px);color:#C8102E;line-height:1}
+.stampTop small{color:#8A7563;font-size:13px}
+.stampTop .chip{background:#FFF3B0;border-radius:14px;padding:4px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid i{aspect-ratio:1;border-radius:50%;border:3px dashed #E2D6C8;display:flex;align-items:center;justify-content:center;font-style:normal;color:#CBBBA8;font-family:'Baloo 2';font-weight:800;font-size:min(4.4vw,18px)}
+.grid i.on{border:3px solid #C8102E;background:radial-gradient(#FFE3E3,#FFC9C9);color:#C8102E;font-size:min(7vw,30px);transform:rotate(-12deg);animation:stampIn .35s backwards}
+.grid i.gift{border-color:#FFD43B;color:#B7791F;font-size:min(6vw,26px)}
+@keyframes stampIn{from{transform:scale(2) rotate(-12deg);opacity:0}}
+.tabs{display:flex;gap:8px;margin:0 4px 10px}
+.tabs button{border:none;border-radius:14px;padding:6px 14px;font-family:'Jua';font-size:15px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.tabs button.on{background:#FFD43B;color:#7A2E2E}
+.rank{background:rgba(255,255,255,.96);border-radius:22px;padding:8px 12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.rank .r{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed #EEE}
+.rank .r:last-child{border:none}
+.rank .r.me{background:#FFF3B0;border-radius:14px;padding:7px 8px}
+.rank .no{width:30px;text-align:center;font-family:'Baloo 2';font-weight:800;color:#8A7563}
+.rank .nm{width:min(22vw,92px);font-size:min(4.6vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .bar2{flex:1;height:14px;border-radius:8px;background:#F1EDF8;overflow:hidden}
+.rank .bar2 b{display:block;height:100%;background:linear-gradient(90deg,#FFB4B4,#C8102E);border-radius:8px;transition:width .6s}
+.rank .cnt{width:54px;text-align:right;font-family:'Baloo 2';font-weight:800;color:#C8102E}
+.rank .empty{color:#8A7563;text-align:center;padding:10px;font-size:14px}
 /* 로그인 */
 #login{position:fixed;inset:0;z-index:50;background:linear-gradient(#0F1A4A,#3B2A6E);display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:10px;color:#fff;padding:16px;text-align:center}
 #login h2{margin:0;color:#FFE28A;font-size:min(6vw,26px)}
@@ -73,11 +96,20 @@ h2{color:#fff;font-size:min(5.6vw,24px);margin:22px 4px 10px}
 
   <div class="me" id="me"></div>
 
+  <div id="stampSec" style="display:none">
+    <h2>🦊 나의 말하기 도장</h2>
+    <div class="stampBox" id="myStamps"></div>
+    <h2>🏆 친구들 도장</h2>
+    <div class="tabs"><button class="on" data-m="week" onclick="setTab('week')">이번 주</button><button data-m="total" onclick="setTab('total')">전체</button></div>
+    <div class="rank" id="rank"><div class="empty">불러오는 중…</div></div>
+  </div>
+
   <h2>🎮 오늘의 영어 놀이</h2>
   <div class="apps" id="apps"></div>
 
   <div class="tip">
     🔑 <b>학부모님 휴대폰 뒷번호 4자리</b>로 로그인하면 앱에서 모은 별이 <b>포인트</b>로 쌓여요.<br>
+    🦊 앱에서 Unit 하나를 끝까지 말하면 <b>도장 1개</b>! 도장판을 다 채우면 선생님께 보여 주세요.<br>
     🎤 말하기 활동이 있어서 처음에 <b>마이크 허용</b>을 눌러 주세요.<br>
     📱 휴대폰은 <b>가로로 돌려서</b> 보면 더 크게 보여요.
   </div>
@@ -134,6 +166,21 @@ function renderApps(){
 }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+/* ---- 말하기 도장 ---- */
+let board=null, tab='week';
+async function loadBoard(){ if(!user){ $('stampSec').style.display='none'; return; } $('stampSec').style.display='block';
+  try{ const d=await jsonp(API+'?action=board&id='+user.id); if(!d.ok) throw 0; board=d; renderStamps(); renderRank(); }
+  catch(e){ $('rank').innerHTML='<div class="empty">도장을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'; } }
+function renderStamps(){ const g=board.goal, t=board.me.total, full=Math.floor(t/g), cur=t%g===0&&t>0?g:t%g;
+  $('myStamps').innerHTML=`<div class="stampTop"><div><div class="big">${t}</div><small>모은 도장</small></div>
+    <span class="chip">이번 주 ${board.me.week}개</span><span class="chip">오늘 ${board.me.today}개</span>${full?`<span class="chip">🎁 도장판 ${full}장 완성!</span>`:''}</div>
+    <div class="grid">${Array.from({length:g},(_,i)=>i<cur?`<i class="on" style="animation-delay:${i*.04}s">🦊</i>`:(i===g-1?'<i class="gift">🎁</i>':`<i>${i+1}</i>`)).join('')}</div>
+    <small style="display:block;margin-top:8px;color:#8A7563">${cur>=g?'도장판을 다 채웠어요! 선생님께 보여 주세요 🎉':`${g-cur}개 더 모으면 도장판 완성!`}</small>`; }
+function setTab(m){ tab=m; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); if(board) renderRank(); }
+function renderRank(){ const k=tab==='week'?'week':'total'; const L=board.kids.slice().sort((a,b)=>b[k]-a[k]||(b.me-a.me)); const max=Math.max(1,...L.map(x=>x[k]));
+  let no=0,prev=null; $('rank').innerHTML=L.length?L.map((x,i)=>{ if(x[k]!==prev){ no=i+1; prev=x[k]; }
+    return `<div class="r ${x.me?'me':''}"><span class="no">${x[k]?(no<=3?['🥇','🥈','🥉'][no-1]:no):'·'}</span><span class="nm">${esc(x.n)}${x.me?' (나)':''}</span><span class="bar2"><b style="width:${x[k]/max*100}%"></b></span><span class="cnt">${x[k]}개</span></div>`; }).join(''):'<div class="empty">아직 친구가 없어요</div>'; }
+
 /* ---- 로그인 (학부모 휴대폰 뒷번호 4자리) ---- */
 function jsonp(url){ return new Promise((res,rej)=>{ const cb='hub'+Date.now()+Math.floor(Math.random()*1e4), sc=document.createElement('script');
   const t=setTimeout(()=>{rej(new Error('timeout'));done();},15000); function done(){clearTimeout(t);delete window[cb];sc.remove();}
@@ -154,12 +201,12 @@ async function doLogin(){ const L=$('login'), msg=L.querySelector('.msg');
     msg.textContent='누구인가요?'; L.querySelector('.names').innerHTML=d.students.map((st,i)=>`<button data-i="${i}">🦊 ${esc(st.name)}</button>`).join('');
     L.querySelectorAll('.names button').forEach(b=>b.onclick=()=>setUser(d.students[+b.dataset.i]));
   }catch(e){ msg.style.color=''; msg.textContent='연결이 원활하지 않아요. 잠시 후 다시 해 주세요.'; } }
-function setUser(st){ user={id:st.id,name:st.name,total:st.total||0}; try{localStorage.setItem('lumiRudolphUser',JSON.stringify(user))}catch(e){} closeLogin(); renderMe(); renderApps(); }
-function logout(){ user=null; try{localStorage.removeItem('lumiRudolphUser')}catch(e){} renderMe(); renderApps(); showLogin(); }
+function setUser(st){ user={id:st.id,name:st.name,total:st.total||0}; try{localStorage.setItem('lumiRudolphUser',JSON.stringify(user))}catch(e){} closeLogin(); renderMe(); renderApps(); loadBoard(); }
+function logout(){ user=null; try{localStorage.removeItem('lumiRudolphUser')}catch(e){} renderMe(); renderApps(); loadBoard(); showLogin(); }
 
 renderMe(); renderApps();
 if(!user) setTimeout(showLogin,400);
-window.addEventListener('pageshow',()=>{ try{ user=JSON.parse(localStorage.getItem('lumiRudolphUser'))||null }catch(e){} renderMe(); renderApps(); });
+window.addEventListener('pageshow',()=>{ try{ user=JSON.parse(localStorage.getItem('lumiRudolphUser'))||null }catch(e){} renderMe(); renderApps(); loadBoard(); });
 </script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>유치부 말하기 도장 관리 · 원장님용</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#F4F2FA;color:#2C2C54;font-size:14px}
+header{background:#1F2559;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;font-weight:900;flex:1}
+header button{border:none;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(30,30,80,.06)}
+.card b{display:block;font-size:26px;font-weight:900;color:#C8102E}
+.card small{color:#777}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.bar input,.bar select{border:1px solid #D5D2E6;border-radius:9px;padding:7px 10px;font-family:inherit}
+.bar button,.btn{border:none;border-radius:9px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:#5B4BD6;color:#fff}
+.btn.ghost{background:#EEEAFB;color:#5B4BD6}
+h2{font-size:16px;margin:18px 0 8px}
+.tbl{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(30,30,80,.06);overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid #F0EEF6;text-align:center;white-space:nowrap}
+th{background:#FAF9FE;font-size:13px;color:#555;cursor:pointer;position:sticky;top:0}
+th.s::after{content:' ▼';font-size:10px}
+td.l,th.l{text-align:left}
+td .n{font-weight:900;font-size:15px;color:#C8102E}
+tr.warn td{background:#FFF7F0}
+.tag{display:inline-block;border-radius:8px;padding:1px 7px;margin:1px;font-size:12px;background:#F1EFFA}
+.tag.r{background:#FFE3E3}.tag.g{background:#E3F7E8}.tag.o{background:#FFE9D6}.tag.p{background:#EEE3FF}
+.st button{border:none;width:30px;height:28px;border-radius:8px;font-weight:900;cursor:pointer;margin:0 1px}
+.st .plus{background:#2FB67C;color:#fff}.st .minus{background:#EEE;color:#555}
+.meter{width:90px;height:9px;border-radius:5px;background:#F1EDF8;display:inline-block;vertical-align:middle;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#FFB4B4,#C8102E)}
+.late{color:#D9480F;font-weight:700}
+#login{max-width:360px;margin:12vh auto;background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 6px 20px rgba(30,30,80,.1)}
+#login input{width:100%;font-size:18px;padding:10px;border:1px solid #D5D2E6;border-radius:10px;margin:14px 0 10px;text-align:center}
+#login button{width:100%;font-size:16px;padding:10px}
+.msg{color:#C8102E;min-height:20px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2559;color:#fff;border-radius:12px;padding:10px 16px;display:none;z-index:9}
+.help{background:#FFFBEA;border:1px solid #F5E3A3;border-radius:12px;padding:10px 14px;line-height:1.7;margin-top:16px;color:#6B5B2A}
+@media print{header button,.bar,.st,#logBox,.help{display:none!important} body{background:#fff} .tbl{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦊 유치부 말하기 도장 관리 <small style="font-weight:400;opacity:.7">원장님용</small></h1>
+  <button onclick="load()">🔄 새로고침</button>
+  <button onclick="print()">🖨️ 인쇄</button>
+  <button onclick="logout()">🔒 로그아웃</button>
+</header>
+
+<div id="login">
+  <div style="font-size:42px">🔐</div>
+  <h3>원장님 비밀번호</h3>
+  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ADMIN_KEY" onkeydown="if(event.key==='Enter')doLogin()">
+  <button class="btn" onclick="doLogin()">들어가기</button>
+  <div class="msg" id="lmsg"></div>
+</div>
+
+<div class="wrap" id="main" style="display:none">
+  <div class="cards" id="cards"></div>
+  <div class="bar">
+    <input id="q" placeholder="🔍 이름 찾기" oninput="render()">
+    <label><input type="checkbox" id="onlyLate" onchange="render()"> 7일 넘게 연습 안 한 친구만</label>
+    <span style="flex:1"></span>
+    도장판 칸 수 <input id="goal" type="number" min="5" max="100" style="width:70px"> <button class="btn ghost" onclick="saveGoal()">저장</button>
+  </div>
+  <div class="tbl"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+
+  <div id="logBox">
+    <h2>🕘 최근 기록 (60개)</h2>
+    <div class="tbl"><table><thead><tr><th class="l">시간</th><th class="l">이름</th><th>앱</th><th class="l">기록</th><th>도장</th><th>말한 문장</th><th>포인트</th></tr></thead><tbody id="log"></tbody></table></div>
+  </div>
+
+  <div class="help">
+    • <b>도장 규칙</b>: 앱에서 Unit 하나를 끝내고 문장을 3개 이상 말하면 도장 1개 (한 아이당 하루 최대 10개). 같은 Unit을 다시 해도 도장을 받아요.<br>
+    • <b>＋ / －</b> 버튼: 원장님이 직접 도장을 더하거나 뺄 수 있어요 (노션에 '원장님 도장'으로 기록).<br>
+    • 모든 기록은 노션 <b>유치부 → 🦌 루돌프 앱 포인트</b>에 저장돼요. 아이들 화면에는 이름에서 성을 뺀 이름만 보여요.<br>
+    • 이 페이지 주소는 선생님들께만 알려 주세요. 비밀번호(ADMIN_KEY)는 Apps Script 스크립트 속성에서 바꿀 수 있어요.<br>
+    만든이: 스텔라원장 | 잉글리시아이스텔라
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbwu9K1uLIPxoP5Qq7aC6xs-IMHHnYZ_XZD5_7j2lQHacLTuErfzmx-hmISZlP3tyYfv/exec';
+const $=id=>document.getElementById(id);
+let KEY='', D=null, sortK='week', busy=false;
+try{ KEY=sessionStorage.getItem('kinderAdminKey')||''; }catch(e){}
+
+function jsonp(url){ return new Promise((res,rej)=>{ const cb='adm'+Date.now()+Math.floor(Math.random()*1e4), sc=document.createElement('script');
+  const t=setTimeout(()=>{rej(new Error('timeout'));done();},30000); function done(){clearTimeout(t);delete window[cb];sc.remove();}
+  window[cb]=d=>{res(d);done();}; sc.onerror=()=>{rej(new Error('net'));done();}; sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.body.appendChild(sc); }); }
+const api=(q)=>jsonp(API+'?'+q+'&key='+encodeURIComponent(KEY));
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',2200); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function doLogin(){ KEY=$('pw').value.trim(); if(!KEY) return; $('lmsg').textContent='확인 중…'; await load(true); }
+function logout(){ KEY=''; try{sessionStorage.removeItem('kinderAdminKey')}catch(e){} $('main').style.display='none'; $('login').style.display='block'; $('pw').value=''; $('lmsg').textContent=''; }
+async function load(fromLogin){ if(!KEY){ logout(); return; }
+  try{ const d=await api('action=admin'); if(!d.ok){ logout(); $('lmsg').textContent=d.msg||'비밀번호가 맞지 않아요.'; return; }
+    D=d; try{sessionStorage.setItem('kinderAdminKey',KEY)}catch(e){} $('login').style.display='none'; $('main').style.display='block'; $('goal').value=d.goal; render(); }
+  catch(e){ if(fromLogin) $('lmsg').textContent='서버에 연결하지 못했어요. Apps Script를 새 버전으로 배포했는지 확인해 주세요.'; else toast('불러오지 못했어요'); } }
+
+const days=t=>t?Math.floor((Date.now()-new Date(t).getTime())/864e5):null;
+const COLS=[['name','이름','l'],['today','오늘'],['week','이번 주'],['month','이번 달'],['stamps','전체 도장'],['card','도장판'],['spoken','말한 문장'],['last','마지막 연습'],['apps','앱별',''],['adj','도장 조정','']];
+function render(){ if(!D) return; const g=D.goal, K=D.kids;
+  const active=K.filter(k=>k.week>0).length, wsum=K.reduce((a,k)=>a+k.week,0), tsum=K.reduce((a,k)=>a+k.today,0);
+  $('cards').innerHTML=[[K.length,'유치부 학생'],[`${active}명`,'이번 주 연습한 친구'],[wsum,'이번 주 도장'],[tsum,'오늘 도장'],[K.reduce((a,k)=>a+Math.floor(k.stamps/g),0),'완성된 도장판']].map(([b,s])=>`<div class="card"><b>${b}</b><small>${s}</small></div>`).join('');
+  $('th').innerHTML=COLS.map(([k,l,c])=>`<th class="${c===undefined?'':c} ${sortK===k?'s':''}" ${c===''?'':`onclick="sortBy('${k}')"`}>${l}</th>`).join('');
+  const q=$('q').value.trim(), late=$('onlyLate').checked;
+  let L=K.filter(k=>(!q||k.name.includes(q))&&(!late||days(k.last)===null||days(k.last)>7));
+  const val=(k,c)=>c==='name'?k.name:c==='card'?k.stamps:c==='last'?(k.last?new Date(k.last).getTime():0):k[c];
+  L.sort((a,b)=>sortK==='name'?a.name.localeCompare(b.name,'ko'):(val(b,sortK)-val(a,sortK))||a.name.localeCompare(b.name,'ko'));
+  const cls={'루돌프':'r','토끼와 거북이':'g','게 가족':'o'};
+  $('tb').innerHTML=L.map(k=>{ const d=days(k.last), cur=k.stamps%g===0&&k.stamps>0?g:k.stamps%g;
+    return `<tr class="${d===null||d>7?'warn':''}"><td class="l"><b>${esc(k.name)}</b></td><td>${k.today}</td><td class="n"><span class="n">${k.week}</span></td><td>${k.month}</td><td><b>${k.stamps}</b></td>
+    <td><span class="meter"><i style="width:${cur/g*100}%"></i></span> ${cur}/${g}${k.stamps>=g?` · 🎁${Math.floor(k.stamps/g)}`:''}</td><td>${k.spoken}</td>
+    <td>${k.last?`${new Date(k.last).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})} ${d>7?`<span class="late">(${d}일 전)</span>`:d===0?'(오늘)':`(${d}일 전)`}`:'<span class="late">아직 없음</span>'}</td>
+    <td>${Object.entries(k.apps).map(([a,n])=>`<span class="tag ${cls[a]||''}">${a} ${n}</span>`).join('')||'-'}</td>
+    <td class="st"><button class="plus" onclick="adj('${k.id}',1,'${esc(k.name)}')">＋</button><button class="minus" onclick="adj('${k.id}',-1,'${esc(k.name)}')">－</button></td></tr>`; }).join('')||'<tr><td colspan="10">해당하는 친구가 없어요</td></tr>';
+  $('log').innerHTML=D.recent.map(r=>`<tr><td class="l">${new Date(r.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td class="l">${esc(r.name)}</td><td><span class="tag ${cls[r.app]||'p'}">${esc(r.app)}</span></td><td class="l">${esc(r.memo)}</td><td>${r.stamp>0?'+'+r.stamp:r.stamp}</td><td>${r.spoken||'-'}</td><td>${r.pts}</td></tr>`).join(''); }
+function sortBy(k){ sortK=k; render(); }
+async function adj(id,n,name){ if(busy) return; const memo=prompt(`${name} 친구에게 도장 ${n>0?'+1':'-1'}\n메모 (비워도 돼요)`, n>0?'원장님 칭찬 도장':'도장 조정'); if(memo===null) return;
+  busy=true; try{ const d=await api(`action=adminStamp&id=${id}&n=${n}&memo=${encodeURIComponent(memo)}`); if(d.ok){ toast(`${name}: 도장 ${d.stamps}개`); await load(); } else toast(d.msg||'실패'); }catch(e){ toast('저장하지 못했어요'); } busy=false; }
+async function saveGoal(){ const g=parseInt($('goal').value,10); if(!g) return; try{ const d=await api('action=setGoal&goal='+g); if(d.ok){ D.goal=d.goal; render(); toast(`도장판 ${d.goal}칸으로 바꿨어요`); } else toast(d.msg); }catch(e){ toast('저장하지 못했어요'); } }
+
+if(KEY) load(); else $('pw').focus();
+</script>
+</body>
+</html>
