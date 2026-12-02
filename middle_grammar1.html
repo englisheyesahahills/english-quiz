@@ -6454,6 +6454,744 @@ const U11_MISSIONS=[
 ]}
 ];
 
+/* ================= UNIT 12 접속사와 전치사 (개념 43~48) ================= */
+const U12_CONCEPTS=[
+{ no:'43', title:'등위접속사 and, but, or', short:'and·but·or',
+  student:{
+    core:'등위접속사는 <b>단어와 단어, 문장과 문장</b>을 대등하게 이어 줘요. <span style="color:#ffd27a">and</span>(그리고), <span style="color:#ffd27a">but</span>(그러나), <span style="color:#ffd27a">or</span>(또는), <span style="color:#ffd27a">so</span>(그래서)가 있어요.',
+    table:`<table class="t"><tr><th>접속사</th><th>뜻</th><th>예</th></tr>
+      <tr><td><b>and</b></td><td>그리고 (추가)</td><td class="l">She is smart <b>and</b> kind.</td></tr>
+      <tr><td><b>but</b></td><td>그러나 (반대)</td><td class="l">I was tired, <b>but</b> I finished my homework.</td></tr>
+      <tr><td><b>or</b></td><td>또는 (선택)</td><td class="l">Do you want tea <b>or</b> coffee?</td></tr>
+      <tr><td><b>so</b></td><td>그래서 (결과)</td><td class="l">It was raining, <b>so</b> I took an umbrella.</td></tr></table>
+      <table class="t"><tr><th>병렬 구조</th><th>예</th></tr>
+      <tr><td class="l">연결되는 말은 <b>같은 형태</b>로!</td><td class="l">tall and <b>thin</b> (thinly ✗) / swimming and <b>running</b></td></tr></table>`,
+    points:[
+      ['but = 반대 내용 / so = 결과', ["I studied hard, so I passed the test.",'나는 열심히 공부해서 시험에 합격했다.']],
+      ['and · but · or 앞뒤는 <b>같은 품사·형태</b>', ['He sings and dances well.','그는 노래하고 춤을 잘 춘다.']],
+    ],
+    tips:[
+      '<b>She is tall and thinly. ✗</b> → tall and <b>thin</b> (형용사끼리)',
+      '<b>I like swimming and to run. ✗</b> → swimming and <b>running</b>',
+      '"그래서" = <b>so</b> / "그러나" = <b>but</b> — 앞뒤 관계를 먼저 생각!',
+      '선택 의문문: A <b>or</b> B? → 대답은 Yes/No가 아니라 하나를 골라요.'
+    ],
+    examples:[
+      ['I like dogs and cats.','나는 개와 고양이를 좋아한다.'],
+      ['She is smart and kind.','그녀는 똑똑하고 친절하다.'],
+      ['I was tired, but I finished my homework.','나는 피곤했지만 숙제를 끝냈다.'],
+      ["He is tall, but he can't play basketball.",'그는 키가 크지만 농구를 못한다.'],
+      ['Do you want tea or coffee?','차를 원하니, 커피를 원하니?'],
+      ['We can walk or take a bus.','우리는 걸어가거나 버스를 탈 수 있다.'],
+      ['It was raining, so I took an umbrella.','비가 와서 나는 우산을 가져갔다.'],
+      ['I was hungry, so I ate ramyeon.','나는 배가 고파서 라면을 먹었다.'],
+      ['Tom and Jerry are friends.','Tom과 Jerry는 친구이다.'],
+      ["Hurry up, or you'll be late.",'서둘러, 그렇지 않으면 늦을 거야.']
+    ],
+    ox:[['She is tall and thinly.',false,'형용사 tall과 대등하게 → <b>thin</b>'],
+        ['It was cold, so I wore a coat.',true,'결과 → so']]
+  },
+  teacher:{
+    board:`등위접속사 = 대등하게 연결 (단어·구·문장)
+
+ and  그리고 (추가)   smart and kind
+ but  그러나 (반대)   tired, but finished
+ or   또는 (선택)     tea or coffee?
+ so   그래서 (결과)   raining, so took an umbrella
+
+★ 병렬 구조: 같은 형태끼리
+   tall and thin / swimming and running
+★ 문장 연결 시 접속사 앞 콤마(,)`,
+    intro:['"Sentence Chain": 앞 학생 문장에 and / but / so를 붙여 이어 말하기',
+           '"I was hungry, ___ I ate ramyeon." vs "I was hungry, ___ I didn\'t eat." → so / but 감각 잡기'],
+    script:['① 등위접속사는 문법적으로 대등한 것을 연결한다.',
+            '② and(추가), but(대조), or(선택), so(결과).',
+            '③ 병렬 구조: 형용사-형용사, 동명사-동명사, to부정사-to부정사.',
+            '④ A or B 선택 의문문은 하나를 골라 대답.',
+            '⑤ 명령문, and / or (UNIT 09) 복습: Hurry up, or you\'ll be late.',
+            '⑥ 내신 포인트: 문맥에 맞는 접속사 고르기, 병렬 구조 오류, 두 문장 연결 영작.'],
+    examples:[
+      ['My mom and dad are teachers.','나의 엄마와 아빠는 선생님이시다.'],
+      ['He opened the door and went out.','그는 문을 열고 나갔다.'],
+      ['The bag is nice but expensive.','그 가방은 멋지지만 비싸다.'],
+      ['I called him, but he didn\'t answer.','나는 그에게 전화했지만 그는 받지 않았다.'],
+      ['Is your bag black or white?','네 가방은 검은색이니, 흰색이니?'],
+      ['You can stay or leave.','너는 머물러도 되고 떠나도 된다.'],
+      ['I missed the bus, so I was late.','나는 버스를 놓쳐서 늦었다.'],
+      ['She likes reading and writing.','그녀는 읽기와 쓰기를 좋아한다.'],
+      ['He speaks slowly and clearly.','그는 천천히 그리고 분명하게 말한다.'],
+      ['Study hard, and you will pass.','열심히 공부해, 그러면 합격할 거야.']
+    ],
+    mistakes:[['She is tall and thinly.','She is tall and thin.','병렬 구조'],
+              ['I like swimming and to run.','I like swimming and running.','병렬 구조'],
+              ['I was sick, but I went to bed early.','I was sick, so I went to bed early.','결과 → so'],
+              ['It was cold, so I didn\'t wear a coat.','It was cold, but I didn\'t wear a coat.','반대 → but'],
+              ['Do you want tea or coffee? — Yes.','— Tea, please.','선택해서 대답']],
+    exam:['문맥에 맞는 and / but / or / so','병렬 구조 오류 찾기','두 문장을 접속사로 연결하기','선택 의문문과 대답'],
+    activity:'【Sentence Chain · 5분】 첫 학생이 "I like pizza."라고 말하면 다음 학생이 and / but / so로 이어 문장 늘리기 → 막히거나 접속사가 어색하면 다음 팀으로. 가장 긴 체인 팀 +1.',
+    check:[['I was hungry, ___ I ate a sandwich.','so'],['"나는 개와 고양이를 좋아한다"를 영어로','I like dogs and cats.'],['Do you want tea ___ coffee?','or']]
+  }
+},
+{ no:'44', title:'종속접속사 that', short:'접속사 that',
+  student:{
+    core:'접속사 <b>that</b>은 <span style="color:#ffd27a">"~라는 것"</span>이라는 뜻으로 문장(주어 + 동사)을 이끌어요. think, know, hope, believe, say 뒤에서 <b>목적어</b> 역할을 하고, <b>생략</b>할 수 있어요.',
+    table:`<table class="t"><tr><th>형태</th><th>예</th></tr>
+      <tr><td class="l">주어 + think + <b>(that)</b> + 주어 + 동사</td><td class="l">I think <b>(that)</b> he is honest.</td></tr>
+      <tr><td class="l">know / hope / believe / say + (that) ~</td><td class="l">I hope <b>(that)</b> you get well soon.</td></tr>
+      <tr><td class="l">부정: I <b>don't think</b> (that) ~</td><td class="l">I don't think (that) it is true.</td></tr></table>
+      <table class="t"><tr><th>that의 다른 쓰임 (구별!)</th><th>예</th></tr>
+      <tr><td class="l">지시대명사 "저것"</td><td class="l"><b>That</b> is my bag. (생략 ✗)</td></tr>
+      <tr><td class="l">지시형용사 "저 ~"</td><td class="l">I like <b>that</b> song. (생략 ✗)</td></tr></table>`,
+    points:[
+      ['that 뒤에는 <b>완전한 문장</b>(주어 + 동사)', ['I know that you are right.','나는 네가 옳다는 것을 안다.']],
+      ['접속사 that은 <b>생략 가능</b>', ['I think English is fun.','나는 영어가 재미있다고 생각한다.']],
+    ],
+    tips:[
+      '<b>I hope what you get well. ✗</b> → I hope <b>that</b> you get well.',
+      '접속사 that = "~라는 것" / 지시사 that = "저(것)" — 해석으로 구별!',
+      '"~가 아니라고 생각해" → <b>I don\'t think</b> (that) ~',
+      '과거 동사(said, thought) 뒤 that절은 보통 <b>과거</b>로: She said that she <b>was</b> tired.'
+    ],
+    examples:[
+      ['I think that he is honest.','나는 그가 정직하다고 생각한다.'],
+      ['I know that you are right.','나는 네가 옳다는 것을 안다.'],
+      ['I hope that you get well soon.','나는 네가 곧 낫기를 바란다.'],
+      ['She said that she was tired.','그녀는 피곤하다고 말했다.'],
+      ['I believe that you can do it.','나는 네가 해낼 수 있다고 믿는다.'],
+      ["I don't think that it is true.",'나는 그것이 사실이 아니라고 생각한다.'],
+      ['Did you know that he moved?','너는 그가 이사 간 것을 알았니?'],
+      ['I think English is fun.','나는 영어가 재미있다고 생각한다. (that 생략)'],
+      ['We hope it will be sunny tomorrow.','우리는 내일 화창하기를 바란다.'],
+      ['He knows that I like K-pop.','그는 내가 K-pop을 좋아한다는 것을 안다.']
+    ],
+    ox:[['I hope what you like it.',false,'"~라는 것" → 접속사 <b>that</b>'],
+        ['I think she is kind.',true,'접속사 that 생략 가능']]
+  },
+  teacher:{
+    board:`접속사 that = ~라는 것 (명사절)
+
+ S + think / know / hope / believe / say
+     + (that) + S + V
+
+   I think (that) he is honest.
+   I hope (that) you get well soon.
+   I don't think (that) it is true.
+
+★ 목적어 자리 that은 생략 가능
+★ 지시사 that(저것, 저 ~)과 구별 → 생략 ✗
+★ said(과거) + that + 과거`,
+    intro:['교사가 "Pineapple pizza is delicious."라고 말하면 학생들이 "I think that ~ / I don\'t think that ~"으로 반응',
+           '칠판에 That is my bag. / I know that he is busy. → 두 that의 차이 찾기'],
+    script:['① 접속사 that은 "주어 + 동사"를 이끌어 "~라는 것"이라는 명사 덩어리를 만든다.',
+            '② think, know, hope, believe, say, hear 등의 목적어로 쓰인다.',
+            '③ 목적어로 쓰인 접속사 that은 생략할 수 있다.',
+            '④ "~하지 않다고 생각한다"는 보통 I don\'t think (that) ~.',
+            '⑤ 지시대명사·지시형용사 that과 구별 (생략 불가).',
+            '⑥ 내신 포인트: that의 쓰임 구별, 생략 가능 여부, that 위치 찾기, 두 문장 연결.'],
+    examples:[
+      ['I think that math is interesting.','나는 수학이 흥미롭다고 생각한다.'],
+      ['Everyone knows that the earth is round.','모두가 지구가 둥글다는 것을 안다.'],
+      ['I hope that we will meet again.','나는 우리가 다시 만나기를 바란다.'],
+      ['He said that he would come.','그는 올 거라고 말했다.'],
+      ['I heard that you won the contest.','나는 네가 대회에서 우승했다고 들었다.'],
+      ['Do you think it will rain?','너는 비가 올 거라고 생각하니?'],
+      ["I don't believe that he lied.",'나는 그가 거짓말했다고 믿지 않는다.'],
+      ['I am sure that you will do well.','나는 네가 잘할 거라고 확신한다.'],
+      ['That girl is my sister. (지시형용사)','저 소녀는 내 여동생이다.'],
+      ['I know that girl. (지시형용사)','나는 저 소녀를 안다.']
+    ],
+    mistakes:[['I hope what you get well.','I hope that you get well.','~라는 것 → that'],
+              ['I think that he kind.','I think that he is kind.','that 뒤 주어 + 동사'],
+              ['She said that she is tired. (과거 상황)','She said that she was tired.','시제 일치'],
+              ['I think that he isn\'t right. (어색)',"I don't think that he is right.",'부정은 think 쪽'],
+              ['That is my bag. → Is my bag. (생략)','That is my bag.','지시사 생략 ✗']],
+    exam:['접속사 that vs 지시사 that 구별','that 생략 가능 여부','that이 들어갈 위치','두 문장을 that으로 연결하기'],
+    activity:'【Agree or Disagree · 5분】 교사가 주장 카드(School should start at 10.)를 보여 주면 학생들이 I think that ~ / I don\'t think that ~으로 이유와 함께 의견 말하기 → 발표 1회당 팀 +1.',
+    check:[['I think ___ he is honest. (that / what)','that'],['"나는 네가 곧 낫기를 바란다"를 영어로','I hope (that) you get well soon.'],['She said that she ___ tired. (is / was)','was']]
+  }
+},
+{ no:'45', title:'종속접속사 when, before, after', short:'when·before·after',
+  student:{
+    core:'<b>when</b>(~할 때), <b>before</b>(~하기 전에), <b>after</b>(~한 후에)는 <span style="color:#ffd27a">시간</span>을 나타내는 접속사예요. 시간 부사절에서는 <span style="color:#ffd27a">미래 대신 현재 시제</span>를 써요!',
+    table:`<table class="t"><tr><th>접속사</th><th>뜻</th><th>예</th></tr>
+      <tr><td><b>when</b></td><td>~할 때</td><td class="l"><b>When</b> I was young, I lived in Seoul.</td></tr>
+      <tr><td><b>before</b></td><td>~하기 전에</td><td class="l">Wash your hands <b>before</b> you eat.</td></tr>
+      <tr><td><b>after</b></td><td>~한 후에</td><td class="l">I watched TV <b>after</b> I had dinner.</td></tr></table>
+      <table class="t"><tr><th>꼭 기억!</th><th>예</th></tr>
+      <tr><td class="l">부사절이 앞에 오면 <b>콤마(,)</b></td><td class="l">After I had dinner, I watched TV.</td></tr>
+      <tr><td class="l">시간 부사절: 미래 → <b>현재</b></td><td class="l">When he <b>comes</b> tomorrow, I will call you. (will come ✗)</td></tr></table>`,
+    points:[
+      ['when / before / after + <b>주어 + 동사</b>', ['I was hungry when I got home.','나는 집에 도착했을 때 배가 고팠다.']],
+      ['미래 일이어도 부사절은 <b>현재</b>', ['Call me when you arrive.','도착하면 나에게 전화해.']],
+    ],
+    tips:[
+      '<b>When he will come ✗</b> → When he <b>comes</b> (시간 부사절은 현재)',
+      '<b>after I eat dinner</b>(과거 이야기 ✗) → after I <b>ate</b> dinner (시제 맞추기)',
+      'before / after는 <b>전치사</b>로도 써요: before <b>lunch</b>, after <b>school</b>',
+      '부사절이 앞에 오면 콤마, 뒤에 오면 콤마 없이!'
+    ],
+    examples:[
+      ['When I was young, I lived in Seoul.','나는 어렸을 때 서울에 살았다.'],
+      ['I was hungry when I got home.','나는 집에 도착했을 때 배가 고팠다.'],
+      ['Wash your hands before you eat.','먹기 전에 손을 씻어라.'],
+      ['I read a book before I go to bed.','나는 자기 전에 책을 읽는다.'],
+      ['I watched TV after I had dinner.','나는 저녁을 먹은 후에 TV를 보았다.'],
+      ['After I finished my homework, I played games.','나는 숙제를 끝낸 후에 게임을 했다.'],
+      ['Call me when he comes tomorrow.','그가 내일 오면 나에게 전화해.'],
+      ['When it rains, I stay home.','비가 오면 나는 집에 있는다.'],
+      ['I brush my teeth after I eat.','나는 먹은 후에 이를 닦는다.'],
+      ['Before you leave, turn off the lights.','나가기 전에 불을 꺼라.']
+    ],
+    ox:[['When he will arrive, I will call you.',false,'시간 부사절 → 현재: When he <b>arrives</b>'],
+        ['Wash your hands before you eat.',true,'before + 주어 + 동사']]
+  },
+  teacher:{
+    board:`시간의 접속사 (부사절)
+
+ when   ~할 때        When I was young, ~
+ before ~하기 전에    before you eat
+ after  ~한 후에      after I had dinner
+
+ [부사절], 주절.   ← 앞에 오면 콤마
+ 주절 + 부사절.    ← 뒤에 오면 콤마 ✗
+
+★ 시간 부사절: 미래 대신 현재
+   When he comes tomorrow, I will call you.
+★ 주절과 시제 흐름 맞추기 (과거 이야기 → 과거)`,
+    intro:['하루 일과 카드 6장을 순서대로 놓고 "Before I ___, I ___." "After I ___, I ___."로 말하기',
+           '"When he will come tomorrow"가 왜 틀릴까? → 투표 후 규칙 공개'],
+    script:['① when / before / after는 "주어 + 동사"를 이끌어 시간을 나타낸다.',
+            '② 부사절이 앞에 오면 콤마, 뒤에 오면 콤마 없이.',
+            '③ 시간 부사절은 미래의 일이라도 현재 시제 (When he comes, ~).',
+            '④ 두 사건의 순서: A before B = B after A.',
+            '⑤ before / after 뒤에 명사가 오면 전치사 (before lunch, after school).',
+            '⑥ 내신 포인트: 부사절 시제, 의미가 같은 문장(before ↔ after), 알맞은 접속사.'],
+    examples:[
+      ['When I feel sad, I listen to music.','슬플 때 나는 음악을 듣는다.'],
+      ['When she called me, I was taking a shower.','그녀가 전화했을 때 나는 샤워 중이었다.'],
+      ['Think before you speak.','말하기 전에 생각해라.'],
+      ['Before I went to bed, I checked my bag.','자기 전에 나는 가방을 확인했다.'],
+      ['After the movie ended, we had dinner.','영화가 끝난 후 우리는 저녁을 먹었다.'],
+      ['I will go out after I finish my homework.','숙제를 끝낸 후에 나갈 거야.'],
+      ["When summer comes, I'll go to the beach.",'여름이 오면 나는 해변에 갈 거야.'],
+      ['I did my homework before I went out.','= I went out after I did my homework.'],
+      ['She was a teacher when she was 25.','그녀는 25살 때 선생님이었다.'],
+      ['Let\'s eat lunch after the class.','수업 후에 점심 먹자. (after + 명사 = 전치사)']
+    ],
+    mistakes:[['When he will come, call me.','When he comes, call me.','시간 부사절 현재'],
+              ['I brushed my teeth after I eat dinner.','… after I ate dinner.','시제 흐름'],
+              ['Before go to bed, I read.','Before I go to bed, I read. / Before going to bed, I read.','접속사 + 주어 + 동사'],
+              ['After I had dinner I watched TV.','After I had dinner, I watched TV.','콤마'],
+              ['I washed my hands after I ate. (먹기 전)','I washed my hands before I ate.','순서 의미']],
+    exam:['시간 부사절의 현재 시제','before ↔ after 의미 같은 문장','알맞은 시간 접속사 고르기','두 문장을 when / before / after로 연결'],
+    activity:'【Routine Line · 5분】 모둠마다 하루 일과 카드 6장을 순서대로 놓고, 이웃한 두 카드를 before / after 문장으로 말하기 → 문장 1개당 +1, 시간 순서가 틀리면 무효.',
+    check:[['Wash your hands ___ you eat.','before'],['"나는 어렸을 때 서울에 살았다"를 영어로','When I was young, I lived in Seoul.'],['When he ___ (come) tomorrow, I will call you.','comes']]
+  }
+},
+{ no:'46', title:'종속접속사 because, if', short:'because·if',
+  student:{
+    core:'<b>because</b>는 <span style="color:#ffd27a">이유</span>(~하기 때문에), <b>if</b>는 <span style="color:#ffd27a">조건</span>(만약 ~하면)을 나타내요. because 뒤에는 <b>주어 + 동사</b>, 명사(구)가 오면 <b>because of</b>!',
+    table:`<table class="t"><tr><th>형태</th><th>예</th></tr>
+      <tr><td class="l"><b>because</b> + 주어 + 동사</td><td class="l">I was late <b>because</b> I missed the bus.</td></tr>
+      <tr><td class="l"><b>because of</b> + 명사(구)</td><td class="l">I was late <b>because of</b> the traffic.</td></tr>
+      <tr><td class="l"><b>if</b> + 주어 + 동사(<b>현재</b>), 주어 + will ~</td><td class="l"><b>If</b> it <b>rains</b> tomorrow, we will stay home.</td></tr>
+      <tr><td class="l">if절 + 명령문</td><td class="l"><b>If</b> you are tired, take a rest.</td></tr></table>`,
+    points:[
+      ['because + <b>문장</b> / because of + <b>명사</b>', ['The game was canceled because of the rain.','비 때문에 경기가 취소되었다.']],
+      ['조건 부사절도 미래 대신 <b>현재</b>', ['If you hurry, you will catch the bus.','서두르면 너는 버스를 탈 거야.']],
+    ],
+    tips:[
+      '<b>because the rain ✗</b> → because <b>of</b> the rain',
+      '<b>because of it rained ✗</b> → <b>because</b> it rained',
+      '<b>If it will rain ✗</b> → If it <b>rains</b>',
+      'Why ~? 질문에는 Because ~로 대답 (UNIT 08 복습)'
+    ],
+    examples:[
+      ['I was late because I missed the bus.','나는 버스를 놓쳐서 늦었다.'],
+      ['The game was canceled because of the rain.','비 때문에 경기가 취소되었다.'],
+      ["He didn't come to school because he was sick.",'그는 아파서 학교에 오지 않았다.'],
+      ['I was late because of the traffic jam.','교통 체증 때문에 나는 늦었다.'],
+      ['If it rains tomorrow, we will stay home.','만약 내일 비가 오면 우리는 집에 있을 것이다.'],
+      ["If you are busy, I'll help you.",'만약 네가 바쁘면 내가 도와줄게.'],
+      ['If you hurry, you will catch the bus.','서두르면 너는 버스를 탈 거야.'],
+      ['If you are tired, take a rest.','피곤하면 쉬어.'],
+      ['I like winter because I can ski.','나는 스키를 탈 수 있어서 겨울이 좋다.'],
+      ['We will go hiking if it is sunny.','날씨가 화창하면 우리는 하이킹을 갈 것이다.']
+    ],
+    ox:[['I stayed home because the snow.',false,'명사(the snow) 앞 → <b>because of</b>'],
+        ['If it rains, we will stay home.',true,'조건 부사절 현재 + 주절 will']]
+  },
+  teacher:{
+    board:`이유  because + 주어 + 동사
+      because of + 명사(구)
+   I was late because I missed the bus.
+   I was late because of the traffic.
+
+조건  If + 주어 + 동사(현재), 주어 + will ~
+   If it rains tomorrow, we will stay home.
+   If you are tired, take a rest.
+
+★ 조건·시간 부사절: 미래 대신 현재 (will ✗)
+★ 부사절이 앞에 오면 콤마`,
+    intro:['"Why do you like winter?" → 학생들 대답을 because / because of로 분류',
+           '"만약 내일 눈이 오면?" → If it snows tomorrow, I will ___. 상상 문장 모으기'],
+    script:['① because + 주어 + 동사 = ~하기 때문에 (이유).',
+            '② because of + 명사(구) = ~ 때문에 (뒤에 동사 없음).',
+            '③ if + 주어 + 동사 = 만약 ~하면 (조건).',
+            '④ 조건 부사절은 미래의 일이라도 현재 시제, 주절은 will / 명령문.',
+            '⑤ so(결과)와 because(이유) 전환: I was sick, so I stayed home. = I stayed home because I was sick.',
+            '⑥ 내신 포인트: because vs because of, if절 시제, 두 문장 연결.'],
+    examples:[
+      ['I am happy because it is Friday.','금요일이라서 나는 행복하다.'],
+      ['She was absent because she had a cold.','그녀는 감기에 걸려서 결석했다.'],
+      ['We stayed inside because of the heavy rain.','폭우 때문에 우리는 안에 있었다.'],
+      ["I couldn't sleep because of the noise.",'소음 때문에 나는 잠을 잘 수 없었다.'],
+      ['If you study hard, you will pass the test.','열심히 공부하면 시험에 합격할 것이다.'],
+      ["If it is cold, I'll wear a coat.",'추우면 나는 코트를 입을 것이다.'],
+      ['If you need help, call me.','도움이 필요하면 전화해.'],
+      ['You will be late if you don\'t hurry.','서두르지 않으면 늦을 거야.'],
+      ['I was sick, so I stayed home.','= I stayed home because I was sick.'],
+      ['If I get up early, I will see the sunrise.','일찍 일어나면 나는 일출을 볼 것이다.']
+    ],
+    mistakes:[['I stayed home because the rain.','… because of the rain.','명사 → because of'],
+              ['I stayed home because of it rained.','… because it rained.','문장 → because'],
+              ['If it will rain, we will stay home.','If it rains, we will stay home.','조건절 현재'],
+              ['If you will study hard, you will pass.','If you study hard, you will pass.','조건절 현재'],
+              ['I was tired because I went to bed early.','… because I went to bed late.','이유 논리']],
+    exam:['because vs because of','조건 부사절의 현재 시제','두 문장을 because / if로 연결','so ↔ because 전환'],
+    activity:'【What if? · 5분】 교사가 조건 카드(If it snows tomorrow / If I win 1 million won)를 보여 주면 팀별로 "If ~, I will ~ because ~." 3단 문장 만들기 → 가장 창의적인 팀 +1.',
+    check:[['I was late ___ the traffic. (because / because of)','because of'],['"만약 내일 비가 오면 우리는 집에 있을 것이다"를 영어로','If it rains tomorrow, we will stay home.'],['If you ___ (hurry), you will catch the bus.','hurry']]
+  }
+},
+{ no:'47', title:'시간을 나타내는 전치사', short:'시간 전치사',
+  student:{
+    core:'시간 앞에는 <span style="color:#ffd27a">at / on / in</span>을 구별해서 써요. 기간은 <span style="color:#ffd27a">for</span>(숫자 기간)와 <span style="color:#ffd27a">during</span>(특정 기간)으로 나타내요.',
+    table:`<table class="t"><tr><th>전치사</th><th>쓰임</th><th>예</th></tr>
+      <tr><td><b>at</b></td><td>시각 · 하루의 한 때</td><td class="l">at 7 o'clock, at noon, at night</td></tr>
+      <tr><td><b>on</b></td><td>요일 · 날짜 · 특정한 날</td><td class="l">on Monday, on May 5th, on Christmas Day</td></tr>
+      <tr><td><b>in</b></td><td>월 · 연도 · 계절 · 오전/오후</td><td class="l">in July, in 2026, in winter, in the morning</td></tr>
+      <tr><td><b>for</b></td><td>~ 동안 (숫자 기간)</td><td class="l">for two hours, for three days</td></tr>
+      <tr><td><b>during</b></td><td>~ 동안 (특정 기간)</td><td class="l">during the vacation, during the movie</td></tr>
+      <tr><td><b>before / after</b></td><td>~ 전에 / 후에</td><td class="l">before lunch, after school</td></tr></table>`,
+    points:[
+      ['at 시각 → on 날 → in 더 긴 기간', ['I was born in 2012.','나는 2012년에 태어났다.']],
+      ['for + <b>숫자 기간</b> / during + <b>명사(특정 기간)</b>', ['I slept for eight hours during the trip.','나는 여행 중에 8시간 동안 잤다.']],
+    ],
+    tips:[
+      '<b>on 2012 ✗</b> → <b>in</b> 2012 (연도)',
+      '<b>in Christmas Day ✗</b> → <b>on</b> Christmas Day (특정한 날)',
+      '<b>in night ✗</b> → <b>at</b> night / 하지만 <b>in</b> the morning',
+      '<b>during two hours ✗</b> → <b>for</b> two hours'
+    ],
+    examples:[
+      ['I get up at 7.','나는 7시에 일어난다.'],
+      ['I go to church on Sundays.','나는 일요일마다 교회에 간다.'],
+      ['My birthday is in May.','내 생일은 5월이다.'],
+      ['I was born in 2012.','나는 2012년에 태어났다.'],
+      ['I drink milk in the morning.','나는 아침에 우유를 마신다.'],
+      ['We have lunch at noon.','우리는 정오에 점심을 먹는다.'],
+      ['I slept for eight hours.','나는 8시간 동안 잤다.'],
+      ['I visited Jeju during the vacation.','나는 방학 동안 제주를 방문했다.'],
+      ['Wash your hands before lunch.','점심 식사 전에 손을 씻어라.'],
+      ['We play soccer after school.','우리는 방과 후에 축구를 한다.']
+    ],
+    ox:[['I was born on 2012.',false,'연도 → <b>in</b> 2012'],
+        ['We have no school on Saturdays.',true,'요일 → on']]
+  },
+  teacher:{
+    board:`시간 전치사
+
+ at  시각 · 한 때    at 7, at noon, at night
+ on  요일 · 날짜     on Monday, on May 5th
+                    on Christmas Day, on my birthday
+ in  월·연도·계절    in July, in 2026, in winter
+     오전·오후·저녁  in the morning / afternoon / evening
+
+ for    + 숫자 기간      for two hours
+ during + 특정 기간 명사  during the vacation
+ before / after + 명사   before lunch, after school
+
+★ 좁은 시간 at < on < in 넓은 시간`,
+    intro:['달력을 띄우고 "When is your birthday?" → in May / on May 5th 차이 짚기',
+           '"나는 방학 동안 2주 동안 여행했다" → for two weeks / during the vacation 비교'],
+    script:['① at: 시각, noon, night, midnight.',
+            '② on: 요일, 날짜, 특정한 날(on my birthday, on Christmas Day), 특정한 날의 아침(on Monday morning).',
+            '③ in: 월, 연도, 계절, 세기, in the morning / afternoon / evening.',
+            '④ for + 숫자 기간(how long), during + 특정 기간 명사(when).',
+            '⑤ before / after + 명사 → 전치사, + 주어 + 동사 → 접속사 (개념 45).',
+            '⑥ 내신 포인트: at / on / in 구별, for vs during, 틀린 전치사 고르기.'],
+    examples:[
+      ['The class starts at 9.','수업은 9시에 시작한다.'],
+      ['I go to bed at midnight.','나는 자정에 잔다.'],
+      ['We met on Monday morning.','우리는 월요일 아침에 만났다.'],
+      ['What do you do on your birthday?','너는 생일에 무엇을 하니?'],
+      ['Cherry blossoms bloom in April.','벚꽃은 4월에 핀다.'],
+      ['It snows a lot in winter.','겨울에 눈이 많이 온다.'],
+      ['I studied for three hours.','나는 3시간 동안 공부했다.'],
+      ['Don\'t use your phone during class.','수업 중에 휴대폰을 사용하지 마라.'],
+      ['He fell asleep during the movie.','그는 영화를 보는 동안 잠이 들었다.'],
+      ['Let\'s meet after lunch.','점심 후에 만나자.']
+    ],
+    mistakes:[['I was born on 2012.','I was born in 2012.','연도 in'],
+              ['in Christmas Day','on Christmas Day','특정한 날 on'],
+              ['in night','at night','at night'],
+              ['during two hours','for two hours','숫자 기간 for'],
+              ['for the vacation (동안 내내 의미 아닐 때)','during the vacation','특정 기간 during']],
+    exam:['at / on / in 구별','for vs during','틀린 전치사 고르기','일정표를 보고 시간 전치사 문장 쓰기'],
+    activity:'【Calendar Race · 5분】 교사가 시간 표현(3 o\'clock, Monday, 2026, the vacation, two hours)을 외치면 팀별로 at / on / in / for / during 카드를 들기 → 가장 먼저 맞힌 팀 +1.',
+    check:[['I get up ___ 7 o\'clock.','at'],['"나는 일요일에 교회에 간다"를 영어로','I go to church on Sunday(s).'],['I slept ___ eight hours. (for / during)','for']]
+  }
+},
+{ no:'48', title:'위치를 나타내는 전치사', short:'위치 전치사',
+  student:{
+    core:'사람이나 물건이 <b>어디에 있는지</b> 나타낼 때 위치 전치사를 써요. <span style="color:#ffd27a">in, on, under, next to, in front of, behind, between A and B, across from</span>을 기억해요!',
+    table:`<table class="t"><tr><th>전치사</th><th>뜻</th><th>예</th></tr>
+      <tr><td><b>in</b></td><td>~ 안에</td><td class="l">The cat is <b>in</b> the box.</td></tr>
+      <tr><td><b>on</b></td><td>~ 위에 (붙어서)</td><td class="l">The book is <b>on</b> the desk.</td></tr>
+      <tr><td><b>under</b></td><td>~ 아래에</td><td class="l">The ball is <b>under</b> the chair.</td></tr>
+      <tr><td><b>next to</b></td><td>~ 옆에</td><td class="l">The bank is <b>next to</b> the post office.</td></tr>
+      <tr><td><b>in front of</b></td><td>~ 앞에</td><td class="l">The bus stop is <b>in front of</b> the school.</td></tr>
+      <tr><td><b>behind</b></td><td>~ 뒤에</td><td class="l">The parking lot is <b>behind</b> the building.</td></tr>
+      <tr><td><b>between A and B</b></td><td>A와 B 사이에</td><td class="l">The park is <b>between</b> the school <b>and</b> the hospital.</td></tr>
+      <tr><td><b>across from</b></td><td>~ 맞은편에</td><td class="l">The bakery is <b>across from</b> the bank.</td></tr></table>`,
+    points:[
+      ['between <b>A and B</b> (or ✗)', ['The cat is between the box and the bag.','고양이는 상자와 가방 사이에 있다.']],
+      ['next <b>to</b>, in front <b>of</b>, across <b>from</b> — 짝꿍 단어까지!', ['The bus stop is in front of the school.','버스 정류장은 학교 앞에 있다.']],
+    ],
+    tips:[
+      '<b>between the box or the bag ✗</b> → between the box <b>and</b> the bag',
+      '<b>next the bank ✗</b> → next <b>to</b> the bank',
+      '<b>in front the school ✗</b> → in front <b>of</b> the school',
+      'Where is ~? 질문에는 위치 전치사로 대답 (UNIT 08 복습)'
+    ],
+    examples:[
+      ['The cat is in the box.','고양이가 상자 안에 있다.'],
+      ['The book is on the desk.','책이 책상 위에 있다.'],
+      ['The ball is under the chair.','공이 의자 아래에 있다.'],
+      ['The bank is next to the post office.','은행은 우체국 옆에 있다.'],
+      ['The bus stop is in front of the school.','버스 정류장은 학교 앞에 있다.'],
+      ['The parking lot is behind the building.','주차장은 건물 뒤에 있다.'],
+      ['The park is between the school and the hospital.','공원은 학교와 병원 사이에 있다.'],
+      ['The bakery is across from the bank.','빵집은 은행 맞은편에 있다.'],
+      ['There is a picture on the wall.','벽에 그림이 하나 있다.'],
+      ['My house is near the subway station.','우리 집은 지하철역 근처에 있다.']
+    ],
+    ox:[['The park is between the school or the bank.',false,'between A <b>and</b> B'],
+        ['The bus stop is in front of the library.',true,'in front of = ~ 앞에']]
+  },
+  teacher:{
+    board:`위치 전치사
+
+ in  ~ 안에         in the box / in Seoul
+ on  ~ 위에(접촉)    on the desk / on the wall
+ under  ~ 아래에
+ next to  ~ 옆에
+ in front of  ~ 앞에    ↔  behind  ~ 뒤에
+ between A and B  A와 B 사이에
+ across from  ~ 맞은편에
+ near  ~ 근처에
+
+★ 짝꿍 단어: next TO / in front OF / across FROM
+★ between A AND B`,
+    intro:['교사가 곰인형을 교실 곳곳에 숨기며 "Where is Teddy?" → 학생들이 위치 전치사로 대답',
+           '학원 주변 지도를 띄우고 "The academy is next to ___." 빈칸 채우기'],
+    script:['① in(안), on(접촉한 위), under(아래).',
+            '② next to(옆), in front of(앞), behind(뒤), across from(맞은편), near(근처).',
+            '③ between A and B = A와 B 사이에.',
+            '④ 여러 단어로 된 전치사는 짝꿍 단어까지 한 덩어리로 외우기.',
+            '⑤ There is/are + 명사 + 위치 전치사구 (UNIT 10 복습).',
+            '⑥ 내신 포인트: 그림·지도 보고 위치 표현 고르기, between A and B, 짝꿍 단어 누락.'],
+    examples:[
+      ['My phone is in my bag.','내 휴대폰은 가방 안에 있다.'],
+      ['There is a clock on the wall.','벽에 시계가 있다.'],
+      ['The dog is sleeping under the table.','개가 탁자 아래에서 자고 있다.'],
+      ['Sit next to me.','내 옆에 앉아.'],
+      ['Let\'s meet in front of the library.','도서관 앞에서 만나자.'],
+      ['Who is standing behind you?','네 뒤에 누가 서 있니?'],
+      ['I sat between Minho and Jisu.','나는 민호와 지수 사이에 앉았다.'],
+      ['The hospital is across from the park.','병원은 공원 맞은편에 있다.'],
+      ['Is there a bank near here?','이 근처에 은행이 있나요?'],
+      ['The cafe is on the second floor.','카페는 2층에 있다.']
+    ],
+    mistakes:[['between the box or the bag','between the box and the bag','A and B'],
+              ['next the bank','next to the bank','next to'],
+              ['in front the school','in front of the school','in front of'],
+              ['across the bank (맞은편 의미)','across from the bank','across from'],
+              ['The picture is in the wall.','The picture is on the wall.','벽면 접촉 on']],
+    exam:['그림·지도를 보고 알맞은 위치 전치사','between A and B','next to / in front of / across from 짝꿍 단어','There is + 명사 + 위치 표현 영작'],
+    activity:'【Where is Teddy? · 5분】 학생 1명이 눈을 감은 사이 곰인형을 숨기고, 반 친구들이 "Is it under the desk?"처럼 위치 질문으로 힌트 → 3번 안에 찾으면 팀 +1.',
+    check:[['The cat is ___ the box. (안에)','in'],['"은행은 우체국 옆에 있다"를 영어로','The bank is next to the post office.'],['The park is between the school ___ the hospital.','and']]
+  }
+}];
+
+const U12_RUN={
+'43':[
+ {k:'prompt',who:'S',min:4,icon:'🔗',title:'Warm-up · Sentence Chain 문장 잇기',guide:'앞 사람의 문장에 and / but / so를 붙여 이어 말하기. 막히면 다음 팀으로! 아직 규칙 전이니 틀을 보며 자유롭게.',
+  frames:['I like ______ <b>and</b> ______.',"I like ______, <b>but</b> I don't like ______.",'Do you want ______ <b>or</b> ______?','I was hungry, <b>so</b> I ______.'],model:['I like pizza and chicken.',"I like pizza, but I don't like olives.",'Do you want cola or juice?','I was hungry, so I ate two slices.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Sentence Chain 문장을 and / but / or / so 네 칸에 분류해 판서하고 병렬 구조(tall and thin)를 추가하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 접속사에서 손뼉 한 번!',
+  items:[['나는 개와 고양이를 좋아한다.','I like dogs and cats.'],['그녀는 똑똑하고 친절하다.','She is smart and kind.'],['나는 피곤했지만 숙제를 끝냈다.','I was tired, but I finished my homework.'],['차를 원하니, 커피를 원하니?','Do you want tea or coffee?'],['비가 와서 나는 우산을 가져갔다.','It was raining, so I took an umbrella.'],['그는 키가 크지만 농구를 못한다.',"He is tall, but he can't play basketball."],['서둘러, 그렇지 않으면 늦을 거야.',"Hurry up, or you'll be late."],['나는 배가 고파서 라면을 먹었다.','I was hungry, so I ate ramyeon.']]},
+ {k:'cards',who:'S',min:5,icon:'🧩',title:'Game · Conjunction Match',guide:'문장이 뜨면 팀별로 and / but / or / so를 외치기 → 맞힌 팀 +1.',
+  hint:'and 그리고(추가) · but 그러나(반대) · or 또는(선택) · so 그래서(결과)',
+  items:[["I like pizza, ___ I don't like pasta.",'but'],['She plays the piano ___ the violin.','and'],['Is it a cat ___ a dog?','or'],['I was sick, ___ I stayed home.','so'],['He is rich ___ unhappy.','but'],['We can walk ___ take a bus.','or'],['It was sunny, ___ we went on a picnic.','so'],['Tom ___ Jerry are friends.','and']]},
+ {k:'prompt',who:'S',min:5,icon:'🍕',title:'Pair Talk · Likes and Dislikes',guide:'짝과 좋아하는 것·싫어하는 것을 접속사로 이어 말하기 → 🎲로 뽑힌 학생이 짝에 대해 발표.',
+  frames:['A: What food do you like?','B: I like ______ <b>and</b> ______.','A: Do you like ______?','B: Yes, <b>but</b> ______. / No, <b>so</b> ______.'],model:['A: What food do you like?','B: I like tteokbokki and kimbap.','A: Do you like spicy food?',"B: Yes, but I can't eat too much."]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['She is tall and thinly. 고치기','She is tall and thin.'],['"결과(그래서)"를 나타내는 접속사','so'],['I like tea ___ coffee? (선택)','or'],['"나는 피곤했지만 운동했다"를 영어로','I was tired, but I exercised.']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 43 문제.',
+  items:['I was hungry, ___ I ate a sandwich.','"나는 개와 고양이를 좋아한다"를 영어로 쓰기','Do you want tea ___ coffee?'],answers:['so','I like dogs and cats.','or']}
+],
+'44':[
+ {k:'prompt',who:'S',min:4,icon:'💭',title:'Warm-up · I Think That…',guide:'교사가 주장(Pineapple pizza is delicious.)을 말하면 학생들이 틀을 이용해 자기 생각 말하기.',
+  frames:['I think <b>that</b> ______.',"I don't think <b>that</b> ______.",'I know <b>that</b> ______.','I hope <b>that</b> ______.'],model:['I think that pineapple pizza is delicious.',"I don't think that it is healthy.",'I know that many people like it.','I hope that we eat pizza today!']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'학생 문장에서 that 덩어리를 네모로 묶어 "~라는 것"을 보여 주고, 지시사 that과 비교 판서하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). that 다음에서 살짝 쉬기!',
+  items:[['나는 그가 정직하다고 생각한다.','I think that he is honest.'],['나는 네가 옳다는 것을 안다.','I know that you are right.'],['나는 네가 곧 낫기를 바란다.','I hope that you get well soon.'],['그녀는 피곤하다고 말했다.','She said that she was tired.'],['나는 네가 해낼 수 있다고 믿는다.','I believe that you can do it.'],['나는 그것이 사실이 아니라고 생각한다.',"I don't think that it is true."],['너는 그가 이사 간 것을 알았니?','Did you know that he moved?'],['나는 영어가 재미있다고 생각한다. (that 생략)','I think English is fun.']]},
+ {k:'cards',who:'S',min:5,icon:'📍',title:'Game · Where does that go?',guide:'두 덩어리가 뜨면 that으로 연결해 한 문장으로 말하기 → 맞힌 팀 +1.',
+  hint:'think / know / hope / believe / say + (that) + 주어 + 동사',
+  items:[['I believe / you can win','I believe (that) you can win.'],['She knows / I like K-pop','She knows (that) I like K-pop.'],['We hope / it will be sunny','We hope (that) it will be sunny.'],['He said / he was busy','He said (that) he was busy.'],['I think / math is interesting','I think (that) math is interesting.'],["I don't think / it's a good idea","I don't think (that) it's a good idea."]]},
+ {k:'prompt',who:'S',min:5,icon:'🗳️',title:'Pair Talk · Agree or Disagree?',guide:'주장 카드를 보고 짝과 I think that ~으로 의견 교환 → 🎲로 뽑힌 팀이 토론 결과 발표.',
+  frames:['A: I think <b>that</b> ______.','B: I agree. I also think <b>that</b> ______.',"B: I don't agree. I think <b>that</b> ______.",'A: Why do you think so?'],model:['A: I think that school should start at 10.','B: I agree. I also think that we need more sleep.','A: Why do you think so?','B: Because students are always tired.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['I hope what you get well. 고치기','I hope that you get well.'],['I think that he is kind. → that 생략 가능?','O (I think he is kind.)'],['"나는 그녀가 옳다는 것을 안다"를 영어로','I know that she is right.'],['That is my bag. → that 생략 가능?','✗ (지시대명사)']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 44 문제.',
+  items:['I think ___ he is honest. (that / what)','"나는 네가 곧 낫기를 바란다"를 영어로 쓰기','She said that she ___ tired. (is / was)'],answers:['that','I hope (that) you get well soon.','was']}
+],
+'45':[
+ {k:'prompt',who:'S',min:4,icon:'⏰',title:'Warm-up · My Routine Line',guide:'모둠별로 하루 일과 카드 6장을 순서대로 놓고 이웃한 두 카드를 before / after 문장으로 말하기.',
+  frames:['<b>Before</b> I go to school, I ______.','<b>After</b> I come home, I ______.','<b>When</b> I feel tired, I ______.','I ______ <b>after</b> I ______.'],model:['Before I go to school, I eat breakfast.','After I come home, I wash my hands.','When I feel tired, I take a nap.','I play games after I finish my homework.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Routine Line 문장으로 부사절 위치(앞 → 콤마)를 판서하고 "When he will come"이 틀린 이유를 학생이 찾게 하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 부사절이 앞에 오면 콤마에서 쉬기!',
+  items:[['나는 어렸을 때 서울에 살았다.','When I was young, I lived in Seoul.'],['먹기 전에 손을 씻어라.','Wash your hands before you eat.'],['나는 저녁을 먹은 후에 TV를 보았다.','I watched TV after I had dinner.'],['나는 집에 도착했을 때 배가 고팠다.','I was hungry when I got home.'],['나는 자기 전에 책을 읽는다.','I read a book before I go to bed.'],['그가 내일 오면 나에게 전화해.','Call me when he comes tomorrow.'],['나는 방과 후에 축구를 한다.','I play soccer after school.'],['나는 숙제를 끝낸 후에 게임을 했다.','After I finished my homework, I played games.']]},
+ {k:'cards',who:'S',min:5,icon:'🔀',title:'Game · Before or After?',guide:'두 사건의 순서를 보고 빈칸에 알맞은 말 외치기 → 맞힌 팀 +1.',
+  hint:'before ~ 전에 / after ~ 후에 / when ~할 때 · 부사절은 미래 대신 현재!',
+  items:[['① 손 씻기 → ② 식사 : I wash my hands ___ I eat.','before'],['① 숙제 → ② 게임 : I play games ___ I do my homework.','after'],['① 양치 → ② 취침 : I brush my teeth ___ I go to bed.','before'],['어렸을 때 : ___ I was young, I was shy.','When'],['내일 그가 오면 : When he ___ tomorrow, … (come)','comes (현재!)'],['① 샤워 → ② 아침 : I eat breakfast ___ I take a shower.','after']]},
+ {k:'prompt',who:'S',min:5,icon:'🗓️',title:'Pair Talk · Yesterday Timeline',guide:'짝의 어제 하루를 before / after / when으로 인터뷰 → 🎲로 뽑힌 학생이 짝의 하루 발표 (3인칭 과거!).',
+  frames:['A: What did you do <b>after</b> school yesterday?','B: <b>After</b> school, I ______.','A: What did you do <b>before</b> you went to bed?','B: <b>Before</b> I went to bed, I ______.','A: How did you feel <b>when</b> you ______?'],model:['A: What did you do after school yesterday?','B: After school, I went to the academy.','A: What did you do before you went to bed?','B: Before I went to bed, I watched YouTube.','A: How did you feel when you got home? — Tired!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['When he will come, call me. 고치기','When he comes, call me.'],['I brushed my teeth after I eat dinner. 고치기','I brushed my teeth after I ate dinner.'],['"먹기 전에"를 영어로','before I eat / before eating'],['부사절이 앞에 오면 그 뒤에 쓰는 것','콤마(,)']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 45 문제 + Writing Mission 1 (나의 하루 브이로그).',
+  items:['Wash your hands ___ you eat.','"나는 어렸을 때 서울에 살았다"를 영어로 쓰기','When he ___ (come) tomorrow, I will call you.'],answers:['before','When I was young, I lived in Seoul.','comes']}
+],
+'46':[
+ {k:'prompt',who:'S',min:4,icon:'🔮',title:'Warm-up · Why? Because! + What if?',guide:'이유와 조건 문장을 틀에 맞춰 말하기 → 가장 재치 있는 답을 한 팀 +1.',
+  frames:['I like winter <b>because</b> ______.','I was late <b>because of</b> ______.','<b>If</b> it snows tomorrow, I will ______.','<b>If</b> I get an A, I will ______.'],model:['I like winter because I can ski.','I was late because of the traffic.','If it snows tomorrow, I will make a snowman.','If I get an A, I will eat pizza.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'Warm-up 문장을 because / because of로 나누어 "뒤에 동사가 있나?"를 기준으로 판서하고, if절의 현재 시제를 강조하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). because는 손가락으로 이유 가리키기 👉!',
+  items:[['나는 버스를 놓쳐서 늦었다.','I was late because I missed the bus.'],['비 때문에 경기가 취소되었다.','The game was canceled because of the rain.'],['만약 내일 비가 오면 우리는 집에 있을 것이다.','If it rains tomorrow, we will stay home.'],['만약 네가 바쁘면 내가 도와줄게.',"If you are busy, I'll help you."],['그는 아파서 학교에 오지 않았다.',"He didn't come to school because he was sick."],['교통 체증 때문에 나는 늦었다.','I was late because of the traffic jam.'],['서두르면 너는 버스를 탈 거야.','If you hurry, you will catch the bus.'],['피곤하면 쉬어.','If you are tired, take a rest.']]},
+ {k:'cards',who:'S',min:5,icon:'⚖️',title:'Game · because or because of?',guide:'카드가 뜨면 팀별로 알맞은 말을 외치기 → 맞힌 팀 +1.',
+  hint:'because + 주어 + 동사 / because of + 명사(구) · if절은 현재로 미래를!',
+  items:[['___ the snow','because of'],['___ it snowed','because'],['___ his cold','because of'],['___ he had a cold','because'],['If it ___ (rain) tomorrow, …','rains'],['If you ___ (study) hard, you will pass.','study'],['___ the noise','because of'],['I will go out if I ___ (finish) my homework.','finish']]},
+ {k:'prompt',who:'S',min:5,icon:'❄️',title:'Pair Talk · What will you do if…?',guide:'짝에게 If 질문 → 대답 + 이유(because) → 🎲로 뽑힌 팀이 가장 재미있는 대답 발표.',
+  frames:['A: What will you do <b>if</b> it snows tomorrow?','B: <b>If</b> it snows, I will ______.','A: Why?','B: <b>Because</b> ______.'],model:['A: What will you do if it snows tomorrow?','B: If it snows, I will have a snowball fight.','A: Why?','B: Because it is really fun!']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 다 같이 들어요',guide:'쓰고 → 동시에 들기 → 정답 공개.',
+  items:[['I stayed home because the rain. 고치기','I stayed home because of the rain.'],['If it will rain, we will stay home. 고치기','If it rains, we will stay home.'],['___ I was sick (because / because of)','because'],['"만약 네가 바쁘면" → If you ___ busy','are']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 46 문제 + Writing Mission 2 (나의 생각 발표).',
+  items:['I was late ___ the traffic. (because / because of)','"만약 내일 비가 오면 우리는 집에 있을 것이다"를 영어로 쓰기','If you ___ (hurry), you will catch the bus.'],answers:['because of','If it rains tomorrow, we will stay home.','hurry']}
+],
+'47':[
+ {k:'prompt',who:'S',min:4,icon:'📅',title:'Warm-up · Calendar Quiz',guide:'짝과 생일·기상 시간·수면 시간·방학 계획을 묻고 답하기. 틀을 보며 자유롭게!',
+  frames:['My birthday is <b>in</b> ______. / It\'s <b>on</b> ______ ______th.','I get up <b>at</b> ______.','I sleep <b>for</b> ______ hours.','I will travel <b>during</b> the ______.'],model:["My birthday is in May. It's on May 5th.",'I get up at 7.','I sleep for seven hours.','I will travel during the winter vacation.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'at < on < in 시간 범위를 역삼각형으로 판서하고 for(숫자) / during(명사)을 대비하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 전치사에 강세!',
+  items:[['나는 7시에 일어난다.','I get up at 7.'],['나는 일요일에 교회에 간다.','I go to church on Sunday.'],['내 생일은 5월이다.','My birthday is in May.'],['나는 2012년에 태어났다.','I was born in 2012.'],['나는 아침에 우유를 마신다.','I drink milk in the morning.'],['나는 8시간 동안 잤다.','I slept for eight hours.'],['나는 방학 동안 제주를 방문했다.','I visited Jeju during the vacation.'],['점심 식사 전에 손을 씻어라.','Wash your hands before lunch.']]},
+ {k:'cards',who:'S',min:5,icon:'⏱️',title:'Game · Calendar Race',guide:'시간 표현이 뜨면 팀별로 알맞은 전치사 카드를 들기 → 가장 먼저 맞힌 팀 +1.',
+  hint:'at 시각·noon·night · on 요일·날짜 · in 월·연도·계절·아침 · for + 숫자 기간 · during + 특정 기간',
+  items:[["___ 3 o'clock",'at'],['___ Monday','on'],['___ July','in'],['___ 2026','in'],['___ Christmas Day','on'],['___ night','at'],['___ the morning','in'],['___ two hours','for'],['___ the summer vacation','during'],['___ winter','in']]},
+ {k:'prompt',who:'S',min:5,icon:'⏳',title:'Pair Talk · Time Survey',guide:'짝의 생활 시간을 조사하고 메모 → 🎲로 뽑힌 학생이 짝의 생활 발표.',
+  frames:['A: What time do you get up <b>on</b> weekdays?','B: I get up <b>at</b> ______.','A: How long do you sleep?','B: I sleep <b>for</b> ______ hours.','A: What do you do <b>during</b> the vacation?','B: <b>During</b> the vacation, I ______.'],model:['A: What time do you get up on weekdays?','B: I get up at 7:30.','A: How long do you sleep?','B: I sleep for seven hours.','A: What do you do during the vacation?','B: During the vacation, I visit my grandparents.']},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['I was born on 2012. 고치기','I was born in 2012.'],['in Christmas Day 고치기','on Christmas Day'],['___ the movie (for / during)','during'],['"아침에"를 영어로','in the morning']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 개념 47 문제.',
+  items:["I get up ___ 7 o'clock.",'"나는 일요일에 교회에 간다"를 영어로 쓰기','I slept ___ eight hours. (for / during)'],answers:['at','I go to church on Sunday(s).','for']}
+],
+'48':[
+ {k:'prompt',who:'S',min:4,icon:'🧸',title:'Warm-up · Where is Teddy?',guide:'학생 1명이 눈을 감은 사이 곰인형을 숨기고, 반 친구들이 위치 표현으로 힌트 주기 → 3번 안에 찾으면 팀 +1.',
+  frames:['Teddy is <b>on</b> the ______.','Teddy is <b>under</b> the ______.','Teddy is <b>next to</b> / <b>behind</b> the ______.','Teddy is <b>between</b> ______ <b>and</b> ______.'],model:["It's not on the desk.",'Teddy is under a chair.','Teddy is behind the TV.','Teddy is between the bookshelf and the window.']},
+ {k:'board',who:'T',min:8,icon:'🟩',title:'판서 강의 (짧고 굵게)',guide:'상자 그림 하나를 그려 in / on / under / next to / in front of / behind 위치에 공을 그리며 판서하고, 짝꿍 단어(to, of, from)를 강조하세요.'},
+ {k:'say',who:'S',min:4,icon:'🗣️',title:'Say it! 우리말 → 영어',guide:'반 전체 → 개인(🎲). 위치를 손으로 표현하며!',
+  items:[['고양이가 상자 안에 있다.','The cat is in the box.'],['책이 책상 위에 있다.','The book is on the desk.'],['공이 의자 아래에 있다.','The ball is under the chair.'],['은행은 우체국 옆에 있다.','The bank is next to the post office.'],['버스 정류장은 학교 앞에 있다.','The bus stop is in front of the school.'],['주차장은 건물 뒤에 있다.','The parking lot is behind the building.'],['공원은 학교와 병원 사이에 있다.','The park is between the school and the hospital.'],['빵집은 은행 맞은편에 있다.','The bakery is across from the bank.']]},
+ {k:'cards',who:'S',min:5,icon:'✏️',title:'Game · Simon Says Prepositions',guide:'우리말 지시가 뜨면 모두 연필을 그 위치에 놓고 → 🎲로 뽑힌 학생이 영어로 말하기. 맞으면 팀 +1.',
+  hint:'in · on · under · next to · in front of · behind · between A and B · across from',
+  items:[['연필을 책 위에!','Put your pencil on the book.'],['연필을 필통 안에!','Put your pencil in the pencil case.'],['연필을 공책 아래에!','Put your pencil under the notebook.'],['연필을 지우개 옆에!','Put your pencil next to the eraser.'],['연필을 책과 공책 사이에!','Put your pencil between the book and the notebook.'],['연필을 필통 뒤에!','Put your pencil behind the pencil case.'],['연필을 책 앞에!','Put your pencil in front of the book.']]},
+ {k:'prompt',who:'S',min:5,icon:'🗺️',title:'Pair Talk · Find the Treasure',guide:'짝이 교실 그림에 보물을 숨기면 Where 질문과 위치 전치사로 찾기 → 역할 교대.',
+  frames:['A: Where is the treasure?',"B: It's <b>next to</b> / <b>behind</b> / <b>under</b> the ______.",'A: Is it <b>between</b> the ______ <b>and</b> the ______?',"B: Yes! / No, it's ______."],model:['A: Where is the treasure?',"B: It's behind the teacher's desk.",'A: Is it between the desk and the window?',"B: Yes! You found it!"]},
+ {k:'wb',who:'S',min:4,icon:'✋',title:'Mini Whiteboard · 고쳐 쓰기',guide:'틀린 부분을 고쳐 쓰고 동시에 들기.',
+  items:[['between the box or the bag 고치기','between the box and the bag'],['next the bank 고치기','next to the bank'],['"~ 앞에"를 영어로','in front of'],['"~ 맞은편에"를 영어로','across from']]},
+ BOOK_STEP,
+ {k:'exit',who:'S',min:3,icon:'🎫',title:'Exit Ticket',guide:'제출 후 퇴실. 과제: 학생 앱 → 실전 모의고사 + Writing Mission 3 (우리 학원 가는 길).',
+  items:['The cat is ___ the box. (안에)','"은행은 우체국 옆에 있다"를 영어로 쓰기','The park is between the school ___ the hospital.'],answers:['in','The bank is next to the post office.','and']}
+]};
+
+const U12_Q=[
+{id:'jm01',c:'43',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:"I like pizza, ______ my brother doesn't.",opts:['and','but','or','so','because'],ans:1,
+ exp:'좋아한다 ↔ 싫어한다 (반대) → <b>but</b>.'},
+{id:'jm02',c:'43',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Which do you want, tea ______ coffee?',opts:['and','but','or','so','that'],ans:2,
+ exp:'둘 중 선택 → <b>or</b>.'},
+{id:'jm03',c:'43',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'It was raining, ______ I took an umbrella.',opts:['but','or','so','because','that'],ans:2,
+ exp:'비가 와서 → 우산을 가져감 (결과) → <b>so</b>.'},
+{id:'jm04',c:'44',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'I know ______ she likes K-pop.',opts:['that','what','but','because','if'],ans:0,
+ exp:'"그녀가 K-pop을 좋아한다는 것" → 접속사 <b>that</b>.'},
+{id:'jm05',c:'44',type:'mc',q:'that이 들어가기에 알맞은 곳은?',box:'I ① believe ② you ③ can ④ do ⑤ it.',opts:['①','②','③','④','⑤'],ans:1,
+ exp:'believe + <b>that</b> + 주어(you) + 동사(can do) → ②'},
+{id:'jm06',c:'45',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'______ I was young, I lived in Seoul.',opts:['When','Before','Because','If','That'],ans:0,
+ exp:'"내가 어렸을 때" → <b>When</b>.'},
+{id:'jm07',c:'45',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'Wash your hands ______ you eat.',opts:['after','before','because','but','or'],ans:1,
+ exp:'먹기 <b>전에</b> 손을 씻어라 → <b>before</b>.'},
+{id:'jm08',c:'46',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'I was late ______ I missed the bus.',opts:['because','because of','if','so','but'],ans:0,
+ exp:'뒤에 주어 + 동사(I missed) → <b>because</b>.'},
+{id:'jm09',c:'46',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'We canceled the game ______ the rain.',opts:['because','because of','if','that','when'],ans:1,
+ exp:'뒤에 명사(the rain) → <b>because of</b>.'},
+{id:'jm10',c:'46',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'If it ______ tomorrow, we will stay home.',opts:['rain','rains','will rain','rained','raining'],ans:1,
+ exp:'조건 부사절은 미래 대신 <b>현재</b> → rains.'},
+{id:'jm11',c:'47',type:'mc',q:'빈칸에 공통으로 들어갈 말로 알맞은 것은?',box:'• I go to church ______ Sundays.<br>• My birthday is ______ May 5th.',opts:['at','in','on','for','during'],ans:2,
+ exp:'요일 · 날짜 앞 → <b>on</b>.'},
+{id:'jm12',c:'47',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'I slept ______ eight hours.',opts:['during','for','in','at','on'],ans:1,
+ exp:'숫자 기간(eight hours) → <b>for</b>.'},
+{id:'jm13',c:'48',type:'mc',q:'우리말과 같도록 빈칸에 들어갈 말로 알맞은 것은?',box:'고양이가 상자 <u>위에</u> 있다.<br>The cat is ______ the box.',opts:['in','on','under','behind','next to'],ans:1,
+ exp:'~ 위에(붙어서) → <b>on</b>.'},
+{id:'jm14',c:'48',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'The bank is ______ the school and the hospital.',opts:['between','next','in front','across','among'],ans:0,
+ exp:'A and B 사이에 → <b>between</b> A and B.'},
+{id:'jo01',c:'43',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'나는 피곤했지만 숙제를 끝냈다.',words:['my homework','but','I finished','I was tired'],end:'.',ans:'I was tired but I finished my homework',exp:'반대 내용 연결 → <b>but</b>.'},
+{id:'jo02',c:'44',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'나는 그가 정직하다고 생각한다.',words:['he','is honest','that','I think'],end:'.',ans:'I think that he is honest',exp:'think + <b>that</b> + 주어 + 동사.'},
+{id:'jo03',c:'45',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'나는 집에 도착했을 때 배가 고팠다.',words:['when','I got home','I was hungry'],end:'.',ans:'I was hungry when I got home',exp:'주절 + <b>when</b> + 주어 + 동사.'},
+{id:'jo04',c:'46',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'만약 비가 오면, 우리는 집에 있을 것이다.',words:['we will stay home','it rains','if'],end:'.',ans:'if it rains we will stay home',exp:'<b>If</b> + 주어 + 현재 동사, 주어 + will ~.'},
+{id:'jo05',c:'47',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'나는 방학 동안 제주에 머물렀다.',words:['the vacation','in Jeju','during','I stayed'],end:'.',ans:'I stayed in Jeju during the vacation',exp:'특정 기간(the vacation) → <b>during</b>.'},
+{id:'jo06',c:'48',type:'order',q:'우리말과 같도록 주어진 단어를 바르게 배열하시오.',ko:'은행은 우체국 옆에 있다.',words:['is','the post office','the bank','next to'],end:'.',ans:'the bank is next to the post office',exp:'~ 옆에 → <b>next to</b>.'},
+{id:'jf01',c:'43',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'He is tall and handsomely.',w:4,fix:['handsome'],full:'He is tall and handsome.',exp:'and로 연결되는 말은 같은 형태 → 형용사 <b>handsome</b>.'},
+{id:'jf02',c:'44',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'I hope what you get well soon.',w:2,fix:['that'],full:'I hope that you get well soon.',exp:'"~라는 것" → 접속사 <b>that</b>.'},
+{id:'jf03',c:'45',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'I brushed my teeth after I eat dinner.',w:6,fix:['ate','had'],full:'I brushed my teeth after I ate dinner.',exp:'과거 이야기 → 부사절도 과거 <b>ate</b>.'},
+{id:'jf04',c:'45',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'Before go to bed, I read a book.',w:1,fix:['going'],full:'Before going to bed, I read a book. (= Before I go to bed, ~)',exp:'전치사 before 뒤 → 동명사 <b>going</b> (또는 Before I go).'},
+{id:'jf05',c:'46',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'I stayed home because the rain.',w:3,fix:['because of'],full:'I stayed home because of the rain.',exp:'명사(the rain) 앞 → <b>because of</b>.'},
+{id:'jf06',c:'47',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'I was born on 2012.',w:3,fix:['in'],full:'I was born in 2012.',exp:'연도 → <b>in</b>.'},
+{id:'jf07',c:'47',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'We have a party in Christmas Day.',w:4,fix:['on'],full:'We have a party on Christmas Day.',exp:'특정한 날 → <b>on</b>.'},
+{id:'jf08',c:'48',type:'fix',q:'어법상 틀린 부분을 찾아 바르게 고치시오.',s:'The cat is between the box or the bag.',w:6,fix:['and'],full:'The cat is between the box and the bag.',exp:'between A <b>and</b> B.'},
+{id:'jw01',c:'43',type:'blank',q:'빈칸에 and / but / or / so 중 알맞은 말을 쓰시오.',text:"• I was hungry, [0] I ate a sandwich.<br>• She is smart [1] kind.<br>• Hurry up, [2] you'll be late.",accept:[['so'],['and'],['or']],
+ exp:'① 결과 → <b>so</b> ② 추가 → <b>and</b> ③ 그렇지 않으면 → <b>or</b>'},
+{id:'jw02',c:'44',type:'write',q:'두 문장을 that을 사용하여 한 문장으로 쓰시오.',box:'I think. + English is fun.',cond:'that을 사용할 것',accept:['I think that English is fun'],
+ exp:'I think + <b>that</b> + English is fun.'},
+{id:'jw03',c:'45',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'나는 저녁을 먹은 후에 TV를 보았다.',cond:'after를 사용할 것 / 과거 시제로 쓸 것',accept:['After I ate dinner I watched TV','After I had dinner I watched TV','I watched TV after I ate dinner','I watched TV after I had dinner'],
+ exp:'<b>after</b> + 주어 + 동사(과거). 부사절이 앞에 오면 콤마.'},
+{id:'jw04',c:'45',type:'blank',q:'괄호 안의 동사를 알맞은 형태로 쓰시오.',text:'• When he [0] home tomorrow, I will call you. (come)<br>• Before you [1] out, close the window. (go)',accept:[['comes'],['go']],
+ exp:'시간 부사절은 미래 대신 <b>현재</b> → ① comes ② go'},
+{id:'jw05',c:'46',type:'write',q:'두 문장을 because를 사용하여 한 문장으로 쓰시오.',box:"I couldn't sleep. + It was too hot.",cond:'because를 사용할 것',accept:["I couldn't sleep because it was too hot"],
+ exp:'결과 + <b>because</b> + 이유(주어 + 동사).'},
+{id:'jw06',c:'46',type:'write',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'만약 네가 바쁘면, 내가 너를 도와줄게.',cond:'If로 시작하고, I will을 사용할 것',accept:["If you're busy I will help you",'If you are busy I will help you'],
+ exp:'<b>If</b> + 주어 + 현재 동사, I will ~.'},
+{id:'jw07',c:'47',type:'blank',q:'빈칸에 at / on / in 중 알맞은 말을 쓰시오.',text:"• I get up [0] 7 o'clock.<br>• We have no school [1] Saturdays.<br>• It snows a lot [2] winter.",accept:[['at'],['on'],['in']],
+ exp:'① 시각 → <b>at</b> ② 요일 → <b>on</b> ③ 계절 → <b>in</b>'},
+{id:'jw08',c:'48',type:'blank',q:'우리말을 보고 빈칸에 알맞은 위치 전치사를 쓰시오.',text:'• The ball is [0] the table. (아래에)<br>• The bus stop is [1] the bank. (앞에)<br>• My house is [2] the park. (뒤에)',accept:[['under'],['in front of'],['behind']],
+ exp:'① <b>under</b> ② <b>in front of</b> ③ <b>behind</b>'}
+];
+
+const U12_ADV=[
+{id:'jx01',c:'43',type:'mc',q:'다음 중 어법상 <u>옳은</u> 문장을 모두 고른 것은?',box:'ⓐ He is kind and smart.<br>ⓑ I like swimming and to run.<br>ⓒ It was cold, so I wore a coat.<br>ⓓ Do you want juice or milk?<br>ⓔ She is tall but thinly.',opts:['ⓐ, ⓑ','ⓐ, ⓒ, ⓓ','ⓑ, ⓒ','ⓒ, ⓓ, ⓔ','ⓐ, ⓔ'],ans:1,
+ exp:'병렬 구조 → ⓑ swimming and <b>running</b> ⓔ tall but <b>thin</b>'},
+{id:'jx02',c:'44',type:'mc',q:'밑줄 친 that의 쓰임이 나머지 넷과 <u>다른</u> 것은?',opts:['I know <u>that</u> he is busy.','I think <u>that</u> it will rain.','<u>That</u> bag is mine.','She said <u>that</u> she was tired.','I hope <u>that</u> you like it.'],ans:2,
+ exp:'③ "저 가방" → <b>지시형용사</b>. 나머지는 "~라는 것"의 접속사.'},
+{id:'jx03',c:'44',type:'mc',q:'밑줄 친 that을 생략할 수 <u>있는</u> 것은?',opts:['I believe <u>that</u> you are right.','<u>That</u> is my bike.','I like <u>that</u> song.','Look at <u>that</u> tall man.','<u>That</u> was a great movie.'],ans:0,
+ exp:'목적어 자리의 <b>접속사 that</b>만 생략 가능. 나머지는 지시사라 생략할 수 없어요.'},
+{id:'jx04',c:'45',type:'mc',q:'다음 빈칸에 들어갈 말로 알맞은 것은?',box:'I will call you when I ______ home tomorrow.',opts:['get','will get','got','getting','to get'],ans:0,
+ exp:'시간 부사절은 미래 대신 <b>현재</b> → get.'},
+{id:'jx05',c:'45',type:'mc',q:'다음 두 문장과 의미가 같은 것은?',box:'I did my homework. Then I went to bed.',opts:['I went to bed before I did my homework.','I did my homework after I went to bed.','After I did my homework, I went to bed.','Before I did my homework, I went to bed.','When I went to bed, I did my homework.'],ans:2,
+ exp:'숙제 → 취침 순서 = 숙제를 한 <b>후에</b> 잤다.'},
+{id:'jx06',c:'46',type:'mc',q:'빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?',box:"• I couldn't go out (A) ______ the snow.<br>• I couldn't go out (B) ______ it snowed a lot.",opts:['because of – because','because – because of','because – because','if – because','because of – if'],ans:0,
+ exp:'(A) 명사 the snow → <b>because of</b> (B) 주어 + 동사 → <b>because</b>'},
+{id:'jx07',c:'46',type:'mc',q:'다음 중 어법상 <u>틀린</u> 문장은?',opts:['If you hurry, you will catch the bus.','If it is sunny tomorrow, we will go hiking.','If you will study hard, you will pass.','I will help you if you need help.','If you are tired, take a rest.'],ans:2,
+ exp:'조건 부사절은 미래 대신 현재 → If you <b>study</b> hard.'},
+{id:'jx08',c:'47',type:'mc',q:'전치사의 쓰임이 <u>틀린</u> 것은?',opts:['at noon','on Monday morning','in 2026','in the morning','at Christmas Day'],ans:4,
+ exp:'특정한 날 → <b>on</b> Christmas Day.'},
+{id:'jx09',c:'47',type:'mc',q:'빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?',box:'• I studied English (A) ______ three hours.<br>• I visited my grandma (B) ______ the holiday.',opts:['for – during','during – for','for – for','during – during','in – for'],ans:0,
+ exp:'(A) 숫자 기간 → <b>for</b> (B) 특정 기간 명사 → <b>during</b>'},
+{id:'jx10',c:'48',type:'mc',q:'설명과 일치하지 <u>않는</u> 것은?',box:'은행 – 빵집 – 학교가 차례로 나란히 있고, 빵집 맞은편에 공원이 있다.',opts:['The bakery is between the bank and the school.','The bank is next to the bakery.','The park is across from the bakery.','The school is next to the bakery.','The bank is between the bakery and the school.'],ans:4,
+ exp:'은행은 맨 끝에 있어요. 빵집과 학교 <b>사이</b>에 있지 않아요.'},
+{id:'jy01',c:'43',type:'cwrite',q:'알맞은 접속사(but, so)를 사용하여 각각 한 문장으로 쓰시오.',box:"ⓐ It was very cold. I didn't wear a coat.<br>ⓑ I was tired. I went to bed early.",
+ conds:[{t:'두 문장으로 쓸 것',sent:2},{t:'but과 so를 각각 한 번씩 사용할 것',re:'\\bbut\\b[\\s\\S]*\\bso\\b|\\bso\\b[\\s\\S]*\\bbut\\b'}],
+ core:[["it was very cold,? but i didn't wear a coat","ⓐ It was very cold, but I didn't wear a coat."],['i was tired,? so i went to bed early','ⓑ I was tired, so I went to bed early.']],
+ model:["It was very cold, but I didn't wear a coat.",'I was tired, so I went to bed early.'],
+ exp:'ⓐ 추웠는데 코트를 안 입음 (반대) → <b>but</b> ⓑ 피곤해서 일찍 잠 (결과) → <b>so</b>'},
+{id:'jy02',c:'44',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'나는 네가 그 시험에 합격하기를 바란다.',
+ conds:[{t:'hope, that을 사용할 것',re:'\\bhope that\\b'},{t:'pass, the test를 사용할 것',re:'pass the test'}],
+ core:[['^i hope that you (will )?pass the test','I hope that you (will) pass the test.']],
+ model:['I hope that you pass the test.'],
+ exp:'hope + <b>that</b> + 주어 + 동사.'},
+{id:'jy03',c:'44',type:'cwrite',q:'다음 우리말을 that을 사용하여 영작하시오.',box:'ⓐ 나는 그가 진실을 말했다는 것을 안다.<br>ⓑ 그녀는 피곤하다고 말했다.',
+ conds:[{t:'that을 사용하여 2문장으로 쓸 것',sent:2}],
+ core:[['i know (that )?he told the truth','ⓐ I know that he told the truth.'],['she said (that )?she was tired','ⓑ She said that she was tired.'],['she said (that )?she is tired','said(과거) → was로 시제 맞추기!','not']],
+ model:['I know that he told the truth.','She said that she was tired.'],
+ exp:'ⓐ know + that + 주어 + 동사(told) ⓑ said(과거) → that절도 과거 <b>was</b>'},
+{id:'jy04',c:'45',type:'cwrite',q:'Jiho의 저녁 일정을 보고, before와 after를 각각 사용하여 2문장으로 쓰시오.',box:'〈Jiho의 저녁〉 6:00 숙제하기 → 7:00 저녁 먹기',
+ conds:[{t:'2문장으로 쓸 것',sent:2},{t:'before를 사용할 것',re:'\\bbefore\\b'},{t:'after를 사용할 것',re:'\\bafter\\b'}],
+ core:[['\\bdid (his )?homework before\\b|\\bbefore [a-z ]*dinner,? (he|jiho) did (his )?homework','숙제 → before → 저녁: Jiho did his homework before he ate dinner.'],['\\b(ate|had) dinner after\\b|\\bafter [a-z ]*homework,? (he|jiho) (ate|had) dinner','저녁 → after → 숙제: Jiho ate dinner after he did his homework.']],
+ model:['Jiho did his homework before he ate dinner.','Jiho ate dinner after he did his homework.'],
+ exp:'숙제 → 저녁 순서. 숙제는 저녁 <b>전</b>(before), 저녁은 숙제 <b>후</b>(after).'},
+{id:'jy05',c:'45',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'그가 내일 도착하면, 나는 너에게 전화할 것이다.',
+ conds:[{t:'When으로 시작할 것',re:'^when'},{t:'arrive, call을 사용할 것 (필요하면 형태 변형)',re:'arrive[\\s\\S]*call'}],
+ core:[['^when he arrives tomorrow,? i will call you','When he arrives tomorrow, I will call you.'],['when he will arrive','시간 부사절에서는 미래 대신 현재!','not']],
+ model:['When he arrives tomorrow, I will call you.'],
+ exp:'시간 부사절: 미래 대신 <b>현재</b>(arrives), 주절은 will.'},
+{id:'jy06',c:'46',type:'cwrite',q:'because 또는 because of를 사용하여 각각 한 문장으로 쓰시오.',box:'ⓐ We stayed inside. + the heavy rain<br>ⓑ We stayed inside. + It rained heavily.',
+ conds:[{t:'두 문장으로 쓸 것',sent:2}],
+ core:[['we stayed inside because of the heavy rain','ⓐ We stayed inside because of the heavy rain.'],['we stayed inside because it rained heavily','ⓑ We stayed inside because it rained heavily.'],['because the heavy rain','명사(구) 앞 → because of!','not']],
+ model:['We stayed inside because of the heavy rain.','We stayed inside because it rained heavily.'],
+ exp:'ⓐ 명사구 → <b>because of</b> ⓑ 주어 + 동사 → <b>because</b>'},
+{id:'jy07',c:'46',type:'cwrite',q:'다음 우리말을 <조건>에 맞게 영작하시오.',ko:'만약 네가 일찍 일어나면, 너는 일출을 볼 수 있을 것이다.',
+ conds:[{t:'If로 시작할 것',re:'^if'},{t:'get up early, the sunrise를 사용할 것',re:'get up early[\\s\\S]*the sunrise'}],
+ core:[['^if you get up early,? you (will be able to|can) see the sunrise','If you get up early, you will be able to see the sunrise.'],['if you will get up','조건 부사절에서는 미래 대신 현재!','not']],
+ model:['If you get up early, you will be able to see the sunrise.'],
+ exp:'<b>If</b> + 주어 + 현재 동사, 주어 + will be able to(can) ~.'},
+{id:'jy08',c:'47',type:'cwrite',q:'Mina의 일정표를 보고, at / on / in을 각각 사용하여 3문장으로 쓰시오.',box:'<table><tr><th>수영 레슨</th><td>토요일</td></tr><tr><th>피아노 대회</th><td>7월</td></tr><tr><th>등교</th><td>8시</td></tr></table>',
+ conds:[{t:'Mina(She)를 주어로 3문장으로 쓸 것',sent:3,re:'^(mina|she)'}],
+ core:[['\\bon saturdays?\\b','수영 레슨 → on Saturday'],['\\bin july\\b','피아노 대회 → in July'],['\\bat (8|eight)\\b','등교 → at 8'],['\\bin saturday|\\bon july|\\b(in|on) (8|eight)\\b','시간 전치사를 확인해요!','not']],
+ model:['Mina has a swimming lesson on Saturday.','Mina has a piano contest in July.','Mina goes to school at 8.'],
+ exp:'요일 → <b>on</b>, 월 → <b>in</b>, 시각 → <b>at</b>.'},
+{id:'jy09',c:'48',type:'cwrite',q:'내 방의 모습을 보고, 위치 전치사를 사용하여 3문장으로 쓰시오.',box:'〈내 방〉 침대 옆에 책상 / 책상 위에 컴퓨터 / 침대 아래에 고양이',
+ conds:[{t:'3문장으로 쓸 것',sent:3}],
+ core:[['(the desk is|there is a desk) next to the bed','The desk is next to the bed.'],['(the computer is|there is a computer) on the desk','The computer is on the desk.'],['(the cat is|there is a cat) under the bed','The cat is under the bed.']],
+ model:['The desk is next to the bed.','The computer is on the desk.','The cat is under the bed.'],
+ exp:'옆에 <b>next to</b> / 위에 <b>on</b> / 아래에 <b>under</b>'},
+{id:'jy10',c:'46',type:'cwrite',q:'나의 하루를 <조건>에 맞게 3문장 이상 쓰시오.',
+ conds:[{t:'when / before / after 중 하나를 사용한 문장',re:'\\b(when|before|after)\\b'},{t:'because를 사용한 문장',re:'\\bbecause\\b'},{t:'시간 전치사 at / on / in 사용',re:'\\b(at (\\d|noon|night)|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekends?)|in the (morning|afternoon|evening))'},{t:'3문장 이상 쓸 것',sent:3}],
+ core:[['because of (i|you|he|she|we|they|it) ','주어 + 동사 앞에는 because (of ✗)!','not'],['\\b(when|after|before|if) (i|he|she|we|they|you) will\\b','시간·조건 부사절에서는 미래 대신 현재!','not']],
+ model:['I get up at 7 in the morning.','After I eat breakfast, I go to school.','I like Fridays because we have P.E. class.'],
+ exp:'정답이 정해지지 않은 자유 영작. 시간 접속사 · because · 시간 전치사를 모두 사용해 보세요.'}
+].map(q=>(q.set='adv',q));
+
+const U12_MISSIONS=[
+{id:'m1',icon:'📱',title:'나의 하루 브이로그',desc:'시간 접속사와 시간 전치사로 하루를 소개해요 (개념 45·47)',steps:[
+ {inst:'"나는 아침 7시에 일어난다."',given:['get up','at 7','in the morning'],must:[["^i get up at (7|seven)( o'clock)? in the morning",'I get up at 7 in the morning.']],not:[['\\b(on|in) (7|seven)\\b','시각 앞에는 at!']],model:'I get up at 7 in the morning.'},
+ {inst:'"학교에 가기 전에 나는 아침을 먹는다."',given:['before','go to school','eat breakfast'],must:[['(^before i go to school,? i (eat|have) breakfast|^i (eat|have) breakfast before i go to school)','Before I go to school, I eat breakfast.']],not:[['before i will','시간 부사절은 현재 시제!']],model:'Before I go to school, I eat breakfast.'},
+ {inst:'"방과 후에 나는 학원에 간다."',given:['after school','go to the academy'],must:[['(^after school,? i go to (the )?academy|^i go to (the )?academy after school)','After school, I go to the academy.']],not:[],model:'After school, I go to the academy.'},
+ {inst:'"집에 오면 나는 샤워를 한다."',given:['when','come home','take a shower'],must:[['(^when i come home,? i take a shower|^i take a shower when i come home)','When I come home, I take a shower.']],not:[['when i will come','시간 부사절은 현재 시제!']],model:'When I come home, I take a shower.'},
+ {free:true,inst:'자유 영작: 나의 주말을 3문장 이상 써 보세요.',cond:'when / before / after 1번, 시간 전치사(at / on / in) 1번 이상',minSent:3,
+  must:[['\\b(when|before|after)\\b','when / before / after를 넣어 주세요.'],['\\b(at|on|in) (\\d|noon|night|the (morning|afternoon|evening)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekends?)','시간 전치사(at / on / in)를 넣어 주세요.']],not:[['\\b(when|after|before) (i|he|she|we|they) will\\b','시간 부사절에서는 미래 대신 현재!'],['\\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b','요일 앞에는 on!']],
+  model:'On Saturday, I get up at 9. After I eat brunch, I play games. When it gets dark, I read webtoons.'}
+]},
+{id:'m2',icon:'🎤',title:'나의 생각 발표',desc:'that, because, if와 등위접속사로 내 생각을 말해요 (개념 43·44·46)',steps:[
+ {inst:'"나는 영어가 재미있다고 생각한다."',given:['think','that','English','fun'],must:[['^i think (that )?english is fun','I think that English is fun.']],not:[['think what','"~라는 것" → that!']],model:'I think that English is fun.'},
+ {inst:'"왜냐하면 친구들과 이야기할 수 있기 때문이다."',given:['because','can','talk with my friends'],must:[['^because i can talk with my friends','Because I can talk with my friends.']],not:[['because of i','주어 + 동사 앞에는 because!']],model:'Because I can talk with my friends.'},
+ {inst:'"영어는 어렵지만 나는 포기하지 않을 것이다."',given:['but','difficult','give up'],must:[["^english is difficult,? but i (will not|won't) give up","English is difficult, but I won't give up."]],not:[['difficult,? so i','반대 내용 → but!']],model:"English is difficult, but I won't give up."},
+ {inst:'"만약 내가 열심히 공부하면, 나는 영어를 잘하게 될 것이다."',given:['if','study hard','be good at English'],must:[['^if i study hard,? i will be good at english','If I study hard, I will be good at English.']],not:[['if i will study','조건 부사절은 현재 시제!']],model:'If I study hard, I will be good at English.'},
+ {free:true,inst:'자유 영작: 한 가지 주제(스마트폰, 급식, 방학 등)에 대한 내 생각을 3문장 이상 써 보세요.',cond:'think/hope (that) 1번, because 1번, and/but/so 1번 이상',minSent:3,
+  must:[['\\b(think|believe|hope|know) (that )?[a-z]+','I think (that) ~ 문장을 넣어 주세요.'],['\\bbecause\\b','because를 넣어 주세요.'],['\\b(and|but|so|or)\\b','and / but / so 중 하나를 넣어 주세요.']],not:[['because of (i|you|he|she|we|they|it)\\b','주어 + 동사 앞에는 because (of ✗)!'],['\\bif (i|you|he|she|we|they) will\\b','조건 부사절은 현재 시제!']],
+  model:'I think that smartphones are useful. They are fast and convenient. But I hope that students use them wisely because they can be addictive.'}
+]},
+{id:'m3',icon:'🗺️',title:'우리 학원 가는 길',desc:'위치 전치사로 길을 안내해요 (개념 48)',steps:[
+ {inst:'"우리 학원은 은행 옆에 있다."',given:['our academy','next to','the bank'],must:[['^our academy is next to the bank','Our academy is next to the bank.']],not:[['next the bank','next to!']],model:'Our academy is next to the bank.'},
+ {inst:'"버스 정류장은 학원 앞에 있다."',given:['the bus stop','in front of','the academy'],must:[['^the bus stop is in front of (the |our )?academy','The bus stop is in front of the academy.']],not:[['in front the','in front of!']],model:'The bus stop is in front of the academy.'},
+ {inst:'"주차장은 건물 뒤에 있다."',given:['the parking lot','behind','the building'],must:[['^the parking lot is behind the building','The parking lot is behind the building.']],not:[],model:'The parking lot is behind the building.'},
+ {inst:'"공원은 학교와 학원 사이에 있다."',given:['the park','between','the school','the academy'],must:[['^the park is between the school and (the |our )?academy','The park is between the school and the academy.']],not:[['between the school or','between A and B!']],model:'The park is between the school and the academy.'},
+ {free:true,inst:'자유 영작: 우리 집(또는 학교) 가는 길을 3문장 이상으로 안내해 보세요.',cond:'위치 전치사 2가지 이상 (next to, in front of, behind, between, across from, near …)',minSent:3,
+  must:[['\\b(in front of|next to|behind|between|across from|near|under|on|in)\\b[\\s\\S]*\\b(in front of|next to|behind|between|across from|near|under)\\b','위치 전치사를 2가지 이상 넣어 주세요.']],not:[['between [a-z ]+ or ','between A and B!'],['\\bnext (the|my|a|our)\\b','next to!'],['\\bin front (the|my|a|our)\\b','in front of!']],
+  model:'My house is near Hadan Station. There is a bakery in front of my building. My house is between a bank and a cafe.'}
+]}
+];
+
 const UNIT_DATA={
  '01':{title:'be동사',range:'개념 01~04',CONCEPTS:U01_CONCEPTS,RUN:U01_RUN,Q:U01_Q,ADV:U01_ADV,MISSIONS:U01_MISSIONS,
    plan:[['1','01 be동사 현재형','개념 01 문제 + Mission 3 (우리 반 소개)'],['2','02 be동사 과거형','개념 02 문제 + Mission 2 (어제 일기)'],['3','03 be동사 부정문','개념 03 문제 + 오답노트 정리'],['4','04 be동사 의문문','실전 모의고사 20문항 + Mission 1 (친구 소개)']]},
@@ -6476,7 +7214,9 @@ const UNIT_DATA={
  '10':{title:'문장의 형식',range:'개념 35~38',CONCEPTS:U10_CONCEPTS,RUN:U10_RUN,Q:U10_Q,ADV:U10_ADV,MISSIONS:U10_MISSIONS,
    plan:[['1','35 1형식과 There + be동사','개념 35 문제 + Mission 1 (우리 동네 소개)'],['2','36 2형식','개념 36 문제'],['3','37 3형식과 4형식','개념 37 문제 + Mission 2 (선물 일기)'],['4','38 5형식','실전 모의고사 20문항 + Mission 3 (감정 리포트)']]},
  '11':{title:'비교 구문',range:'개념 39~42',CONCEPTS:U11_CONCEPTS,RUN:U11_RUN,Q:U11_Q,ADV:U11_ADV,MISSIONS:U11_MISSIONS,
-   plan:[['1','39 비교급과 최상급 만드는 방법','개념 39 문제 + 형태 변화 암기'],['2','40 원급 비교','개념 40 문제'],['3','41 비교급 비교','개념 41 문제 + Mission 2 (비교 리뷰)'],['4','42 최상급 비교','실전 모의고사 20문항 + Mission 1·3 (기네스북 · 도시 자랑)']]}
+   plan:[['1','39 비교급과 최상급 만드는 방법','개념 39 문제 + 형태 변화 암기'],['2','40 원급 비교','개념 40 문제'],['3','41 비교급 비교','개념 41 문제 + Mission 2 (비교 리뷰)'],['4','42 최상급 비교','실전 모의고사 20문항 + Mission 1·3 (기네스북 · 도시 자랑)']]},
+ '12':{title:'접속사와 전치사',range:'개념 43~48',CONCEPTS:U12_CONCEPTS,RUN:U12_RUN,Q:U12_Q,ADV:U12_ADV,MISSIONS:U12_MISSIONS,
+   plan:[['1','43 등위접속사 and, but, or','개념 43 문제'],['2','44 종속접속사 that','개념 44 문제'],['3','45 when, before, after','개념 45 문제 + Mission 1 (나의 하루 브이로그)'],['4','46 because, if','개념 46 문제 + Mission 2 (나의 생각 발표)'],['5','47 시간 전치사 · 48 위치 전치사','개념 47·48 문제 + Mission 3 (우리 학원 가는 길)'],['6','UNIT 12 종합','실전 모의고사 20문항 + 오답노트 정리']]}
 };
 let CONCEPTS,RUN,Q,ADV,MISSIONS,UNIT_ID,UNIT;
 function loadUnit(id){
