@@ -98,6 +98,17 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:0 30px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#F6F3EE;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:4px 0 14px}
+.bk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 12px 10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
+.bk:hover{border-color:var(--gold)}
+.bk.on{border-color:var(--navy);background:var(--gold-soft)}
+.bk.empty{opacity:.55}
+.bk .bi{font-size:22px}
+.bk b{font-size:15px}
+.bk small{color:var(--mute);font-size:12px}
+.bk .tag{position:absolute;top:8px;right:8px}
+.bkh{margin:6px 2px 10px;font-size:17px}
+.bkh .cnt{font-weight:400;color:var(--mute);font-size:13px}
 </style>
 
 <header>
@@ -295,6 +306,24 @@ const LINKS = [
 /* LINKS-END */
 const CAT_ORDER = ["유치부","브릭스리딩","패턴 스토리북","수업 활동","단어","문법","독해","리스닝","스피킹","라이팅","평가","중등부","학부모"];
 const WHO = ["학생","전자칠판","교사","학부모"];
+/* 중등부 교재별 폴더: 제목·묶음·설명에 '중1'~'중3' + '윤정미/이병민'(또는 학교 이름)이 있으면 자동으로 들어가요. 직접 정하려면 book 값을 넣으세요. */
+const BOOKS = [
+  {k:"중1 동아 윤정미", icon:"📗", sub:"사하중 · 당리중"},
+  {k:"중1 동아 이병민", icon:"📘", sub:"동주여중"},
+  {k:"중2 동아 윤정미", icon:"📗", sub:"사하중"},
+  {k:"중2 동아 이병민", icon:"📘", sub:"동주여중"},
+  {k:"중3 동아 윤정미", icon:"📗", sub:""},
+  {k:"중3 동아 이병민", icon:"📘", sub:""},
+  {k:"중등부 공통", icon:"🗂️", sub:"학습관리 · 모의고사 · 문법"}];
+function bookOf(l){
+  if(l.book && BOOKS.some(b=>b.k===l.book)) return l.book;
+  const x=[l.grp,l.title,l.desc].join(' '), g=x.match(/중\s?([123])(?!\s*사하중·)/), gs=new Set((x.match(/중\s?[123]/g)||[]).map(v=>v.replace(/\s/,'')));
+  let a=(x.match(/윤정미|이병민/g)||[]); a=[...new Set(a)];
+  if(!a.length){ if(/동주여중/.test(x)&&!/사하중|당리중/.test(x)) a=['이병민']; else if(/사하중|당리중/.test(x)&&!/동주여중/.test(x)) a=['윤정미']; }
+  if(gs.size===1 && a.length===1) return `${[...gs][0]} 동아 ${a[0]}`;
+  return "중등부 공통";
+}
+let book = get('hubBook', null);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -338,6 +367,7 @@ function formHTML(l){
     <label class="full">설명<input id="f-desc" value="${esc(l.desc||'')}" placeholder="한 줄 설명"></label>
     <label>분류<input id="f-cat" list="catlist" required value="${esc(l.cat||c[0]||'')}"><datalist id="catlist">${c.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
     <label>세부 묶음 (선택)<input id="f-grp" list="grplist" value="${esc(l.grp||'')}" placeholder="예: 💥 중1 당리중 학습지 뿌시기"><datalist id="grplist">${[...new Set(links().map(x=>x.grp).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+    <label>중등부 교재 (중등부만)<select id="f-book"><option value="">자동 (제목으로 분류)</option>${BOOKS.map(b=>`<option${l.book===b.k?' selected':''}>${b.k}</option>`).join('')}</select></label>
     <label>누가 쓰나요<select id="f-who">${WHO.map(w=>`<option${(l.who||'학생')===w?' selected':''}>${w}</option>`).join('')}</select></label>
     <label>아이콘 (이모지 1개)<input id="f-icon" value="${esc(l.icon||'🔗')}" maxlength="4"></label>
     <div class="row"><button class="btn gold" type="submit">${l.id?'수정 저장':'추가'}</button><button class="btn line" type="button" data-act="cancelForm">닫기</button></div>
@@ -376,20 +406,28 @@ function render(){
     return (loose.length?`<div class="grid">${loose.map(cardHTML).join('')}</div>`:'') + order.map(g=>{ const L=by[g], m=g.match(/^(\S+)\s+(.*)$/)||[0,'📁',g];
       const nn = L.filter(l=>isNew(l.added)).length, who=[...new Set(L.map(l=>l.who))].join('·');
       return `<details class="fold" data-g="${esc(g)}"${openG.has(g)?' open':''}><summary><span class="ico">${esc(m[1])}</span><span style="min-width:0"><b>${esc(m[2])}</b><span class="fm">${L.length}개 · ${esc(who)}${nn?` · <span class="tag new">NEW ${nn}</span>`:''}<br>${L.map(l=>esc(l.title.replace(/^(중[12] )?(동아 )?/,''))).slice(0,4).join(' / ')}${L.length>4?' …':''}</span></span><span class="arr">▾</span></summary><div class="grid">${L.map(cardHTML).join('')}</div></details>`; }).join(''); };
-  html += shown.length ? shown.map(([name,ls])=>`<section><h2><span class="bar"></span>${esc(name)}<span class="cnt">${ls.length}개</span>${!term&&!editing&&ls.length>6?`<span class="vtog"><button class="${viewMode==='grp'?'on':''}" data-view="grp">📁 묶음별</button><button class="${viewMode==='date'?'on':''}" data-view="date">📅 날짜별</button></span>`:''}</h2>${secHTML(ls)}</section>`).join('')
+  const bookHTML = ls => { if(term || editing) return secHTML(ls);
+    const by={}; BOOKS.forEach(b=>by[b.k]=[]); ls.forEach(l=>by[bookOf(l)].push(l));
+    if(!book || !by[book]) book = (BOOKS.find(b=>by[b.k].length)||BOOKS[0]).k;
+    const cur = by[book];
+    return `<div class="books">${BOOKS.map(b=>{ const n=by[b.k].length, nn=by[b.k].filter(l=>isNew(l.added)).length;
+      return `<button class="bk${b.k===book?' on':''}${n?'':' empty'}" data-book="${esc(b.k)}"><span class="bi">${b.icon}</span><b>${esc(b.k)}</b><small>${n}개${b.sub?' · '+esc(b.sub):''}</small>${nn?`<span class="tag new">NEW ${nn}</span>`:''}</button>`; }).join('')}</div>
+      <h3 class="bkh">${esc(book)} <span class="cnt">${cur.length}개</span></h3>`+(cur.length?secHTML(cur):`<p class="empty">아직 자료가 없어요. 자료가 생기면 여기에 모여요.</p>`); };
+  html += shown.length ? shown.map(([name,ls])=>`<section><h2><span class="bar"></span>${esc(name)}<span class="cnt">${ls.length}개</span>${!term&&!editing&&ls.length>6?`<span class="vtog"><button class="${viewMode==='grp'?'on':''}" data-view="grp">📁 묶음별</button><button class="${viewMode==='date'?'on':''}" data-view="date">📅 날짜별</button></span>`:''}</h2>${name==='중등부'?bookHTML(ls):secHTML(ls)}</section>`).join('')
                        : `<p class="empty">‘${esc(q)}’에 맞는 링크가 없어요.</p>`;
   $('list').innerHTML = html;
 }
 
 function commit(list){ draft = list; put('hubDraft', list); render(); }
 function exportCode(){
-  const body = links().map(l=>'  '+JSON.stringify({id:l.id,cat:l.cat,...(l.grp?{grp:l.grp}:{}),title:l.title,desc:l.desc,url:l.url,who:l.who,icon:l.icon,added:l.added||''})).join(',\n');
+  const body = links().map(l=>'  '+JSON.stringify({id:l.id,cat:l.cat,...(l.book?{book:l.book}:{}),...(l.grp?{grp:l.grp}:{}),title:l.title,desc:l.desc,url:l.url,who:l.who,icon:l.icon,added:l.added||''})).join(',\n');
   return `const LINKS = [\n${body}\n];`;
 }
 
 document.addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.cat){ cat=b.dataset.cat; render(); return; }
+  if(b.dataset.book){ book=b.dataset.book; put('hubBook',book); render(); return; }
   if(b.dataset.view){ viewMode=b.dataset.view; put('hubView',viewMode); render(); return; }
   if(b.id==='editBtn'){ editing=!editing; formFor=null; render(); return; }
   const id=b.dataset.id, list=links().slice(), i=list.findIndex(l=>l.id===id);
@@ -415,7 +453,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('submit', e=>{
   if(e.target.id!=='lf') return; e.preventDefault();
   const v = id => $(id).value.trim();
-  const item = { id: formFor.id || ('l'+Date.now().toString(36)), cat:v('f-cat'), title:v('f-title'), desc:v('f-desc'), url:v('f-url'), who:v('f-who'), icon:v('f-icon')||'🔗', ...(v('f-grp')?{grp:v('f-grp')}:{}), added: formFor.added || new Date().toISOString().slice(0,10) };
+  const item = { id: formFor.id || ('l'+Date.now().toString(36)), cat:v('f-cat'), title:v('f-title'), desc:v('f-desc'), url:v('f-url'), who:v('f-who'), icon:v('f-icon')||'🔗', ...(v('f-grp')?{grp:v('f-grp')}:{}), ...($('f-book').value?{book:$('f-book').value}:{}), added: formFor.added || new Date().toISOString().slice(0,10) };
   const list = links().slice(); const i = list.findIndex(l=>l.id===item.id);
   if(i>-1) list[i]=item; else list.unshift(item);
   formFor=null; commit(list); toast(i>-1?'수정했어요':'추가했어요');
