@@ -913,7 +913,7 @@ async function leftRight(c,n=4){ actor('b','babies',38,18,30); let x=38;
 async function crabRace(c){ setBG('race'); let hx=4,bx=4,done=false;
   actor('b','babies',bx,34,24); actor('h','hermit_fast',hx,10,20); actor('fl','🏁',88,22,16);
   await c.say("Let's have a race!","경주하자!",{v:'baby1'}); await c.say("Baby Crabs and Hermit Crab have a race.","아기 게들과 소라게가 경주를 해요.",{v:'narr',up:true});
-  const b=el(`<button class="card txt" style="position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#8B5CF6;color:#fff;z-index:30">🐚 GO! GO!</button>`);
+  const b=el(`<button class="card txt" style="position:absolute;left:50%;bottom:22%;transform:translateX(-50%);background:#8B5CF6;color:#fff;z-index:30">🐚 GO! GO!</button>`);
   const tm=DRY?null:setInterval(()=>{ bx=Math.min(80,bx+3); move('b',bx); },700);
   b.onclick=()=>{ if(done) return; hx=Math.min(84,hx+8); move('h',hx); SFX.pop(); hit(); if(hx>=84) done=true; };
   await c.say("I am small, but I am fast!","나는 작지만 빨라!",{who:'h'});
