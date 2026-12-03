@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중3 숙제 확인 목록</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;background:#f3f5fa;color:#1d2340;padding:18px}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:#1f2a5a;color:#fff;border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+header h1{font-size:24px}header h1 span{color:#ffcf5c}
+header p{font-size:13px;opacity:.8;margin-top:4px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit}
+.btn{border:0;border-radius:9px;padding:8px 13px;font-weight:700;cursor:pointer;background:#fff;color:#1f2a5a}
+.btn.red{background:#8c1d3c;color:#fff}.btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+.week{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:9px;padding:4px 6px}
+.week b{min-width:150px;text-align:center;font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:12px 4px;color:#555}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.box{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{border:1px solid #e3e6ef;text-align:center;padding:6px 4px;font-size:13px}
+thead th{background:#f6f7fb;position:sticky;top:0}
+th.d{color:#fff;font-size:15px}
+.mon{background:#2f6fd6!important}.tue{background:#7a8296!important}.wed{background:#16a37f!important}.thu{background:#7a8296!important}
+th.it{font-weight:600;font-size:12px;line-height:1.3;width:88px}
+td.nm{text-align:left;font-weight:700;padding-left:10px;white-space:nowrap;position:sticky;left:0;background:#fff}
+td.nm .x{border:0;background:none;color:#bbb;cursor:pointer;margin-left:6px}
+td.c{cursor:pointer;user-select:none;font-size:18px;font-weight:900;width:52px;height:40px}
+td.c.o{background:#e3f6ef;color:#0f7f62}td.c.s{background:#fff3d6;color:#a06a00}td.c.n{background:#fde4e8;color:#b3123a}
+td.rt{font-weight:800}
+td.memo input{width:100%;border:1px solid #e3e6ef;border-radius:6px;padding:5px;font-size:12px}
+.add{display:flex;gap:8px;margin:12px 0}
+.add input{flex:1;border:1px solid #cfd4e3;border-radius:9px;padding:9px 12px}
+.add .btn{background:#1f2a5a;color:#fff}
+.stay{margin-top:14px;background:#fff;border-radius:14px;padding:14px 18px;border-left:6px solid #8c1d3c}
+.stay h3{font-size:15px;margin-bottom:6px;color:#8c1d3c}
+.stay div{font-size:14px;line-height:1.7}
+.foot{text-align:right;font-size:12px;color:#888;margin-top:14px}
+.today-tabs{display:flex;gap:6px;margin:12px 0 0}
+.today-tabs button{border:1px solid #cfd4e3;background:#fff;border-radius:20px;padding:6px 14px;font-weight:700;cursor:pointer}
+.today-tabs button.on{background:#1f2a5a;color:#fff;border-color:#1f2a5a}
+.hide{display:none!important}
+@media print{body{background:#fff;padding:0}.ctrl,.add,.today-tabs,td.nm .x{display:none!important}header{border-radius:0}.box{box-shadow:none}}
+</style></head><body><div class="wrap">
+<header>
+  <div><h1>중3 <span>WEEKLY</span> 숙제 확인 목록</h1><p>칸을 누를 때마다 ○ 완료 → △ 일부 → ✕ 미제출 → 빈칸 · 이 기기에 자동 저장</p></div>
+  <div class="ctrl">
+    <div class="week"><button class="btn ghost" id="prev">◀</button><b id="wk"></b><button class="btn ghost" id="next">▶</button></div>
+    <button class="btn" onclick="window.open('hw_weekly_m3.png')">📋 숙제표</button>
+    <button class="btn" id="csv">⬇ CSV</button>
+    <button class="btn red" onclick="print()">🖨 인쇄</button>
+  </div>
+</header>
+<div class="today-tabs" id="tabs"></div>
+<div class="legend"><span>○ 완료</span><span>△ 일부·불성실</span><span>✕ 미제출 → 학원에 남아 완료 후 귀가</span></div>
+<div class="add"><input id="nm" placeholder="학생 이름 입력 (쉼표로 여러 명: 김OO, 이OO)"><button class="btn" id="addBtn">+ 학생 추가</button></div>
+<div class="box"><table id="tbl"></table></div>
+<div class="stay"><h3>🏫 남아서 숙제할 학생 (선택한 요일 ✕ 기준)</h3><div id="stay">-</div></div>
+<div class="foot">English Eye STELLA · 스텔라원장 제작</div>
+</div>
+<script>
+const DAYS=[
+ {k:"mon",d:"월",items:["문법 서술형 6~8문항","리더스뱅크5 끊어읽기+직독직해"]},
+ {k:"tue",d:"화",items:["수능 워크북","천일문 구문 1 Unit"]},
+ {k:"wed",d:"수",items:["천일문 구문 1 Unit","리더스뱅크5 끊어읽기+직독직해"]},
+ {k:"thu",d:"목",items:["수능 워크북","금 모의고사 핵심 단어 정리(쓰기)"]}
+];
+const KEY="stella_hw_check_m3";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=load(); S.students=S.students||[]; S.weeks=S.weeks||{};
+function monday(d){d=new Date(d);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);d.setHours(0,0,0,0);return d}
+let wkStart=monday(new Date());
+const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const wkKey=()=>`${wkStart.getFullYear()}-${String(wkStart.getMonth()+1).padStart(2,"0")}-${String(wkStart.getDate()).padStart(2,"0")}`;
+let focus=(()=>{const w=(new Date().getDay()+6)%7;return w<4?w:-1})();
+const CYC=["","o","s","n"],SYM={o:"○",s:"△",n:"✕","":""};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function W(){return S.weeks[wkKey()]=S.weeks[wkKey()]||{}}
+function render(){
+  const e=new Date(wkStart);e.setDate(e.getDate()+3);
+  document.getElementById("wk").textContent=`${wkStart.getFullYear()}. ${fmt(wkStart)}(월) ~ ${fmt(e)}(목)`;
+  document.getElementById("tabs").innerHTML=`<button data-f="-1" class="${focus<0?'on':''}">전체</button>`+DAYS.map((x,i)=>`<button data-f="${i}" class="${focus===i?'on':''}">${x.d}요일</button>`).join("");
+  const days=focus<0?DAYS.map((x,i)=>i):[focus], w=W();
+  let h=`<thead><tr><th rowspan="2">학생</th>${days.map(i=>`<th class="d ${DAYS[i].k}" colspan="2">${DAYS[i].d}</th>`).join("")}<th rowspan="2">완료율</th><th rowspan="2" style="min-width:140px">메모</th></tr><tr>${days.map(i=>DAYS[i].items.map(t=>`<th class="it">${t}</th>`).join("")).join("")}</tr></thead><tbody>`;
+  if(!S.students.length)h+=`<tr><td colspan="${days.length*2+3}" style="padding:24px;color:#888">위에서 학생 이름을 추가해 주세요.</td></tr>`;
+  S.students.forEach((n,si)=>{const r=w[n]=w[n]||{};let tot=0,ok=0;
+    DAYS.forEach((x,i)=>x.items.forEach((_,j)=>{const v=r[i+"-"+j]||"";if(v){tot++;if(v==="o")ok++;else if(v==="s")ok+=.5}}));
+    h+=`<tr><td class="nm">${esc(n)}<button class="x" data-del="${si}" title="삭제">✕</button></td>`+days.map(i=>DAYS[i].items.map((_,j)=>{const v=r[i+"-"+j]||"";return `<td class="c ${v}" data-s="${si}" data-c="${i}-${j}">${SYM[v]}</td>`}).join("")).join("")+
+      `<td class="rt">${tot?Math.round(ok/tot*100)+"%":"-"}</td><td class="memo"><input data-m="${si}" value="${esc(r.memo||"")}"></td></tr>`});
+  document.getElementById("tbl").innerHTML=h+"</tbody>";
+  const sd=focus<0?DAYS.map((x,i)=>i):[focus];
+  const st=S.students.filter(n=>sd.some(i=>DAYS[i].items.some((_,j)=>(w[n]||{})[i+"-"+j]==="n")));
+  document.getElementById("stay").textContent=st.length?st.join(", "):"없음 👍";
+  save();
+}
+document.addEventListener("click",ev=>{const t=ev.target;
+  if(t.dataset.c){const n=S.students[t.dataset.s],r=W()[n];const v=r[t.dataset.c]||"";r[t.dataset.c]=CYC[(CYC.indexOf(v)+1)%4];render()}
+  else if(t.dataset.del){const n=S.students[t.dataset.del];if(confirmDel(n)){S.students.splice(t.dataset.del,1);render()}}
+  else if(t.dataset.f!==undefined){focus=+t.dataset.f;render()}});
+function confirmDel(n){return t_del===n?(t_del=null,true):(t_del=n,setTimeout(()=>t_del=null,2500),flash(`한 번 더 누르면 ${n} 삭제`),false)}
+let t_del=null;function flash(m){const s=document.getElementById("stay");const o=s.textContent;s.textContent=m;setTimeout(()=>render(),2500)}
+document.addEventListener("input",ev=>{if(ev.target.dataset.m!==undefined){W()[S.students[ev.target.dataset.m]].memo=ev.target.value;save()}});
+document.getElementById("addBtn").onclick=()=>{const el=document.getElementById("nm");el.value.split(",").map(s=>s.trim()).filter(Boolean).forEach(n=>{if(!S.students.includes(n))S.students.push(n)});el.value="";render()};
+document.getElementById("nm").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addBtn").click()});
+document.getElementById("prev").onclick=()=>{wkStart.setDate(wkStart.getDate()-7);render()};
+document.getElementById("next").onclick=()=>{wkStart.setDate(wkStart.getDate()+7);render()};
+document.getElementById("csv").onclick=()=>{const w=W();const hd=["학생",...DAYS.flatMap(x=>x.items.map(t=>x.d+" "+t)),"메모"];
+  const rows=S.students.map(n=>{const r=w[n]||{};return [n,...DAYS.flatMap((x,i)=>x.items.map((_,j)=>SYM[r[i+"-"+j]||""])),r.memo||""]});
+  const csv="﻿"+[hd,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`중3숙제확인_${wkKey()}.csv`;a.click()};
+render();
+</script></body></html>
