@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STELLA Reading Theater · Multiple Reading Skills Prep 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --navy:#1d2b53; --ink:#22263a; --cream:#fff8ec; --paper:#ffffff;
+  --sun:#ffc93c; --coral:#ff6b5b; --mint:#2ec4a6; --sky:#4d9de0; --grape:#8e6bd8;
+  --soft:#f1ebe0; --shadow:0 6px 0 rgba(29,43,83,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Fredoka','Noto Sans KR',sans-serif;background:var(--cream);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+.ko{font-family:'Noto Sans KR',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none}
+
+/* ===== top bar ===== */
+.top{height:78px;background:var(--navy);display:flex;align-items:center;gap:18px;padding:0 22px;color:#fff}
+.brand{font-weight:700;font-size:26px;letter-spacing:.5px;white-space:nowrap}
+.brand small{display:block;font-size:12px;font-weight:400;opacity:.7;letter-spacing:1px}
+.tabs{display:flex;gap:10px;margin-left:10px}
+.tab{background:rgba(255,255,255,.12);color:#fff;font-size:20px;font-weight:600;padding:12px 22px;border-radius:16px}
+.tab.on{background:var(--sun);color:var(--navy)}
+.level{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.1);padding:6px;border-radius:16px}
+.lv{background:transparent;color:#fff;font-size:17px;padding:9px 14px;border-radius:11px;font-weight:600}
+.lv.on{background:#fff;color:var(--navy)}
+.score{display:flex;gap:8px}
+.team{display:flex;align-items:center;gap:6px;background:#fff;color:var(--navy);border-radius:14px;padding:5px 6px 5px 12px;font-weight:700;font-size:18px}
+.team b{font-size:24px;min-width:28px;text-align:center}
+.team button{width:36px;height:36px;border-radius:10px;font-size:20px;font-weight:700;color:#fff}
+.tA button{background:var(--coral)} .tB button{background:var(--sky)}
+
+/* ===== layout ===== */
+.main{height:calc(100% - 78px);display:flex}
+.steps{width:132px;background:#fff;border-right:3px solid var(--soft);display:flex;flex-direction:column;padding:14px 10px;gap:10px}
+.st{background:var(--soft);border-radius:18px;padding:12px 4px;text-align:center;font-size:15px;font-weight:600;color:#6b6f80;line-height:1.2}
+.st .n{display:block;font-size:30px;margin-bottom:2px}
+.st.on{background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+.stage{flex:1;padding:22px 26px;overflow:hidden;position:relative}
+.panel{display:none;height:100%}
+.panel.on{display:flex;gap:22px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:20px 24px}
+.ttl{font-size:30px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:12px}
+.ttl .tag{font-size:15px;background:var(--sun);color:var(--navy);padding:5px 12px;border-radius:30px}
+.hint{font-size:16px;color:#7a7e8f}
+
+/* ===== picture ===== */
+.pic{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#000;flex:1;min-height:0}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .45s ease;background:#fff}
+.pic .spot{position:absolute;inset:0;pointer-events:none;display:none;
+  background:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),transparent 0,transparent 140px,rgba(10,14,30,.9) 175px)}
+.pic.spoton .spot{display:block}
+.pic.zoomon{cursor:zoom-in}
+.tools{position:absolute;right:14px;top:14px;display:flex;gap:8px;z-index:3}
+.tool{background:rgba(255,255,255,.95);color:var(--navy);font-size:17px;font-weight:600;padding:10px 14px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tool.on{background:var(--sun)}
+
+/* ===== question cards ===== */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{background:#fff;border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);border-left:9px solid var(--sky);text-align:left}
+.q .qq{font-size:23px;font-weight:600;color:var(--navy)}
+.q .qa{font-size:20px;color:var(--mint);font-weight:600;margin-top:6px;display:none}
+.q.open .qa{display:block}
+.q:nth-child(2){border-color:var(--coral)} .q:nth-child(3){border-color:var(--mint)} .q:nth-child(4){border-color:var(--grape)}
+.q:nth-child(5){border-color:var(--sun)} .q:nth-child(6){border-color:var(--sky)}
+
+/* ===== audio / buttons ===== */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.big{font-size:21px;font-weight:600;padding:14px 22px;border-radius:18px;color:#fff;background:var(--navy);box-shadow:var(--shadow)}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(29,43,83,.18)}
+.big.coral{background:var(--coral)} .big.mint{background:var(--mint)} .big.sky{background:var(--sky)} .big.sun{background:var(--sun);color:var(--navy)} .big.grape{background:var(--grape)} .big.ghost{background:#fff;color:var(--navy)}
+.audiobox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.audiobox audio{height:46px;flex:1;min-width:260px}
+.filelbl{font-size:15px;color:#7a7e8f}
+
+/* ===== passage ===== */
+.passage{font-family:'Georgia','Times New Roman',serif;font-size:38px;line-height:1.75;color:#2a2a2a}
+.passage .s{border-radius:10px;padding:2px 4px;transition:background .25s;cursor:pointer}
+.passage .s.hl{background:var(--sun)}
+.passage .s.ev{background:#bff0e4;outline:3px solid var(--mint)}
+.passage .s.no{animation:shake .4s}
+.passage.hidden{filter:blur(16px);opacity:.5}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.passage .w{cursor:pointer;border-radius:6px}
+.passage .w.kw{border-bottom:4px dotted var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:3px solid var(--soft);font-size:24px;font-weight:600;color:var(--navy);padding:8px 18px;border-radius:40px}
+.chip .k{font-size:15px;color:#888;margin-left:6px;font-family:'Noto Sans KR'}
+
+/* ===== listening O/X ===== */
+.tf{font-size:34px;font-weight:600;color:var(--navy);text-align:center;padding:26px 10px;min-height:120px}
+.ox{display:flex;justify-content:center;gap:30px}
+.ox div{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:700;color:#fff;opacity:.25;transition:.3s}
+.ox .o{background:var(--mint)} .ox .x{background:var(--coral)}
+.ox div.show{opacity:1;transform:scale(1.12)}
+.alarm{font-size:28px;text-align:center;color:var(--coral);font-weight:700;min-height:42px}
+
+/* ===== skill check ===== */
+.qnav{display:flex;gap:10px}
+.qn{flex:1;background:#fff;border-radius:16px;padding:10px;font-size:17px;font-weight:600;color:var(--navy);box-shadow:var(--shadow);line-height:1.2}
+.qn small{display:block;font-size:13px;color:#888;font-family:'Noto Sans KR'}
+.qn.on{background:var(--navy);color:#fff} .qn.on small{color:#cfd5ea}
+.qn.done::after{content:' ✓';color:var(--mint)}
+.skill{display:inline-block;font-size:16px;font-weight:700;padding:6px 14px;border-radius:30px;color:#fff;background:var(--grape)}
+.qtext{font-family:'Georgia',serif;font-size:40px;color:#222;margin:12px 0 6px}
+.qtext .not{color:var(--coral);font-style:italic;text-decoration:underline;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.opts{display:flex;gap:16px;margin-top:10px}
+.opt{flex:1;background:#fff;border:4px solid var(--soft);border-radius:22px;padding:20px;font-family:'Georgia',serif;font-size:34px;color:#222;text-align:left}
+.opt b{font-family:'Fredoka';color:var(--sky);margin-right:8px}
+.opt.right{border-color:var(--mint);background:#e6faf5}
+.opt.wrong{border-color:var(--coral);background:#ffeceb;animation:shake .4s}
+.mission{font-size:20px;background:#fff6d8;border-radius:16px;padding:12px 16px;color:#5a4a10;font-family:'Noto Sans KR'}
+.frame{font-size:26px;color:var(--navy);background:#eef4ff;border-radius:16px;padding:14px 18px;font-weight:500}
+.frame u{text-decoration:none;border-bottom:3px solid var(--sky);padding:0 30px}
+.mini .passage{font-size:27px;line-height:1.65}
+
+/* ===== speak out ===== */
+.roles{display:flex;flex-direction:column;gap:10px}
+.role{display:flex;gap:14px;align-items:flex-start}
+.who{min-width:110px;text-align:center;font-weight:700;font-size:19px;padding:10px;border-radius:16px;color:#fff}
+.line{background:#fff;border-radius:18px;padding:10px 18px;font-size:27px;box-shadow:var(--shadow);flex:1}
+.whatif{background:var(--navy);color:#fff;border-radius:24px;padding:24px;text-align:center;font-size:34px;font-weight:600;min-height:120px;display:flex;align-items:center;justify-content:center}
+.timer{font-size:46px;font-weight:700;color:var(--coral);text-align:center}
+
+/* ===== ORT specific ===== */
+.bubbles{display:flex;gap:14px;flex-wrap:wrap}
+.bub{background:#fff;border:4px solid var(--navy);border-radius:28px;padding:14px 22px;font-size:28px;font-weight:600;color:var(--navy);position:relative}
+.bub::after{content:'';position:absolute;left:30px;bottom:-16px;border:12px solid transparent;border-top-color:var(--navy)}
+.bub.sel{background:var(--sun)}
+.bub.placed{opacity:.35;pointer-events:none}
+.target{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:5px dashed #fff;background:rgba(255,201,60,.35);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;z-index:2}
+.target.ok{background:rgba(46,196,166,.85);border-style:solid}
+.target.bad{animation:shake .4s;background:rgba(255,107,91,.8)}
+.saybox{position:absolute;transform:translate(-50%,-140%);background:#fff;border:4px solid var(--navy);border-radius:22px;padding:8px 16px;font-size:22px;font-weight:700;color:var(--navy);white-space:nowrap;z-index:4;box-shadow:var(--shadow)}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcard{background:#fff;border-radius:22px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.mcard h4{font-size:22px;color:var(--navy)}
+.mface{font-size:64px;margin:6px 0;transition:.2s}
+.mcard input{width:100%;accent-color:var(--coral);height:30px}
+.mlabel{font-size:20px;font-weight:600;color:var(--coral);min-height:28px}
+.vote{display:flex;flex-direction:column;gap:10px}
+.vo{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-size:24px;font-weight:500;text-align:left}
+.vo .bar{flex:1;height:18px;background:var(--soft);border-radius:10px;overflow:hidden}
+.vo .bar i{display:block;height:100%;background:var(--sky);width:0;transition:.3s}
+.vo b{min-width:34px;font-size:26px;color:var(--navy)}
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vc{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow);text-align:center}
+.vc .e{font-size:44px} .vc p{font-size:20px;font-weight:600;color:var(--navy)}
+.rec{display:flex;gap:10px;align-items:center}
+.rec .dot{width:16px;height:16px;border-radius:50%;background:#ccc}
+.rec .dot.on{background:var(--coral);animation:blink .8s infinite}
+.foot{position:absolute;right:26px;bottom:8px;font-size:13px;color:#a09a8c}
+
+.unitbtn{background:var(--sun);color:var(--navy);font-size:21px;font-weight:700;padding:11px 20px;border-radius:16px;margin-left:8px;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navarrow{background:rgba(255,255,255,.14);color:#fff;font-size:22px;width:46px;height:46px;border-radius:14px;font-weight:700}
+.picker{position:fixed;inset:0;background:rgba(20,26,50,.72);z-index:50;display:none;align-items:center;justify-content:center}
+.picker.on{display:flex}
+.pbox{background:var(--cream);border-radius:28px;padding:22px 26px;width:min(1200px,94vw);max-height:88vh;overflow:auto}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.pu{background:#fff;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:var(--shadow);border:3px solid transparent}
+.pu b{display:block;font-size:15px;color:var(--coral)}
+.pu span{font-size:18px;font-weight:600;color:var(--navy);line-height:1.2}
+.pu.cur{border-color:var(--sun)} .pu.done b::after{content:' ✓ 완료';color:var(--mint)}
+.order{display:flex;flex-direction:column;gap:10px}
+.oc{background:#fff;border-radius:18px;padding:12px 16px;font-family:Georgia,serif;font-size:24px;text-align:left;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;border:3px solid transparent}
+.oc .num{min-width:40px;height:40px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:22px;color:var(--navy)}
+.oc.picked .num{background:var(--sky);color:#fff}
+.oc.ok{border-color:var(--mint);background:#e6faf5} .oc.bad{border-color:var(--coral);animation:shake .4s}
+.wb{display:flex;align-items:center;gap:8px}
+
+
+.reader{display:none;position:sticky;top:0;z-index:2;margin:-4px 0 10px;font-size:26px;font-weight:700;color:#fff;background:var(--grape);border-radius:16px;padding:10px 18px;text-align:center;box-shadow:var(--shadow)}
+.reader.on{display:block;animation:fade .3s}
+.reader.t{background:var(--navy)} .reader.a{background:var(--coral)} .reader.b{background:var(--sky)} .reader.all{background:var(--mint)} .reader.end{background:var(--sun);color:var(--navy)}
+.modes{display:flex;gap:10px}
+.mode{flex:1;background:#fff;color:var(--navy);font-size:20px;font-weight:600;padding:12px;border-radius:16px;box-shadow:var(--shadow)}
+.mode small{font-size:13px;color:#888;font-family:'Noto Sans KR'}
+.mode.on{background:var(--navy);color:#fff}.mode.on small{color:#cfd5ea}
+.pats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pat{background:var(--soft);color:var(--navy);font-size:18px;font-weight:600;padding:10px 14px;border-radius:14px}
+.pat.on{background:var(--sun)}
+.passage .s.dim{opacity:.35}
+.passage .wd{border-radius:6px;transition:background .15s}
+.passage .wd.pt{background:var(--coral);color:#fff}
+
+.passage .s.no{background:#ffd9d4;outline:3px solid var(--coral)}
+.passage .s.ev{background:#bff0e4;outline:3px solid var(--mint)}
+.passage .s.ev::before{content:'✅ ';}
+.evmsg{font-size:20px;font-weight:600;border-radius:14px;padding:10px 16px;background:#eef4ff;color:var(--navy);font-family:'Noto Sans KR'}
+.evmsg.ok{background:#e6faf5;color:#13866f} .evmsg.bad{background:#ffeceb;color:#c8392b}
+/* ===== responsive ===== */
+body{display:flex;flex-direction:column;height:100vh}
+.top{height:auto;min-height:78px;flex-wrap:wrap;row-gap:8px;padding:8px 22px}
+.main{height:auto;flex:1;min-height:0}
+.lv,.tab,.tag,.team{white-space:nowrap}
+.unitbtn{min-width:0;flex:0 1 auto}
+@media (max-width:1250px){
+  .brand{font-size:20px}.brand small{display:none}
+  .level{margin-left:0}
+}
+@media (max-width:900px){
+  body{height:auto;min-height:100vh;overflow:auto}
+  .top{padding:8px 12px;gap:8px}
+  .brand{width:100%;font-size:18px}
+  .unitbtn{font-size:16px;padding:9px 12px;flex:1 1 calc(100% - 110px);margin-left:0}
+  .navarrow{width:40px;height:40px;font-size:18px}
+  .lv{font-size:14px;padding:7px 9px}
+  .main{flex-direction:column}
+  .steps{width:auto;flex-direction:row;border-right:none;border-bottom:3px solid var(--soft);padding:8px;gap:6px;overflow-x:auto}
+  .st{flex:1;min-width:72px;padding:8px 2px;font-size:12px}.st .n{font-size:22px}.st br{display:none}
+  .stage{padding:14px;overflow:visible}
+  .panel.on{flex-direction:column;height:auto}
+  .pic{min-height:300px;flex:none;height:56vw}
+  .qgrid{grid-template-columns:1fr!important}
+  .passage{font-size:24px!important}
+  .qtext{font-size:28px}.opt{font-size:24px;padding:14px}
+  .ttl{font-size:24px;flex-wrap:wrap}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .whatif{font-size:24px}
+  .foot{position:static;text-align:right;margin-top:10px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">⭐ STELLA Reading Theater<small>Multiple Reading Skills · Prep 2</small></div>
+  <button class="navarrow" onclick="goUnit(cur-1)">◀</button>
+  <button class="unitbtn" id="unitBtn" onclick="openPicker()">Unit 1</button>
+  <button class="navarrow" onclick="goUnit(cur+1)">▶</button>
+  <div class="level" title="레벨에 따라 예시 답안이 바뀝니다">
+    <button class="lv" data-lv="k">🐣 유치부</button>
+    <button class="lv on" data-lv="p">🔤 파닉스</button>
+    <button class="lv" data-lv="r">⭐ 리딩</button>
+  </div>
+  <div class="score">
+    <div class="team tA">A <b id="sA">0</b><button onclick="addScore('A',1)">+</button></div>
+    <div class="team tB">B <b id="sB">0</b><button onclick="addScore('B',1)">+</button></div>
+  </div>
+</div>
+
+<div class="picker" id="picker" onclick="if(event.target===this)closePicker()">
+  <div class="pbox">
+    <div class="ttl">📚 Unit 고르기 <span class="tag">Multiple Reading Skills Prep 2 · 50 Units</span>
+      <button class="big ghost" style="margin-left:auto;font-size:18px;padding:10px 16px" onclick="closePicker()">✕ 닫기</button></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="steps" id="steps"></div>
+  <div class="stage" id="stage">
+
+  <!-- 1 Picture Walk -->
+  <section class="panel" data-s="1">
+    <div class="col" style="flex:1.15">
+      <div class="pic" id="pic1">
+        <img class="uimg" alt="">
+        <div class="spot"></div>
+        <div class="tools"><button class="tool" data-act="spot">🔦 손전등</button><button class="tool" data-act="zoom">🔍 확대</button></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="ttl">Picture Walk <span class="tag">그림만 보고 말하기</span></div>
+      <div class="hint ko">질문 카드를 누르면 레벨별 예시 답이 나와요. 먼저 학생에게 묻고 나서 여세요.</div>
+      <div class="qgrid" id="pw" style="grid-template-columns:1fr"></div>
+      <div class="card" style="padding:14px 20px">
+        <div style="font-size:23px;font-weight:600;color:var(--coral)">🔮 Predict! <span style="color:var(--navy)">What will happen in this story?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Listen First -->
+  <section class="panel" data-s="2">
+    <div class="col" style="flex:1">
+      <div class="ttl">Listen First <span class="tag">글 없이 듣기</span></div>
+      <div class="card">
+        <div class="audiobox"><audio id="uAudio" controls preload="none"></audio></div>
+        <div class="btns" style="margin-top:12px">
+          <label class="big sky" style="cursor:pointer">🎵 음성 파일 불러오기<input type="file" accept="audio/*" id="uFile" hidden></label>
+          <button class="big ghost" onclick="playSeq(U().s,.85)">🗣️ 선생님 음성</button>
+          <button class="big ghost" onclick="playSeq(U().s,.6)">🐢 천천히</button>
+        </div>
+        <div class="filelbl ko" id="uFileLbl" style="margin-top:10px"></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden">
+        <div class="passage hidden" id="blur" style="font-size:28px"></div>
+        <div class="btns" style="margin-top:14px"><button class="big ghost" onclick="document.getElementById('blur').classList.toggle('hidden')">👀 글 잠깐 보기 / 숨기기</button></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="ttl">O / X Listening <span class="tag">팔로 O, X 만들기</span></div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+        <div class="hint" id="tfNum"></div>
+        <div class="tf" id="tfText"></div>
+        <div class="ox"><div class="o" id="oxO">O</div><div class="x" id="oxX">X</div></div>
+        <div class="btns" style="justify-content:center;margin-top:14px">
+          <button class="big sky" onclick="tfPlay()">▶ 문장 듣기</button>
+          <button class="big sun" onclick="tfReveal()">✅ 정답</button>
+          <button class="big" onclick="tfNext()">다음 ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Read Together -->
+  <section class="panel" data-s="3">
+    <div class="col" style="flex:.8">
+      <div class="pic"><img class="uimg" alt=""></div>
+      <div class="card">
+        <div style="font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px">🔑 Key Words <span class="hint ko">(누르면 발음)</span></div>
+        <div class="chips" id="words"></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1.2">
+      <div class="ttl">Read Together <span class="tag">문장을 누르면 하이라이트 + 발음</span></div>
+      <div class="card" style="flex:1;overflow:auto;position:relative">
+        <div class="reader" id="reader"></div>
+        <div class="passage" id="read" style="font-size:34px"></div>
+      </div>
+      <div class="modes">
+        <button class="mode on" data-m="listen" onclick="setMode('listen')">🔊 듣고 읽기</button>
+        <button class="mode" data-m="self" onclick="setMode('self')">🗣️ 직접 읽기 <small>(소리 없이 하이라이트만)</small></button>
+      </div>
+      <div class="card" style="padding:14px 20px" id="ctlListen">
+        <div class="alarm ko" id="alarmMsg">🚨 Wrong Word Alarm! 틀린 단어가 들리면 박수 👏</div>
+        <div class="btns" style="justify-content:center;margin-top:8px">
+          <button class="big mint" onclick="readFlow()">▶ 같이 읽기 (문장별)</button>
+          <button class="big coral" onclick="alarmPlay()">🚨 틀린 단어 찾기</button>
+          <button class="big ghost" onclick="alarmReveal()">정답 보기</button>
+        </div>
+      </div>
+      <div class="card" style="padding:14px 20px;display:none" id="ctlSelf">
+        <div class="pats" id="pats"></div>
+        <div class="btns" style="justify-content:center;margin-top:10px">
+          <button class="big ghost" onclick="selfStep(-1)">◀ 이전</button>
+          <button class="big mint" style="min-width:240px" onclick="selfStep(1)">다음 문장 ▶</button>
+          <button class="big ghost" onclick="selfStart()">↺ 처음부터</button>
+        </div>
+        <div class="hint ko" style="text-align:center;margin-top:8px">스페이스바 = 다음 · 단어를 누르면 손가락 짚기 하이라이트 (유치부·파닉스용)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Skill Check -->
+  <section class="panel" data-s="4">
+    <div class="col" style="flex:1.25">
+      <div class="qnav" id="qnav"></div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px">
+        <div><span class="skill" id="qSkill"></span></div>
+        <div class="qtext" id="qText"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="mission" id="qMission"></div>
+        <div class="frame" id="qFrame"></div>
+      </div>
+    </div>
+    <div class="col mini" style="flex:1" id="qSide"></div>
+  </section>
+
+  <!-- 5 Speak Out -->
+  <section class="panel" data-s="5">
+    <div class="col" style="flex:1.15">
+      <div class="ttl">Story Order <span class="tag">순서대로 누르기</span></div>
+      <div class="order" id="order"></div>
+      <div class="btns"><button class="big sun" onclick="orderCheck()">✅ 확인</button><button class="big ghost" onclick="renderOrder()">↺ 섞기</button></div>
+      <div class="frame" id="retell"></div>
+    </div>
+    <div class="col" style="flex:.85">
+      <div class="ttl">What If…? <span class="tag">상상해서 말하기</span></div>
+      <div class="whatif" id="whatif">Press the button! 🎲</div>
+      <div class="btns" style="justify-content:center">
+        <button class="big grape" onclick="nextWhatIf()">🎲 다음 질문</button>
+        <button class="big coral" onclick="startTimer(30)">⏱ 30초</button>
+      </div>
+      <div class="timer" id="timer"></div>
+    </div>
+  </section>
+
+  <div class="foot">Created by Stella 원장 · English Eye Stella</div>
+  </div>
+</div>
+
+<script>
+const IMG={"1": "mrs_img/u01.jpg", "2": "mrs_img/u02.jpg", "3": "mrs_img/u03.jpg", "4": "mrs_img/u04.jpg", "5": "mrs_img/u05.jpg", "6": "mrs_img/u06.jpg", "7": "mrs_img/u07.jpg", "8": "mrs_img/u08.jpg", "9": "mrs_img/u09.jpg", "10": "mrs_img/u10.jpg", "11": "mrs_img/u11.jpg", "12": "mrs_img/u12.jpg", "13": "mrs_img/u13.jpg", "14": "mrs_img/u14.jpg", "15": "mrs_img/u15.jpg", "16": "mrs_img/u16.jpg", "17": "mrs_img/u17.jpg", "18": "mrs_img/u18.jpg", "19": "mrs_img/u19.jpg", "20": "mrs_img/u20.jpg", "21": "mrs_img/u21.jpg", "22": "mrs_img/u22.jpg", "23": "mrs_img/u23.jpg", "24": "mrs_img/u24.jpg", "25": "mrs_img/u25.jpg", "26": "mrs_img/u26.jpg", "27": "mrs_img/u27.jpg", "28": "mrs_img/u28.jpg", "29": "mrs_img/u29.jpg", "30": "mrs_img/u30.jpg", "31": "mrs_img/u31.jpg", "32": "mrs_img/u32.jpg", "33": "mrs_img/u33.jpg", "34": "mrs_img/u34.jpg", "35": "mrs_img/u35.jpg", "36": "mrs_img/u36.jpg", "37": "mrs_img/u37.jpg", "38": "mrs_img/u38.jpg", "39": "mrs_img/u39.jpg", "40": "mrs_img/u40.jpg", "41": "mrs_img/u41.jpg", "42": "mrs_img/u42.jpg", "43": "mrs_img/u43.jpg", "44": "mrs_img/u44.jpg", "45": "mrs_img/u45.jpg", "46": "mrs_img/u46.jpg", "47": "mrs_img/u47.jpg", "48": "mrs_img/u48.jpg", "49": "mrs_img/u49.jpg", "50": "mrs_img/u50.jpg"};
+const UNITS=[{"n": 1, "title": "Pat Helps a Cat", "s": ["A cat jumped down from a tree.", "He went into a big box.", "The cat could not get out.", "Pat walked by the box.", "“I hear something,” she said.", "Pat looked into the box.", "She took the cat out and let him run away.", "The cat was happy to get out of the box."], "q": [["The best title is—", "Pat Helps a Cat", "Pat Gets Lost", 0, [6, 7]], ["The cat jumped down from a—", "window", "tree", 1, [0]], ["The cat was in a—", "boat", "box", 1, [1]], ["In the picture, you can see—", "grass", "a house", 0, null]], "w": [["jumped", "뛰어내렸다"], ["box", "상자"], ["get out", "나오다"], ["hear", "듣다"], ["let ~ run away", "달아나게 하다"]], "pw": [["What animal do you see?", "A cat!", "I see a cat.", "I see a little cat in a big box."], ["Where is the cat?", "Box!", "The cat is in a box.", "The cat is in a box under a tree."], ["What is the girl doing?", "Cat!", "She is taking the cat out.", "She is helping the cat get out of the box."]], "wi": ["What if Pat did not hear the cat?", "What if the cat jumped into a car?"], "alarm": [{"i": 0, "from": "tree", "to": "window"}, {"i": 1, "from": "box", "to": "boat"}], "tf": [["The cat jumped down from a tree.", true], ["The cat jumped down from a window.", false], ["The cat was in a box.", true], ["The cat was in a boat.", false]]}, {"n": 2, "title": "Bill Looks Funny", "s": ["“I am going to school now,” said Bill.", "Mother and Father looked at Bill.", "They began to laugh!", "Bill asked, “Why are you laughing at me?”", "Then he looked and began to laugh too.", "He did not have shoes on his feet!", "Bill went to put on his shoes."], "q": [["The best title is—", "Bill Has a New Hat", "Bill Looks Funny", 1, [2, 5]], ["Bill was going to—", "school", "the zoo", 0, [0]], ["Bill did not have on his—", "shoes", "coat", 0, [5]], ["In the picture, the man is—", "working", "sitting", 1, null]], "w": [["school", "학교"], ["began", "시작했다"], ["laugh", "웃다"], ["feet", "발"], ["put on", "신다, 입다"]], "pw": [["Where are they?", "Kitchen!", "They are in the kitchen.", "They are in the kitchen. It is breakfast time."], ["What is the boy holding?", "A bag!", "He has a lunch box.", "He has a backpack and a lunch box. He is ready for school."], ["How does Mom feel?", "Happy!", "She is happy.", "She is smiling. Maybe something is funny."]], "wi": ["What if Bill had no socks?", "What if Bill wore pajamas to school?"], "alarm": [{"i": 0, "from": "school", "to": "the zoo"}, {"i": 5, "from": "shoes", "to": "coat"}], "tf": [["Bill was going to school.", true], ["Bill was going to the zoo.", false], ["Bill did not have on his shoes.", true], ["Bill did not have on his coat.", false]]}, {"n": 3, "title": "Betty and the Guessing Game", "s": ["The children were sitting on the grass.", "Betty said, “Let’s play a guessing game.", "We can each be something, but we will not tell what we are.", "We will have to guess.”", "The children guessed who Ann was and who Tom was right away.", "It took a long time to guess what Betty was—a tree!"], "q": [["The best title is—", "Betty and the Guessing Game", "Playing Ball", 0, [1, 5]], ["Betty wanted to play a—", "box game", "guessing game", 1, [1]], ["Betty was a—", "tree", "cat", 0, [5]], ["In the picture, there are—", "two children", "five children", 1, null]], "w": [["grass", "잔디"], ["guess", "추측하다"], ["game", "게임"], ["right away", "바로"], ["tree", "나무"]], "pw": [["How many children do you see?", "Five!", "I see five children.", "I see five children on the grass."], ["What is the boy by the tree doing?", "Tree!", "He is like a tree.", "He is standing like a tree with his arms up."], ["What is under the boy?", "A ball!", "I see a ball.", "There is a soccer ball under the boy."]], "wi": ["What if you played the guessing game? What would you be?", "What if Betty was a dog?"], "alarm": [{"i": 1, "from": "guessing game", "to": "box game"}, {"i": 5, "from": "tree", "to": "cat"}], "tf": [["Betty wanted to play a guessing game.", true], ["Betty wanted to play a box game.", false], ["Betty was a tree.", true], ["Betty was a cat.", false]]}, {"n": 4, "title": "Maria Can Dance", "s": ["“Did you dance when you were a girl?” Maria asked her mother.", "“Yes, I did,” said Mother.", "She told Maria about the dances she did.", "“But I cannot dance.", "I cannot hear the music,” Maria said.", "“Yes, you can dance,” Mother said.", "“You can feel the music.”", "Mother turned the music on loud.", "Mother took Maria’s hands.", "They danced to the music."], "q": [["The best title is—", "Maria Reads a Book", "Maria Can Dance", 1, [5, 9]], ["Mother told Maria about—", "games", "dances", 1, [2]], ["Mother turned on the—", "music", "TV", 0, [7]], ["In the picture, you can see a—", "book", "wagon", 0, null]], "w": [["dance", "춤추다"], ["hear", "듣다"], ["music", "음악"], ["feel", "느끼다"], ["loud", "크게"]], "pw": [["Who do you see?", "Mom! Girl!", "I see a mom and a girl.", "I see Maria and her mother on the sofa."], ["What is Mom holding?", "A book!", "She has a book.", "She is holding a book on her lap."], ["How does the girl feel?", "Happy!", "She is happy.", "She looks happy. She is talking to her mom."]], "wi": ["What if Maria danced at school?", "What if Mother could not dance?"], "alarm": [{"i": 2, "from": "dances", "to": "games"}, {"i": 7, "from": "music", "to": "TV"}], "tf": [["Mother told Maria about dances.", true], ["Mother told Maria about games.", false], ["Mother turned on the music.", true], ["Mother turned on the TV.", false]]}, {"n": 5, "title": "Rick Plays Ball", "s": ["Rick likes to play ball.", "He plays ball from his chair.", "Rick moves the chair so he can move the ball.", "“My friends do not know that I play ball this way,” said Rick.", "“I will surprise them.”", "When Rick’s friends saw him play ball, they were surprised.", "And they were happy for Rick."], "q": [["The best title is—", "Rick Plays Ball", "Rick Goes to School", 0, [0, 1]], ["Rick plays ball from—", "his bed", "his chair", 1, [1]], ["Rick’s friends were—", "not happy", "surprised", 1, [5]], ["In the picture, you can see—", "buildings", "books", 0, null]], "w": [["play ball", "공놀이하다"], ["chair", "의자"], ["move", "움직이다"], ["surprise", "놀라게 하다"], ["friends", "친구들"]], "pw": [["What is the boy holding?", "A ball!", "He has a ball.", "He is holding a basketball."], ["Where is the boy sitting?", "Chair!", "He is in a chair.", "He is sitting in a wheelchair."], ["What can you see far away?", "Buildings!", "I see buildings.", "I see tall buildings in the city."]], "wi": ["What if Rick played a game with his friends?", "What sport do you like?"], "alarm": [{"i": 1, "from": "his chair", "to": "his bed"}, {"i": 5, "from": "surprised", "to": "not happy"}], "tf": [["Rick plays ball from his chair.", true], ["Rick plays ball from his bed.", false], ["Rick’s friends were surprised.", true], ["Rick’s friends were not happy.", false]]}, {"n": 6, "title": "Don Works on the Rings", "s": ["Don works hard on the rings.", "He can stand on his hands.", "He can go around and around too.", "Ms. Lee helps Don by showing him what to do.", "Ms. Lee will work with Don so that he will be very good.", "One day, Don may win a medal for his work."], "q": [["The best title is—", "Don Works on the Rings", "Ms. Lee Wins a Race", 0, [0]], ["Don can stand on his—", "hands", "feet", 0, [1]], ["Ms. Lee shows Don—", "a dog", "what to do", 1, [3]], ["In the picture, you can see—", "pets", "rings", 1, null]], "w": [["work hard", "열심히 하다"], ["rings", "링(체조)"], ["stand", "서다"], ["show", "보여주다"], ["medal", "메달"]], "pw": [["What is the man doing?", "Rings!", "He is on the rings.", "He is swinging on the rings."], ["Who is watching?", "A woman!", "A woman is watching.", "Ms. Lee is watching Don. She is his coach."], ["How does the woman feel?", "Happy!", "She is happy.", "She looks proud of Don."]], "wi": ["What if Don wins a medal?", "What can you do very well?"], "alarm": [{"i": 1, "from": "hands", "to": "feet"}, {"i": 3, "from": "what to do", "to": "a dog"}], "tf": [["Don can stand on his hands.", true], ["Don can stand on his feet.", false], ["Ms. Lee shows Don what to do.", true], ["Ms. Lee shows Don a dog.", false]]}, {"n": 7, "title": "Mr. Hill Gets a Pet", "s": ["Mr. Hill was going to work.", "When he went out of his house, he saw a little dog.", "When Mr. Hill came home, the dog was still there.", "The next day, he saw the dog again.", "Mr. Hill said, “You do not have a home, so I will make you my pet.”", "The dog was happy."], "q": [["The best title is—", "Mr. Hill Stays Home", "Mr. Hill Gets a Pet", 1, [4]], ["Mr. Hill was going—", "to work", "fishing", 0, [0]], ["When Mr. Hill came home, the dog was—", "running away", "still there", 1, [2]], ["In the picture, there is a—", "car", "dog", 0, null]], "w": [["work", "일, 직장"], ["little", "작은"], ["still", "여전히"], ["next day", "다음 날"], ["pet", "반려동물"]], "pw": [["Who do you see?", "A man!", "I see a man.", "I see Mr. Hill. He is going to work."], ["What is in front of him?", "A car!", "I see a car.", "There is a black car in front of the house."], ["What is he wearing?", "A suit!", "He is wearing a tie.", "He is wearing a suit and a tie."]], "wi": ["What if the dog followed Mr. Hill to work?", "What name would you give the dog?"], "alarm": [{"i": 0, "from": "to work", "to": "fishing"}, {"i": 2, "from": "still there", "to": "running away"}], "tf": [["Mr. Hill was going to work.", true], ["Mr. Hill was going fishing.", false], ["When Mr. Hill came home, the dog was still there.", true], ["When Mr. Hill came home, the dog was running away.", false]]}, {"n": 8, "title": "Surprises for Mother", "s": ["It was Mother’s birthday.", "Ana and Carla hid in the house.", "When Mother came into the house, they called, “Happy birthday!”", "Carla gave Mother a red hat.", "Ana gave her a book.", "Mother said, “Thank you, children.", "I like my surprises.”"], "q": [["The best title is—", "Mother Goes to the Store", "Surprises for Mother", 1, [2, 6]], ["Carla gave Mother a—", "coat", "hat", 1, [3]], ["Ana gave Mother a—", "book", "pet", 0, [4]], ["In the picture, you can see—", "one girl", "two girls", 1, null]], "w": [["birthday", "생일"], ["hid", "숨었다"], ["called", "외쳤다"], ["gave", "주었다"], ["surprise", "깜짝 선물"]], "pw": [["How many girls do you see?", "Two!", "I see two girls.", "I see two girls. They are hiding."], ["What is on the table?", "Presents!", "I see presents.", "There are birthday presents on the table."], ["What is the girl at the door doing?", "Door!", "She is opening the door.", "She is holding the door. Maybe Mother is coming."]], "wi": ["What if Mother came home early?", "What present would you give your mom?"], "alarm": [{"i": 3, "from": "hat", "to": "coat"}, {"i": 4, "from": "book", "to": "pet"}], "tf": [["Carla gave Mother a hat.", true], ["Carla gave Mother a coat.", false], ["Ana gave Mother a book.", true], ["Ana gave Mother a pet.", false]]}, {"n": 9, "title": "Fred and the Bike Race", "s": ["Fred was in a bike race.", "He was in front, but then his bike stopped working.", "He was a long way from the end of the race.", "What could he do?", "The only thing Fred could do was to walk the rest of the way.", "Fred did not win the race with his bike, but he did win a prize for walking!"], "q": [["The best title is—", "Fred and the Bike Race", "Fred Rides Home with Father", 0, [0, 5]], ["Fred’s bike stopped—", "walking", "working", 1, [1]], ["Fred won a prize for—", "walking", "bike riding", 0, [5]], ["In the picture, you can see a—", "car", "bike", 1, null]], "w": [["race", "경주"], ["in front", "앞에"], ["stopped working", "고장 났다"], ["walk", "걷다"], ["prize", "상"]], "pw": [["What do you see?", "A bike!", "I see a bike.", "I see a big orange bike."], ["What is the boy doing?", "Fixing!", "He is fixing the bike.", "He is looking at the chain. The bike is broken."], ["How does the boy feel?", "Sad!", "He is worried.", "He looks worried because his bike stopped."]], "wi": ["What if Fred fixed his bike?", "What if it started to rain?"], "alarm": [{"i": 1, "from": "working", "to": "walking"}, {"i": 5, "from": "walking", "to": "bike riding"}], "tf": [["Fred’s bike stopped working.", true], ["Fred’s bike stopped walking.", false], ["Fred won a prize for walking.", true], ["Fred won a prize for bike riding.", false]]}, {"n": 10, "title": "A Dog That Can Fish", "s": ["Many people have dogs for pets.", "Mrs. Cruz has a dog that can do something most dogs can’t do.", "He can fish.", "Mrs. Cruz’s dog sits by the water.", "When he sees a fish, he catches the fish with his paws.", "Then the dog takes the fish home.", "Mrs. Cruz never has to get fish at the store."], "q": [["The best title is—", "Mrs. Cruz Gets a New Boat", "A Dog That Can Fish", 1, [2, 4]], ["Mrs. Cruz’s dog catches fish with—", "his paws", "a bag", 0, [4]], ["The dog takes the fish—", "to the store", "home", 1, [5]], ["In the picture, Mrs. Cruz has a—", "dog", "hat", 0, null]], "w": [["pets", "반려동물"], ["fish", "물고기, 낚시하다"], ["water", "물"], ["catch", "잡다"], ["paws", "(동물의) 발"]], "pw": [["Who do you see?", "A woman! A dog!", "I see a woman and a dog.", "I see Mrs. Cruz and her dog."], ["Where are they?", "Water!", "They are by the lake.", "They are walking by the lake."], ["What is on the water?", "A boat!", "I see a boat.", "There is a little boat on the lake."]], "wi": ["What if the dog caught a big fish?", "What can your pet do?"], "alarm": [{"i": 4, "from": "his paws", "to": "a bag"}, {"i": 5, "from": "home", "to": "to the store"}], "tf": [["Mrs. Cruz’s dog catches fish with his paws.", true], ["Mrs. Cruz’s dog catches fish with a bag.", false], ["The dog takes the fish home.", true], ["The dog takes the fish to the store.", false]]}, {"n": 11, "title": "Mr. Fry Lives on a Boat", "s": ["Mr. Fry did not live near the water, but he still got a big boat.", "Mr. Fry said, “I can’t put my boat in water, so I will live on it on land.”", "Mr. Fry put his boat under a tree.", "The boat looks funny under the tree, but Mr. Fry likes living on it."], "q": [["The best title is—", "Mr. Fry Paints His House", "Mr. Fry Lives on a Boat", 1, [1, 3]], ["Mr. Fry got a—", "little boat", "big boat", 1, [0]], ["Mr. Fry put his boat—", "under a tree", "on a hill", 0, [2]], ["In the picture, there are many—", "animals", "trees", 1, null]], "w": [["near", "가까이"], ["boat", "배"], ["land", "땅"], ["under", "~아래에"], ["funny", "웃긴, 이상한"]], "pw": [["What do you see?", "A boat!", "I see a big boat.", "I see a big white boat on the land."], ["Where is the boat?", "Tree!", "It is under a tree.", "The boat is under a big tree, not in the water."], ["Who is the man?", "Mr. Fry!", "He is Mr. Fry.", "He is Mr. Fry. He lives on the boat."]], "wi": ["What if Mr. Fry lived in a tree house?", "Where would you like to live?"], "alarm": [{"i": 0, "from": "big boat", "to": "little boat"}, {"i": 2, "from": "under a tree", "to": "on a hill"}], "tf": [["Mr. Fry got a big boat.", true], ["Mr. Fry got a little boat.", false], ["Mr. Fry put his boat under a tree.", true], ["Mr. Fry put his boat on a hill.", false]]}, {"n": 12, "title": "Mary and Mother Try to Go Boating", "s": ["Mary and Mother liked boating.", "They got a boat that was just right for the two of them.", "“We can go on the boat as long as it does not rain,” said Mother.", "Just then, it began to get dark.", "It looked like it was going to rain.", "Mary gave Mother a look.", "“Next time, do not talk about rain!” said Mary."], "q": [["The best title is—", "Mary Likes the Rain", "Mary and Mother Try to Go Boating", 1, [0, 2]], ["Mary and Mother got a—", "boat", "car", 0, [1]], ["It looked like it was going to—", "snow", "rain", 1, [4]], ["In the picture, there are—", "two people", "six people", 0, null]], "w": [["boating", "뱃놀이"], ["just right", "딱 맞는"], ["as long as", "~하는 한"], ["dark", "어두운"], ["rain", "비, 비가 오다"]], "pw": [["Where are they?", "A boat!", "They are on a boat.", "They are on a little boat on the water."], ["How is the water?", "Big waves!", "The water is moving.", "There are big waves. It is windy."], ["How do they feel?", "Scared!", "They are surprised.", "They look worried because the weather is bad."]], "wi": ["What if it really rained?", "What do you like to do on a sunny day?"], "alarm": [{"i": 1, "from": "boat", "to": "car"}, {"i": 4, "from": "rain", "to": "snow"}], "tf": [["Mary and Mother got a boat.", true], ["Mary and Mother got a car.", false], ["It looked like it was going to rain.", true], ["It looked like it was going to snow.", false]]}, {"n": 13, "title": "Alma Fixes the TV", "s": ["“Oh, no,” Father said to Alma.", "“The TV is not working.”", "“I can fix it,” said Alma.", "“I know a lot about TVs.”", "She did some things, but the TV would not work.", "Then she yelled at it, turned it on, and it worked.", "Alma said, “I told you I know a lot about TVs.”"], "q": [["The best title is—", "Alma Fixes the TV", "The Baby Likes TV", 0, [2, 5]], ["Father told Alma that the TV—", "was working", "was not working", 1, [1]], ["The TV worked after Alma—", "yelled at it", "laughed at it", 0, [5]], ["In the picture, you can see—", "books", "pets", 0, null]], "w": [["fix", "고치다"], ["know", "알다"], ["work", "작동하다"], ["yelled", "소리쳤다"], ["turned on", "켰다"]], "pw": [["What is the girl doing?", "TV!", "She is fixing the TV.", "She is trying to fix the TV."], ["What is in her hand?", "A remote!", "She has a remote control.", "She is holding a remote control."], ["What else can you see?", "Books!", "I see books.", "I see books and toys on the shelf."]], "wi": ["What if the TV still did not work?", "What can you fix?"], "alarm": [{"i": 5, "from": "yelled at it", "to": "laughed at it"}, {"i": 5, "from": "yelled at", "to": "sang to"}], "tf": [["Father told Alma that the TV was not working.", true], ["Father told Alma that the TV was working.", false], ["The TV worked after Alma yelled at it.", true], ["The TV worked after Alma laughed at it.", false]]}, {"n": 14, "title": "Jim Takes Care of Father", "s": ["Father was in bed with a cold.", "Jim said, “I will take care of Father.”", "Jim got a book for Father to read.", "Jim gave Father some food to eat.", "“You are good to me, Jim,” said Father.", "“I will be out of bed soon.", "Then I will take care of you.”"], "q": [["The best title is—", "Jim Is in Bed", "Jim Takes Care of Father", 1, [1]], ["Father had a—", "boat", "cold", 1, [0]], ["Jim gave Father some—", "food", "water", 0, [3]], ["In the picture, you can see a—", "girl", "balloon", 1, null]], "w": [["cold", "감기"], ["take care of", "돌보다"], ["bed", "침대"], ["food", "음식"], ["soon", "곧"]], "pw": [["Who is in bed?", "Dad!", "Father is in bed.", "Father is in bed. He is sick."], ["What is the boy giving?", "A book!", "He is giving a book.", "Jim is giving Father a book to read."], ["What is on the bed?", "A balloon!", "I see a balloon.", "There is a yellow balloon by the bed."]], "wi": ["What if Jim got a cold too?", "How do you help sick people?"], "alarm": [{"i": 0, "from": "cold", "to": "boat"}, {"i": 3, "from": "food", "to": "water"}], "tf": [["Father had a cold.", true], ["Father had a boat.", false], ["Jim gave Father some food.", true], ["Jim gave Father some water.", false]]}, {"n": 15, "title": "Luis Finds a Ring", "s": ["“Look at what I found!” called Luis.", "Charo went to look.", "Luis had found a ring in the grass.", "The children took it to show Grandfather.", "The ring was old, but Grandfather said it was a good ring.", "Luis could not find who lost it, so he gave the ring to Charo."], "q": [["The best title is—", "Luis and Charo Play a Game", "Luis Finds a Ring", 1, [2]], ["Luis found the ring in the—", "grass", "house", 0, [2]], ["The ring was—", "new", "old", 1, [4]], ["In the picture, you can see—", "toys", "trees", 1, null]], "w": [["found", "찾았다"], ["ring", "반지"], ["grass", "잔디"], ["show", "보여주다"], ["lost", "잃어버렸다"]], "pw": [["How many people do you see?", "Three!", "I see three people.", "I see a grandfather and two children."], ["What is the boy doing?", "Looking!", "He is surprised.", "He is shouting. He found something."], ["Where are they?", "Outside!", "They are in the yard.", "They are in the yard. There is a fence and trees."]], "wi": ["What if the ring was magic?", "What would you do if you found a ring?"], "alarm": [{"i": 2, "from": "grass", "to": "house"}, {"i": 4, "from": "old", "to": "new"}], "tf": [["Luis found the ring in the grass.", true], ["Luis found the ring in the house.", false], ["The ring was old.", true], ["The ring was new.", false]]}, {"n": 16, "title": "No Swimming for Ann", "s": ["It began to rain.", "Ann looked out the window.", "She was sad.", "“My friends and I wanted to go swimming,” said Ann.", "“Now we can not go.”", "Then Ann remembered that the grass and trees needed the rain.", "She began to feel better about not going swimming."], "q": [["The best title is—", "No Swimming for Ann", "Ann Has Fun in the House", 0, [3, 4]], ["It was—", "cold", "raining", 1, [0]], ["Ann could not go—", "swimming", "riding", 0, [3, 4]], ["In the picture, you can see—", "a tree", "a girl", 1, null]], "w": [["rain", "비가 오다"], ["window", "창문"], ["sad", "슬픈"], ["swimming", "수영"], ["remembered", "기억했다"]], "pw": [["Who do you see?", "A girl!", "I see a girl.", "I see Ann by the window."], ["How is the weather?", "Rain!", "It is raining.", "It is raining a lot."], ["How does the girl feel?", "Sad!", "She is sad.", "She looks sad because she can’t go swimming."]], "wi": ["What if the sun came out?", "What do you do on rainy days?"], "alarm": [{"i": 3, "from": "swimming", "to": "riding"}, {"i": 2, "from": "sad", "to": "happy"}], "tf": [["It was raining.", true], ["It was cold.", false], ["Ann could not go swimming.", true], ["Ann could not go riding.", false]]}, {"n": 17, "title": "Two Boys Help a Farmer", "s": ["“It will take a long time to paint my barn,” said the farmer.", "Then he saw two boys walking down the road.", "He asked them if they would help him paint the barn.", "The boys said they would help.", "The boys helped the farmer paint his barn, and then his fence, and then his house!"], "q": [["The best title is—", "Two Boys Help a Farmer", "A Farmer Rides a Horse", 0, [3, 4]], ["The farmer saw two boys walking—", "down the road", "on a street", 0, [1]], ["The boys helped a farmer paint his—", "horse", "barn", 1, [4]], ["In the picture, there are two—", "horses", "barns", 0, null]], "w": [["paint", "칠하다"], ["barn", "헛간"], ["farmer", "농부"], ["road", "길"], ["fence", "울타리"]], "pw": [["Who is the man?", "A farmer!", "He is a farmer.", "He is a farmer. He has a paint brush."], ["What animals do you see?", "Horses!", "I see two horses.", "I see two horses behind the fence."], ["Who is coming?", "Boys!", "Two boys are coming.", "Two boys are walking down the road."]], "wi": ["What if the boys painted the horses?", "What would you paint?"], "alarm": [{"i": 1, "from": "down the road", "to": "on a street"}, {"i": 4, "from": "barn", "to": "horse"}], "tf": [["The farmer saw two boys walking down the road.", true], ["The farmer saw two boys walking on a street.", false], ["The boys helped a farmer paint his barn.", true], ["The boys helped a farmer paint his horse.", false]]}, {"n": 18, "title": "A Game for the Bakers", "s": ["The Bakers liked to play games.", "Father got a new game for them to play.", "“In this game you have to make a picture,” said Father.", "“Then you guess what the name is.”", "“Making a picture is not hard,” said Ted.", "Then he started to make a picture.", "“This is hard,” said Ted.", "“I should not talk before I try something!”"], "q": [["The best title is—", "Toys for the Bakers", "A Game for the Bakers", 1, [1]], ["In the game, you make a—", "hat", "picture", 1, [2]], ["Then, in the game, you guess the—", "name", "friend", 0, [3]], ["In the picture, you can see—", "two people", "four people", 1, null]], "w": [["game", "게임"], ["picture", "그림"], ["guess", "맞히다"], ["hard", "어려운"], ["try", "해 보다"]], "pw": [["How many people do you see?", "Four!", "I see four people.", "I see a family of four."], ["What is on the table?", "A game!", "I see a game box.", "There is a new game on the table."], ["How do they feel?", "Happy!", "They are excited.", "They look excited to play the new game."]], "wi": ["What if Ted drew a funny picture?", "What game do you like?"], "alarm": [{"i": 2, "from": "picture", "to": "hat"}, {"i": 3, "from": "name", "to": "friend"}], "tf": [["In the game, you make a picture.", true], ["In the game, you make a hat.", false], ["Then, in the game, you guess the name.", true], ["Then, in the game, you guess the friend.", false]]}, {"n": 19, "title": "Betty Goes to Live on a Farm", "s": ["Father said that they were going to live on a farm.", "“I do not want to live on a farm,” said Betty.", "“I want to stay with my friends.”", "When they got to the farm, Betty saw cows and horses.", "She saw pigs too.", "Betty said, “Maybe living on a farm will be fun!”"], "q": [["The best title is—", "Father Helps Betty Ride a Horse", "Betty Goes to Live on a Farm", 1, [0, 5]], ["Betty wanted to—", "stay with her friends", "go to the zoo", 0, [2]], ["At the farm, Betty saw—", "goats", "pigs", 1, [4]], ["In the picture, you can see a—", "truck", "bus", 0, null]], "w": [["farm", "농장"], ["stay", "머물다"], ["cows", "소들"], ["horses", "말들"], ["pigs", "돼지들"]], "pw": [["What do you see on the road?", "A truck!", "I see a big truck.", "I see a moving van and a red car."], ["Where are they going?", "Farm!", "They are going to a farm.", "The family is moving to a farm."], ["How does the girl feel?", "Sad!", "She is not happy.", "She looks sad. She will miss her friends."]], "wi": ["What if Betty’s friends came to the farm?", "Which farm animal do you like?"], "alarm": [{"i": 4, "from": "pigs", "to": "goats"}, {"i": 3, "from": "cows", "to": "lions"}], "tf": [["Betty wanted to stay with her friends.", true], ["Betty wanted to go to the zoo.", false], ["At the farm, Betty saw pigs.", true], ["At the farm, Betty saw goats.", false]]}, {"n": 20, "title": "Mr. Bell Could Have Stayed Home", "s": ["Mr. Bell got out of bed.", "He got dressed and had something to eat.", "Then he got into his car and went to work.", "When he got to work, no one was there!", "Mr. Bell laughed.", "“I forgot that there is no work today,” he said.", "“I could have stayed home.”"], "q": [["The best title is—", "What Mr. Bell Had to Eat", "Mr. Bell Could Have Stayed Home", 1, [5, 6]], ["When Mr. Bell got up, he—", "played a game", "got dressed", 1, [1]], ["Mr. Bell got into his car to go—", "fishing", "to work", 1, [2]], ["In the picture, there is a—", "cat", "big dog", 0, null]], "w": [["got dressed", "옷을 입었다"], ["work", "직장"], ["no one", "아무도 ~않다"], ["forgot", "잊었다"], ["stayed", "머물렀다"]], "pw": [["Who do you see?", "A man!", "I see a man.", "I see Mr. Bell. He is going to work."], ["What is he getting into?", "A car!", "He is getting into his car.", "He is getting into his car to go to work."], ["What animal do you see?", "A cat!", "I see a cat.", "There is a cat by the car."]], "wi": ["What if Mr. Bell stayed home?", "What do you do on holidays?"], "alarm": [{"i": 1, "from": "got dressed", "to": "played a game"}, {"i": 2, "from": "to work", "to": "fishing"}], "tf": [["When Mr. Bell got up, he got dressed.", true], ["When Mr. Bell got up, he played a game.", false], ["Mr. Bell got into his car to go to work.", true], ["Mr. Bell got into his car to go fishing.", false]]}, {"n": 21, "title": "A Fast Ride for Mrs. Lee", "s": ["Mrs. Lee had to get to work.", "The bus would take too long, so she called to the man in a cab.", "“I have to get to work fast,” said Mrs. Lee.", "The man gave Mrs. Lee a fast ride.", "But it was a little too fast.", "Mrs. Lee was not happy with the ride.", "“Next time, I will not ask for a fast ride,” she said."], "q": [["The best title is—", "A Fast Ride for Mrs. Lee", "A Man Goes to Work", 0, [3, 4]], ["Mrs. Lee had to get to—", "school", "work", 1, [0]], ["The ride was—", "too fast", "very slow", 0, [4]], ["In the picture, you can see a—", "bus", "park", 0, null]], "w": [["work", "직장"], ["bus", "버스"], ["cab", "택시"], ["fast", "빠른"], ["ride", "타기, 승차"]], "pw": [["What cars do you see?", "Taxi! Bus!", "I see a taxi and a bus.", "I see a yellow taxi and a big bus."], ["What is the woman doing?", "Waving!", "She is calling the taxi.", "She is waving to call the taxi."], ["Who is driving the taxi?", "A man!", "A man is driving.", "A man is driving the taxi."]], "wi": ["What if the cab was very slow?", "How do you go to school?"], "alarm": [{"i": 0, "from": "work", "to": "school"}, {"i": 4, "from": "too fast", "to": "very slow"}], "tf": [["Mrs. Lee had to get to work.", true], ["Mrs. Lee had to get to school.", false], ["The ride was too fast.", true], ["The ride was very slow.", false]]}, {"n": 22, "title": "Ana Gets a Book", "s": ["When Ana got some money, she put it in her bank.", "She wanted to get a book, but she needed to save more money.", "The day came when Ana had the money.", "She was very happy to go to the bookstore.", "She was just as happy when she walked out of the store with her book."], "q": [["The best title is—", "No Money for Ana", "Ana Gets a Book", 1, [4]], ["Ana needed more money for a—", "book", "bank", 0, [1]], ["Ana got the book at the—", "school", "store", 1, [4]], ["In the picture, the girl is near a—", "door", "bank", 1, null]], "w": [["money", "돈"], ["bank", "저금통, 은행"], ["save", "모으다"], ["bookstore", "서점"], ["happy", "행복한"]], "pw": [["What is the girl doing?", "Money!", "She is putting money in.", "She is putting money in her bank."], ["Where is she?", "Table!", "She is at a table.", "She is sitting at a table in her house."], ["Why does she save money?", "Book!", "She wants a book.", "She is saving money to buy a book."]], "wi": ["What if Ana had a lot of money?", "What would you buy with your money?"], "alarm": [{"i": 1, "from": "book", "to": "bank"}, {"i": 4, "from": "store", "to": "school"}], "tf": [["Ana needed more money for a book.", true], ["Ana needed more money for a bank.", false], ["Ana got the book at the store.", true], ["Ana got the book at the school.", false]]}, {"n": 23, "title": "What to Do", "s": ["“I do not know,” said Ann.", "“What do you want to do?”", "The three girls did not know what to do.", "Then Betty said, “Let’s go to a show.", "There is one down the street.”", "They went to the show.", "When they got out, Betty asked, “What do you want to do now?”"], "q": [["The best title is—", "What to Do", "Jane Goes to a Show", 0, [2, 6]], ["The three girls did not know—", "names", "what to do", 1, [2]], ["The girls went to—", "Ann’s house", "a show", 1, [5]], ["In the picture, you can see a—", "dog", "cat", 0, null]], "w": [["know", "알다"], ["three", "셋"], ["show", "공연, 쇼"], ["street", "거리"], ["now", "지금"]], "pw": [["How many girls do you see?", "Three!", "I see three girls.", "I see three girls on the street."], ["What animal do you see?", "A dog!", "I see a dog.", "A woman is walking a dog."], ["What are the girls doing?", "Talking!", "They are talking.", "They are talking about what to do."]], "wi": ["What if the show was closed?", "What do you like to do with friends?"], "alarm": [{"i": 2, "from": "what to do", "to": "names"}, {"i": 2, "from": "three girls", "to": "four girls"}], "tf": [["The three girls did not know what to do.", true], ["The three girls did not know names.", false], ["The girls went to a show.", true], ["The girls went to Ann’s house.", false]]}, {"n": 24, "title": "Bob Finds Old Toys", "s": ["“Look at these old toys,” said Bob.", "“I liked to play with them when I was little.”", "Bob saw a truck, a boat, a train, and some other toys.", "Bob remembered the good times he had had with his toys.", "He still liked the toy truck the best."], "q": [["The best title is—", "Bob Likes to Play Games", "Bob Finds Old Toys", 1, [0, 2]], ["Bob found a toy—", "truck", "wagon", 0, [2]], ["Bob had played with the toys when he was—", "old", "little", 1, [1]], ["In the picture, you can see a toy—", "airplane", "bike", 0, null]], "w": [["old", "오래된"], ["toys", "장난감"], ["little", "어린"], ["remembered", "기억했다"], ["the best", "가장"]], "pw": [["What toys do you see?", "Truck! Train!", "I see a truck and a train.", "I see an airplane, a train, a boat, and a truck."], ["What color is the truck?", "Green!", "The truck is green.", "The toy truck is green. It is Bob’s favorite."], ["Where are the toys?", "Shelf!", "They are on a shelf.", "The old toys are on a shelf."]], "wi": ["What if the toys could talk?", "What is your favorite toy?"], "alarm": [{"i": 2, "from": "truck", "to": "wagon"}, {"i": 1, "from": "little", "to": "old"}], "tf": [["Bob found a toy truck.", true], ["Bob found a toy wagon.", false], ["Bob had played with the toys when he was little.", true], ["Bob had played with the toys when he was old.", false]]}, {"n": 25, "title": "Mai’s Dog Gives a Show", "s": ["Mai’s dog liked to play games.", "He liked to hide from Mai.", "He liked to walk on his back legs.", "He liked to bring things to Mai.", "One day, Mai gave a dog show for her friends.", "They saw Mai’s dog walking on his back legs.", "They saw the dog take things to Mai.", "What a show they had!"], "q": [["The best title is—", "Mai’s Dog Gives a Show", "A Book About Dogs", 0, [4, 7]], ["Mai’s dog likes to—", "go home", "play games", 1, [0]], ["Mai’s dog walks on—", "a house", "his back legs", 1, [2]], ["In the picture, there is a—", "cat", "dog", 1, null]], "w": [["hide", "숨다"], ["back legs", "뒷다리"], ["bring", "가져오다"], ["show", "쇼"], ["friends", "친구들"]], "pw": [["What animal do you see?", "A dog!", "I see a big dog.", "I see a big happy dog."], ["What is the girl holding?", "A ball!", "She has a ball.", "She is holding a ball for the dog."], ["What is on the grass?", "A bone!", "I see a bone.", "There is a toy bone and a ring on the grass."]], "wi": ["What if the dog could dance?", "What trick would you teach a dog?"], "alarm": [{"i": 0, "from": "play games", "to": "go home"}, {"i": 2, "from": "his back legs", "to": "a house"}], "tf": [["Mai’s dog likes to play games.", true], ["Mai’s dog likes to go home.", false], ["Mai’s dog walks on his back legs.", true], ["Mai’s dog walks on a house.", false]]}, {"n": 26, "title": "A Cat Comes to School", "s": ["Jane was in school.", "She and the other children were reading a story.", "Then some of the children began to laugh!", "Jane looked and began to laugh too.", "There was Jane’s cat.", "It had come to school and was sitting by her feet.", "It was funny to see a cat in school."], "q": [["The best title is—", "Jane Finds a Good Book", "A Cat Comes to School", 1, [4, 5]], ["Jane and the other children were—", "reading", "playing", 0, [1]], ["Jane’s cat was—", "running", "sitting", 1, [5]], ["In the picture, you can see—", "a cat", "a fish", 0, null]], "w": [["school", "학교"], ["reading", "읽고 있는"], ["story", "이야기"], ["laugh", "웃다"], ["funny", "웃긴"]], "pw": [["Where are they?", "School!", "They are at school.", "They are in a classroom."], ["What animal do you see?", "A cat!", "I see a cat.", "There is a cat by the girl’s feet."], ["What is the boy holding?", "A book!", "He has a book.", "He is reading a big book."]], "wi": ["What if a dog came to school too?", "What would your pet do at school?"], "alarm": [{"i": 1, "from": "reading", "to": "playing"}, {"i": 5, "from": "sitting", "to": "running"}], "tf": [["Jane and the other children were reading.", true], ["Jane and the other children were playing.", false], ["Jane’s cat was sitting.", true], ["Jane’s cat was running.", false]]}, {"n": 27, "title": "Dick Gets Wet", "s": ["“Do not go out,” said Mother.", "“It is going to rain.”", "Dick took his bike and went out anyway.", "He went riding down the street.", "Soon it began to rain.", "Dick went home as fast as he could.", "But he still got very wet.", "Dick said, “I should have stayed home like Mother told me.”"], "q": [["The best title is—", "Dick Gets Wet", "Dick Has Fun", 0, [6]], ["Dick went riding on his—", "horse", "bike", 1, [2]], ["Mother told Dick to—", "go out", "stay home", 1, [0, 7]], ["In the picture, the boy is—", "on a bus", "in a house", 1, null]], "w": [["go out", "나가다"], ["anyway", "그래도"], ["riding", "타기"], ["soon", "곧"], ["wet", "젖은"]], "pw": [["Where is the boy?", "House!", "He is in the house.", "He is in the house with his mother."], ["What is Mom doing?", "Talking!", "She is talking to him.", "She is telling him not to go out."], ["How does the boy feel?", "Not happy!", "He is not happy.", "He wants to go out and ride his bike."]], "wi": ["What if Dick listened to Mother?", "What do you do when it rains?"], "alarm": [{"i": 2, "from": "bike", "to": "horse"}, {"i": 6, "from": "very wet", "to": "very hot"}], "tf": [["Dick went riding on his bike.", true], ["Dick went riding on his horse.", false], ["Mother told Dick to stay home.", true], ["Mother told Dick to go out.", false]]}, {"n": 28, "title": "A Coat for a Dog", "s": ["“It is too cold for our dog to go out,” said Kim.", "But the dog needed to go out.", "Mother said, “I will make a coat for the dog.", "Then he will not be cold.”", "Mother made a coat.", "She put it on the dog.", "He looked funny, but he did not get cold."], "q": [["The best title is—", "Mother Finds a Lost Dog", "A Coat for a Dog", 1, [2, 4]], ["Kim said that it was—", "raining", "cold", 1, [0]], ["The dog needed to go—", "out", "to sleep", 0, [1]], ["In the picture, there is a—", "window", "dog", 1, null]], "w": [["cold", "추운"], ["need", "필요하다"], ["coat", "코트"], ["make", "만들다"], ["funny", "웃긴"]], "pw": [["Who do you see?", "Grandma! Dog!", "I see a woman and a dog.", "I see a woman in a chair and a dog."], ["What is she doing?", "Knitting!", "She is making something.", "She is knitting a coat for the dog."], ["What else do you see?", "A lamp!", "I see a lamp.", "I see a lamp, a picture, and some yarn."]], "wi": ["What if the dog wore boots too?", "What do you wear when it is cold?"], "alarm": [{"i": 0, "from": "cold", "to": "raining"}, {"i": 1, "from": "out", "to": "to sleep"}], "tf": [["Kim said that it was cold.", true], ["Kim said that it was raining.", false], ["The dog needed to go out.", true], ["The dog needed to go to sleep.", false]]}, {"n": 29, "title": "A Party for Maka", "s": ["Maka was going to have a birthday party.", "She went with Father to the store to get some party things.", "“I like this and this and this and this!” said Maka.", "“You are not having that many children at your party,” Father said.", "So Maka asked to have more children.", "Father laughed, but Maka did not get so many things."], "q": [["The best title is—", "A Party for Maka", "Maka Goes to a Party", 0, [0]], ["Maka and Father went to—", "the store", "school", 0, [1]], ["Maka asked to have more—", "toys", "children", 1, [4]], ["In the picture, Father is holding a—", "hat", "coat", 0, null]], "w": [["birthday party", "생일 파티"], ["store", "가게"], ["things", "물건들"], ["many", "많은"], ["laughed", "웃었다"]], "pw": [["Where are they?", "Store!", "They are at a store.", "They are at a store with party things."], ["What is the girl pointing at?", "Hats!", "She is pointing at hats.", "She wants many party things."], ["What is Father holding?", "A hat!", "He has a party hat.", "Father is holding a party hat."]], "wi": ["What if Maka invited 100 children?", "What do you want for your birthday party?"], "alarm": [{"i": 1, "from": "the store", "to": "school"}, {"i": 4, "from": "children", "to": "toys"}], "tf": [["Maka and Father went to the store.", true], ["Maka and Father went to school.", false], ["Maka asked to have more children.", true], ["Maka asked to have more toys.", false]]}, {"n": 30, "title": "Bill Helps a Bird", "s": ["Bill liked to go to the park.", "He liked to call to the birds he saw in the park.", "The birds were his friends.", "One day Bill saw a bird in the grass.", "It could not fly.", "Bill called to a man who worked in the park.", "The man took care of the bird.", "Soon the bird could fly again.", "Bill was happy that he had helped the bird."], "q": [["The best title is—", "A Man in the Park", "Bill Helps a Bird", 1, [5, 8]], ["Bill liked to go to the—", "park", "lake", 0, [0]], ["Bill saw a bird in the—", "grass", "water", 0, [3]], ["In the picture, you can see a—", "car", "tree", 1, null]], "w": [["park", "공원"], ["birds", "새들"], ["fly", "날다"], ["took care of", "돌봐 주었다"], ["helped", "도왔다"]], "pw": [["What is the boy doing?", "Looking!", "He is looking at birds.", "He is looking at birds with binoculars."], ["Where is he?", "Park!", "He is in the park.", "He is in the park. There is a bench and a tree."], ["What does he have?", "Binoculars!", "He has binoculars.", "He is using binoculars to see the birds."]], "wi": ["What if the bird came to Bill’s house?", "Which bird do you like?"], "alarm": [{"i": 0, "from": "park", "to": "lake"}, {"i": 3, "from": "grass", "to": "water"}], "tf": [["Bill liked to go to the park.", true], ["Bill liked to go to the lake.", false], ["Bill saw a bird in the grass.", true], ["Bill saw a bird in the water.", false]]}, {"n": 31, "title": "Mr. Baker Saves His Horse", "s": ["Mr. Baker is a farmer.", "One day, a fire began in his barn.", "Mr. Baker said, “My horse is in the barn!", "I must get my horse out.”", "Mr. Baker ran into the barn.", "He found his horse and took it away from the fire.", "Mr. Baker could not save his barn, but he did save the horse.", "Mr. Baker was happy."], "q": [["The best title is—", "Mr. Baker Likes to Ride", "Mr. Baker Saves His Horse", 1, [5, 6]], ["A fire began in Mr. Baker’s—", "house", "barn", 1, [1]], ["Mr. Baker ran to get his—", "horse", "cow", 0, [3, 4]], ["In the picture, you can see a—", "house", "fire", 0, null]], "w": [["farmer", "농부"], ["fire", "불"], ["barn", "헛간"], ["horse", "말"], ["save", "구하다"]], "pw": [["Who is the man?", "A farmer!", "He is a farmer.", "He is Mr. Baker. He is a farmer."], ["What is he doing?", "Running!", "He is running.", "He is running fast to the barn."], ["What do you see behind him?", "A house!", "I see a house.", "I see a house and a fence."]], "wi": ["What if the horse ran out by itself?", "What would you save first in a fire?"], "alarm": [{"i": 1, "from": "barn", "to": "house"}, {"i": 3, "from": "horse", "to": "cow"}], "tf": [["A fire began in Mr. Baker’s barn.", true], ["A fire began in Mr. Baker’s house.", false], ["Mr. Baker ran to get his horse.", true], ["Mr. Baker ran to get his cow.", false]]}, {"n": 32, "title": "Paint Falls on Ann’s Dress", "s": ["Ann painted her old wagon red.", "Then she put the can of red paint on a big box.", "“Look out! It is going to fall!” called Mother.", "The can of paint did fall.", "The paint went all over Ann’s dress.", "Ann was not happy.", "“I did not want to paint my dress too,” she said."], "q": [["The best title is—", "Paint Falls on Ann’s Dress", "Father Makes a Wagon for Ann", 0, [3, 4]], ["Ann painted her wagon—", "green", "red", 1, [0]], ["Ann put the can of paint on a—", "TV", "box", 1, [1]], ["In the picture, the girl is—", "painting", "reading", 0, null]], "w": [["painted", "칠했다"], ["wagon", "수레"], ["paint", "페인트"], ["fall", "떨어지다"], ["dress", "원피스"]], "pw": [["What is the girl doing?", "Painting!", "She is painting.", "She is painting her wagon red."], ["What color is the paint?", "Red!", "The paint is red.", "She is using red paint."], ["What is she wearing?", "A dress!", "She is wearing a dress.", "She is wearing a yellow dress and a vest."]], "wi": ["What if the paint fell on Mother?", "What would you paint?"], "alarm": [{"i": 0, "from": "red", "to": "green"}, {"i": 1, "from": "box", "to": "TV"}], "tf": [["Ann painted her wagon red.", true], ["Ann painted her wagon green.", false], ["Ann put the can of paint on a box.", true], ["Ann put the can of paint on a TV.", false]]}, {"n": 33, "title": "Mary Can Swim", "s": ["Mary could not walk.", "But Mary could swim.", "Every day, she would get out of her chair and go into the water.", "Mary said, “I must be in a chair most of the time.", "But I do not need a chair in the water.", "I can move around.", "I can swim!”"], "q": [["The best title is—", "Mary Can Swim", "Mary Rides in a Car", 0, [1, 6]], ["Mary could not—", "walk", "swim", 0, [0]], ["Mary does not need a chair in the—", "grass", "water", 1, [4]], ["In the picture, you can see a—", "hat", "chair", 1, null]], "w": [["walk", "걷다"], ["swim", "수영하다"], ["chair", "의자"], ["water", "물"], ["move around", "돌아다니다"]], "pw": [["What is the girl doing?", "Swimming!", "She is swimming.", "Mary is swimming in the pool."], ["What is beside the pool?", "A chair!", "I see a wheelchair.", "Her wheelchair is beside the pool."], ["Who is in the water?", "A woman!", "A woman is in the water.", "A woman is helping Mary in the pool."]], "wi": ["What if Mary swam in the sea?", "What can you do in the water?"], "alarm": [{"i": 0, "from": "walk", "to": "swim"}, {"i": 4, "from": "water", "to": "grass"}], "tf": [["Mary could not walk.", true], ["Mary could not swim.", false], ["Mary does not need a chair in the water.", true], ["Mary does not need a chair in the grass.", false]]}, {"n": 34, "title": "Two Girls Have a Race", "s": ["“Let’s see who can get to school first,” said Jill.", "Jill and her friend Betty began to race.", "They ran as fast as they could.", "Jill and Betty got to school at the same time.", "Jill said, “We got here at the same time.", "We both win the race.”"], "q": [["The best title is—", "A Long Walk to School", "Two Girls Have a Race", 1, [1]], ["Jill had a race with—", "Betty", "Mary", 0, [1]], ["The girls ran—", "to school", "home", 0, [0, 3]], ["In the picture, the girls are—", "sitting", "talking", 1, null]], "w": [["first", "첫 번째로"], ["race", "경주하다"], ["fast", "빨리"], ["same time", "동시에"], ["both", "둘 다"]], "pw": [["How many girls do you see?", "Two!", "I see two girls.", "I see two friends, Jill and Betty."], ["What are they doing?", "Talking!", "They are talking.", "They are talking and walking together."], ["What do they have?", "Books!", "They have books.", "They have books and bags for school."]], "wi": ["What if a dog raced with them?", "Who is the fastest in your class?"], "alarm": [{"i": 1, "from": "Betty", "to": "Mary"}, {"i": 0, "from": "to school", "to": "home"}], "tf": [["Jill had a race with Betty.", true], ["Jill had a race with Mary.", false], ["The girls ran to school.", true], ["The girls ran home.", false]]}, {"n": 35, "title": "Don Gets Wet", "s": ["It was time to eat.", "Don sat down at the table.", "Then it began to rain.", "Don got up to call for his dog, but the dog did not come.", "Don did not want his dog to get wet.", "He went out to look for the dog, but he did not find it.", "When Don went back into the house, he saw his dog.", "It had been in the house all the time.", "The dog did not get wet, but Don did."], "q": [["The best title is—", "A New Pet", "Don Gets Wet", 1, [8]], ["Don did not want his dog to—", "be happy", "get wet", 1, [4]], ["Don’s dog was in the—", "car", "house", 1, [7]], ["In the picture, you can see—", "food", "a dog", 0, null]], "w": [["eat", "먹다"], ["table", "식탁"], ["call for", "부르다"], ["wet", "젖은"], ["all the time", "내내"]], "pw": [["What is the boy doing?", "Eating!", "He is eating.", "Don is eating at the table."], ["What is on the table?", "Food!", "I see food.", "I see a plate of food and a glass of milk."], ["Who is at the door?", "A man!", "A man is at the door.", "A man is looking out the door."]], "wi": ["What if the dog was outside?", "Where does your pet like to hide?"], "alarm": [{"i": 4, "from": "get wet", "to": "be happy"}, {"i": 7, "from": "house", "to": "car"}], "tf": [["Don did not want his dog to get wet.", true], ["Don did not want his dog to be happy.", false], ["Don’s dog was in the house.", true], ["Don’s dog was in the car.", false]]}, {"n": 36, "title": "Nancy Sleeps in a Chair", "s": ["“I will go to bed soon,” said Nancy.", "“I want to read this story first.”", "Mother and Father went to bed.", "The next day, Mother found Nancy sleeping in a chair.", "She had gone to sleep reading the story.", "Mother said, “I have done the same thing as Nancy.", "Now I know she is just like me.”"], "q": [["The best title is—", "Mother Reads in Bed", "Nancy Sleeps in a Chair", 1, [3]], ["Nancy wanted to—", "read", "look at TV", 0, [1]], ["The next day, Mother found Nancy—", "playing", "sleeping", 1, [3]], ["In the picture, you can see a—", "cat", "bed", 0, null]], "w": [["soon", "곧"], ["read", "읽다"], ["story", "이야기"], ["sleeping", "자고 있는"], ["same", "같은"]], "pw": [["Where is the girl?", "Chair!", "She is in a chair.", "Nancy is in a big green chair."], ["What is she holding?", "A book!", "She has a book.", "She is holding a story book."], ["What animal do you see?", "A cat!", "I see a cat.", "A cat is sleeping by the chair."]], "wi": ["What if Nancy read all night?", "What is your favorite story?"], "alarm": [{"i": 1, "from": "read", "to": "look at TV"}, {"i": 3, "from": "sleeping", "to": "playing"}], "tf": [["Nancy wanted to read.", true], ["Nancy wanted to look at TV.", false], ["The next day, Mother found Nancy sleeping.", true], ["The next day, Mother found Nancy playing.", false]]}, {"n": 37, "title": "Tino Finds His Book", "s": ["“Where is my book?” asked Tino.", "“I want to read in bed.”", "Father did not know where Tino’s book was.", "He told Tino to go to bed without it.", "Tino was surprised when he got into bed.", "There was his book!", "He had left it in his bed.", "He could read before going to sleep."], "q": [["The best title is—", "Father Goes to Bed", "Tino Finds His Book", 1, [5]], ["Tino wanted to—", "play", "read", 1, [1]], ["Tino found his book—", "in his bed", "in the car", 0, [6]], ["In the picture, you can see a—", "bag", "TV", 1, null]], "w": [["where", "어디"], ["without", "~없이"], ["surprised", "놀란"], ["left", "두고 왔다"], ["before", "~전에"]], "pw": [["What is the boy doing?", "Looking!", "He is looking for something.", "Tino is looking for his book."], ["What is the man doing?", "Reading!", "He is sitting.", "Father is sitting and reading in a chair."], ["What do you see in the room?", "A TV!", "I see a TV.", "I see a TV, a plant, and books."]], "wi": ["What if the book was under the dog?", "Where do you lose things?"], "alarm": [{"i": 1, "from": "read", "to": "play"}, {"i": 6, "from": "in his bed", "to": "in the car"}], "tf": [["Tino wanted to read.", true], ["Tino wanted to play.", false], ["Tino found his book in his bed.", true], ["Tino found his book in the car.", false]]}, {"n": 38, "title": "Pat Goes to the Store", "s": ["“We need some food,” Mother said to Pat.", "“Please get what we need at the store.”", "Pat got on her bike and went to the store.", "She came back with a big bag.", "Pat said, “I know that I got too much.", "But the food looked so good that I could not stop shopping!”"], "q": [["The best title is—", "Pat Goes to the Store", "Mother Rides a Bike", 0, [2]], ["Pat came back with a—", "big bag", "little box", 0, [3]], ["Pat could not stop—", "riding", "shopping", 1, [5]], ["In the picture, the girl is—", "riding", "walking", 0, null]], "w": [["food", "음식"], ["store", "가게"], ["bike", "자전거"], ["bag", "봉지, 가방"], ["shopping", "장보기"]], "pw": [["What is the girl riding?", "A bike!", "She is riding a bike.", "Pat is riding her bike."], ["What is in the basket?", "A bag!", "I see a big bag.", "There is a big bag of food in the basket."], ["What does the sign say?", "Eggs!", "It says fresh eggs.", "The signs say peaches and fresh eggs."]], "wi": ["What if the bag was too heavy?", "What do you buy at the store?"], "alarm": [{"i": 3, "from": "big bag", "to": "little box"}, {"i": 5, "from": "shopping", "to": "riding"}], "tf": [["Pat came back with a big bag.", true], ["Pat came back with a little box.", false], ["Pat could not stop shopping.", true], ["Pat could not stop riding.", false]]}, {"n": 39, "title": "Fred Has a Fun Job", "s": ["Fred has a job after school.", "He works for a store.", "The store wants to know how many people look at the things in the store’s big window.", "Fred tells the man at the store.", "“This is a fun job,” said Fred.", "“I like to try to guess the people who will stop and look in the store window.", "I find out a lot about people by looking at them.”"], "q": [["The best title is—", "Fred Works at School", "Fred Has a Fun Job", 1, [4]], ["Fred works—", "after school", "all day", 0, [0]], ["Fred sees people look—", "at a boat", "in a store window", 1, [2]], ["In the picture, there is a—", "bus", "car", 1, null]], "w": [["job", "일"], ["after school", "방과 후"], ["window", "창문"], ["guess", "추측하다"], ["find out", "알아내다"]], "pw": [["Who do you see?", "People!", "I see many people.", "I see a girl, a boy, and many people on the street."], ["Where are they?", "Street!", "They are on the street.", "They are in front of a store."], ["What is on the road?", "A car!", "I see a car.", "There is a blue car on the road."]], "wi": ["What if nobody looked at the window?", "What job would you like?"], "alarm": [{"i": 0, "from": "after school", "to": "all day"}, {"i": 1, "from": "store", "to": "zoo"}], "tf": [["Fred works after school.", true], ["Fred works all day.", false], ["Fred sees people look in a store window.", true], ["Fred sees people look at a boat.", false]]}, {"n": 40, "title": "Father and Jim Go Fishing", "s": ["Father and Jim went fishing.", "Jim said, “I am going into the water.", "I will catch a fish with my hands.”", "He walked into the water.", "Jim could not catch a fish with his hands.", "The fish were too fast.", "Father said, “Come into the boat and fish the way I do.", "Then you will catch a fish.”"], "q": [["The best title is—", "Father and Jim Go Fishing", "Father Gets a New Boat", 0, [0]], ["Jim wanted to catch a fish—", "in a box", "with his hands", 1, [2]], ["The fish were too—", "fast", "big", 0, [5]], ["In the picture, there are many—", "trees", "fish", 0, null]], "w": [["fishing", "낚시"], ["catch", "잡다"], ["hands", "손"], ["fast", "빠른"], ["boat", "배"]], "pw": [["Where are they going?", "Lake!", "They are going to the lake.", "They are driving to the lake to fish."], ["What is on the car?", "A boat!", "I see a boat.", "There is a boat on top of the car."], ["What do you see outside?", "Trees!", "I see many trees.", "I see many trees and a river."]], "wi": ["What if Jim caught a fish with his hands?", "Have you ever gone fishing?"], "alarm": [{"i": 5, "from": "fast", "to": "big"}, {"i": 0, "from": "fishing", "to": "shopping"}], "tf": [["Jim wanted to catch a fish with his hands.", true], ["Jim wanted to catch a fish in a box.", false], ["The fish were too fast.", true], ["The fish were too big.", false]]}, {"n": 41, "title": "Bill Paints His Car", "s": ["Bill had an old car.", "He did not like the way it looked.", "Bill said, “I will paint my old car.”", "Bill painted part of the car red.", "He painted part of the car blue.", "Then he painted the top of the car green.", "Bill’s car looked funny, but it did not look like his old car!"], "q": [["The best title is—", "Bill Takes a Long Ride", "Bill Paints His Car", 1, [2, 3]], ["Bill had—", "a new car", "an old car", 1, [0]], ["Bill painted the top of the car—", "yellow", "green", 1, [5]], ["In the picture, you can see a—", "ball", "bike", 0, null]], "w": [["old", "오래된"], ["paint", "칠하다"], ["part", "일부"], ["top", "윗부분"], ["funny", "웃긴"]], "pw": [["What is the man doing?", "Car!", "He is looking at his car.", "Bill is getting ready to paint his car."], ["What is on the floor?", "Paint!", "I see paint cans.", "I see paint cans and a ball on the floor."], ["What color is the car now?", "Brown!", "It is brown.", "The old car is brown. He will paint it."]], "wi": ["What if Bill painted his house too?", "What color would you paint a car?"], "alarm": [{"i": 0, "from": "an old car", "to": "a new car"}, {"i": 5, "from": "green", "to": "yellow"}], "tf": [["Bill had an old car.", true], ["Bill had a new car.", false], ["Bill painted the top of the car green.", true], ["Bill painted the top of the car yellow.", false]]}, {"n": 42, "title": "Jane’s Cat", "s": ["Jane has had her cat for a long time.", "The cat surprises her from time to time.", "One day the cat gave a toy to Jane.", "Then the cat gave a hat to Jane.", "“Cat, where do you get the surprises for me?” Jane asked.", "The cat did not talk.", "But the boy down the street did.", "He told Jane that her cat had played with him and then walked off with his toy and hat!"], "q": [["The best title is—", "Jane’s Cat", "Jane Finds Her Ball", 0, [1, 2]], ["Jane’s cat gave her a toy and—", "a hat", "two books", 0, [3]], ["The cat got the surprises from—", "a girl at school", "a boy down the street", 1, [6, 7]], ["In the picture, there is a—", "ball", "cat", 1, null]], "w": [["surprise", "깜짝 선물, 놀라게 하다"], ["from time to time", "가끔"], ["toy", "장난감"], ["talk", "말하다"], ["walked off with", "가지고 가 버렸다"]], "pw": [["What animal do you see?", "A cat!", "I see a cat.", "I see Jane’s cat on the grass."], ["What is the girl doing?", "Hugging!", "She is hugging the cat.", "Jane is lying on the grass with her cat."], ["Where are they?", "Grass!", "They are on the grass.", "They are outside on the green grass."]], "wi": ["What if the cat brought a big present?", "What would your pet give you?"], "alarm": [{"i": 3, "from": "a hat", "to": "two books"}, {"i": 2, "from": "toy", "to": "cake"}], "tf": [["Jane’s cat gave her a toy and a hat.", true], ["Jane’s cat gave her a toy and two books.", false], ["The cat got the surprises from a boy down the street.", true], ["The cat got the surprises from a girl at school.", false]]}, {"n": 43, "title": "Betty Paints a Funny Picture", "s": ["“I will paint a picture,” said Betty.", "She got her paints and made a picture of a dog.", "Betty ran to show it to Mother.", "Mother looked at the picture and began to laugh.", "“I like the picture, but you gave the dog five legs!”", "Betty looked at the picture and laughed too."], "q": [["The best title is—", "Betty Paints a Funny Picture", "Betty’s Dog", 0, [4, 5]], ["Betty showed the picture to—", "Father", "Mother", 1, [2]], ["Betty painted a picture of a—", "goat", "dog", 1, [1]], ["In the picture, the girl is—", "painting", "reading", 0, null]], "w": [["paint", "그리다, 물감"], ["picture", "그림"], ["show", "보여주다"], ["legs", "다리"], ["laughed", "웃었다"]], "pw": [["What is the girl doing?", "Painting!", "She is painting.", "Betty is painting a picture."], ["What is in her hand?", "A brush!", "She has a brush.", "She is holding a paint brush."], ["How is the weather outside?", "Snow!", "It is snowing.", "It is snowing outside the window."]], "wi": ["What if the dog in the picture came alive?", "What animal would you paint?"], "alarm": [{"i": 2, "from": "Mother", "to": "Father"}, {"i": 1, "from": "dog", "to": "goat"}], "tf": [["Betty showed the picture to Mother.", true], ["Betty showed the picture to Father.", false], ["Betty painted a picture of a dog.", true], ["Betty painted a picture of a goat.", false]]}, {"n": 44, "title": "Soto Takes a Picture", "s": ["“Stay still,” said Soto.", "“I am going to take a picture.”", "When Soto took the picture, Jon made a funny face.", "Soto did not like the picture.", "He told Jon not to make a funny face.", "Then Soto took another picture.", "This time Soto liked the picture."], "q": [["The best title is—", "Jon Has a Birthday", "Soto Takes a Picture", 1, [1, 5]], ["Soto told Jon to—", "run", "stay still", 1, [0]], ["Jon made a—", "funny face", "painting", 0, [2]], ["In the picture, you can see a—", "pet", "slide", 1, null]], "w": [["stay still", "가만히 있다"], ["take a picture", "사진을 찍다"], ["funny face", "웃긴 얼굴"], ["another", "또 하나의"], ["this time", "이번에는"]], "pw": [["What is the boy doing?", "Sliding!", "He is on the slide.", "Jon is going down the slide."], ["What is the other boy doing?", "Camera!", "He is taking a picture.", "Soto is taking a picture with a camera."], ["Where are they?", "Playground!", "They are in the yard.", "They are playing in the yard."]], "wi": ["What if Jon made a funny face again?", "Make a funny face! Now a happy face!"], "alarm": [{"i": 2, "from": "funny face", "to": "painting"}, {"i": 2, "from": "funny face", "to": "sad face"}], "tf": [["Soto told Jon to stay still.", true], ["Soto told Jon to run.", false], ["Jon made a funny face.", true], ["Jon made a painting.", false]]}, {"n": 45, "title": "Don Does Not Like the Rain", "s": ["When Don got out of bed, he saw that it was raining.", "He could not go out to play.", "His mother said, “The rain is good for the grass.", "It will make it green.”", "The rain did not stop.", "It rained for three days.", "Don said, “The rain is good for the grass, but it is not good for me!”"], "q": [["The best title is—", "Mother and Don Play a Game", "Don Does Not Like the Rain", 1, [6]], ["Rain will make grass—", "green", "brown", 0, [3]], ["It rained for—", "five days", "three days", 1, [5]], ["In the picture, you can see—", "rain", "grass", 0, null]], "w": [["got out of bed", "일어났다"], ["raining", "비가 오는"], ["grass", "잔디"], ["stop", "멈추다"], ["three days", "3일"]], "pw": [["How is the weather?", "Rain!", "It is raining.", "It is raining a lot outside."], ["How does the boy feel?", "Sad!", "He is not happy.", "Don looks sad. He can’t go out to play."], ["What is on the boy’s shirt?", "Champ!", "It says champ.", "His shirt says champ and has a ball on it."]], "wi": ["What if it rained for ten days?", "What do you do inside on a rainy day?"], "alarm": [{"i": 3, "from": "green", "to": "brown"}, {"i": 5, "from": "three days", "to": "five days"}], "tf": [["Rain will make grass green.", true], ["Rain will make grass brown.", false], ["It rained for three days.", true], ["It rained for five days.", false]]}, {"n": 46, "title": "Rosa and Her Money", "s": ["Rosa put her money into her coat.", "Then she put on her coat and went for a walk.", "When she came home, the money was not in the coat.", "She had lost it.", "Rosa put her hand in the coat.", "“There is a hole in my coat,” said Rosa.", "“I will have to fix it before I put money in it again!”"], "q": [["The best title is—", "Rosa and Her Money", "A New Dress for Rosa", 0, [0, 3]], ["Rosa put her money into—", "a box", "her coat", 1, [0]], ["Rosa went out to—", "walk", "work", 0, [1]], ["In the picture, the girl is in a—", "car", "house", 1, null]], "w": [["money", "돈"], ["coat", "코트"], ["walk", "산책"], ["lost", "잃어버렸다"], ["hole", "구멍"]], "pw": [["Who do you see?", "Two people!", "I see two women.", "I see Rosa and her mother in the kitchen."], ["What is the girl wearing?", "A coat!", "She is wearing a coat.", "Rosa is wearing her coat."], ["How does the girl feel?", "Sad!", "She is worried.", "She looks worried. She lost her money."]], "wi": ["What if Rosa found her money?", "Where do you keep your money?"], "alarm": [{"i": 0, "from": "her coat", "to": "a box"}, {"i": 1, "from": "walk", "to": "work"}], "tf": [["Rosa put her money into her coat.", true], ["Rosa put her money into a box.", false], ["Rosa went out to walk.", true], ["Rosa went out to work.", false]]}, {"n": 47, "title": "Mother Finds Tom’s Hat", "s": ["Tom wanted to go out to play ball, but he could not find his hat.", "“Will you help me?” called Tom.", "“I can’t find my hat.”", "Mother came to help Tom.", "When Mother saw Tom, she began to laugh.", "“You can’t see your hat,” said Mother, “because it is on your head!”"], "q": [["The best title is—", "Mother Finds Tom’s Hat", "Tom Plays with His Friends", 0, [5]], ["Tom asked Mother to—", "help him", "read to him", 0, [1]], ["Tom’s hat was on his—", "bed", "head", 1, [5]], ["In the picture, Mother is—", "sitting", "running", 0, null]], "w": [["play ball", "공놀이하다"], ["find", "찾다"], ["help", "돕다"], ["laugh", "웃다"], ["head", "머리"]], "pw": [["Who do you see?", "Mom! Boy!", "I see a mom and a boy.", "I see Tom and his mother."], ["Where is Tom’s hat?", "Head!", "It is on his head.", "His hat is on his head!"], ["How does Mom feel?", "Happy!", "She is laughing.", "She is laughing because the hat is on his head."]], "wi": ["What if Tom wore two hats?", "What do you often lose?"], "alarm": [{"i": 5, "from": "head", "to": "bed"}, {"i": 0, "from": "hat", "to": "shoes"}], "tf": [["Tom asked Mother to help him.", true], ["Tom asked Mother to read to him.", false], ["Tom’s hat was on his head.", true], ["Tom’s hat was on his bed.", false]]}, {"n": 48, "title": "Pat’s Balloon", "s": ["Pat had a balloon.", "She put words on the balloon.", "Then she let it go up in the air.", "“I hope a boy or girl will find my balloon,” she said.", "A boy named Don did find Pat’s balloon.", "He put words on the balloon and let it go up in the air.", "It went up and up.", "At last, a girl found the balloon and read all the words on it."], "q": [["The best title is—", "A New Toy", "Pat’s Balloon", 1, [0, 2]], ["Pat let the balloon go up in—", "a tree", "the air", 1, [2]], ["The boy who did find the balloon was—", "Don", "Pat", 0, [4]], ["In the picture, the girl is—", "playing", "sitting", 1, null]], "w": [["balloon", "풍선"], ["words", "말, 글"], ["air", "공중"], ["hope", "바라다"], ["at last", "마침내"]], "pw": [["What is in the sky?", "A balloon!", "I see a balloon.", "An orange balloon is going up in the sky."], ["What is the girl doing?", "Sitting!", "She is sitting.", "Pat is sitting and letting the balloon go."], ["Where is she?", "Yard!", "She is in the yard.", "She is in the yard by a fence."]], "wi": ["What if the balloon went to another country?", "What words would you write on a balloon?"], "alarm": [{"i": 2, "from": "the air", "to": "a tree"}, {"i": 4, "from": "Don", "to": "Pat"}], "tf": [["Pat let the balloon go up in the air.", true], ["Pat let the balloon go up in a tree.", false], ["The boy who did find the balloon was Don.", true], ["The boy who did find the balloon was Pat.", false]]}, {"n": 49, "title": "Mario Trains for a Bike Race", "s": ["Mario was training for a bike race.", "Each day he rode his bike on the street.", "People who saw Mario riding would call out to him.", "“Good luck! We hope you win the race!”", "Mario did win the race.", "He knew that his hard work had helped him.", "He was happy."], "q": [["The best title is—", "Mario Trains for a Bike Race", "A Car Goes By", 0, [0, 1]], ["Mario rode his bike on the—", "grass", "street", 1, [1]], ["Mario did win—", "a bike", "the race", 1, [4]], ["In the picture, you can see a—", "house", "bus", 0, null]], "w": [["training", "훈련하는"], ["race", "경주"], ["street", "거리"], ["good luck", "행운을 빌어"], ["hard work", "노력"]], "pw": [["What is the boy doing?", "Bike!", "He is riding a bike.", "Mario is riding his bike fast."], ["What number is on the bike?", "21!", "It is 21.", "The number 21 is on his bike."], ["Who is watching?", "People!", "People are watching.", "People are waving and cheering for Mario."]], "wi": ["What if Mario did not win?", "What do you practice every day?"], "alarm": [{"i": 1, "from": "street", "to": "grass"}, {"i": 4, "from": "the race", "to": "a bike"}], "tf": [["Mario rode his bike on the street.", true], ["Mario rode his bike on the grass.", false], ["Mario did win the race.", true], ["Mario did win a bike.", false]]}, {"n": 50, "title": "Mr. Cruz’s Plants", "s": ["“Will you water my houseplants when I go away?” asked Mr. Cruz.", "“I will pay you.”", "Luis said that he would water the plants.", "When Mr. Cruz got back, he saw how good his plants looked.", "“I should go away again,” said Mr. Cruz.", "“The plants look better when Luis takes care of them.”"], "q": [["The best title is—", "A Long Ride Home", "Mr. Cruz’s Plants", 1, [0, 3]], ["Mr. Cruz asked Luis to—", "water his plants", "find his dog", 0, [0]], ["Mr. Cruz gave Luis—", "a dog", "some money", 1, [1]], ["In the picture, you can see—", "plants", "pets", 0, null]], "w": [["water", "물을 주다"], ["houseplants", "실내 화분"], ["go away", "떠나다"], ["pay", "돈을 주다"], ["take care of", "돌보다"]], "pw": [["Who do you see?", "A man! A boy!", "I see a man and a boy.", "I see Mr. Cruz and Luis at the door."], ["What is behind the man?", "Plants!", "I see plants.", "There are green plants in the house."], ["How does the boy feel?", "Happy!", "He is happy.", "Luis looks happy to help."]], "wi": ["What if Luis forgot to water the plants?", "Do you have a plant at home?"], "alarm": [{"i": 2, "from": "water the plants", "to": "wash the plants"}], "tf": [["Mr. Cruz asked Luis to water his plants.", true], ["Mr. Cruz asked Luis to find his dog.", false], ["Mr. Cruz gave Luis some money.", true], ["Mr. Cruz gave Luis a dog.", false]]}];
+const STEPS=[['👀','Picture\nWalk'],['🎧','Listen\nFirst'],['📖','Read\nTogether'],['🔎','Skill\nCheck'],['🎭','Speak\nOut']];
+const SKILL=['Main Idea · 제목 찾기','Detail · 세부 내용','Detail · 세부 내용','Picture Clue · 그림 단서'];
+const MISSION=['🏃 Title Battle! 고른 제목 쪽으로 이동하고, 근거 문장을 오른쪽 글에서 찾아 터치!','🔎 Evidence Hunter! 정답의 근거가 되는 문장을 글에서 찾아 터치하세요.','🔎 Evidence Hunter! 정답의 근거가 되는 문장을 글에서 찾아 터치하세요.','🔍 Picture Detective! 그림을 터치해 확대해서 찾아보세요.'];
+const NOTMISSION='🚨 NOT 함정! "아닌 것/없는 것"을 묻고 있어요. 근거 문장을 찾아 터치!';
+const AUDIO_DIR='audio/mrs/';   // 출판사 원어민 음원: audio/mrs/u01.mp3 ~ u50.mp3
+const CLIP_DIR='audio/rt/';     // 피시오디오 문장 음원
+
+let cur=1,step=1,level='p';
+const U=()=>UNITS[cur-1];
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const score={A:0,B:0};
+function addScore(t,n){score[t]=Math.max(0,score[t]+n);document.getElementById('s'+t).textContent=score[t];}
+document.querySelectorAll('.team b').forEach(b=>b.addEventListener('click',()=>addScore(b.id.slice(1),-1)));
+
+/* ===== voice: 피시오디오 mp3 → 없으면 TTS ===== */
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,50);}
+let voice=null,curAudio=null,seqToken=0;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-US/.test(v.lang)&&/Samantha|Google US|Jenny|Aria/i.test(v.name))||vs.find(v=>/^en/.test(v.lang))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function stopAll(){seqToken++;if(curAudio){curAudio.pause();curAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}
+function tts(t,rate,onend){if(!('speechSynthesis' in window)){onend&&onend();return;}
+  const u=new SpeechSynthesisUtterance(t.replace(/[“”"—]/g,' '));u.lang='en-US';u.rate=rate;if(voice)u.voice=voice;if(onend)u.onend=onend;speechSynthesis.speak(u);}
+function clip(t,rate,onend){const a=new Audio(CLIP_DIR+slug(t)+'.mp3');curAudio=a;a.playbackRate=rate<.75?.75:1;
+  a.onended=()=>{onend&&onend();};a.onerror=()=>{if(curAudio===a){curAudio=null;tts(t,rate,onend);}};a.play().catch(()=>{});}
+function say(t,rate=.9,onend){stopAll();clip(t,rate,onend);}
+function playSeq(arr,rate=.9,onend){stopAll();const tk=seqToken;let i=0;
+  const next=()=>{if(tk!==seqToken)return;if(i>=arr.length){onend&&onend();return;}clip(arr[i++],rate,()=>setTimeout(next,350));};next();}
+
+/* ===== nav ===== */
+function renderSteps(){const box=document.getElementById('steps');box.innerHTML='';
+  STEPS.forEach((s,i)=>{const b=document.createElement('button');b.className='st'+(i+1===step?' on':'');
+    b.innerHTML=`<span class="n">${s[0]}</span>${s[1].replace('\n',' <br>')}`;b.onclick=()=>{step=i+1;show();};box.appendChild(b);});}
+function show(){stopAll();renderSteps();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.s===step));
+  if(step===5)ls.set('mrs_done_'+cur,'1');}
+document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lv').forEach(x=>x.classList.remove('on'));b.classList.add('on');level=b.dataset.lv;renderLevel();});
+document.addEventListener('keydown',e=>{if(document.getElementById('picker').classList.contains('on'))return;
+  if(e.key==='ArrowRight'&&step<5){step++;show();} if(e.key==='ArrowLeft'&&step>1){step--;show();}});
+
+function openPicker(){const g=document.getElementById('pgrid');g.innerHTML='';
+  UNITS.forEach(u=>{const b=document.createElement('button');b.className='pu'+(u.n===cur?' cur':'')+(ls.get('mrs_done_'+u.n)?' done':'');
+    b.innerHTML=`<b>UNIT ${u.n}</b><span>${u.title}</span>`;b.onclick=()=>{closePicker();goUnit(u.n);};g.appendChild(b);});
+  document.getElementById('picker').classList.add('on');}
+function closePicker(){document.getElementById('picker').classList.remove('on');}
+function goUnit(n){if(n<1||n>UNITS.length)return;cur=n;step=1;ls.set('mrs_cur',n);loadUnit();show();}
+
+/* ===== picture tools ===== */
+function setupPic(pic){if(!pic)return;const img=pic.querySelector('img');
+  let mode=pic.querySelector('.tool.on')?.dataset.act||null;if(mode)pic.classList.add(mode==='spot'?'spoton':'zoomon');
+  const move=e=>{const r=pic.getBoundingClientRect();pic.style.setProperty('--x',(e.clientX-r.left)+'px');pic.style.setProperty('--y',(e.clientY-r.top)+'px');};
+  pic.addEventListener('pointermove',move);pic.addEventListener('pointerdown',move);
+  pic.addEventListener('click',e=>{if(e.target.closest('.tools'))return;
+    if(mode==='zoom'){if(img.style.transform){img.style.transform='';}else{const r=pic.getBoundingClientRect();
+      img.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;img.style.transform='scale(2.3)';}}});
+  pic.querySelectorAll('.tool').forEach(t=>t.onclick=()=>{const a=t.dataset.act;const was=t.classList.contains('on');
+    pic.querySelectorAll('.tool').forEach(x=>x.classList.remove('on'));pic.classList.remove('spoton','zoomon');img.style.transform='';
+    mode=was?null:a;if(mode){t.classList.add('on');pic.classList.add(mode==='spot'?'spoton':'zoomon');}});}
+setupPic(document.getElementById('pic1'));
+
+/* ===== unit load ===== */
+let tfi=0,alarmIdx=-1,alarmCur=null,qi=0,qDone=new Set(),wi=-1;
+function loadUnit(){
+  const u=U();
+  document.getElementById('unitBtn').textContent=`📚 Unit ${u.n} · ${u.title} ▾`;
+  document.querySelectorAll('.uimg').forEach(i=>{i.src=IMG[u.n];i.style.transform='';});
+  // listen
+  const a=document.getElementById('uAudio');const fn=AUDIO_DIR+'u'+String(u.n).padStart(2,'0')+'.mp3';a.src=fn;
+  document.getElementById('uFileLbl').innerHTML=`원어민 음원을 <b>${fn}</b> 이름으로 함께 올리면 자동으로 연결돼요. 없으면 위 버튼으로 불러오세요.`;
+  const bl=document.getElementById('blur');bl.textContent=u.s.join(' ');bl.classList.add('hidden');
+  tfi=0;alarmIdx=-1;alarmCur=null;qi=0;qDone=new Set();wi=-1;
+  document.getElementById('whatif').textContent='Press the button! 🎲';document.getElementById('timer').textContent='';
+  document.getElementById('alarmMsg').textContent='🚨 Wrong Word Alarm! 틀린 단어가 들리면 박수 👏';
+  tfShow();renderRead();renderOrder();renderLevel();setMode(rmode);
+}
+function renderLevel(){
+  const box=document.getElementById('pw');box.innerHTML='';
+  U().pw.forEach(d=>{const ans={k:d[1],p:d[2],r:d[3]}[level];const b=document.createElement('button');b.className='q';
+    b.innerHTML=`<div class="qq">${d[0]}</div><div class="qa">💡 ${ans}</div>`;
+    b.onclick=()=>{b.classList.toggle('open');say(b.classList.contains('open')?ans:d[0],.85);};box.appendChild(b);});
+  document.getElementById('retell').innerHTML='🗣️ '+{k:'This story is about <u></u>.',p:'First, <u></u>. Then, <u></u>. Finally, <u></u>.',r:'First, <u></u>. Then, <u></u>. In the end, <u></u>. I think <u></u> because <u></u>.'}[level];
+  renderQ();
+}
+
+/* ===== listen O/X ===== */
+function tfShow(){const T=U().tf;document.getElementById('tfNum').textContent=`${tfi+1} / ${T.length}`;
+  document.getElementById('tfText').textContent='🎧 Listen…';['oxO','oxX'].forEach(i=>document.getElementById(i).classList.remove('show'));}
+function tfPlay(){say(U().tf[tfi][0],.8);}
+function tfReveal(){const t=U().tf[tfi];document.getElementById('tfText').textContent=t[0];document.getElementById(t[1]?'oxO':'oxX').classList.add('show');}
+function tfNext(){tfi=(tfi+1)%U().tf.length;tfShow();setTimeout(tfPlay,300);}
+document.getElementById('uFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const a=document.getElementById('uAudio');
+  a.src=URL.createObjectURL(f);a.play();document.getElementById('uFileLbl').textContent='🎵 불러온 파일: '+f.name;};
+
+/* ===== read ===== */
+function hl(box,i){box.querySelectorAll('.s').forEach(x=>x.classList.toggle('hl',+x.dataset.i===i));}
+function renderRead(){const u=U();const box=document.getElementById('read');box.innerHTML='';
+  const kws=u.w.map(w=>w[0].toLowerCase());
+  u.s.forEach((s,i)=>{const sp=document.createElement('span');sp.className='s';sp.dataset.i=i;
+    let h=s;kws.forEach(k=>{if(k.includes('~'))return;const re=new RegExp('\\b('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i');h=h.replace(re,'<span class="w kw">$1</span>');});
+    sp.innerHTML=h.split(/(<[^>]+>)/).map(seg=>seg.startsWith('<')?seg:seg.replace(/([^\s]+)/g,'<span class="wd">$1</span>')).join('')+' ';
+    sp.onclick=e=>{if(rmode==='self'){const w=e.target.closest('.wd');
+        if(i!==rIdx){rIdx=i;rPh=0;selfStep(0);}
+        if(w){box.querySelectorAll('.wd.pt').forEach(x=>x.classList.remove('pt'));w.classList.add('pt');} return;}
+      hl(box,i);say(s,.85);};box.appendChild(sp);});
+  const wb=document.getElementById('words');wb.innerHTML='';
+  u.w.forEach(([w,k])=>{const c=document.createElement('button');c.className='chip';c.innerHTML=`${w}<span class="k">${k}</span>`;c.onclick=()=>say(w,.75);wb.appendChild(c);});}
+function readFlow(){const box=document.getElementById('read');const S=U().s;let i=0;stopAll();const tk=seqToken;
+  const next=()=>{if(tk!==seqToken)return;if(i>=S.length){hl(box,-1);return;}hl(box,i);clip(S[i],.8,()=>{i++;setTimeout(next,600);});};next();}
+function alarmPlay(){const A=U().alarm;if(!A.length)return;alarmIdx=(alarmIdx+1)%A.length;alarmCur=A[alarmIdx];
+  const txt=U().s.map((s,i)=>i===alarmCur.i?s.replace(alarmCur.from,alarmCur.to):s);
+  document.getElementById('alarmMsg').textContent='🎧 잘 듣고, 틀린 단어에 박수! 👏';playSeq(txt,.85);}
+function alarmReveal(){if(!alarmCur)return;
+  document.getElementById('alarmMsg').innerHTML=`❌ <s>${alarmCur.to}</s> → ✅ <b style="color:var(--mint)">${alarmCur.from}</b>`;hl(document.getElementById('read'),alarmCur.i);}
+
+
+/* ===== 직접 읽기 모드 ===== */
+const PATS=[
+ {id:'all',label:'🙌 다 같이',who:(i,ph)=>['all','🙌 다 같이 읽어요!']},
+ {id:'echo',label:'🧑‍🏫→🙋 따라 읽기',ph:2,who:(i,ph)=>ph===0?['t','🧑‍🏫 선생님이 먼저 읽어요']:['all','🙋 이제 따라 읽어요!']},
+ {id:'team',label:'🅰️🅱️ 팀 번갈아',who:(i,ph)=>i%2===0?['a','🅰️ A팀이 읽어요']:['b','🅱️ B팀이 읽어요']},
+ {id:'ts',label:'🧑‍🏫🙋 선생님·학생 번갈아',who:(i,ph)=>i%2===0?['t','🧑‍🏫 선생님 차례']:['all','🙋 학생 차례']},
+ {id:'solo',label:'👤 한 명씩',who:(i,ph)=>['b',`👤 ${i+1}번 학생이 읽어요`]}
+];
+let rmode='listen',pat=PATS[1],rIdx=-1,rPh=0;
+function setMode(m){rmode=m;stopAll();
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  document.getElementById('ctlListen').style.display=m==='listen'?'':'none';
+  document.getElementById('ctlSelf').style.display=m==='self'?'':'none';
+  const box=document.getElementById('read');box.querySelectorAll('.s').forEach(s=>s.classList.remove('hl','dim'));
+  document.getElementById('reader').className='reader';
+  if(m==='self'){renderPats();selfStart();}}
+function renderPats(){const box=document.getElementById('pats');box.innerHTML='';
+  PATS.forEach(p=>{const b=document.createElement('button');b.className='pat'+(p===pat?' on':'');b.textContent=p.label;
+    b.onclick=()=>{pat=p;renderPats();selfStart();};box.appendChild(b);});}
+function selfStart(){rIdx=-1;rPh=0;selfStep(1);}
+function selfStep(d){const S=U().s;const phs=pat.ph||1;
+  if(d>0){ if(rIdx>=0&&rPh<phs-1){rPh++;} else {rIdx++;rPh=0;} }
+  else if(d<0){ if(rPh>0){rPh--;} else if(rIdx>0){rIdx--;rPh=phs-1;} }
+  const box=document.getElementById('read');const rd=document.getElementById('reader');
+  box.querySelectorAll('.wd.pt').forEach(w=>w.classList.remove('pt'));
+  if(rIdx>=S.length){rIdx=S.length;box.querySelectorAll('.s').forEach(s=>s.classList.remove('hl','dim'));
+    rd.className='reader on end';rd.textContent='🎉 Great reading! 잘 읽었어요!';return;}
+  box.querySelectorAll('.s').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('hl',i===rIdx);s.classList.toggle('dim',i!==rIdx);});
+  const [cls,txt]=pat.who(rIdx,rPh);rd.className='reader on '+cls;rd.textContent=txt;
+  const cur=box.querySelector(`.s[data-i="${rIdx}"]`);if(cur)cur.scrollIntoView({block:'nearest',behavior:'smooth'});}
+document.addEventListener('keydown',e=>{if(step===3&&rmode==='self'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();selfStep(1);}});
+/* ===== skill check ===== */
+function renderQ(){const u=U();const nav=document.getElementById('qnav');nav.innerHTML='';
+  u.q.forEach((q,i)=>{const b=document.createElement('button');b.className='qn'+(i===qi?' on':'')+(qDone.has(i)?' done':'');
+    b.innerHTML=`Q${i+1}<small>${SKILL[i].split('·')[1]}</small>`;b.onclick=()=>{qi=i;renderQ();};nav.appendChild(b);});
+  const [stem,A,B,ans,ev]=u.q[qi];const qq=qi;const isNot=/\bnot\b/.test(stem);
+  document.getElementById('qSkill').textContent=isNot?'Detail (NOT) · 함정 주의!':SKILL[qi];
+  document.getElementById('qText').innerHTML=`${qi+1}. `+stem.replace(/\bnot\b/,'<span class="not">not</span>');
+  document.getElementById('qMission').textContent=isNot?NOTMISSION:MISSION[qi];
+  const core=stem.replace(/—$/,'').trim();
+  const fr=qi===0?{k:`${[A,B][ans]}!`,p:`The best title is "<u></u>."`,r:`The best title is "<u></u>" because <u></u>.`}
+    :{k:`<u></u>!`,p:`${core} <u></u>.`,r:qi===3?`${core} <u></u>. I can see it in the picture.`:`${core} <u></u>. The story says, "<u></u>."`};
+  document.getElementById('qFrame').innerHTML='🗣️ '+fr[level];
+  const o=document.getElementById('qOpts');o.innerHTML='';
+  [A,B].forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>(${'AB'[i]})</b>${t}`;
+    b.onclick=()=>{const m=document.getElementById('qMission');
+      if(i===ans){b.classList.add('right');qDone.add(qq);say(t,.85);nav.children[qq].classList.add('done');m.innerHTML='✅ 정답이에요!'+(ev?' 이제 오른쪽에서 근거 문장을 찾아보세요.':'');}
+      else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');m.textContent='❌ 다시 생각해 보세요!';}};o.appendChild(b);});
+  const side=document.getElementById('qSide');
+  if(ev){side.innerHTML='<div class="ttl" style="font-size:24px">🔎 Find the evidence! <span class="tag" id="evCount"></span></div><div class="evmsg" id="evMsg">근거가 되는 문장을 찾아 터치하세요!</div><div class="card" style="flex:1;overflow:auto"><div class="passage" id="evBox"></div></div><div class="btns"><button class="big ghost" id="evShow">💡 근거 문장 보기</button><button class="big ghost" id="evReset">↺ 다시</button></div><div class="pic" style="flex:.6"><img alt=""></div>';
+    side.querySelector('.pic img').src=IMG[u.n];
+    const eb=document.getElementById('evBox'),msg=document.getElementById('evMsg'),cnt=document.getElementById('evCount');
+    const found=new Set();
+    const upd=()=>{cnt.textContent=`${found.size} / ${ev.length} 찾음`;};
+    const markAnswer=()=>{const ob=document.querySelectorAll('#qOpts .opt')[ans];if(ob)ob.classList.add('right');qDone.add(qq);nav.children[qq].classList.add('done');};
+    u.s.forEach((s,i)=>{const sp=document.createElement('span');sp.className='s';sp.textContent=s+' ';
+      sp.onclick=()=>{
+        if(ev.includes(i)){sp.classList.remove('no');sp.classList.add('ev');found.add(i);upd();say(s,.85);
+          if(found.size===ev.length){msg.className='evmsg ok';msg.innerHTML=`✅ 정답! 근거를 모두 찾았어요. → 정답은 <b>(${'AB'[ans]}) ${[A,B][ans]}</b>`;markAnswer();}
+          else{msg.className='evmsg ok';msg.textContent=`✅ 맞아요! 근거 문장이에요. (${ev.length-found.size}개 더 있어요)`;}}
+        else{sp.classList.remove('no');void sp.offsetWidth;sp.classList.add('no');msg.className='evmsg bad';msg.textContent='❌ 이 문장은 근거가 아니에요. 다시 찾아보세요!';}};
+      eb.appendChild(sp);});
+    upd();
+    document.getElementById('evShow').onclick=()=>{eb.querySelectorAll('.s').forEach((sp,i)=>{if(ev.includes(i)){sp.classList.add('ev');found.add(i);}});upd();
+      msg.className='evmsg ok';msg.innerHTML=`💡 근거 문장이 표시됐어요. → 정답은 <b>(${'AB'[ans]}) ${[A,B][ans]}</b>`;markAnswer();};
+    document.getElementById('evReset').onclick=()=>renderQ();
+  }else{side.innerHTML=`<div class="ttl" style="font-size:24px">🔍 Picture Detective</div><div class="pic" id="qPic" style="flex:1"><img alt=""><div class="spot"></div><div class="tools"><button class="tool on" data-act="zoom">🔍 확대</button><button class="tool" data-act="spot">🔦 손전등</button></div></div>`;
+    side.querySelector('img').src=IMG[u.n];setupPic(document.getElementById('qPic'));}
+}
+
+/* ===== speak out ===== */
+let orderIdx=[],picked=[];
+function renderOrder(){const S=U().s;const n=Math.min(4,S.length);
+  const idx=[];for(let k=0;k<n;k++)idx.push(Math.round(k*(S.length-1)/(n-1)));
+  orderIdx=[...new Set(idx)];picked=[];
+  const sh=[...orderIdx];for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]];}
+  if(sh.join()===orderIdx.join()&&sh.length>1)sh.push(sh.shift());
+  const box=document.getElementById('order');box.innerHTML='';
+  sh.forEach(i=>{const b=document.createElement('button');b.className='oc';b.dataset.i=i;
+    b.innerHTML=`<span class="num"></span><span>${S[i]}</span>`;
+    b.onclick=()=>{if(b.classList.contains('picked')){picked=picked.filter(x=>x!==i);}else{picked.push(i);say(S[i],.85);}
+      box.querySelectorAll('.oc').forEach(c=>{const p=picked.indexOf(+c.dataset.i);c.classList.toggle('picked',p>=0);c.classList.remove('ok','bad');c.querySelector('.num').textContent=p>=0?p+1:'';});};
+    box.appendChild(b);});}
+function orderCheck(){const box=document.getElementById('order');
+  box.querySelectorAll('.oc').forEach(c=>{const i=+c.dataset.i;const p=picked.indexOf(i);c.classList.remove('ok','bad');void c.offsetWidth;
+    c.classList.add(p>=0&&orderIdx[p]===i?'ok':'bad');});}
+function nextWhatIf(){const W=[...U().wi,'How would you feel if you were in this story?','What is your favorite part? Why?'];
+  wi=(wi+1)%W.length;document.getElementById('whatif').textContent=W[wi];say(W[wi],.85);}
+let timerId=null;
+function startTimer(s){clearInterval(timerId);const el=document.getElementById('timer');let n=s;el.textContent=n;
+  timerId=setInterval(()=>{n--;el.textContent=n>0?n:'⏰ Time!';if(n<=0)clearInterval(timerId);},1000);}
+
+/* ===== init ===== */
+const saved=+ls.get('mrs_cur');if(saved>=1&&saved<=UNITS.length)cur=saved;
+loadUnit();show();
+</script>
+</body>
+</html>
