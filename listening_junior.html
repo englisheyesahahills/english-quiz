@@ -190,19 +190,29 @@ function pickVoice(who){
   return male || pool[1] || pool[0];
 }
 let playToken = 0;
+let lastCancel = 0, _utts = [], warned = false;
 function speak(text, opt={}){
   return new Promise(res=>{
-    if(!synth){ toast('이 브라우저는 음성 재생을 지원하지 않아요'); return res(); }
+    if(!synth){ toast('이 브라우저는 음성 재생을 지원하지 않아요. 크롬이나 사파리로 열어 주세요.'); return res(); }
+    if(!voices.length) loadVoices();
+    let done = false;
+    const finish = ()=>{ if(done) return; done = true; clearTimeout(wd); _utts = _utts.filter(x=>x!==u); res(); };
     const u = new SpeechSynthesisUtterance(text);
     u.lang='en-US'; u.rate = opt.rate || S.rate;
     const v = pickVoice(opt.who||'M'); if(v) u.voice = v;
     u.pitch = opt.who==='J' ? 0.9 : opt.who==='N' ? ((D()&&D().n&&D().n[1]==='f')?1.05:0.8) : 1.15;
-    u.onend = res; u.onerror = res;
-    synth.speak(u);
+    u.onend = finish;
+    u.onerror = e=>{ if(e && (e.error==='not-allowed' || e.error==='synthesis-failed') && !warned){ warned=true;
+        toast('소리가 안 나면: 무음모드 해제·볼륨 확인, 카카오톡이면 크롬/사파리로 열기'); } finish(); };
+    _utts.push(u);                                   // iOS: 참조를 붙잡아 두어야 onend가 옴
+    const wd = setTimeout(finish, 2500 + text.length * 120 / (u.rate||1));   // 멈춤 방지
+    const go = ()=>{ try{ synth.resume(); synth.speak(u); }catch(e){ finish(); } };
+    const since = Date.now() - lastCancel;           // 안드로이드 크롬: cancel 직후 speak가 묻히는 문제
+    since < 150 ? setTimeout(go, 150 - since) : go();
   });
 }
 async function playLines(idxs, el, rate){
-  synth && synth.cancel();
+  if(synth){ synth.cancel(); lastCancel = Date.now(); }
   const token = ++playToken;
   el && el.classList.add('playing');
   for(const i of idxs){
@@ -213,7 +223,7 @@ async function playLines(idxs, el, rate){
   }
   if(token===playToken){ el && el.classList.remove('playing'); document.querySelectorAll('.line').forEach(l=>l.classList.remove('hl')); }
 }
-function stopAll(){ playToken++; synth && synth.cancel(); document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing')); }
+function stopAll(){ playToken++; if(synth){ synth.cancel(); lastCancel = Date.now(); } document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing')); }
 function sayText(t, who, rate){ stopAll(); speak(t,{who,rate}); }
 
 /* ===================== 유틸 ===================== */
