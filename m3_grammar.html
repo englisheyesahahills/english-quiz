@@ -663,7 +663,7 @@ function home(){hdrBoard();history.replaceState(null,"",BASE);
  <p class="muted">단원을 고르면 <b>개념 슬라이드</b> → <b>나와서 풀기</b>(객관식·서술형) → <b>숙제 링크</b> 순서로 진행해요. 🔥 표시는 고등 응용 문제예요.</p>
  <div class="grid">${U.map((u,i)=>`<div class="uc"><span class="no">UNIT ${String(i+1).padStart(2,"0")}</span><h3>${u.ic} ${esc(u.t)}</h3><p>${esc(u.sum)}</p>
  <div class="bt"><button class="btn sm" data-u="${i}" data-t="c">📖 개념</button><button class="btn b2 sm" data-u="${i}" data-t="q">🙋 나와서 풀기</button><button class="btn gh sm" data-u="${i}" data-t="h">🏠 숙제</button></div></div>`).join("")}</div>
- <p class="muted" style="margin-top:18px">학생 숙제 전체 링크: <b>${esc(BASE)}?mode=hw</b></p>`;
+ <p style="margin-top:18px"><a class="btn gh" style="text-decoration:none" target="_blank" href="m3g_ws_all.pdf">🖨️ 10단원 워크시트 전체 PDF (정답 포함)</a></p><p class="muted" style="margin-top:18px">학생 숙제 전체 링크: <b>${esc(BASE)}?mode=hw</b></p>`;
  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u,b.dataset.t))}
 let cu=0,tab="c",si=0,qs="b",qi=0;
 function unit(i,t){cu=i;tab=t||"c";si=0;qi=0;qs="b";history.replaceState(null,"",BASE+"?u="+(i+1));render()}
@@ -706,7 +706,7 @@ function quiz(){const L=U[cu][qs==="b"?"b":"h"],q=L[qi],mc=q[0]==="m",hot=mc?q[5
 function hwLink(){const url=hwURL(cu+1);
  $("#pane").innerHTML=`<div class="card"><h2 style="margin-top:0;color:var(--bg)">🏠 오늘 숙제: UNIT ${cu+1} ${esc(U[cu].t)}</h2>
  <p>집에서 <b>개념 다시 보기 → 숙제 ${U[cu].h.length}문항</b>(객관식 10 + 서술형 5)을 풀어요. STELLA 학습관리 로그인 코드로 들어가고, 결과는 선생님께 자동으로 전송돼요.</p>
- <div class="lk" id="lk">${esc(url)}</div><div class="row"><button class="btn" id="cp">📋 링크 복사</button><button class="btn gh" id="op">새 창에서 열기</button></div>
+ <div class="lk" id="lk">${esc(url)}</div><div class="row"><button class="btn" id="cp">📋 링크 복사</button><button class="btn gh" id="op">새 창에서 열기</button><a class="btn gh" style="text-decoration:none" target="_blank" href="m3g_ws_u${String(cu+1).padStart(2,"0")}.pdf">🖨️ 워크시트 PDF (정답 포함)</a></div>
  <div id="qr"></div><p class="muted">휴대폰 카메라로 QR을 찍으면 바로 열려요.</p></div>`;
  $("#cp").onclick=()=>{const t=`[중3 문법 숙제] UNIT ${cu+1} ${U[cu].t}\n${url}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("#cp").textContent="✅ 복사됨"}).catch(()=>{prompt("복사해서 보내세요",t)})};
  $("#op").onclick=()=>window.open(url,"_blank");
