@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STELLA 중3 문법 · 개념+문제</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--nv:#1d2b4f;--bg:#8a2240;--cr:#fbf7f0;--ln:#e6dccb;--ok:#1f8a5b;--no:#c8322f;--gd:#c98a12;--tx:#1f2430;--mu:#6b6f7b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--cr);color:var(--tx);line-height:1.55;-webkit-text-size-adjust:100%}
+body.board{font-size:20px}
+button{font:inherit;cursor:pointer;border:0}
+header{background:var(--nv);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;z-index:5}
+header .lg{font-weight:800;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+header .lg small{font-weight:500;opacity:.75;margin-left:6px}
+header .sp{flex:1}
+.hb{background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:7px 12px;font-size:.85em;white-space:nowrap}
+.hb:hover{background:rgba(255,255,255,.25)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.muted{color:var(--mu)}
+h1{font-size:1.6em;margin:.2em 0 .1em;color:var(--nv)}
+.eye{display:inline-block;background:var(--bg);color:#fff;border-radius:99px;padding:3px 12px;font-size:.78em;font-weight:700;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.uc{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 var(--ln)}
+.uc .no{font-size:.75em;font-weight:800;color:var(--bg)}
+.uc h3{margin:0;font-size:1.12em;color:var(--nv)}
+.uc p{margin:0;font-size:.86em;color:var(--mu);flex:1}
+.uc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--nv);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+.btn.b2{background:var(--bg)}.btn.gh{background:#fff;color:var(--nv);border:1.5px solid var(--nv)}
+.btn.ok{background:var(--ok)}.btn.sm{padding:7px 12px;font-size:.85em}
+.btn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:8px 16px;font-weight:700;color:var(--nv)}
+.tabs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+/* 슬라이드 */
+.slide{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:28px 32px;min-height:56vh;position:relative}
+.slide h2{margin:0 0 16px;color:var(--bg);font-size:1.5em}
+.board .slide{font-size:1.25em}
+.f{background:var(--nv);color:#fff;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1.1em;margin:6px 0 14px;text-align:center}
+.ex{list-style:none;padding:0;margin:8px 0}
+.ex li{padding:10px 14px;border-left:5px solid var(--gd);background:#fffaf0;border-radius:0 10px 10px 0;margin:8px 0}
+.ex li b{color:var(--bg)}.ex li span{display:block;color:var(--mu);font-size:.85em;margin-top:2px}
+.ex li.no{border-color:var(--no);background:#fff3f2;text-decoration:none}
+.tip{background:#eef4ff;border-radius:12px;padding:12px 16px;margin:10px 0;color:#24406e}
+.warn{background:#fff1f0;border-radius:12px;padding:12px 16px;margin:10px 0;color:#8e2420}
+.talk{background:linear-gradient(135deg,#8a2240,#b2456a);color:#fff;border-radius:16px;padding:18px 22px;font-size:1.1em;margin-bottom:10px}
+.tb{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95em}
+.tb th{background:var(--nv);color:#fff;padding:8px 10px;text-align:left}
+.tb td{border-bottom:1px solid var(--ln);padding:8px 10px}.tb b{color:var(--bg)}
+.tb td.o{color:var(--ok);font-weight:800;text-align:center}.tb td.x{color:var(--no);font-weight:800;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--ln);cursor:pointer}.dots i.on{background:var(--bg)}
+.arw{font-size:1.4em;padding:10px 26px}
+/* 문제 */
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.team{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:6px 10px}
+.team b{font-size:1.4em;min-width:1.4em;text-align:center}
+.team .ta{color:#2f6db0}.team .tb2{color:var(--bg)}
+.team button{background:var(--cr);border-radius:8px;padding:4px 10px;font-weight:800}
+.qcard{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px 28px}
+.board .qcard{font-size:1.3em}
+.qn{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-weight:800;color:var(--nv)}
+.tag{font-size:.7em;border-radius:99px;padding:3px 10px;background:#eef1f7;color:var(--nv);font-weight:700}
+.tag.hot{background:#ffe9e0;color:#c2410c}
+.qt{font-size:1.15em;font-weight:600;white-space:normal}
+.qt u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--bg)}
+.opts{display:grid;gap:10px;margin-top:16px}
+.op{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--cr);border:2px solid var(--ln);border-radius:14px;padding:12px 16px;color:var(--tx)}
+.op .c{font-weight:800;color:var(--bg);min-width:1.4em}
+.op.ok{background:#e8f7ef;border-color:var(--ok)}.op.no{background:#fdeceb;border-color:var(--no);animation:sh .35s}
+.op.sel{border-color:var(--nv);background:#eef1f7}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wi{width:100%;font:inherit;font-size:1.05em;border:2px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:14px;background:#fff}
+.wi.ok{border-color:var(--ok);background:#f1fbf5}.wi.no{border-color:var(--no);background:#fff5f4}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;display:none}
+.fb.ok{display:block;background:#e8f7ef;color:#155c3d}.fb.no{display:block;background:#fdeceb;color:#8e2420}.fb.sh{display:block;background:#eef4ff;color:#24406e}
+.fb .ans{font-weight:800;font-size:1.05em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pick{position:fixed;inset:0;background:rgba(20,26,45,.85);display:flex;align-items:center;justify-content:center;z-index:20;flex-direction:column;color:#fff}
+.pick .big{font-size:9em;font-weight:900;line-height:1}
+/* 숙제 */
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px;margin:12px 0}
+.hq{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 18px;margin:12px 0}
+.hq .qt{font-size:1em}
+.hq .opts{gap:7px}.hq .op{padding:9px 12px;font-size:.95em}
+.hq.r-ok{border-color:var(--ok);box-shadow:0 0 0 2px #cdeedd}.hq.r-no{border-color:var(--no);box-shadow:0 0 0 2px #f6d3d1}
+.mark{font-weight:900;font-size:1.2em;margin-left:auto}
+.res{font-size:2.4em;font-weight:900;color:var(--nv);text-align:center}
+details.cs{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 16px;margin:12px 0}
+details.cs summary{font-weight:800;color:var(--nv);cursor:pointer}
+details.cs .slide{min-height:0;border:0;padding:12px 0;border-top:1px dashed var(--ln);border-radius:0}
+details.cs .slide h2{font-size:1.1em}
+.st{font-size:.8em;font-weight:700;border-radius:99px;padding:2px 10px;background:#e8f7ef;color:var(--ok)}
+.st.p{background:#fff4dd;color:#9a6a00}
+.lk{font-size:1.1em;word-break:break-all;background:#fff;border:2px dashed var(--bg);border-radius:12px;padding:14px;font-weight:700;color:var(--nv)}
+#qr{background:#fff;padding:12px;display:inline-block;border-radius:12px;margin-top:10px}
+.ft{text-align:center;color:var(--mu);font-size:.8em;margin-top:30px}
+input[type=text]{font:inherit;border:2px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%}
+@media (max-width:640px){.slide{padding:18px}.qcard{padding:16px}header .lg small{display:none}}
+@media print{header,.nav,.tabs,.row,.btn{display:none!important}}
+</style></head>
+<body>
+<header><span class="lg" id="lg">STELLA 중3 문법<small id="mdl"></small></span><span class="sp"></span><span id="hx"></span></header>
+<main id="app"></main>
+<div class="ft">제작: 스텔라원장 · 잉글리시아이 스텔라</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const U=[];
+/* ── UNIT 1 whether / if ── */
+U.push({t:"접속사 whether / if",ic:"❓",sum:"whether/if + 주어 + 동사 → '~인지 (아닌지)'",
+s:[
+["'~인지 (아닌지)' 명사절",`<div class="f">whether / if + 주어 + 동사 (+ or not)</div>
+<ul class="ex"><li>I don't know <b>if</b> he will come. <span>그가 올지 모르겠다.</span></li>
+<li>I wonder <b>whether</b> she likes me (or not). <span>그녀가 나를 좋아하는지 (아닌지) 궁금하다.</span></li></ul>
+<div class="tip">💡 의문사가 없는 의문문을 문장 속에 넣을 때 쓴다 → <b>간접의문문</b></div>`],
+["의문문 → 간접의문문",`<ul class="ex"><li>Is he busy? → I wonder <b>if he is</b> busy.</li>
+<li>Does she live here? → Do you know <b>whether she lives</b> here?</li>
+<li>Did you call him? → Tell me <b>if you called</b> him.</li></ul>
+<div class="warn">⚠️ 어순은 <b>주어 + 동사</b>! do / does / did는 사라지고 동사에 시제·인칭을 붙인다.</div>`],
+["whether만 되는 자리",`<table class="tb"><tr><th>자리</th><th>예문</th><th>if</th></tr>
+<tr><td>목적어</td><td>I don't know <b>whether/if</b> it's true.</td><td class="o">○</td></tr>
+<tr><td>주어</td><td><b>Whether</b> he comes is not important.</td><td class="x">✕</td></tr>
+<tr><td>보어</td><td>The question is <b>whether</b> we can win.</td><td class="x">✕</td></tr>
+<tr><td>전치사 뒤</td><td>It depends on <b>whether</b> it rains.</td><td class="x">✕</td></tr>
+<tr><td>or not 바로 앞</td><td>I don't know <b>whether or not</b> he'll come.</td><td class="x">✕</td></tr>
+<tr><td>to부정사 앞</td><td>I can't decide <b>whether to</b> go.</td><td class="x">✕</td></tr></table>
+<div class="tip">💡 if는 <b>목적어 자리</b>에서만! 나머지는 전부 whether.</div>`],
+["명사절 if vs 조건 if",`<ul class="ex"><li>I don't know <b>if it will rain</b> tomorrow. <span>명사절 '~인지' → 미래면 will ○</span></li>
+<li><b>If it rains</b> tomorrow, I will stay home. <span>조건 '만약 ~라면' → 현재시제로 미래 표현</span></li></ul>
+<div class="warn">⚠️ 해석으로 구분하기: '~인지' = 명사절 / '만약 ~라면' = 조건 부사절</div>`],
+["🔥 고등 응용",`<ul class="ex"><li><b>Whether</b> you like it <b>or not</b>, you have to go. <span>whether A or B 부사절: 'A이든 아니든' (양보)</span></li>
+<li>I can't decide <b>whether to</b> stay or leave. <span>whether + to부정사 (if to ✕)</span></li>
+<li>It is doubtful <b>whether</b> he will agree. <span>불확실한 내용 → whether / 확실한 내용 → that</span></li></ul>
+<div class="tip">💡 수능·내신 어법: 주어·전치사 뒤의 if는 틀린 것!</div>`],
+["🗣️ 말해보기",`<div class="talk">짝에게 궁금한 것 3가지를 말해 보세요.<br><b>I wonder if / whether ~.</b></div>
+<ul class="ex"><li>I wonder if it will snow this winter.</li><li>I wonder whether you like spicy food.</li><li>Do you know if our teacher has a pet?</li></ul>
+<div class="tip">💡 짝은 대답하기: Yes, I do. / I'm not sure whether ~.</div>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nI'm not sure ____ he will join us.",["what","that","if","which","who"],2,"'~인지' 불확실한 내용 → if / whether"],
+["m","밑줄 친 whether를 if로 바꿔 쓸 수 없는 것은?",["I wonder __whether__ she is at home.","Do you know __whether__ he passed the test?","__Whether__ he will come is not certain.","Ask him __whether__ he likes pizza.","I don't know __whether__ the store is open."],2,"주어 자리에는 if를 쓸 수 없다 → Whether"],
+["m","다음 문장을 간접의문문으로 바르게 바꾼 것은?\nDoes Mina like K-pop? → I wonder ____.",["if does Mina like K-pop","if Mina likes K-pop","if Mina like K-pop","that Mina likes K-pop","whether does Mina like K-pop"],1,"if + 주어 + 동사. does가 사라지고 likes(3인칭 단수)"],
+["m","밑줄 친 if의 쓰임이 나머지와 다른 것은?",["I wonder __if__ it will snow tomorrow.","Do you know __if__ he is married?","__If__ you are tired, you can go home.","She asked me __if__ I had a pen.","I'm not sure __if__ the answer is right."],2,"③은 '만약 ~라면'(조건), 나머지는 '~인지'(명사절)"],
+["m","어법상 어색한 것은?",["I don't know if he will come.","The problem is whether we have enough time.","I'm interested in whether he will win.","If she is honest is the question.","I can't decide whether to buy it."],3,"주어 자리 → If ✕, Whether ○"],
+["w","두 문장을 if 또는 whether를 이용해 한 문장으로 쓰시오.\nI don't know. + Is the museum open today?",["I don't know if the museum is open today.","I don't know whether the museum is open today.","I don't know whether the museum is open today or not.","I don't know if the museum is open today or not.","I don't know whether or not the museum is open today."],"if/whether + 주어(the museum) + 동사(is)"],
+["w","우리말에 맞게 배열하시오.\n그가 내 생일을 기억할지 궁금하다.\n(wonder / I / my birthday / he / remember / will / whether)",["I wonder whether he will remember my birthday."],"명사절 안에서는 미래 will 사용 가능"],
+["w","틀린 단어 하나를 찾아 바르게 고쳐 쓰시오. (고친 단어만)\nIf he is coming or not doesn't matter.",["Whether"],"주어 자리 → Whether"]],
+h:[
+["m","빈칸에 들어갈 말로 알맞은 것은?\nCan you tell me ____ this bus goes to Busan Station?",["what","whether","that","which","who"],1,"'~인지' → whether (if도 가능)"],
+["m","간접의문문이 바르게 쓰인 것은?",["I wonder if is he hungry.","Do you know whether she has a car?","I'm not sure if does he know it.","Tell me whether did you finish it.","She asked me if was I okay."],1,"if/whether + 주어 + 동사 어순"],
+["m","빈칸에 공통으로 들어갈 말은?\n• I don't know ____ he will like my gift.\n• ____ you are busy, I'll call you later.",["that","whether","if","what","when"],2,"첫 문장은 명사절 if('~인지'), 둘째는 조건 if('만약 ~라면')"],
+["m","빈칸에 if가 들어갈 수 없는 것은?",["I wonder ____ she is OK.","Ask him ____ he can swim.","It depends on ____ we have time.","I don't know ____ the rumor is true.","Do you know ____ Tom is coming?"],2,"전치사(on) 뒤에는 whether만"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n내일 비가 올지 모르겠다.\nI don't know if it ____ tomorrow.",["rain","rains","will rain","rained","raining"],2,"명사절 if → 미래는 will (조건절과 다름!)"],
+["m","밑줄 친 if의 쓰임이 <보기>와 같은 것은?\n<보기> I'm not sure __if__ he will pass the exam.",["__If__ you mix red and blue, you get purple.","__If__ I were you, I would go.","I'll stay home __if__ it rains.","She asked me __if__ I liked spicy food.","__If__ you hurry, you can catch the bus."],3,"<보기>와 ④는 '~인지'(명사절)"],
+["m","어법상 옳은 것은?",["If he is right is not clear.","I'm worried about if I can pass.","The question is if we can trust him.","I don't know whether or not she will come.","I wonder if or not he is home."],3,"whether or not ○ / if or not ✕, 주어·보어·전치사 뒤 if ✕"],
+["m","밑줄 친 whether의 의미가 나머지와 다른 것은?",["I wonder __whether__ she will come.","__Whether__ you win or lose, do your best.","He asked __whether__ I was hungry.","The point is __whether__ he agrees.","It's not clear __whether__ it is true."],1,"②는 '이기든 지든'(양보 부사절), 나머지는 '~인지'(명사절)",1],
+["m","빈칸에 들어갈 말로 알맞은 것은?\nI haven't decided ____ to accept the offer.",["if","that","whether","what","which"],2,"whether + to부정사 (if to ✕)",1],
+["m","어법상 어색한 것의 개수는?\n(a) Whether he will help us is uncertain.\n(b) If she likes it or not doesn't matter.\n(c) I asked him if he had been to Jeju.\n(d) We talked about if we should move.\n(e) I'm not sure whether to laugh or cry.",["1개","2개","3개","4개","5개"],1,"(b) 주어 자리 If → Whether, (d) 전치사 뒤 if → whether",1],
+["w","if를 이용해 두 문장을 한 문장으로 쓰시오.\nI wonder. + Did she get my message?",["I wonder if she got my message."],"did가 사라지고 got(과거)"],
+["w","우리말에 맞게 배열하시오.\n그것이 사실인지 아닌지는 중요하지 않다.\n(true / it / whether / is / important / not / is / or not)",["Whether it is true or not is not important.","Whether or not it is true is not important."],"주어 자리 명사절 → Whether"],
+["w","괄호 안의 단어를 이용해 영작하시오.\n나는 그가 나를 기억하는지 모르겠다. (know, if, remember)",["I don't know if he remembers me."],"if + 주어 + 동사(remembers)"],
+["w","틀린 단어 하나를 찾아 바르게 고쳐 쓰시오. (고친 단어만)\nThe problem is if we can finish it on time.",["whether"],"보어 자리 → whether"],
+["w","빈칸에 알맞은 말을 한 단어로 쓰시오.\nI can't decide ____ to go out or stay home.",["whether"],"whether + to부정사",1]]});
+
+/* ── UNIT 2 to부정사의 형용사적 용법 ── */
+U.push({t:"to부정사의 형용사적 용법",ic:"🎯",sum:"명사 + to부정사 → '~할, ~하는'",
+s:[
+["명사를 뒤에서 꾸미는 to부정사",`<div class="f">명사 + to + 동사원형 = '~할 / ~하는 (명사)'</div>
+<ul class="ex"><li>I have a lot of homework <b>to do</b>. <span>해야 할 숙제</span></li>
+<li>Give me something <b>to drink</b>. <span>마실 것</span></li>
+<li>It's time <b>to go</b> to bed. <span>잘 시간</span></li></ul>`],
+["-thing + 형용사 + to부정사",`<div class="f">something / anything / nothing + 형용사 + to부정사</div>
+<ul class="ex"><li>I want something <b>cold to drink</b>. ○</li>
+<li class="no">I want cold something to drink. ✕</li>
+<li class="no">I want something to drink cold. ✕</li></ul>
+<div class="tip">💡 순서 암기: <b>thing → 형 → to</b></div>`],
+["전치사를 잊지 마!",`<div class="tip">명사가 '전치사의 목적어'이면 전치사를 끝에 남긴다.</div>
+<table class="tb"><tr><th>원래 표현</th><th>to부정사</th></tr>
+<tr><td>live <b>in</b> a house</td><td>a house to live <b>in</b></td></tr>
+<tr><td>sit <b>on</b> a chair</td><td>a chair to sit <b>on</b></td></tr>
+<tr><td>write <b>with</b> a pen</td><td>a pen to write <b>with</b></td></tr>
+<tr><td>write <b>on</b> paper</td><td>paper to write <b>on</b></td></tr>
+<tr><td>talk <b>to/with</b> a friend</td><td>a friend to talk <b>to/with</b></td></tr>
+<tr><td>worry <b>about</b> nothing</td><td>nothing to worry <b>about</b></td></tr></table>`],
+["용법 구분하기",`<table class="tb"><tr><th>용법</th><th>해석</th><th>예문</th></tr>
+<tr><td>명사적</td><td>~하는 것</td><td>I want <b>to eat</b>.</td></tr>
+<tr><td>형용사적</td><td>~할 (명사 뒤)</td><td>I want something <b>to eat</b>.</td></tr>
+<tr><td>부사적</td><td>~하기 위해 / ~해서</td><td>I came here <b>to eat</b>.</td></tr></table>
+<div class="tip">💡 to부정사 바로 앞이 <b>명사</b>이고 '~할'로 해석되면 형용사적!</div>`],
+["🔥 고등 응용: be to 용법",`<table class="tb"><tr><th>의미</th><th>예문</th></tr>
+<tr><td>예정 ~할 예정이다</td><td>We <b>are to meet</b> at 5.</td></tr>
+<tr><td>의무 ~해야 한다</td><td>You <b>are to finish</b> it by Friday.</td></tr>
+<tr><td>가능 ~할 수 있다</td><td>Nothing <b>was to be seen</b>.</td></tr>
+<tr><td>운명 ~할 운명이다</td><td>He <b>was never to return</b> home.</td></tr>
+<tr><td>의도 ~하려면</td><td>If you <b>are to succeed</b>, work hard.</td></tr></table>`],
+["🗣️ 말해보기",`<div class="talk">내 상황을 to부정사로 말해 보세요.<br><b>I need something to ~ / I have no time to ~</b></div>
+<ul class="ex"><li>I need something warm to wear.</li><li>I have a lot of books to read.</li><li>I need a friend to talk to.</li></ul>`]],
+b:[
+["m","밑줄 친 to부정사의 용법이 <보기>와 같은 것은?\n<보기> I have many books __to read__.",["I want __to read__ books.","He went to the library __to read__ books.","She has no time __to read__ books.","__To read__ books is fun.","I was happy __to read__ the book."],2,"<보기>와 ③은 명사(books, time)를 꾸미는 형용사적 용법"],
+["m","빈칸에 알맞은 것은?\nI'm thirsty. I want something ____.",["cold drink","to drink cold","cold to drink","drinking cold","to cold drink"],2,"-thing + 형용사 + to부정사"],
+["m","빈칸에 알맞은 전치사는?\nThey are looking for a house to live ____.",["on","in","with","at","for"],1,"live in a house → a house to live in"],
+["m","어법상 어색한 것은?",["I need a pen to write with.","She has a lot of friends to play with.","Give me a chair to sit.","There is nothing to worry about.","I have some letters to write."],2,"sit on a chair → a chair to sit on"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n나는 함께 이야기할 친구가 필요하다.",["I need a friend talk to.","I need a friend to talk.","I need a friend to talk to.","I need to talk a friend.","I need a friend talking."],2,"talk to a friend → a friend to talk to"],
+["w","우리말에 맞게 배열하시오.\n너에게 말할 중요한 것이 있다.\n(tell / something / have / to / important / I / you)",["I have something important to tell you."],"something + 형용사 + to부정사"],
+["w","틀린 부분을 고쳐 문장 전체를 다시 쓰시오.\nShe has no paper to write.",["She has no paper to write on."],"write on paper → paper to write on"],
+["w","괄호 안의 단어를 이용해 빈칸을 채우시오.\n오늘 해야 할 숙제가 많다.\nI have a lot of ____ today. (homework, do)",["homework to do"],"명사 + to부정사"]],
+h:[
+["m","밑줄 친 부분의 용법이 나머지와 다른 것은?",["It's time __to go__ to bed.","I have a dog __to take__ care of.","We need a place __to stay__.","She decided __to study__ abroad.","He has a lot of work __to finish__."],3,"④는 decided의 목적어(명사적), 나머지는 형용사적"],
+["m","빈칸에 알맞은 것은?\nDo you have ____ to eat?",["hot anything","anything hot","hot something","to hot anything","anything to hot"],1,"anything + 형용사 + to부정사"],
+["m","빈칸에 들어갈 말이 바르게 짝지어진 것은?\n• I need a spoon to eat ____.\n• This is a good topic to talk ____.",["with – about","in – on","with – with","on – about","in – about"],0,"eat with a spoon / talk about a topic"],
+["m","어법상 옳은 것은?",["I have nothing to do.","Give me cold something to drink.","He needs a bed to sleep.","She has no one to depend.","We have to find a box to put the toys."],0,"② something cold ③ sleep in ④ depend on ⑤ put the toys in"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n그는 살 집이 없다.\nHe has no house ____.",["to live","living","to live in","live in","lived in"],2,"live in a house → a house to live in"],
+["m","밑줄 친 to부정사의 쓰임이 같은 것끼리 짝지어진 것은?\n(a) I want __to visit__ Paris.\n(b) There are many places __to visit__ in Paris.\n(c) He saved money __to visit__ Paris.\n(d) It is my dream __to visit__ Paris.\n(e) Is there anything __to see__ there?",["(a), (b)","(b), (e)","(c), (d)","(a), (c)","(d), (e)"],1,"(b)(e) 형용사적 / (a)(d) 명사적 / (c) 부사적(목적)"],
+["m","빈칸에 알맞지 않은 것은?\nI have some friends to ____.",["play with","talk to","help","rely on","depend"],4,"depend on a friend → to depend on"],
+["m","밑줄 친 be to의 의미가 '예정'인 것은?",["You __are to obey__ the rules.","The meeting __is to be held__ tomorrow.","If you __are to pass__, study harder.","Not a star __was to be seen__.","He __was never to see__ his family again."],1,"① 의무 ② 예정 ③ 의도 ④ 가능 ⑤ 운명",1],
+["m","다음 문장과 의미가 가장 가까운 것은?\nYou are to finish the report by Friday.",["You can finish the report by Friday.","You must finish the report by Friday.","You may finish the report by Friday.","You wanted to finish the report by Friday.","You finished the report by Friday."],1,"be to = 의무(must / should)",1],
+["m","어법상 어색한 것의 개수는?\n(a) He has no chair to sit on.\n(b) I bought a new notebook to write.\n(c) There's nothing interesting to watch.\n(d) She needs someone to talk.\n(e) The best way to learn is to practice.",["1개","2개","3개","4개","5개"],1,"(b) to write in (d) to talk to/with",1],
+["w","괄호 안의 단어를 배열하시오.\n나는 읽을 재미있는 책을 찾고 있다.\nI'm looking for (interesting / to / an / read / book).",["an interesting book to read","I'm looking for an interesting book to read."],"(관사+형용사+명사) + to부정사"],
+["w","우리말에 맞게 빈칸을 채우시오.\n걱정할 것이 아무것도 없다.\nThere is ________.",["nothing to worry about"],"worry about → nothing to worry about"],
+["w","틀린 부분을 고쳐 문장 전체를 다시 쓰시오.\nI want warm something to wear.",["I want something warm to wear."],"-thing + 형용사 + to부정사"],
+["w","to부정사를 이용해 두 문장을 한 문장으로 쓰시오.\nI need a pencil. I will write with it.",["I need a pencil to write with."],"write with a pencil → a pencil to write with"],
+["w","be to를 이용해 빈칸을 채우시오. (3단어)\n그 콘서트는 다음 주에 열릴 예정이다.\nThe concert ____ held next week.",["is to be"],"be to(예정) + 수동태 be held",1]]});
+
+/* ── UNIT 3 사역동사 ── */
+U.push({t:"사역동사 + 목적어 + 동사원형",ic:"👉",sum:"make / have / let + 목적어 + 동사원형 → '~가 …하게 하다'",
+s:[
+["사역동사 공식",`<div class="f">주어 + make / have / let + 목적어 + 동사원형</div>
+<ul class="ex"><li>My mom <b>made</b> me <b>clean</b> my room. <span>엄마는 내가 방을 청소하게 하셨다.</span></li>
+<li>He <b>let</b> me <b>use</b> his phone. <span>그는 내가 그의 전화를 쓰게 해 주었다.</span></li>
+<li>I <b>had</b> him <b>fix</b> my bike. <span>나는 그에게 내 자전거를 고치게 했다.</span></li></ul>`],
+["의미 차이",`<table class="tb"><tr><th>동사</th><th>느낌</th><th>예문</th></tr>
+<tr><td>make</td><td>(강제로) 시키다</td><td>The teacher made us run.</td></tr>
+<tr><td>have</td><td>(부탁·요청해서) 하게 하다</td><td>I had the waiter bring water.</td></tr>
+<tr><td>let</td><td>(허락해서) 하게 두다</td><td>Let me go.</td></tr></table>`],
+["비슷하지만 다른 동사",`<table class="tb"><tr><th>동사</th><th>목적격 보어</th><th>예문</th></tr>
+<tr><td>get</td><td><b>to부정사</b></td><td>I got him <b>to fix</b> it.</td></tr>
+<tr><td>help</td><td>동사원형 / to부정사</td><td>He helped me (<b>to</b>) <b>move</b>.</td></tr>
+<tr><td>want, tell, ask, allow</td><td><b>to부정사</b></td><td>She asked me <b>to wait</b>.</td></tr></table>
+<div class="warn">⚠️ get은 '사역 의미'지만 to부정사! (I got him fix it ✕)</div>`],
+["목적어가 '당하는' 것이면 과거분사",`<div class="f">have / get + 사물 + 과거분사(p.p.)</div>
+<ul class="ex"><li>I had my hair <b>cut</b>. <span>나는 머리를 잘랐다(잘리게 했다).</span></li>
+<li>She had her car <b>repaired</b>. <span>그녀는 차를 수리 받았다.</span></li>
+<li>I got my phone <b>fixed</b>. <span>나는 휴대폰을 고쳤다(고침을 받았다).</span></li></ul>
+<div class="tip">💡 목적어가 직접 하면 → 동사원형 / 목적어가 당하면 → p.p.</div>`],
+["🔥 고등 응용: 수동태",`<ul class="ex"><li>The teacher made me clean the room.<br>→ I <b>was made to clean</b> the room. <span>make 수동태: 동사원형 → to부정사</span></li>
+<li>Mom let me go out.<br>→ I <b>was allowed to</b> go out. <span>let은 수동태 ✕ → be allowed to</span></li></ul>
+<div class="warn">⚠️ I was made clean ✕ / I was let to go ✕</div>`],
+["🗣️ 말해보기",`<div class="talk">우리 집·학교 이야기를 해 보세요.<br><b>My parents let me ~ / My teacher makes us ~</b></div>
+<ul class="ex"><li>My parents let me play games on weekends.</li><li>My teacher makes us read English books.</li><li>I had my hair cut last week.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nMy teacher made us ____ the poem by heart.",["learn","to learn","learning","learned","learns"],0,"make + 목적어 + 동사원형"],
+["m","빈칸에 들어갈 수 없는 것은?\nMom ____ me go to the concert.",["let","made","had","helped","allowed"],4,"allow + 목적어 + to부정사"],
+["m","어법상 어색한 것은?",["He let me ride his bike.","I had my brother carry the box.","She got me clean the table.","The movie made me cry.","He helped me find my key."],2,"get + 목적어 + to부정사 → to clean"],
+["m","빈칸에 알맞은 것은?\nI had my hair ____ yesterday.",["cut","cutting","to cut","cuts","to be cutting"],0,"머리가 '잘리는' 것 → 과거분사 cut"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n아빠는 내가 밤늦게 TV 보는 것을 허락하지 않으신다.",["Dad doesn't let me watch TV late at night.","Dad doesn't let me to watch TV late at night.","Dad doesn't make me watch TV late at night.","Dad doesn't let me watching TV late at night.","Dad doesn't have me watch TV late at night."],0,"허락 → let + 목적어 + 동사원형"],
+["w","괄호 안의 동사를 알맞은 형태로 쓰시오.\nThe coach made the players (run) around the field.",["run"],"make + 목적어 + 동사원형"],
+["w","우리말에 맞게 배열하시오.\n그는 내가 그의 노트북을 쓰게 해 주었다.\n(me / let / his laptop / he / use)",["He let me use his laptop."],"let + 목적어 + 동사원형"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nShe had her bag carry by the bellboy.",["carried"],"가방이 '운반되는' 것 → 과거분사"]],
+h:[
+["m","빈칸에 알맞은 형태는?\nThe teacher had the students ____ their names on the paper.",["write","to write","writing","wrote","written"],0,"have + 목적어 + 동사원형"],
+["m","빈칸에 들어갈 말로 알맞지 않은 것은?\nMy parents ____ me go camping with my friends.",["let","made","had","wanted","helped"],3,"want + 목적어 + to부정사"],
+["m","어법상 옳은 것은?",["I'll have him to call you back.","She made her son to wash the dishes.","Let me introduce myself.","He got his sister help him.","They had the room clean by a cleaner."],2,"① call ② wash ④ to help ⑤ cleaned"],
+["m","밑줄 친 부분을 바르게 고친 것은?\nI got my brother __turn__ off the light.",["turns","turning","to turn","turned","has turned"],2,"get + 목적어 + to부정사"],
+["m","빈칸에 알맞은 것은?\nWhere did you have your picture ____?",["take","taking","taken","to take","took"],2,"사진이 '찍히는' 것 → taken"],
+["m","빈칸에 반드시 to가 필요한 것은?",["Let me ____ know.","I made him ____ apologize.","She asked me ____ help her.","He had me ____ wait outside.","They helped me ____ move the desk."],2,"ask + 목적어 + to부정사 (help는 to 생략 가능)"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n나는 정비사에게 내 차를 고치게 했다.\nI had the mechanic ____ my car.",["fix","fixed","to fix","fixing","fixes"],0,"정비사가 직접 고침 → 동사원형"],
+["m","다음 문장을 수동태로 바르게 바꾼 것은?\nThe teacher made him stand in line.",["He was made stand in line by the teacher.","He was made to stand in line by the teacher.","He was made standing in line by the teacher.","He made to stand in line by the teacher.","He was making stand in line by the teacher."],1,"make 수동태 → be made + to부정사",1],
+["m","어법상 어색한 것은?",["I was made to wait for an hour.","We were allowed to use the gym.","She was let to go home early.","I had my wallet stolen on the bus.","He got his homework done before dinner."],2,"let은 수동태 ✕ → was allowed to go",1],
+["m","어법상 옳은 것의 개수는?\n(a) Don't let him to leave.\n(b) I'll get it done by tomorrow.\n(c) She had her nails painted.\n(d) Mom made me to eat vegetables.\n(e) He helped me to carry the bags.",["1개","2개","3개","4개","5개"],2,"(b)(c)(e) ○ / (a) leave (d) eat",1],
+["w","괄호 안의 단어를 이용해 영작하시오.\n엄마는 내가 방을 청소하게 하셨다. (make, clean, my room)",["My mom made me clean my room.","Mom made me clean my room.","My mother made me clean my room."],"make + 목적어 + 동사원형"],
+["w","두 문장의 의미가 같도록 빈칸을 채우시오.\nHe allowed me to use his pen.\n= He let me ____ his pen.",["use"],"let + 목적어 + 동사원형"],
+["w","틀린 부분을 고쳐 쓰시오. (고친 부분만)\nI got the boy wash my car.",["to wash"],"get + 목적어 + to부정사"],
+["w","배열하시오. (동사 하나는 알맞게 변형)\n나는 어제 내 컴퓨터를 수리 받았다.\n(had / my computer / repair / I) yesterday.",["I had my computer repaired yesterday.","I had my computer repaired"],"컴퓨터가 '수리되는' 것 → repaired"],
+["w","능동태 문장을 수동태로 바꾸시오.\nThey made me sing a song.",["I was made to sing a song.","I was made to sing a song by them."],"be made + to부정사",1]]});
+
+/* ── UNIT 4 so that ── */
+U.push({t:"so that (목적)",ic:"🎯",sum:"so that + 주어 + can/will → '~하기 위해서, ~하도록'",
+s:[
+["so that 공식",`<div class="f">주어 + 동사 ~ so that + 주어 + can / will + 동사원형</div>
+<ul class="ex"><li>I studied hard <b>so that I could pass</b> the test. <span>시험에 통과하기 위해 열심히 공부했다.</span></li>
+<li>Speak loudly <b>so that everyone can hear</b> you. <span>모두가 들을 수 있도록 크게 말해라.</span></li></ul>
+<div class="tip">💡 앞 문장이 과거면 could / would</div>`],
+["바꿔 쓰기",`<div class="f">so that + S + can V = in order to V = so as to V = to V</div>
+<ul class="ex"><li>I got up early <b>so that I could catch</b> the bus.</li>
+<li>= I got up early <b>in order to catch</b> the bus.</li>
+<li>= I got up early <b>so as to catch</b> the bus.</li></ul>
+<div class="warn">⚠️ to부정사로 바꿀 땐 두 문장의 주어가 같아야 한다!</div>`],
+["부정: ~하지 않도록",`<div class="f">so that + S + won't / can't = in order not to = so as not to</div>
+<ul class="ex"><li>I left early <b>so that I wouldn't be</b> late.</li>
+<li>= I left early <b>in order not to be</b> late.</li>
+<li>= I left early <b>so as not to be</b> late.</li></ul>
+<div class="warn">⚠️ not의 위치: in order <b>not</b> to (in order to not ✕)</div>`],
+["so that vs so ~ that",`<table class="tb"><tr><th>구문</th><th>의미</th><th>예문</th></tr>
+<tr><td>so that</td><td>~하기 위해 (목적)</td><td>I ran <b>so that</b> I could catch the bus.</td></tr>
+<tr><td>so 형/부 that</td><td>너무 ~해서 …하다 (결과)</td><td>He was <b>so tired that</b> he fell asleep.</td></tr>
+<tr><td>, so that</td><td>그래서 (결과)</td><td>It rained, <b>so that</b> we stayed home.</td></tr></table>`],
+["🔥 고등 응용",`<ul class="ex"><li>I spoke slowly <b>so that she could</b> understand.<br>= I spoke slowly <b>in order for her to</b> understand. <span>주어가 다르면 의미상 주어 for</span></li>
+<li>He wrote it down <b>in order that</b> he might remember it. <span>in order that = so that</span></li></ul>
+<div class="tip">💡 콤마(,) + so that = 결과 '그래서' → 해석 문제 단골</div>`],
+["🗣️ 말해보기",`<div class="talk">나의 매일 습관과 이유를 말해 보세요.<br><b>I ~ every day so that I can ~.</b></div>
+<ul class="ex"><li>I exercise every day so that I can stay healthy.</li><li>I read English books so that I can learn new words.</li><li>I go to bed early so that I won't be tired.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nShe saved money so ____ she could buy a new laptop.",["as","that","to","which","if"],1,"so that + 주어 + could"],
+["m","다음 문장과 의미가 같은 것은?\nI ran so that I could catch the train.",["I ran so fast that I caught the train.","I ran in order to catch the train.","I ran because I caught the train.","I ran although I caught the train.","I ran if I could catch the train."],1,"so that S can V = in order to V"],
+["m","밑줄 친 that의 쓰임이 다른 하나는?",["Speak louder so __that__ everyone can hear you.","He was so hungry __that__ he ate everything.","Turn on the light so __that__ we can see.","I'll write it down so __that__ I won't forget.","She whispered so __that__ the baby wouldn't wake up."],1,"②는 so ~ that(결과), 나머지는 so that(목적)"],
+["m","빈칸에 알맞은 것은?\nI took notes so that I ____ remember the details.",["can","will","could","may","must"],2,"앞 문장이 과거(took) → could"],
+["m","빈칸에 알맞은 것은?\nWe left early ____ be late.",["so that not","in order not to","so as to not","in order to not","not to so"],1,"부정: in order not to / so as not to"],
+["w","so that을 이용해 두 문장을 연결하시오.\nI exercise every day. I can stay healthy.",["I exercise every day so that I can stay healthy."],"so that + 주어 + can"],
+["w","in order to를 이용해 빈칸을 채우시오.\nHe studied hard so that he could get a good grade.\n= He studied hard ____ a good grade.",["in order to get"],"in order to + 동사원형"],
+["w","배열하시오.\n감기에 걸리지 않도록 코트를 입어라.\nWear a coat (catch / won't / you / so / that / a cold).",["so that you won't catch a cold","Wear a coat so that you won't catch a cold."],"so that + 주어 + won't"]],
+h:[
+["m","빈칸에 알맞은 것은?\nPlease speak slowly ____ I can understand you.",["so that","so as","in order to","such that","even though"],0,"so that + 주어 + can"],
+["m","다음 문장과 의미가 같은 것은?\nI went to the bakery to buy some bread.",["I went to the bakery so that I could buy some bread.","I went to the bakery because I bought some bread.","I went to the bakery so early that I bought some bread.","I bought some bread so that I went to the bakery.","I went to the bakery although I bought some bread."],0,"목적의 to부정사 = so that S could V"],
+["m","빈칸에 알맞은 것은?\nShe sets the alarm so that she ____ oversleep.",["won't","doesn't","not","can","isn't"],0,"~하지 않도록 → so that + won't"],
+["m","밑줄 친 부분과 바꿔 쓸 수 있는 것은?\nHe practiced every day __in order to win__ the contest.",["so that he could win","so that he won't win","so he could win that","in order that win","so as winning"],0,"in order to V = so that S could V"],
+["m","어법상 어색한 것은?",["I turned down the music so that my sister could sleep.","Bring an umbrella so that you won't get wet.","He wore glasses so as to see better.","We hurried in order not to miss the bus.","She studied hard so that she can passed the exam."],4,"조동사 뒤 동사원형 + 시제 일치 → could pass"],
+["m","밑줄 친 부분의 의미가 '결과'인 것은?",["I saved money __so that__ I could travel.","The box was __so heavy that__ I couldn't lift it.","Wash your hands __so that__ you won't get sick.","He left a note __so that__ she would know.","Talk quietly __so that__ you don't wake him."],1,"so 형용사 that → '너무 ~해서 …하다'"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n나는 실수하지 않으려고 두 번 확인했다.\nI checked twice ____ make mistakes.",["so that not","so as not to","so as to not","in order to not","not in order to"],1,"so as not to + 동사원형"],
+["m","빈칸에 알맞은 것은?\nThe teacher wrote the words on the board ____ the students could copy them.",["in order to","so as to","in order that","so as","because of"],2,"뒤에 주어+동사 → in order that (= so that)",1],
+["m","두 문장의 의미가 같도록 빈칸에 알맞은 것은?\nI spoke loudly so that everyone could hear me.\n= I spoke loudly ____ everyone to hear me.",["in order","in order for","so as for","so that for","in order of"],1,"주어가 다르면 in order for + 의미상 주어 + to부정사",1],
+["m","밑줄 친 so that의 쓰임이 나머지와 다른 것은?",["Leave now __so that__ you can catch the bus.","It was raining, __so that__ we stayed inside.","I whispered __so that__ no one would hear.","She practiced __so that__ she could perform well.","Close the window __so that__ the bugs won't come in."],1,"콤마 + so that = '그래서'(결과)",1],
+["w","so that을 이용해 두 문장을 연결하시오.\nShe wrote it down. She wouldn't forget it.",["She wrote it down so that she wouldn't forget it."],"so that + 주어 + wouldn't"],
+["w","빈칸에 알맞은 말을 쓰시오. (3단어)\nI got up early so that I could see the sunrise.\n= I got up early ____ see the sunrise.",["in order to","so as to"],"in order to / so as to + 동사원형"],
+["w","틀린 부분을 고쳐 문장 전체를 다시 쓰시오.\nI study English hard so that I can talking with foreigners.",["I study English hard so that I can talk with foreigners."],"can + 동사원형"],
+["w","괄호 안의 말을 이용해 영작하시오.\n그는 버스를 놓치지 않으려고 뛰었다. (run, so that, miss, the bus)",["He ran so that he wouldn't miss the bus."],"과거 → so that + wouldn't"],
+["w","빈칸에 알맞은 말을 쓰시오. (4단어)\nI left early so that I wouldn't be late.\n= I left early ____ be late.",["in order not to","so as not to"],"부정: in order not to / so as not to",1]]});
+
+/* ── UNIT 5 관계대명사의 계속적 용법 ── */
+U.push({t:"관계대명사의 계속적 용법",ic:"🔗",sum:"선행사 + , who / , which → '그런데 그(것)는 ~'",
+s:[
+["콤마(,)가 붙는 관계대명사",`<div class="f">선행사 <b>,</b> who / which + 동사 ~</div>
+<ul class="ex"><li>I have a brother<b>, who</b> lives in Seoul. <span>나는 형이 한 명 있는데, 그는 서울에 산다.</span></li>
+<li>I read <i>Harry Potter</i><b>, which</b> was really fun. <span>해리포터를 읽었는데, 그것은 정말 재미있었다.</span></li></ul>
+<div class="tip">💡 앞에서부터 차례로 해석: '~인데, 그는/그것은 …'</div>`],
+["한정적 vs 계속적",`<ul class="ex"><li>I have two sisters <b>who</b> are teachers. <span>교사인 언니가 두 명 있다 → 다른 언니가 더 있을 수도</span></li>
+<li>I have two sisters<b>, who</b> are teachers. <span>언니가 두 명 있는데, 둘 다 교사다 → 언니는 딱 두 명</span></li></ul>
+<div class="tip">💡 계속적 용법 = 선행사에 '추가 정보'를 덧붙이는 것</div>`],
+["접속사 + 대명사로 바꾸기",`<table class="tb"><tr><th>계속적 용법</th><th>바꿔 쓰기</th></tr>
+<tr><td>I met Tom<b>, who</b> told me the news.</td><td>I met Tom, <b>and he</b> told me the news.</td></tr>
+<tr><td>I called Jina<b>, who</b> didn't answer.</td><td>I called Jina, <b>but she</b> didn't answer.</td></tr>
+<tr><td>I bought a bag<b>, which</b> was cheap.</td><td>I bought a bag, <b>and it</b> was cheap.</td></tr></table>
+<div class="tip">💡 문맥에 따라 and / but / because 중 골라 쓴다</div>`],
+["주의할 점",`<div class="warn">⚠️ <b>that</b>은 계속적 용법 ✕ → I like Jisu, that is kind. ✕</div>
+<div class="warn">⚠️ <b>what</b>도 계속적 용법 ✕</div>
+<div class="warn">⚠️ 계속적 용법의 관계대명사는 <b>생략 ✕</b> (목적격이라도!)</div>`],
+["🔥 고등 응용",`<ul class="ex"><li>He passed the test<b>, which</b> surprised everyone. <span>, which가 앞 문장 전체를 받음</span></li>
+<li>I have three cats, <b>two of which</b> are black. <span>수량 표현 + of which (사물)</span></li>
+<li>I have many friends, <b>some of whom</b> live abroad. <span>수량 표현 + of whom (사람)</span></li>
+<li class="no">I have three cats, two of them are black. ✕ <span>접속사 없이 두 문장 연결 불가</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">내 주변 사람·물건을 소개해 보세요.<br><b>I have a friend, who ~. / I have a ~, which ~.</b></div>
+<ul class="ex"><li>I have a best friend, who is good at drawing.</li><li>I have a dog, which follows me everywhere.</li><li>I visited Gyeongju, which is famous for its history.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nI visited Gyeongju, ____ is famous for its history.",["that","what","which","who","where"],2,"사물 선행사 + 계속적 용법 → , which"],
+["m","어법상 어색한 것은?",["My uncle, who is a doctor, lives in Busan.","I bought a phone, which was very expensive.","She has a cat, that sleeps all day.","We met Jina, who is my classmate.","He lost his key, which made him upset."],2,"that은 계속적 용법 ✕ → which"],
+["m","밑줄 친 부분과 바꿔 쓸 수 있는 것은?\nI called Minho, __who__ didn't answer the phone.",["and he","but he","because he","so he","if he"],1,"전화했는데 받지 않았다 → but he"],
+["m","다음 문장의 의미로 알맞은 것은?\nShe has two sons, who are pilots.",["그녀의 아들은 두 명보다 많다.","그녀는 아들이 두 명이고, 둘 다 조종사이다.","조종사인 아들이 두 명이고, 다른 아들도 있다.","그녀는 조종사이다.","두 아들 중 한 명만 조종사이다."],1,"계속적 용법 → 아들은 딱 두 명, 둘 다 조종사"],
+["m","밑줄 친 which가 가리키는 것은?\nHe didn't say a word, __which__ made me angry.",["He","a word","그가 한 마디도 하지 않은 것","me","angry"],2,", which는 앞 문장 전체를 받을 수 있다"],
+["w","관계대명사의 계속적 용법을 이용해 한 문장으로 쓰시오.\nThis is Mr. Kim. He teaches us math.",["This is Mr. Kim, who teaches us math."],"사람 → , who"],
+["w","빈칸에 알맞은 관계대명사를 쓰시오.\nI read Harry Potter, ____ was written by J. K. Rowling.",["which"],"사물 → , which"],
+["w","빈칸에 알맞은 접속사 + 대명사를 쓰시오.\nI have a dog, which follows me everywhere.\n= I have a dog, ____ follows me everywhere.",["and it"],", which = and it"]],
+h:[
+["m","빈칸에 알맞은 것은?\nMy best friend, ____ lives next door, is very kind.",["which","who","that","what","whose"],1,"사람 + 계속적 용법 → , who"],
+["m","빈칸에 알맞은 것은?\nWe went to the new restaurant, ____ was full of people.",["who","what","that","which","where"],3,"주어 역할 + 사물 → , which"],
+["m","어법상 옳은 것은?",["I like Jisu, that is always kind.","This is my car, which I bought last year.","He gave me a book, what was boring.","I met Mr. Lee, which is my teacher.","She has a son, whom is a singer."],1,"① who ③ which ④ who ⑤ who(주격)"],
+["m","두 문장의 의미가 같도록 빈칸에 알맞은 것은?\nI bought a shirt, but it was too small.\n= I bought a shirt, ____ was too small.",["that","who","which","what","it"],2,"but it = , which"],
+["m","밑줄 친 관계대명사를 생략할 수 있는 것은?",["The man __who__ is singing is my dad.","The book __which__ I read was fun.","I met Sora, __who__ is my cousin.","This is the girl __who__ won the race.","He has a dog __which__ barks a lot."],1,"한정적 용법의 목적격만 생략 가능 / 계속적 용법은 생략 ✕"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n나는 Emma에게 전화했는데, 그녀는 외출 중이었다.",["I called Emma who was out.","I called Emma, that was out.","I called Emma, who was out.","I called Emma, which was out.","I called Emma, what was out."],2,"사람 + 계속적 용법 → , who"],
+["m","밑줄 친 which가 앞 문장 전체를 받는 것은?",["I lost the bag, __which__ I bought in Paris.","He came to the party, __which__ made us happy.","This is the house, __which__ was built in 1900.","I like this song, __which__ is very popular.","She showed me a photo, __which__ was old."],1,"그가 파티에 온 것이 우리를 기쁘게 했다"],
+["m","빈칸에 알맞은 것은?\nI have three brothers, all of ____ are tall.",["them","who","whom","which","that"],2,"수량 표현 + of whom (사람, 전치사 뒤 목적격)",1],
+["m","어법상 어색한 것은?",["She read ten books, most of which were novels.","He tried to lift the box, which was impossible.","I have two friends, both of them live in Seoul.","We visited Jeonju, where we ate bibimbap.","Tom, who is from Canada, speaks Korean well."],2,"접속사 없이 두 문장 → both of whom",1],
+["m","다음 문장에 대한 설명으로 옳은 것은?\nThe students, who studied hard, passed the exam.",["일부 학생만 열심히 공부했다.","학생들 모두 열심히 공부했고, 모두 합격했다.","who 대신 that을 쓸 수 있다.","who를 생략할 수 있다.","who 대신 which를 쓸 수 있다."],1,"계속적 용법 → 학생 전체에 대한 추가 정보",1],
+["w","관계대명사의 계속적 용법을 이용해 한 문장으로 쓰시오.\nI met Yuna. She gave me a present.",["I met Yuna, who gave me a present."],"사람 → , who"],
+["w","빈칸에 알맞은 관계대명사를 쓰시오.\nHe failed the test again, ____ disappointed his parents.",["which"],"앞 문장 전체 → , which"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nI watched the movie Frozen, that was very popular.",["which"],"that은 계속적 용법 ✕"],
+["w","빈칸에 알맞은 접속사 + 대명사를 쓰시오.\nI asked Ben, who didn't know the answer.\n= I asked Ben, ____ didn't know the answer.",["but he"],"물어봤지만 몰랐다 → but he"],
+["w","빈칸에 알맞은 말을 쓰시오. (3단어)\nShe has many friends, and some of them live abroad.\n= She has many friends, ____ live abroad.",["some of whom"],"and some of them = , some of whom",1]]});
+
+/* ── UNIT 6 It ~ that 강조구문 ── */
+U.push({t:"It ~ that 강조구문",ic:"🔦",sum:"It is/was + 강조할 말 + that ~ → '~한 것은 바로 …이다'",
+s:[
+["강조구문 공식",`<div class="f">It is / was + <b>강조할 말</b> + that + 나머지</div>
+<ul class="ex"><li>Minho broke the window yesterday.</li>
+<li>→ It was <b>Minho</b> that broke the window yesterday. <span>어제 창문을 깬 사람은 바로 민호였다.</span></li></ul>
+<div class="tip">💡 과거 문장이면 It <b>was</b>, 현재 문장이면 It <b>is</b></div>`],
+["무엇을 강조할 수 있을까?",`<ul class="ex"><li>주어: It was <b>Minho</b> that broke the window yesterday.</li>
+<li>목적어: It was <b>the window</b> that Minho broke yesterday.</li>
+<li>부사(구): It was <b>yesterday</b> that Minho broke the window.</li></ul>
+<div class="warn">⚠️ 동사는 It ~ that으로 강조 ✕ → do / does / did + 동사원형<br>I <b>did</b> finish my homework.</div>`],
+["that 대신 쓸 수 있는 말",`<table class="tb"><tr><th>강조 대상</th><th>that 대신</th><th>예문</th></tr>
+<tr><td>사람</td><td>who</td><td>It was Jane <b>who</b> called me.</td></tr>
+<tr><td>사물</td><td>which</td><td>It is this song <b>which</b> I like.</td></tr>
+<tr><td>시간</td><td>when</td><td>It was in 2020 <b>when</b> we met.</td></tr>
+<tr><td>장소</td><td>where</td><td>It was in Busan <b>where</b> I was born.</td></tr></table>`],
+["강조구문 vs 가주어 It ~ that",`<ul class="ex"><li><b>강조구문</b>: It was Jane that called me.<br><span>It was / that을 빼면 → Jane called me. (완전한 문장)</span></li>
+<li><b>가주어</b>: It is true that he lied.<br><span>It is / that을 빼면 → true he lied ✕ / that 뒤가 이미 완전한 문장</span></li></ul>
+<div class="tip">💡 It is 뒤가 <b>명사·부사(구)</b>면 강조구문, <b>형용사</b>면 대부분 가주어!</div>`],
+["🔥 고등 응용",`<ul class="ex"><li>It was <b>not until</b> he got sick <b>that</b> he realized the value of health. <span>아프고 나서야 비로소 건강의 소중함을 깨달았다</span></li>
+<li><b>What is it that</b> you want? <span>네가 원하는 것은 도대체 무엇이니? (의문사 강조)</span></li>
+<li>It is <b>you</b> that <b>are</b> responsible. <span>that 뒤 동사는 강조된 말에 수 일치</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">친구 문장을 고쳐 주기 게임!<br>A: Tom ate my cookie.<br>B: No, <b>it was Jerry that ate your cookie!</b></div>
+<ul class="ex"><li>A: You met Jina at the library. → B: No, it was at the park that I met Jina.</li><li>A: You like pizza most. → B: No, it is chicken that I like most.</li></ul>`]],
+b:[
+["m","밑줄 친 부분을 강조한 문장으로 알맞은 것은?\nI met Sujin __at the library__.",["It was at the library that I met Sujin.","It is at the library which I met Sujin.","It was I met Sujin at the library.","It was at the library what I met Sujin.","That was at the library it I met Sujin."],0,"It was + 강조 부사구 + that + 나머지"],
+["m","밑줄 친 It의 쓰임이 <보기>와 같은 것은?\n<보기> __It__ was my dad that made this cake.",["__It__ is true that he is rich.","__It__ was in 2020 that we moved here.","__It__ is hot today.","__It__ is easy to learn this.","__It__ is my bag."],1,"<보기>와 ②는 강조구문 / ① 가주어 ③ 날씨 ④ 가주어 ⑤ 대명사"],
+["m","빈칸에 알맞은 것은?\nIt was in the park ____ I lost my wallet.",["what","that","which","who","it"],1,"강조구문 It was ~ that (장소면 where도 가능)"],
+["m","다음 중 강조구문인 것은?",["It is a pity that you can't come.","It is strange that he left early.","It was Tom that broke the vase.","It is clear that she is right.","It is possible that it will rain."],2,"It was / that을 빼면 Tom broke the vase. (완전)"],
+["m","어법상 어색한 것은?",["It was Mina that sent me the card.","It is this song that I like most.","It was yesterday that I saw him.","It was studied that he hard for the test.","It was in Busan that they met."],3,"동사(studied)는 It ~ that으로 강조 ✕"],
+["w","밑줄 친 부분을 강조하는 문장으로 쓰시오. (It ~ that)\n__My sister__ made this cookie.",["It was my sister that made this cookie.","It was my sister who made this cookie."],"과거 → It was ~ that"],
+["w","우리말에 맞게 배열하시오.\n내가 가장 원하는 것은 바로 휴식이다.\n(I / it / most / that / rest / want / is)",["It is rest that I want most."],"목적어(rest) 강조"],
+["w","빈칸에 알맞은 단어를 쓰시오.\nIt was last Friday ____ the accident happened.",["that","when"],"시간 강조 → that / when"]],
+h:[
+["m","밑줄 친 부분을 강조할 때 빈칸에 알맞은 것은?\n__Jimin__ won the first prize.\n→ It was ____ won the first prize.",["Jimin who","Jimin which","who Jimin","Jimin what","that Jimin"],0,"사람 강조 → who / that"],
+["m","다음 문장에서 강조하고 있는 것은?\nIt was a black cat that I saw in the garden.",["I","saw","a black cat","in the garden","the garden"],2,"It was와 that 사이 = 강조 대상"],
+["m","밑줄 친 that의 쓰임이 나머지와 다른 것은?",["It was Ben __that__ called me last night.","It is a smartphone __that__ I want for my birthday.","It is true __that__ the earth is round.","It was at 7 __that__ the show started.","It was my mom __that__ taught me to cook."],2,"③은 가주어-진주어의 that, 나머지는 강조구문"],
+["m","밑줄 친 부분을 강조한 문장으로 알맞은 것은?\nWe went to Jeju __last summer__.",["It was last summer that we went to Jeju.","It is last summer that we go to Jeju.","It was last summer we went that Jeju.","It was last summer which went to Jeju.","That was last summer it we went to Jeju."],0,"과거 → It was + last summer + that"],
+["m","빈칸에 공통으로 들어갈 말은?\n• It was Harry ____ found the key.\n• It is clear ____ he is lying.",["what","which","who","that","when"],3,"강조구문 that / 진주어 that"],
+["m","It ~ that 강조구문으로 강조할 수 없는 것은?\nKate bought a scarf at the mall yesterday.",["Kate","bought","a scarf","at the mall","yesterday"],1,"동사는 강조구문 ✕ → did buy"],
+["m","어법상 옳은 것은?",["It was the bus that I missed it.","It was my brother which ate the pizza.","It is you that are responsible.","It was in the morning where he left.","It is I who is wrong."],2,"① it 삭제 ② who/that ④ when/that ⑤ am"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n나는 집에 도착하고 나서야 비로소 지갑을 잃어버린 것을 알았다.\nIt was ____ I got home that I realized I had lost my wallet.",["until","not until","not when","when not","after not"],1,"It is not until A that B: A하고 나서야 비로소 B",1],
+["m","어법상 어색한 것은?",["Who was it that broke the window?","What is it that you are looking for?","It was not until midnight that he came back.","It is the students who has to clean the room.","It was the idea that she liked best."],3,"강조된 the students(복수)에 수 일치 → have",1],
+["m","밑줄 친 It의 쓰임이 같은 것끼리 짝지어진 것은?\n(a) __It__ is surprising that he won.\n(b) __It__ was the dog that ate my homework.\n(c) __It__ is necessary that we save water.\n(d) __It__ was in 1945 that Korea became independent.\n(e) __It__ is dark outside.",["(a), (b)","(a), (c)","(b), (e)","(c), (d)","(d), (e)"],1,"(a)(c) 가주어 / (b)(d) 강조구문 / (e) 명암",1],
+["w","밑줄 친 부분을 강조하는 문장으로 쓰시오. (It ~ that)\nI lost my umbrella __on the subway__.",["It was on the subway that I lost my umbrella.","It was on the subway where I lost my umbrella."],"장소 부사구 강조"],
+["w","밑줄 친 부분을 강조하는 문장으로 쓰시오. (It ~ that)\nShe wants __a new bike__.",["It is a new bike that she wants.","It is a new bike which she wants."],"현재 → It is ~ that"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nIt was Jenny what made the decision.",["that","who"],"강조구문 → that / who"],
+["w","우리말에 맞게 배열하시오.\n그 소식을 나에게 말해 준 사람은 바로 Kevin이었다.\n(Kevin / it / told / was / that / me / the news)",["It was Kevin that told me the news."],"주어 Kevin 강조"],
+["w","빈칸에 알맞은 말을 쓰시오. (2단어)\n그녀는 30살이 되어서야 비로소 운전을 배웠다.\nIt was ____ she was 30 that she learned to drive.",["not until"],"It was not until ~ that ~",1]]});
+
+/* ── UNIT 7 현재완료 진행형 ── */
+U.push({t:"현재완료 진행형",ic:"⏳",sum:"have/has been + -ing → '(지금까지) 계속 ~하고 있다'",
+s:[
+["현재완료 진행형 공식",`<div class="f">have / has + been + 동사-ing</div>
+<ul class="ex"><li>I <b>have been waiting</b> for an hour. <span>나는 한 시간째 기다리고 있다.</span></li>
+<li>It <b>has been raining</b> since this morning. <span>오늘 아침부터 계속 비가 오고 있다.</span></li></ul>
+<div class="tip">💡 과거에 시작 → 지금도 계속 진행 중 (지금 이 순간까지!)</div>`],
+["단짝 표현: for / since",`<table class="tb"><tr><th>표현</th><th>뒤에 오는 말</th><th>예문</th></tr>
+<tr><td>for</td><td>기간</td><td>for two hours / for a week</td></tr>
+<tr><td>since</td><td>과거 시점</td><td>since 9 o'clock / since I was ten</td></tr>
+<tr><td>How long</td><td>얼마나 오래</td><td>How long <b>have you been learning</b> English?</td></tr></table>`],
+["현재완료 vs 현재완료 진행",`<ul class="ex"><li>I <b>have read</b> the book. <span>(다) 읽었다 → 완료·결과</span></li>
+<li>I <b>have been reading</b> the book. <span>(지금까지) 읽고 있는 중이다 → 계속·진행 강조</span></li></ul>
+<div class="tip">💡 진행형은 '지금까지 해 온 동작'에 초점!</div>`],
+["진행형으로 못 쓰는 동사",`<div class="warn">⚠️ 상태 동사: know, like, love, have(소유), own, belong, want, believe</div>
+<ul class="ex"><li>I <b>have known</b> him for 5 years. ○</li>
+<li class="no">I have been knowing him for 5 years. ✕</li>
+<li>She <b>has had</b> this car since 2020. ○ <span>have = 소유</span></li></ul>`],
+["🔥 고등 응용",`<ul class="ex"><li class="no">I have been studying yesterday. ✕ <span>yesterday, ago, last ~, When ~? 같은 과거 표현과 함께 ✕</span></li>
+<li>When I arrived, she <b>had been waiting</b> for an hour. <span>과거완료 진행: 과거 기준 시점까지 계속</span></li>
+<li>He <b>has</b> been working out since January. <span>3인칭 단수 → has been</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">짝 인터뷰!<br><b>How long have you been ~ing?</b><br>→ I have been ~ing for / since ~.</div>
+<ul class="ex"><li>How long have you been learning English? – For six years.</li><li>How long have you been living here? – Since 2018.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nIt ____ since this morning.",["rains","is raining","has been raining","was raining","has rained been"],2,"since + 과거 시점 → 현재완료 진행형"],
+["m","빈칸에 알맞은 것은?\nShe has been studying English ____ five years.",["since","for","during","ago","at"],1,"기간 → for"],
+["m","어법상 어색한 것은?",["I have been living here since 2015.","He has been playing games for three hours.","We have been knowing each other for ten years.","They have been talking on the phone since lunch.","It has been snowing all day."],2,"know는 진행형 ✕ → have known"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n너는 얼마나 오랫동안 피아노를 쳐 왔니?",["How long do you play the piano?","How long have you been playing the piano?","How long are you playing the piano?","How long did you been playing the piano?","How long have you playing the piano?"],1,"How long + have you been -ing?"],
+["m","두 문장을 한 문장으로 바르게 나타낸 것은?\nI started cleaning two hours ago. I am still cleaning.",["I cleaned for two hours.","I have been cleaning for two hours.","I have been cleaning since two hours.","I am cleaning two hours ago.","I had cleaned for two hours."],1,"과거 시작 + 지금도 진행 → have been -ing + for 기간"],
+["w","괄호 안의 동사를 현재완료 진행형으로 쓰시오.\nThe baby (cry) since midnight.",["has been crying"],"3인칭 단수 → has been crying"],
+["w","for를 이용해 두 문장을 한 문장으로 쓰시오.\nTom began to read a book an hour ago. He is still reading it.",["Tom has been reading a book for an hour.","Tom has been reading a book for one hour.","Tom has been reading it for an hour."],"has been -ing + for 기간"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nI have been waited for you since 3 o'clock.",["waiting"],"have been + -ing"]],
+h:[
+["m","빈칸에 알맞은 것은?\nMy dad ____ for the same company since 2010.",["works","is working","has been working","have been working","worked"],2,"since 2010 + 3인칭 단수 → has been working"],
+["m","빈칸에 since가 알맞은 것은?",["I've been jogging ____ an hour.","She's been sleeping ____ 10 p.m.","They've been dancing ____ two hours.","He's been reading ____ a long time.","We've been waiting ____ thirty minutes."],1,"10 p.m. = 과거 시점 → since"],
+["m","어법상 옳은 것은?",["She has been liking him for years.","I have been having this bag since I was 10.","He has been fixing the car since this morning.","They have been belonging to the club.","We have been knowing the answer."],2,"like, have(소유), belong, know는 진행형 ✕"],
+["m","대화의 빈칸에 알맞은 것은?\nA: You look tired.\nB: I ____ for my exam all night.",["study","studied","have been studying","am studied","will study"],2,"밤새 지금까지 공부해 옴 → have been studying"],
+["m","밑줄 친 부분이 어법상 어색한 것은?",["How long __have you been learning__ Chinese?","It __has been raining__ for a week.","She __has been watching__ TV yesterday.","I__'ve been thinking__ about you.","He __has been working out__ since January."],2,"yesterday(과거)와 현재완료 진행형 ✕"],
+["m","다음 상황을 한 문장으로 바르게 표현한 것은?\nMina started to wait for the bus at 8:00. It's 8:30 now, and she is still waiting.",["Mina waited for the bus for 30 minutes.","Mina has been waiting for the bus for 30 minutes.","Mina has been waiting for the bus since 30 minutes.","Mina is waiting for the bus at 8:00.","Mina had waited for the bus since 8:30."],1,"for + 기간(30 minutes)"],
+["m","두 문장에 대한 설명으로 옳은 것은?\n(A) I have painted the wall.\n(B) I have been painting the wall.",["(A)는 아직 칠하는 중이다.","(B)는 칠하기를 끝냈다.","(A)는 다 칠한 결과를, (B)는 지금까지 계속 칠하고 있음을 강조한다.","둘은 의미가 완전히 같다.","(B)는 과거에만 칠했다."],2,"현재완료 = 완료·결과 / 현재완료 진행 = 계속·진행"],
+["m","빈칸에 알맞은 것은?\nWhen I arrived at the café, Jane ____ for an hour.",["has been waiting","had been waiting","is waiting","waits","have been waited"],1,"과거(arrived) 기준까지 계속 → 과거완료 진행",1],
+["m","어법상 어색한 것의 개수는?\n(a) I have been knowing her since childhood.\n(b) It has been snowing since last night.\n(c) He has been working here two years ago.\n(d) How long have you been waiting?\n(e) She have been practicing for months.",["1개","2개","3개","4개","5개"],2,"(a) have known (c) ago ✕ → for two years (e) has",1],
+["m","현재완료 진행형(have been -ing)으로 바꿀 수 없는 것은?",["I have read this book for an hour.","She has played tennis since noon.","They have owned this house for 20 years.","He has run for 30 minutes.","We have studied since 7."],2,"own(소유)은 상태 동사 → 진행형 ✕",1],
+["w","괄호 안의 동사를 알맞은 형태로 쓰시오. (현재완료 진행형)\nWe (talk) on the phone for two hours.",["have been talking"],"have been + -ing"],
+["w","빈칸에 for 또는 since를 쓰시오.\nShe has been playing the violin ____ she was seven.",["since"],"since + 과거 시점(주어+동사)"],
+["w","since를 이용해 두 문장을 한 문장으로 쓰시오.\nIt started to rain on Monday. It is still raining.",["It has been raining since Monday."],"has been -ing + since 과거 시점"],
+["w","괄호 안의 말을 이용해 영작하시오.\n너는 얼마나 오랫동안 영어를 공부해 왔니? (how long, study, English)",["How long have you been studying English?"],"How long + have + 주어 + been -ing?"],
+["w","틀린 부분을 고쳐 문장 전체를 다시 쓰시오.\nI have been knowing Tom for ten years.",["I have known Tom for ten years."],"know는 진행형 ✕ → 현재완료",1]]});
+
+/* ── UNIT 8 의문사 + to부정사 ── */
+U.push({t:"의문사 + to부정사",ic:"🧭",sum:"what / how / where / when / which + to부정사 → '무엇을/어떻게 ~할지'",
+s:[
+["의문사 + to부정사",`<div class="f">의문사 + to + 동사원형 → 명사 역할</div>
+<table class="tb"><tr><th>표현</th><th>의미</th></tr>
+<tr><td>what to do</td><td>무엇을 할지</td></tr><tr><td>how to swim</td><td>수영하는 방법 / 어떻게 수영할지</td></tr>
+<tr><td>where to go</td><td>어디로 갈지</td></tr><tr><td>when to start</td><td>언제 시작할지</td></tr>
+<tr><td>which to choose</td><td>어느 것을 고를지</td></tr><tr><td>who(m) to ask</td><td>누구에게 물어볼지</td></tr></table>`],
+["바꿔 쓰기: should",`<div class="f">의문사 + to부정사 = 의문사 + 주어 + should + 동사원형</div>
+<ul class="ex"><li>I don't know <b>what to say</b>. = I don't know <b>what I should say</b>.</li>
+<li>She didn't know <b>where to go</b>. = She didn't know <b>where she should go</b>.</li></ul>
+<div class="warn">⚠️ 주어는 문장의 주어에 맞추기! 어순은 주어 + should (should I ✕)</div>`],
+["문장 속 자리",`<ul class="ex"><li>주어: <b>How to use it</b> is important.</li>
+<li>목적어: Tell me <b>where to put</b> it.</li>
+<li>직접목적어: He showed me <b>how to cook</b> ramen.</li>
+<li>보어: The problem is <b>what to buy</b>.</li></ul>`],
+["주의할 점",`<div class="warn">⚠️ <b>why to</b> ✕ → why는 to부정사와 쓰지 않는다</div>
+<ul class="ex"><li>I don't know who to talk <b>to</b>. <span>talk to someone → 전치사 남기기</span></li>
+<li>I can't decide what to write <b>about</b>.</li>
+<li>Do you know <b>which bus to take</b>? <span>which / what + 명사 + to부정사</span></li></ul>`],
+["🔥 고등 응용",`<ul class="ex"><li>I can't decide <b>whether to</b> go or not. <span>whether + to부정사 (if to ✕)</span></li>
+<li>Let me know <b>what time to</b> leave. <span>의문사 + 명사 + to부정사</span></li>
+<li>He didn't know what to do.<br>= He didn't know what he <b>should</b> do. <span>과거 문장이어도 should 그대로</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">친구에게 방법을 물어보고 알려 주세요.<br><b>Can you tell me how to ~?</b><br>→ Sure. First, ~.</div>
+<ul class="ex"><li>Can you tell me how to make ramen?</li><li>Do you know where to buy cheap shoes?</li><li>I don't know what to do this weekend.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nI don't know ____ to do next.",["why","what","that","if","whose"],1,"what to do: 무엇을 할지"],
+["m","다음 문장과 의미가 같은 것은?\nPlease tell me where to park my car.",["Please tell me where I park my car.","Please tell me where I should park my car.","Please tell me where should I park my car.","Please tell me where parking my car.","Please tell me where I parked my car."],1,"의문사 + 주어 + should + 동사원형"],
+["m","어법상 어색한 것은?",["I learned how to ride a bike.","She asked me which dress to wear.","Tell me when to start.","I don't know why to go there.","We discussed where to have lunch."],3,"why to ✕"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n그는 나에게 컴퓨터 사용법을 보여 주었다.",["He showed me how to use the computer.","He showed me how use the computer.","He showed me what to use the computer.","He showed me how using the computer.","He showed to me how to using the computer."],0,"how to + 동사원형 = ~하는 방법"],
+["m","빈칸에 들어갈 말이 바르게 짝지어진 것은?\n• I can't decide ____ to buy, the red one or the blue one.\n• Do you know ____ to get to the station?",["what – where","which – how","how – which","where – what","who – why"],1,"둘 중 선택 → which / 가는 방법 → how"],
+["w","우리말에 맞게 의문사 + to부정사로 빈칸을 채우시오.\nI don't know ____. (무엇을 말해야 할지)",["what to say"],"what to + 동사원형"],
+["w","두 문장의 의미가 같도록 빈칸을 채우시오.\nShe didn't know where she should go.\n= She didn't know ____.",["where to go"],"where + 주어 + should = where to"],
+["w","우리말에 맞게 배열하시오.\n언제 떠나야 할지 알려 줘.\n(me / leave / tell / to / when)",["Tell me when to leave."],"tell + 사람 + when to"]],
+h:[
+["m","빈칸에 알맞은 것은?\nCan you teach me ____ to make kimchi?",["what","how","why","which","who"],1,"만드는 방법 → how to"],
+["m","빈칸에 들어갈 수 없는 것은?\nI'm not sure ____ to go.",["where","when","why","whether","how"],2,"why to ✕"],
+["m","밑줄 친 부분과 바꿔 쓸 수 있는 것은?\nWe talked about __what to eat__ for dinner.",["what we eat","what we should eat","what should we eat","what eating","what we ate"],1,"의문사 + 주어 + should + 동사원형"],
+["m","어법상 옳은 것은?",["I don't know what doing.","Tell me how I to use it.","She showed me where to put the box.","He asked me why to study.","I can't decide what wear."],2,"① what to do ② how to use ④ why ✕ ⑤ what to wear"],
+["m","밑줄 친 부분이 문장에서 '주어' 역할을 하는 것은?",["I know __how to swim__.","__How to save money__ is important.","The question is __when to leave__.","He told me __what to do__.","Let me know __where to meet__."],1,"② 동사 is의 주어"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n나는 누구에게 도움을 요청해야 할지 몰랐다.\nI didn't know ____ ask for help.",["who to","whom should","who I","to who","what to"],0,"who(m) to + 동사원형"],
+["m","빈칸에 알맞은 것은?\nI didn't know which way ____.",["go","to go","going","went","should go"],1,"which + 명사 + to부정사"],
+["m","빈칸에 알맞은 것은?\nI'm trying to decide ____ to accept the job or not.",["if","that","whether","what","which"],2,"whether + to부정사 (if to ✕)",1],
+["m","어법상 어색한 것의 개수는?\n(a) I don't know who to talk to.\n(b) Tell me what time to come.\n(c) She wondered why to call him.\n(d) He explained how to solve it.\n(e) I can't decide if to go.",["1개","2개","3개","4개","5개"],1,"(c) why to ✕ (e) if to ✕ → whether to",1],
+["m","다음 문장을 바르게 바꿔 쓴 것은?\nHe didn't know what to write about.",["He didn't know what he should write about.","He didn't know what should he write.","He didn't know what he writes.","He didn't know about what to write it.","He didn't know what writing about."],0,"what + 주어 + should + 동사원형 (+ 전치사 about 유지)",1],
+["w","우리말에 맞게 빈칸을 채우시오.\n나는 이 문제를 어떻게 풀어야 할지 모르겠다.\nI don't know ____ this problem.",["how to solve"],"how to + 동사원형"],
+["w","두 문장의 의미가 같도록 빈칸을 채우시오.\nTell me when I should start.\n= Tell me ____.",["when to start"],"when + 주어 + should = when to"],
+["w","우리말에 맞게 배열하시오.\n그녀는 어느 책을 사야 할지 결정할 수 없었다.\n(couldn't / she / book / decide / to / which / buy)",["She couldn't decide which book to buy."],"which + 명사 + to부정사"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nI don't know why to do with this money.",["what"],"why to ✕ → 무엇을 할지 = what to do"],
+["w","빈칸에 알맞은 말을 쓰시오. (2단어)\nI haven't decided whether I should stay or leave.\n= I haven't decided ____ stay or leave.",["whether to"],"whether + to부정사",1]]});
+
+/* ── UNIT 9 현재분사 ── */
+U.push({t:"현재분사",ic:"🏃",sum:"동사-ing → 형용사 역할 '~하는, ~하고 있는'",
+s:[
+["현재분사 = 동사-ing (형용사 역할)",`<div class="f">동사 + -ing → '~하는 / ~하고 있는' (능동·진행)</div>
+<ul class="ex"><li>a <b>crying</b> baby <span>울고 있는 아기</span></li>
+<li>the <b>rising</b> sun <span>떠오르는 해</span></li>
+<li>a <b>barking</b> dog <span>짖는 개</span></li></ul>`],
+["위치: 앞? 뒤?",`<ul class="ex"><li>혼자 꾸밀 때 → 명사 <b>앞</b>: a <b>sleeping</b> cat</li>
+<li>다른 말과 함께(구) → 명사 <b>뒤</b>: the cat <b>sleeping on the sofa</b></li>
+<li>The man <b>wearing a red cap</b> is my uncle. <span>빨간 모자를 쓰고 있는 남자</span></li></ul>`],
+["현재분사 vs 과거분사",`<table class="tb"><tr><th>분사</th><th>의미</th><th>예</th></tr>
+<tr><td>현재분사 -ing</td><td>능동 · 진행 (~하는)</td><td>the boy <b>playing</b> soccer</td></tr>
+<tr><td>과거분사 p.p.</td><td>수동 · 완료 (~된, ~당한)</td><td>the window <b>broken</b> by Tom</td></tr></table>
+<div class="tip">💡 감정: <b>exciting</b> 신나게 하는(원인) / <b>excited</b> 신이 난(사람이 느낌)<br>The game was exciting. / I was excited.</div>`],
+["현재분사 vs 동명사",`<ul class="ex"><li>a <b>sleeping</b> baby <span>자고 있는 아기 → 분사(상태·동작)</span></li>
+<li>a <b>sleeping</b> bag <span>잠을 위한 가방 → 동명사(용도)</span></li>
+<li>a <b>swimming</b> pool / a <b>washing</b> machine <span>동명사(용도)</span></li></ul>
+<div class="tip">💡 진행형(be + -ing), 보어(I saw him <b>running</b>.)의 -ing도 현재분사</div>`],
+["🔥 고등 응용",`<ul class="ex"><li>The girl (<b>who is</b>) dancing on stage is my sister. <span>주격 관계대명사 + be 생략 = 분사</span></li>
+<li><b>Walking</b> down the street, I met Tom. <span>분사구문 = While I was walking down the street</span></li>
+<li class="no">The car parking in front of my house ✕ → <b>parked</b> <span>차는 '주차되는' 것</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">교실 친구를 분사로 소개해 보세요.<br><b>The boy/girl ~ing ~ is ___.</b></div>
+<ul class="ex"><li>The girl sitting next to me is Jiwoo.</li><li>The boy wearing glasses is my best friend.</li><li>The student talking to the teacher is Minho.</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nLook at the ____ baby in the cradle.",["sleep","sleeping","slept","sleeps","to sleep"],1,"자고 있는 → sleeping (단독 → 명사 앞)"],
+["m","빈칸에 알맞은 것은?\nThe man ____ a red cap is my uncle.",["wear","wore","wearing","worn","to wearing"],2,"쓰고 있는 → wearing (구 → 명사 뒤)"],
+["m","밑줄 친 부분의 쓰임이 나머지와 다른 것은?",["a __running__ man","a __swimming__ pool","a __smiling__ girl","a __barking__ dog","a __flying__ bird"],1,"②는 용도를 나타내는 동명사(수영을 위한 수영장)"],
+["m","어법상 어색한 것은?",["The game was exciting.","I was boring during the class.","The news was surprising.","She was interested in art.","We were tired after the hike."],1,"사람이 지루함을 느낌 → bored"],
+["m","빈칸에 들어갈 말이 바르게 짝지어진 것은?\n• The boy (A) by the tree is Tom.\n• I found a window (B) by the storm.",["standing – broken","stood – breaking","standing – breaking","stood – broken","stands – broke"],0,"서 있는(능동) standing / 깨진(수동) broken"],
+["w","괄호 안의 동사를 알맞은 형태로 쓰시오.\nWho is the girl (talk) with your mom?",["talking"],"이야기하고 있는 → 현재분사"],
+["w","우리말에 맞게 배열하시오.\n벤치에 앉아 있는 남자는 나의 선생님이다.\n(sitting / the man / on the bench) is my teacher.",["The man sitting on the bench is my teacher.","The man sitting on the bench"],"명사 + 분사구"],
+["w","관계대명사와 be동사를 생략해 문장을 다시 쓰시오.\nThe dog which is barking loudly is mine.",["The dog barking loudly is mine."],"which is 생략 → 분사"]],
+h:[
+["m","빈칸에 알맞은 것은?\nI saw a ____ star last night.",["fall","falling","fell","falls","to fall"],1,"떨어지는 별 → falling"],
+["m","빈칸에 알맞은 것은?\nThe children ____ in the park look happy.",["play","played","playing","plays","to playing"],2,"공원에서 놀고 있는 → playing"],
+["m","밑줄 친 부분이 현재분사인 것은?",["My hobby is __collecting__ stamps.","I enjoy __watching__ movies.","Look at the __dancing__ girls.","He gave up __smoking__.","We need a __washing__ machine."],2,"③ 춤추고 있는 소녀들 / 나머지는 동명사"],
+["m","어법상 옳은 것은?",["The movie was very bored.","I was exciting about the trip.","It was an amazing experience.","He was surprising at the news.","The lecture was interested."],2,"① boring ② excited ④ surprised ⑤ interesting"],
+["m","괄호 안의 동사의 알맞은 형태끼리 짝지어진 것은?\n• There is a cat (A) (hide) under the car.\n• This is a letter (B) (write) in English.",["hiding – written","hidden – writing","hiding – writing","hid – written","hide – write"],0,"숨어 있는(능동) hiding / 쓰인(수동) written"],
+["m","밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> The girl __singing__ on the stage is my friend.",["__Singing__ songs is fun.","Her job is __singing__.","He stopped __singing__.","The man __singing__ a song is my dad.","Thank you for __singing__."],3,"<보기>와 ④는 명사를 꾸미는 현재분사"],
+["m","다음 문장에서 생략된 말은?\nThe boy talking to Mr. Park is my brother.",["who","who is","which is","that was","whom is"],1,"The boy (who is) talking ~"],
+["m","밑줄 친 부분과 의미가 같은 것은?\n__Walking along the beach__, I found a pretty shell.",["While I was walking along the beach","Because I walk along the beach","Though I walked along the beach","If I walk along the beach","Unless I walked along the beach"],0,"분사구문 = 접속사 + 주어 + 동사",1],
+["m","어법상 어색한 것은?",["The leaves falling from the tree are red.","The man injured in the accident was taken to hospital.","There is a boy calling your name.","I have a friend living in Canada.","The car parking in front of my house is new."],4,"차는 '주차된' 것 → parked",1],
+["m","어법상 옳은 것의 개수는?\n(a) The rising sun was beautiful.\n(b) I bought a book writing in French.\n(c) The bored students fell asleep.\n(d) People waiting in line looked tired.\n(e) The movie was so touched.",["1개","2개","3개","4개","5개"],2,"(a)(c)(d) ○ / (b) written (e) touching",1],
+["w","괄호 안의 동사를 알맞은 형태로 쓰시오.\nThe girl (wave) at us is my cousin.",["waving"],"손을 흔들고 있는 → waving"],
+["w","괄호 안의 단어를 알맞은 형태로 쓰시오.\nThe soccer game was really (excite).",["exciting"],"경기가 신나게 함(원인) → exciting"],
+["w","관계대명사와 be동사를 생략해 문장을 다시 쓰시오.\nI know the woman who is standing at the bus stop.",["I know the woman standing at the bus stop."],"who is 생략"],
+["w","배열하시오. (동사 하나는 알맞게 변형)\n노래하고 있는 새들을 봐.\n(the birds / sing / look at)",["Look at the singing birds.","Look at the birds singing."],"단독 분사 → 명사 앞"],
+["w","밑줄 친 부분을 분사구문으로 바꾸시오.\n__While I was walking home__, I met my old friend.\n→ ____, I met my old friend.",["Walking home","While walking home"],"접속사·주어·be 생략 → Walking",1]]});
+
+/* ── UNIT 10 as + 원급 + as ── */
+U.push({t:"as + 형용사/부사 원급 + as",ic:"⚖️",sum:"as + 원급 + as → '…만큼 ~한/하게'",
+s:[
+["원급 비교 공식",`<div class="f">as + 형용사 / 부사 원급 + as → '…만큼 ~한 / ~하게'</div>
+<ul class="ex"><li>Tom is <b>as tall as</b> his father. <span>Tom은 아버지만큼 키가 크다.</span></li>
+<li>She runs <b>as fast as</b> I do. <span>그녀는 나만큼 빨리 달린다.</span></li></ul>
+<div class="tip">💡 as와 as 사이에는 <b>원급</b>만! (taller, tallest ✕)</div>`],
+["부정: not as(so) ~ as",`<div class="f">A is not as(so) + 원급 + as B → 'A는 B만큼 ~하지 않다'</div>
+<ul class="ex"><li>I am <b>not as tall as</b> Tom.</li>
+<li>= Tom is <b>taller than</b> I (am).</li>
+<li>= I am <b>shorter than</b> Tom.</li></ul>
+<div class="warn">⚠️ 비교급으로 바꿀 때 주어가 바뀌는지 꼭 확인!</div>`],
+["형용사? 부사?",`<ul class="ex"><li>He is as <b>quick</b> as a cat. <span>be동사 뒤 → 형용사</span></li>
+<li>He moves as <b>quickly</b> as a cat. <span>일반동사 수식 → 부사</span></li>
+<li>She sings as <b>beautifully</b> as a bird.</li></ul>
+<div class="tip">💡 as ~ as를 지우고 문장을 봐: He moves quickly. → 부사!</div>`],
+["배수 표현",`<div class="f">배수사 + as + 원급 + as = 배수사 + 비교급 + than</div>
+<ul class="ex"><li>This room is <b>twice as big as</b> that one. <span>2배</span></li>
+<li>This rope is <b>three times as long as</b> that one. <span>3배</span></li>
+<li>= This rope is <b>three times longer than</b> that one.</li>
+<li>My bag is <b>half as heavy as</b> yours. <span>절반</span></li></ul>`],
+["🔥 고등 응용",`<ul class="ex"><li>Come home <b>as soon as possible</b>. = as soon as <b>you can</b>.</li>
+<li>Read <b>as many books as</b> you can. / Drink <b>as much water as</b> possible. <span>셀 수 있으면 many, 없으면 much</span></li>
+<li><b>No other</b> student in my class is <b>as tall as</b> Minho.<br>= Minho is <b>the tallest</b> student in my class. <span>원급으로 최상급 의미</span></li></ul>`],
+["🗣️ 말해보기",`<div class="talk">짝과 나를 비교해 보세요.<br><b>I'm as ~ as you. / I'm not as ~ as you.</b></div>
+<ul class="ex"><li>I'm as tall as Jiwon.</li><li>I can't run as fast as Minho.</li><li>My bag is twice as heavy as yours!</li></ul>`]],
+b:[
+["m","빈칸에 알맞은 것은?\nMy bag is as ____ as yours.",["heavy","heavier","heaviest","heavily","more heavy"],0,"as + 원급(형용사) + as"],
+["m","빈칸에 알맞은 것은?\nShe speaks English as ____ as a native speaker.",["fluent","fluently","more fluent","fluency","most fluently"],1,"speaks(일반동사) 수식 → 부사"],
+["m","다음 문장과 의미가 같은 것은?\nJinho is not as old as Minsu.",["Jinho is older than Minsu.","Minsu is younger than Jinho.","Minsu is older than Jinho.","Jinho and Minsu are the same age.","Minsu is not older than Jinho."],2,"진호는 민수만큼 나이가 많지 않다 → 민수가 더 많다"],
+["m","우리말을 영어로 바르게 옮긴 것은?\n이 방은 저 방보다 두 배 크다.",["This room is two as big as that one.","This room is twice as big as that one.","This room is as twice big as that one.","This room is twice as bigger as that one.","This room is twice big as that one."],1,"배수사 + as + 원급 + as"],
+["m","어법상 어색한 것은?",["I can run as fast as you.","This book is as interesting as that one.","He is not so tall as his brother.","She sings as beautiful as a bird.","Call me as soon as possible."],3,"sings 수식 → beautifully"],
+["w","괄호 안의 말을 이용해 영작하시오.\n나는 내 언니만큼 키가 크다. (tall, my sister)",["I am as tall as my sister.","I'm as tall as my sister."],"as + 원급 + as"],
+["w","두 문장의 의미가 같도록 빈칸을 채우시오.\nPlease answer as quickly as possible.\n= Please answer as quickly as ____.",["you can"],"as ~ as possible = as ~ as 주어 can"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nThis box is three times as heavier as that one.",["heavy"],"as ~ as 사이는 원급"]],
+h:[
+["m","빈칸에 알맞은 것은?\nToday is as ____ as yesterday.",["cold","colder","coldest","coldly","more cold"],0,"be동사 뒤 → 형용사 원급"],
+["m","빈칸에 알맞은 것은?\nHe didn't work as ____ as his coworkers.",["hard","harder","hardly","hardest","more hard"],0,"hard(부사: 열심히) / hardly는 '거의 ~않다'"],
+["m","다음 문장과 의미가 같은 것은?\nMy phone is not as expensive as yours.",["My phone is more expensive than yours.","Your phone is cheaper than mine.","Your phone is more expensive than mine.","My phone is as expensive as yours.","Your phone is not more expensive than mine."],2,"내 것이 덜 비싸다 → 네 것이 더 비싸다"],
+["m","어법상 옳은 것은?",["She is as smarter as her brother.","He drives as careful as his dad.","I'm not as busy as you.","This is as the same as that.","My dog is as big than your dog."],2,"① smart ② carefully ④ the same as ⑤ as big as"],
+["m","우리말과 같도록 빈칸에 알맞은 것은?\n이 다리는 저 다리보다 세 배 길다.\nThis bridge is ____ that one.",["three as long as","three times as long as","as three times long as","three times as longer as","three times long as"],1,"배수사(three times) + as + 원급 + as"],
+["m","밑줄 친 부분과 바꿔 쓸 수 있는 것은?\nI'll finish it __as soon as possible__.",["as soon as I can","as soon as I could","as soon as possibly","as sooner as I can","so soon than possible"],0,"현재·미래 → as soon as I can"],
+["m","빈칸에 들어갈 말이 바르게 짝지어진 것은?\n• She is as (A) as a model.\n• She walks as (B) as a model.",["beautiful – gracefully","beautifully – graceful","beautiful – graceful","beautifully – gracefully","beauty – grace"],0,"is 뒤 형용사 / walks 수식 부사"],
+["m","다음 문장과 의미가 같은 것은?\nNo other mountain in South Korea is as high as Hallasan.",["Hallasan is the highest mountain in South Korea.","Hallasan is not high.","Hallasan is as high as other mountains.","Some mountains in South Korea are higher than Hallasan.","Hallasan is lower than any other mountain."],0,"No other ~ as 원급 as = 최상급",1],
+["m","빈칸에 알맞은 것은?\nI have as ____ books as my brother.",["many","much","more","most","a lot"],0,"셀 수 있는 명사 books → as many + 명사 + as",1],
+["m","어법상 어색한 것의 개수는?\n(a) Read as many books as you can.\n(b) He earns twice as much money as I do.\n(c) This is half as large as that.\n(d) Drink as much water as possible.\n(e) I don't have as much friends as you.",["1개","2개","3개","4개","5개"],0,"(e) friends(셀 수 있음) → as many friends",1],
+["w","괄호 안의 말을 이용해 영작하시오.\n너는 나만큼 빨리 달릴 수 없다. (run, fast)",["You can't run as fast as me.","You can't run as fast as I can.","You can't run as fast as I.","You can't run as fast as I do."],"as + 원급(부사) + as"],
+["w","as ~ as를 이용해 빈칸을 채우시오.\nMinji is taller than Sora.\n= Sora is not ____ Minji.",["as tall as","so tall as"],"not as + 원급 + as"],
+["w","빈칸에 알맞은 말을 쓰시오. (4단어)\n이 상자는 저 상자보다 두 배 무겁다.\nThis box is ____ that one.",["twice as heavy as"],"twice + as + 원급 + as"],
+["w","틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)\nPlease speak as clear as you can.",["clearly"],"speak 수식 → 부사"],
+["w","원급을 이용해 같은 의미가 되도록 빈칸을 채우시오.\nJisu is the smartest student in my class.\n= No other student in my class is ____ Jisu.",["as smart as","so smart as"],"No other ~ as 원급 as = 최상급",1]]});
+
+(function(){let n=0;U.forEach(u=>[u.b,u.h].forEach(L=>L.forEach(q=>{if(q[0]!=="m")return;
+ if(/[①②③④⑤]/.test(q[4]+q[1])||q[2].some(o=>/^\d개$|^\(/.test(o)))return;
+ const t=[3,4,0,1,2,4,3,1,0,2][n++%10];if(t!==q[3]){const x=q[2][t];q[2][t]=q[2][q[3]];q[2][q[3]]=x;q[3]=t}})))})();
+
+const SAVE_URL="https://script.google.com/macros/s/AKfycbw0SDzVf8dPrc-pX0A2g9-R3NY9z2JCZJZuvFGDlVUhRHwFNsQvRMs_2pioyOvUPgLfvA/exec";
+const LOGIN_URL="https://script.google.com/macros/s/AKfycbzOBbdz92h9WjwxTAmOsyQL4DMsk9qiVTKVzzQIOjtojJBxkCTZ-36c6cQCjcP3CUo_/exec";
+const P=new URLSearchParams(location.search);const HW=P.get("mode")==="hw";
+const $=s=>document.querySelector(s),app=$("#app");
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt=s=>esc(s).replace(/__(.+?)__/g,"<u>$1</u>").replace(/\n/g,"<br>");
+const C="①②③④⑤";
+const BASE=location.href.split(/[?#]/)[0];
+const hwURL=u=>BASE+"?mode=hw&u="+u;
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`´]/g,"'")+" ";
+ const R=[["can't","cannot"],["can not","cannot"],["won't","will not"],["wouldn't","would not"],["couldn't","could not"],["shouldn't","should not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["i'm","i am"],["you're","you are"],["we're","we are"],["they're","they are"],["it's","it is"],["that's","that is"],["i've","i have"],["you've","you have"],["we've","we have"],["they've","they have"],["i'll","i will"],["you'll","you will"],["we'll","we will"],["she'll","she will"],["he'll","he will"],["they'll","they will"],["let's","let us"]];
+ for(const [a,b] of R)s=s.split(" "+a+" ").join(" "+b+" ").split(" "+a).join(" "+b);
+ return s.replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim()}
+const okW=(v,a)=>{const n=norm(v);return !!n&&a.some(x=>norm(x)===n)};
+document.body.classList.toggle("board",!HW);
+$("#mdl").textContent=HW?" · 숙제":" · 전자칠판";
+$("#lg").onclick=()=>HW?hwHome():home();
+
+/* ════════ 전자칠판 ════════ */
+let team=JSON.parse(LS.get("m3g_team")||"[0,0]"),cls=+(LS.get("m3g_cls")||12);
+function hdrBoard(){ $("#hx").innerHTML=`<button class="hb" id="pk">🎲 번호 뽑기</button> <button class="hb" id="fs">⛶ 전체화면</button>`;
+ $("#fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+ $("#pk").onclick=pick}
+function pick(){const d=document.createElement("div");d.className="pick";
+ d.innerHTML=`<div style="font-size:1.2em;margin-bottom:10px">오늘의 주인공은…</div><div class="big" id="pn">?</div>
+ <div class="row" style="justify-content:center">인원 <input type="text" id="pc" value="${cls}" style="width:80px;text-align:center"> 명 <button class="btn b2" id="pg">다시 뽑기</button> <button class="btn gh" id="px">닫기</button></div>`;
+ document.body.appendChild(d);const go=()=>{cls=Math.max(1,parseInt($("#pc").value)||12);LS.set("m3g_cls",cls);let k=0;const t=setInterval(()=>{$("#pn").textContent=1+Math.floor(Math.random()*cls);if(++k>14)clearInterval(t)},70)};
+ $("#pg").onclick=go;$("#px").onclick=()=>d.remove();go()}
+function home(){hdrBoard();history.replaceState(null,"",BASE);
+ app.innerHTML=`<span class="eye">중3 상반기 문법 · 10단원</span><h1>개념 설명 + 나와서 풀기</h1>
+ <p class="muted">단원을 고르면 <b>개념 슬라이드</b> → <b>나와서 풀기</b>(객관식·서술형) → <b>숙제 링크</b> 순서로 진행해요. 🔥 표시는 고등 응용 문제예요.</p>
+ <div class="grid">${U.map((u,i)=>`<div class="uc"><span class="no">UNIT ${String(i+1).padStart(2,"0")}</span><h3>${u.ic} ${esc(u.t)}</h3><p>${esc(u.sum)}</p>
+ <div class="bt"><button class="btn sm" data-u="${i}" data-t="c">📖 개념</button><button class="btn b2 sm" data-u="${i}" data-t="q">🙋 나와서 풀기</button><button class="btn gh sm" data-u="${i}" data-t="h">🏠 숙제</button></div></div>`).join("")}</div>
+ <p class="muted" style="margin-top:18px">학생 숙제 전체 링크: <b>${esc(BASE)}?mode=hw</b></p>`;
+ app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u,b.dataset.t))}
+let cu=0,tab="c",si=0,qs="b",qi=0;
+function unit(i,t){cu=i;tab=t||"c";si=0;qi=0;qs="b";history.replaceState(null,"",BASE+"?u="+(i+1));render()}
+function render(){const u=U[cu];
+ app.innerHTML=`<span class="eye">UNIT ${String(cu+1).padStart(2,"0")}</span><h1>${u.ic} ${esc(u.t)}</h1>
+ <div class="tabs"><button data-t="c" class="${tab==="c"?"on":""}">📖 개념 설명</button><button data-t="q" class="${tab==="q"?"on":""}">🙋 나와서 풀기</button><button data-t="h" class="${tab==="h"?"on":""}">🏠 숙제 링크</button>
+ <span style="flex:1"></span><button data-p="-1">◀ 이전 단원</button><button data-p="1">다음 단원 ▶</button></div><div id="pane"></div>`;
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+ app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const n=cu+ +b.dataset.p;if(n>=0&&n<U.length)unit(n,tab)});
+ ({c:slides,q:quiz,h:hwLink})[tab]()}
+function slides(){const S=U[cu].s,s=S[si];
+ $("#pane").innerHTML=`<div class="slide"><h2>${s[0]}</h2>${s[1]}</div>
+ <div class="nav"><button class="btn gh arw" id="pv" ${si?"":"disabled"}>◀</button><div class="dots">${S.map((_,k)=>`<i class="${k===si?"on":""}" data-k="${k}"></i>`).join("")}</div>
+ ${si<S.length-1?`<button class="btn arw" id="nx">▶</button>`:`<button class="btn b2" id="go">🙋 문제 풀러 가기</button>`}</div>`;
+ $("#pv").onclick=()=>{si--;slides()};const n=$("#nx");if(n)n.onclick=()=>{si++;slides()};const g=$("#go");if(g)g.onclick=()=>{tab="q";render()};
+ document.querySelectorAll(".dots i").forEach(d=>d.onclick=()=>{si=+d.dataset.k;slides()})}
+document.addEventListener("keydown",e=>{if(HW||e.target.tagName==="INPUT")return;
+ if(tab==="c"&&$(".slide")){if(e.key==="ArrowRight"&&si<U[cu].s.length-1){si++;slides()}if(e.key==="ArrowLeft"&&si>0){si--;slides()}}
+ else if(tab==="q"&&$(".qcard")){const L=U[cu][qs==="b"?"b":"h"];if(e.key==="ArrowRight"&&qi<L.length-1){qi++;quiz()}if(e.key==="ArrowLeft"&&qi>0){qi--;quiz()}}});
+function teamHTML(){return `<div class="team"><span class="ta">A팀</span><b class="ta">${team[0]}</b><button data-tm="0">+1</button><span style="width:8px"></span><span class="tb2">B팀</span><b class="tb2">${team[1]}</b><button data-tm="1">+1</button><button data-tm="r" title="점수 초기화">↺</button></div>`}
+function bindTeam(){document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{const v=b.dataset.tm;if(v==="r"){if(!confirm("팀 점수를 0으로 할까요?"))return;team=[0,0]}else team[+v]++;LS.set("m3g_team",JSON.stringify(team));document.querySelector(".team").outerHTML=teamHTML();bindTeam()})}
+function quiz(){const L=U[cu][qs==="b"?"b":"h"],q=L[qi],mc=q[0]==="m",hot=mc?q[5]:q[4];
+ $("#pane").innerHTML=`<div class="qbar"><div class="tabs" style="margin:0"><button data-s="b" class="${qs==="b"?"on":""}">수업 문제 ${U[cu].b.length}</button><button data-s="h" class="${qs==="h"?"on":""}">숙제 문제 ${U[cu].h.length} (복습)</button></div><span style="flex:1"></span>${teamHTML()}</div>
+ <div class="qcard"><div class="qn">Q${qi+1} / ${L.length} <span class="tag">${mc?"객관식":"서술형"}</span>${hot?`<span class="tag hot">🔥 고등 응용</span>`:""}</div>
+ <div class="qt">${fmt(q[1])}</div>
+ ${mc?`<div class="opts">${q[2].map((o,k)=>`<button class="op" data-k="${k}"><span class="c">${C[k]}</span><span>${fmt(o)}</span></button>`).join("")}</div>`
+ :`<input class="wi" id="wi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 답을 쓰거나, 칠판에 직접 써 보세요">`}
+ <div class="fb" id="fb"></div>
+ <div class="row">${mc?"":`<button class="btn ok" id="ck">✔ 확인</button>`}<button class="btn gh" id="sh">👀 정답 보기</button></div></div>
+ <div class="nav"><button class="btn gh arw" id="pv" ${qi?"":"disabled"}>◀</button><span class="muted">${qi+1} / ${L.length}</span>
+ ${qi<L.length-1?`<button class="btn arw" id="nx">▶</button>`:`<button class="btn b2" id="nx2">🏠 숙제 링크</button>`}</div>`;
+ bindTeam();
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{qs=b.dataset.s;qi=0;quiz()});
+ $("#pv").onclick=()=>{qi--;quiz()};const n=$("#nx");if(n)n.onclick=()=>{qi++;quiz()};const n2=$("#nx2");if(n2)n2.onclick=()=>{tab="h";render()};
+ const fb=$("#fb"),show=(cls,html)=>{fb.className="fb "+cls;fb.innerHTML=html};
+ const ansHTML=()=>mc?`<span class="ans">정답 ${C[q[3]]} ${fmt(q[2][q[3]])}</span><br>💡 ${esc(q[4])}`:`<span class="ans">정답: ${esc(q[2][0])}</span>${q[2].length>1?`<br><span class="muted">다른 정답: ${q[2].slice(1).map(esc).join(" / ")}</span>`:""}<br>💡 ${esc(q[3])}`;
+ if(mc)document.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===q[3]){b.classList.add("ok");document.querySelectorAll(".op").forEach(x=>x.disabled=true);show("ok","⭕ 맞았어요!<br>"+ansHTML())}else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");show("no","❌ 다시 생각해 볼까요?")}});
+ else{const wi=$("#wi");const ck=()=>{if(!wi.value.trim())return;if(okW(wi.value,q[2])){wi.className="wi ok";show("ok","⭕ 맞았어요!<br>"+ansHTML())}else{wi.className="wi no";show("no","❌ 다시 한 번! (철자·어순·형태를 확인해 보세요)")}};$("#ck").onclick=ck;wi.onkeydown=e=>{if(e.key==="Enter")ck()}}
+ $("#sh").onclick=()=>{if(mc)document.querySelectorAll(".op")[q[3]].classList.add("ok");show("sh",ansHTML())}}
+function hwLink(){const url=hwURL(cu+1);
+ $("#pane").innerHTML=`<div class="card"><h2 style="margin-top:0;color:var(--bg)">🏠 오늘 숙제: UNIT ${cu+1} ${esc(U[cu].t)}</h2>
+ <p>집에서 <b>개념 다시 보기 → 숙제 ${U[cu].h.length}문항</b>(객관식 10 + 서술형 5)을 풀어요. STELLA 학습관리 로그인 코드로 들어가고, 결과는 선생님께 자동으로 전송돼요.</p>
+ <div class="lk" id="lk">${esc(url)}</div><div class="row"><button class="btn" id="cp">📋 링크 복사</button><button class="btn gh" id="op">새 창에서 열기</button></div>
+ <div id="qr"></div><p class="muted">휴대폰 카메라로 QR을 찍으면 바로 열려요.</p></div>`;
+ $("#cp").onclick=()=>{const t=`[중3 문법 숙제] UNIT ${cu+1} ${U[cu].t}\n${url}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("#cp").textContent="✅ 복사됨"}).catch(()=>{prompt("복사해서 보내세요",t)})};
+ $("#op").onclick=()=>window.open(url,"_blank");
+ try{new QRCode($("#qr"),{text:url,width:200,height:200})}catch(e){$("#qr").style.display="none"}}
+
+/* ════════ 숙제 ════════ */
+let USR=null;try{USR=JSON.parse(LS.get("m3g_user")||"null")}catch(e){}
+async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("stellam3g:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,20)}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return "h"+(h>>>0).toString(16)}}
+const PK=()=>"m3g_p_"+(USR?USR.key:"x");
+const prog=()=>{try{return JSON.parse(LS.get(PK())||"{}")}catch(e){return {}}};
+function hdrHW(){$("#hx").innerHTML=USR?`<span style="font-size:.85em;opacity:.85">${esc(USR.name)}</span> <button class="hb" id="lo">로그아웃</button>`:"";const l=$("#lo");if(l)l.onclick=()=>{USR=null;LS.set("m3g_user","null");login()}}
+function login(msg){hdrHW();
+ app.innerHTML=`<span class="eye">중3 문법 숙제</span><h1>로그인</h1><p class="muted">STELLA 중등 학습관리에서 쓰는 <b>내 로그인 코드</b>를 입력하세요.</p>
+ <div class="card" style="max-width:420px"><input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="로그인 코드" style="font-size:20px;text-align:center;letter-spacing:2px">
+ <div style="height:10px"></div><button class="btn" id="go" style="width:100%">입장하기</button><div id="er" style="color:var(--no);font-size:14px;margin-top:8px;text-align:center">${msg?esc(msg):""}</div></div>
+ <p class="muted" style="font-size:.85em">코드를 모르면 선생님께 물어보세요.</p>`;
+ $("#go").onclick=doLogin;$("#code").onkeydown=e=>{if(e.key==="Enter")doLogin()}}
+async function loginFetch(code){if(code.startsWith("이름:"))return {data:{name:code.slice(3).trim(),role:"student"}};let last;
+ for(let i=0;i<3;i++){try{const r=await fetch(LOGIN_URL,{method:"POST",body:JSON.stringify({fn:"login",args:[code]})});if(!r.ok)throw new Error("NET "+r.status);const t=await r.text();try{return JSON.parse(t)}catch(x){throw new Error("NET 응답 오류")}}catch(e){last=e;await new Promise(s=>setTimeout(s,900*(i+1)))}}
+ throw new Error(/^NET/.test(last&&last.message)?last.message:"NET "+(last&&last.message||""))}
+async function doLogin(){const code=$("#code").value.trim();if(!code)return;const b=$("#go");b.disabled=true;b.textContent="확인 중…";$("#er").textContent="";
+ try{const o=await loginFetch(code);if(o.error)throw new Error(o.error);const d=o.data||{};if(d.role==="parent")throw new Error("학부모 코드로는 들어갈 수 없어요. 학생 코드를 입력하세요.");
+  USR={name:d.name||"학생",key:await sha(code)};LS.set("m3g_user",JSON.stringify(USR));const u=+P.get("u");u>=1&&u<=U.length?hwUnit(u-1):hwHome()}
+ catch(e){b.disabled=false;b.textContent="입장하기";const net=/^NET|Failed to fetch|NetworkError|Load failed/.test(e.message);const er=$("#er");
+  if(!net){er.textContent=e.message;return}
+  er.innerHTML=`학원 로그인 서버에 연결되지 않아요.<br>잠시 후 다시 시도하거나, <b>이름</b>으로 시작하세요.<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="fbn" placeholder="내 이름" maxlength="10" style="flex:1;min-width:0"><button class="btn sm" id="fbg">이름으로 시작</button></div>`;
+  const g=()=>{const n=$("#fbn").value.trim();if(!n)return;$("#code").value="이름:"+n;doLogin()};$("#fbg").onclick=g}}
+function hwHome(){hdrHW();if(!USR)return login();history.replaceState(null,"",BASE+"?mode=hw");const pr=prog();
+ app.innerHTML=`<span class="eye">중3 문법 숙제</span><h1>${esc(USR.name)}의 숙제</h1><p class="muted">선생님이 알려 준 단원을 골라 풀어요. 단원마다 15문항(객관식 10 + 서술형 5)이에요.</p>
+ <div class="grid">${U.map((u,i)=>{const r=pr[i];return `<div class="uc"><span class="no">UNIT ${String(i+1).padStart(2,"0")} ${r?`<span class="st ${r.best===r.total?"":"p"}">${r.best===r.total?"✓ 만점":"최고 "+r.best+"/"+r.total}</span>`:""}</span><h3>${u.ic} ${esc(u.t)}</h3><p>${esc(u.sum)}</p><div class="bt"><button class="btn sm" data-u="${i}">${r?"다시 풀기":"숙제 시작"}</button></div></div>`}).join("")}</div>`;
+ app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>hwUnit(+b.dataset.u))}
+let H=null;
+function hwUnit(i){hdrHW();if(!USR)return login();history.replaceState(null,"",hwURL(i+1));
+ H={u:i,ans:{},done:false,t0:Date.now(),tries:(prog()[i]||{}).tries||0,only:null};hwRender()}
+function hwRender(){const u=U[H.u],L=u.h;
+ app.innerHTML=`<span class="eye">UNIT ${String(H.u+1).padStart(2,"0")} 숙제</span><h1>${u.ic} ${esc(u.t)}</h1>
+ <details class="cs"><summary>📖 개념 다시 보기 (눌러서 펼치기)</summary>${u.s.slice(0,5).map(s=>`<div class="slide"><h2>${s[0]}</h2>${s[1]}</div>`).join("")}</details>
+ ${H.only?`<div class="tip">🔁 틀린 문제 ${H.only.length}개만 다시 풀어요.</div>`:""}
+ <div id="ql">${L.map((q,k)=>H.only&&!H.only.includes(k)?"":hq(q,k)).join("")}</div>
+ <div class="card" id="sb">${H.done?"":`<button class="btn b2" id="sub" style="width:100%;font-size:1.1em">제출하고 채점하기</button><p class="muted" style="text-align:center;margin:8px 0 0">모든 문제를 풀고 제출하세요.</p>`}</div>
+ <p style="text-align:center"><button class="btn gh sm" id="bk">← 단원 목록</button></p>`;
+ $("#bk").onclick=hwHome;
+ app.querySelectorAll(".hq .op").forEach(b=>b.onclick=()=>{if(H.done)return;const k=+b.closest(".hq").dataset.k;H.ans[k]=+b.dataset.o;b.parentNode.querySelectorAll(".op").forEach(x=>x.classList.toggle("sel",x===b))});
+ app.querySelectorAll(".hq .wi").forEach(w=>w.oninput=()=>{H.ans[+w.closest(".hq").dataset.k]=w.value});
+ const s=$("#sub");if(s)s.onclick=submit;if(H.done)showResult()}
+function hq(q,k){const mc=q[0]==="m",hot=mc?q[5]:q[4],a=H.ans[k];
+ return `<div class="hq" data-k="${k}"><div class="qn">${k+1}. <span class="tag">${mc?"객관식":"서술형"}</span>${hot?`<span class="tag hot">🔥 고등 응용</span>`:""}<span class="mark"></span></div><div class="qt">${fmt(q[1])}</div>
+ ${mc?`<div class="opts">${q[2].map((o,j)=>`<button class="op${a===j?" sel":""}" data-o="${j}"><span class="c">${C[j]}</span><span>${fmt(o)}</span></button>`).join("")}</div>`
+ :`<input class="wi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="답을 쓰세요" value="${a!=null?esc(a):""}">`}<div class="fb"></div></div>`}
+function submit(){const L=U[H.u].h,idx=H.only||L.map((_,k)=>k);
+ const empty=idx.filter(k=>H.ans[k]==null||H.ans[k]==="");if(empty.length&&!confirm(`${empty.map(k=>k+1).join(", ")}번을 아직 안 풀었어요. 그래도 제출할까요?`))return;
+ H.done=true;H.tries++;hwRender()}
+function showResult(){const L=U[H.u].h,idx=H.only||L.map((_,k)=>k),wrong=[];
+ idx.forEach(k=>{const q=L[k],mc=q[0]==="m",v=H.ans[k],ok=mc?v===q[3]:okW(v||"",q[2]);if(!ok)wrong.push(k);
+  const el=app.querySelector(`.hq[data-k="${k}"]`);el.classList.add(ok?"r-ok":"r-no");el.querySelector(".mark").innerHTML=ok?`<span style="color:var(--ok)">⭕</span>`:`<span style="color:var(--no)">❌</span>`;
+  if(mc){const ops=el.querySelectorAll(".op");ops[q[3]].classList.add("ok");if(!ok&&v!=null)ops[v].classList.add("no");ops.forEach(o=>o.disabled=true)}
+  else{const w=el.querySelector(".wi");w.classList.add(ok?"ok":"no");w.disabled=true}
+  const fb=el.querySelector(".fb");fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=(mc?`<b>정답 ${C[q[3]]}</b>`:`<b>정답: ${esc(q[2][0])}</b>${q[2].length>1?` <span class="muted">(${q[2].slice(1).map(esc).join(" / ")})</span>`:""}`)+`<br>💡 ${esc(mc?q[4]:q[3])}`});
+ const sc=idx.length-wrong.length,tot=idx.length,full=!H.only;
+ const pr=prog(),r=pr[H.u]||{best:0,total:L.length,tries:0};r.tries=H.tries;r.total=L.length;if(full)r.best=Math.max(r.best,sc);pr[H.u]=r;LS.set(PK(),JSON.stringify(pr));
+ $("#sb").innerHTML=`<div class="res">${sc} / ${tot}</div><p style="text-align:center;margin:4px 0 12px">${!wrong.length?"🎉 모두 맞았어요! 훌륭해요.":`틀린 문제: ${wrong.map(k=>k+1+"번").join(", ")}`}</p>
+ <div class="row" style="justify-content:center">${wrong.length?`<button class="btn b2" id="rw">🔁 틀린 문제만 다시 풀기</button>`:""}<button class="btn gh" id="ra">처음부터 다시</button><button class="btn" id="hm">단원 목록</button></div><p id="svmsg" class="muted" style="text-align:center;font-size:.85em"></p>`;
+ $("#ra").onclick=()=>{H={u:H.u,ans:{},done:false,t0:Date.now(),tries:H.tries,only:null};hwRender();scrollTo(0,0)};
+ $("#hm").onclick=hwHome;const rw=$("#rw");if(rw)rw.onclick=()=>{const keep={};H={u:H.u,ans:keep,done:false,t0:Date.now(),tries:H.tries,only:wrong};hwRender();scrollTo(0,0)};
+ save(sc,tot,wrong,full);$("#sb").scrollIntoView({behavior:"smooth"})}
+function save(sc,tot,wrong,full){const L=U[H.u].h;
+ const body={name:USR?USR.name:"학생",unit:"중3 문법",day:H.u+1,title:`중3 문법 U${H.u+1} ${U[H.u].t}${full?"":" (오답 재도전)"}`,cat:"중3 문법",attempt:H.tries>1?`재도전 ${H.tries}회`:"첫 응시",score:sc,total:tot,
+  wrongNums:wrong.length?wrong.map(k=>k+1+"번").join(", "):"없음",
+  wrongDetail:wrong.map(k=>{const q=L[k],v=H.ans[k];return `${k+1}번: ${q[0]==="m"?(v!=null?C[v]:"무응답"):(v||"무응답")}`}).join(" / ").slice(0,1900),
+  minutes:Math.max(1,Math.round((Date.now()-H.t0)/60000)),timestamp:new Date().toISOString()};
+ try{fetch(SAVE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),mode:"no-cors"}).then(()=>{const m=$("#svmsg");if(m)m.textContent="✅ 선생님께 결과가 전송됐어요"}).catch(()=>{const m=$("#svmsg");if(m)m.textContent="⚠️ 전송 실패 (인터넷 확인 후 다시 제출)"})}catch(e){}}
+
+/* 시작 */
+(function(){const u=+P.get("u");
+ if(HW){if(!USR)return login();u>=1&&u<=U.length?hwUnit(u-1):hwHome()}
+ else{u>=1&&u<=U.length?(hdrBoard(),unit(u-1,"c")):home()}})();
+</script>
+</body></html>
