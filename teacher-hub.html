@@ -131,6 +131,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:0 30px}
 const BASE = 'https://englisheyesahahills.github.io/english-quiz/';
 /* LINKS-START — 새 수업 웹이 생기면 이 목록에 추가하세요 (url은 파일 이름만 써도 됩니다) */
 const LINKS = [
+  { id:"vocab-qv1a", cat:"파닉스", title:"AI-QV Phonics 1A 단어앱 · STELLA VOCABULARY LAB", desc:"1A Unit 1~12 (A~Z) 48단어 · 듣고 고르기 → 스스로 말하기 → 의미 이해 → 문장 말하기 → 첫소리·끝소리 · 게임 8종, 10분 가정 미션, 5영역 어휘평가 · 과제 관리에서 반에 주차 배정", url:"stella_vocab_lab.html", who:"학생", icon:"🔤", added:"2026-12-08" },
+  { id:"vocab-qv1a-admin", cat:"파닉스", title:"Phonics 1A 단어앱 · 강사 관리", desc:"반·학생 등록, 주차 배정, 말하기 채점, 학부모 리포트 (첫 화면에서 ‘선생님’ 선택)", url:"stella_vocab_lab.html", who:"교사", icon:"🛠️", added:"2026-12-08" },
   { id:"bricks31", cat:"브릭스리딩", title:"Bricks 30-1 수업 보드", desc:"Level 1 Unit 1~16 · 50분 11단계 수업, 단어 수수께끼, 문장 배열 릴레이", url:"bricks31-board.html", who:"전자칠판", icon:"🧱", added:"2026-11-04" },
   { id:"bricks32", cat:"브릭스리딩", title:"Bricks 30-2 수업 보드", desc:"Level 2 Unit 1~16 · 50분 11단계 수업, 단어 수수께끼, 문장 배열 릴레이", url:"bricks32-board.html", who:"전자칠판", icon:"🧱", added:"2026-11-04" },
   { id:"bricks33", cat:"브릭스리딩", title:"Bricks 30-3 수업 보드", desc:"Level 3 Unit 1~16 · 50분 11단계 수업, 단어 수수께끼, 문장 배열 릴레이", url:"bricks33-board.html", who:"전자칠판", icon:"🧱", added:"2026-11-04" },
@@ -337,7 +339,7 @@ const LINKS = [
   { id:"home", cat:"학부모", title:"학원 홈페이지", desc:"공지, 소식지, 커리큘럼, 앨범, 학사일정", url:"stella_home.html", who:"학부모", icon:"🏠", added:"" }
 ];
 /* LINKS-END */
-const CAT_ORDER = ["유치부","브릭스리딩","패턴 스토리북","수업 활동","단어","문법","독해","리스닝","스피킹","라이팅","평가","중등부","고등내신","학부모"];
+const CAT_ORDER = ["유치부","파닉스","브릭스리딩","패턴 스토리북","수업 활동","단어","문법","독해","리스닝","스피킹","라이팅","평가","중등부","고등내신","학부모"];
 const WHO = ["학생","전자칠판","교사","학부모"];
 /* 중등부 교재별 폴더: 제목·묶음·설명에 '중1'~'중3' + '윤정미/이병민'(또는 학교 이름)이 있으면 자동으로 들어가요. 직접 정하려면 book 값을 넣으세요. */
 const BOOKS = [
