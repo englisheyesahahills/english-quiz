@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script>/* 카카오톡 등 앱 안 브라우저는 마이크 허용을 매번 물어봐요 → 크롬/사파리로 열기 (만든이: 스텔라원장) */
+(function(){ var ua=navigator.userAgent||'', url=location.href;
+  if(/KAKAOTALK/i.test(ua)){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url); return; }
+  var inApp=/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua); if(!inApp) return;
+  if(/Android/i.test(ua)){ location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; return; }
+  document.addEventListener('DOMContentLoaded',function(){ var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#FFD43B;color:#3A2A00;font:16px/1.5 sans-serif;padding:12px 14px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)';
+    d.innerHTML='🎤 말하기를 하려면 <b>Safari</b>에서 열어 주세요.<br><small>오른쪽 아래(또는 위) ⋯ 버튼 → <b>Safari로 열기</b> · 그러면 마이크 허용을 한 번만 하면 돼요</small> <button style="margin-left:8px;border:0;border-radius:8px;padding:4px 10px;background:#fff">닫기</button>';
+    d.querySelector('button').onclick=function(){ d.remove(); }; document.body.appendChild(d); }); })();</script>
+
 <title>Lumi's Story Show – The Crab Family</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -590,11 +600,14 @@ function mkCtx(id){
   const PR=[['Great job!','잘했어!'],['Awesome!','최고야!'],['Good job!','잘했어!'],['Wow, you did it!','우와, 해냈어!'],['Fantastic!','멋져!']]; const praise=async ()=>{ if(DRY){ for(const q of PR) await say(q[0],q[1]); return; } const p=PR[Math.floor(Math.random()*5)];
     $('praise').textContent=p[0]; $('praise').classList.add('on'); SFX.tada(); burst(); if(cast.lumi) anim('lumi','hop'); await say(p[0],p[1]); $('praise').classList.remove('on'); if(cast.lumi) anim('lumi',''); };
   const waitTap=async (fn,en,ko,max=3)=>{ for(let i=0;i<max;i++){ if(await until(fn,7500)) return true; if(en) await say(en,ko); } return fn(); };
+  let MIC=null, micT=null; // 마이크는 한 번 켜면 잠시 다시 써요 (허용 창이 다시 뜨지 않게)
+  const getMic=async ()=>{ clearTimeout(micT); if(MIC&&MIC.getTracks().some(t=>t.readyState==='live')) return MIC; MIC=await navigator.mediaDevices.getUserMedia({audio:true}); return MIC; };
+  const relMic=()=>{ clearTimeout(micT); micT=setTimeout(()=>{ if(MIC){ MIC.getTracks().forEach(t=>t.stop()); MIC=null; } },60000); };
   const record=async ms=>{ if(DRY) return 'dry'; let stream=null,r=null;
-    try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); r=new MediaRecorder(stream); const ch=[]; r.ondataavailable=e=>ch.push(e.data);
+    try{ stream=await getMic(); r=new MediaRecorder(stream); const ch=[]; r.ondataavailable=e=>ch.push(e.data);
       const stopped=new Promise(res=>r.onstop=res); ring('지금 말해요!','🔴','rec'); r.start(); await until(()=>false,ms,t=>$('ringArc').style.strokeDashoffset=289*(t/ms)); r.stop(); await stopped; ringOff(); spoke();
       return URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'})); }
-    catch(e){ if(e===STOP) throw e; ringOff(); return null; } finally{ if(r&&r.state==='recording') r.stop(); if(stream) stream.getTracks().forEach(t=>t.stop()); } };
+    catch(e){ if(e===STOP) throw e; ringOff(); return null; } finally{ if(r&&r.state==='recording') r.stop(); if(stream) relMic(); } };
   const playClip=async (url,rate=1)=>{ if(DRY||!url) return; const a=new Audio(url); a.playbackRate=rate; a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false;
     let end=false; a.onended=()=>end=true; a.onerror=()=>end=true; try{await a.play()}catch(e){end=true} await until(()=>end,10000); };
   return {alive,sleep,until,say,respond,kidLine,praise,waitTap,record,playClip};

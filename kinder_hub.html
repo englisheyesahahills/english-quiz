@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script>/* 카카오톡 등 앱 안 브라우저는 마이크 허용을 매번 물어봐요 → 크롬/사파리로 열기 (만든이: 스텔라원장) */
+(function(){ var ua=navigator.userAgent||'', url=location.href;
+  if(/KAKAOTALK/i.test(ua)){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url); return; }
+  var inApp=/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp|; wv\)/i.test(ua); if(!inApp) return;
+  if(/Android/i.test(ua)){ location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; return; }
+  document.addEventListener('DOMContentLoaded',function(){ var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#FFD43B;color:#3A2A00;font:16px/1.5 sans-serif;padding:12px 14px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)';
+    d.innerHTML='🎤 말하기를 하려면 <b>Safari</b>에서 열어 주세요.<br><small>오른쪽 아래(또는 위) ⋯ 버튼 → <b>Safari로 열기</b> · 그러면 마이크 허용을 한 번만 하면 돼요</small> <button style="margin-left:8px;border:0;border-radius:8px;padding:4px 10px;background:#fff">닫기</button>';
+    d.querySelector('button').onclick=function(){ d.remove(); }; document.body.appendChild(d); }); })();</script>
+
 <title>루미의 유치부 놀이터 · 잉글리시아이스텔라</title>
 <meta name="description" content="잉글리시아이스텔라 유치부 영어 앱 모음 · 만든이: 스텔라원장">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Jua&display=swap" rel="stylesheet">
