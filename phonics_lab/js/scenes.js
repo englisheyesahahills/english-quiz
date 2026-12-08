@@ -44,26 +44,34 @@
   /* ================= Peekaboo Pictures (sound before print) ================= */
   S.peekaboo = function Peekaboo({ ls }) {
     const words = useMemo(() => SPL.lessonWords(ls), [ls]);
+    /* per door: 0 closed · 1 clue shown · 2 peek · 3 open */
     const [open, setOpen] = useState({}); const [focus, setFocus] = useState(null); const [print, setPrint] = useState(false);
+    const st = id => open[id] || 0;
     const knock = id => {
-      const n = (open[id] || 0) + 1; const v = Math.min(n, 2);
+      const v = Math.min(st(id) + 1, 3); const w = W(id);
       setOpen(Object.assign({}, open, { [id]: v })); setFocus(id);
-      if (v === 1) SPL.Audio.text('Knock, knock!'); else SPL.Audio.word(id);
+      if (v === 1) SPL.Audio.text(w.clue);
+      else if (v === 2) SPL.Audio.text('Knock, knock!');
+      else SPL.Audio.word(id);
     };
-    const f = focus && W(focus);
+    const f = focus && W(focus); const fv = focus ? st(focus) : 0;
     const talk = !f ? [["Knock, knock! What's behind the door?", "Is it a ...?"], ["Let's knock together!", "Knock, knock!"]]
-      : open[focus] === 1 ? [["Look! What do you think it is?", "I think it's " + SPL.withArt(f) + "!"], ["What color can you see?", "I can see ..."]]
-      : [["What is it?", "It's " + SPL.withArt(f) + "!"], ["Listen. " + f.clue, "Oh!"], [f.q, (f.art === 'my' ? 'My ' : 'The ') + f.word + '!'], ["Can you say it three times?", `${f.word}, ${f.word}, ${f.word}!`]];
+      : fv === 1 ? [["Listen to the clue. " + f.clue, "Is it ...?"], [f.q, "I think it's " + SPL.withArt(f) + "!"], ["Any other ideas?", "Is it a ...?"]]
+      : fv === 2 ? [["Look! What do you think it is?", "I think it's " + SPL.withArt(f) + "!"], ["What color can you see?", "I can see ..."]]
+      : [["What is it?", "It's " + SPL.withArt(f) + "!"], ["Were you right?", "Yes! / No!"], [f.q, (f.art === 'my' ? 'My ' : 'The ') + f.word + '!'], ["Can you say it three times?", `${f.word}, ${f.word}, ${f.word}!`]];
+    const lbl = ['Knock!', 'Peek!', 'Open!'];
     return html`<${Act} gid="peekaboo" talk=${talk} tools=${html`
         <${Btn} icon=${print ? 'eyeoff' : 'eye'} onClick=${() => setPrint(!print)}>${print ? 'Hide words' : 'Show words'}</${Btn}>
         <${Btn} icon="reset" onClick=${() => { setOpen({}); setFocus(null); }}>Close all</${Btn}>`}>
-      <div class=${gridCls(words.length)}>${words.map(id => html`<div key=${id} class=${'door ' + ['shut', 'peek', 'open'][open[id] || 0] + (focus === id ? ' focus' : '')}>
-        <${Card} id=${id} showWord=${(open[id] || 0) === 2 ? print : undefined} speak=${(open[id] || 0) === 2} onClick=${() => SPL.Audio.word(id)} />
-        ${(open[id] || 0) < 2 && html`<button class="doorpanel" onClick=${() => knock(id)} aria-label="knock on the door"><span>Knock!</span></button>`}
+      <div class=${gridCls(words.length)}>${words.map(id => html`<div key=${id} class=${'door ' + ['shut', 'shut', 'peek', 'open'][st(id)] + (focus === id ? ' focus' : '')}>
+        <${Card} id=${id} showWord=${st(id) === 3 ? print : undefined} speak=${st(id) === 3} onClick=${() => SPL.Audio.word(id)} />
+        ${st(id) < 3 && html`<button class="doorpanel" onClick=${() => knock(id)} aria-label="knock on the door"><span>${lbl[st(id)]}</span></button>`}
       </div>`)}</div>
-      ${f && open[focus] === 2 && html`<div class="tools" style="justify-content:center">
-        <${Btn} cls="gold" icon="speaker" onClick=${() => SPL.Audio.text(f.clue)}>Clue</${Btn}>
-        <${Btn} icon="speaker" onClick=${() => SPL.Audio.text(f.q)}>${f.q}</${Btn}></div>`}
+      ${f && html`<div class="cluebox">
+        <button class="cl-clue" onClick=${() => SPL.Audio.text(f.clue)}><${I} n="speaker" /><span><small>Clue</small>${f.clue}</span></button>
+        <button class="cl-q" onClick=${() => SPL.Audio.text(f.q)}><${I} n="speaker" /><span><small>Question</small>${f.q}</span></button>
+        ${fv < 3 && html`<span class="sub" style="text-align:left">Guess first! Then knock again.</span>`}
+      </div>`}
     </${Act}>`;
   };
 
