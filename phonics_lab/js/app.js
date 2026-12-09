@@ -51,15 +51,26 @@
 
   /* Letter-sound card: the teacher says the sound (no recorded phonemes needed) */
   function SoundCard() {
-    const [k, setK] = useState(null); const tm = useRef(null);
-    useEffect(() => { SPL.onSoundCard = x => { setK(x); clearTimeout(tm.current); tm.current = setTimeout(() => setK(null), 3200); }; return () => { SPL.onSoundCard = null; }; }, []);
+    const [k, setK] = useState(null); const [ko, setKo] = useState(false);
+    useEffect(() => {
+      SPL.onSoundCard = x => { setK(x); setKo(false); };
+      const esc = e => { if (e.key === 'Escape') setK(null); };
+      addEventListener('keydown', esc);
+      return () => { SPL.onSoundCard = null; removeEventListener('keydown', esc); };
+    }, []);
     if (!k) return null; const L = SPL.Lt(k);
-    return html`<div class="soundcard" role="status" onClick=${() => setK(null)}>
+    return html`<div class="scback" onClick=${() => setK(null)}><div class="soundcard" role="dialog" aria-label="letter sound" onClick=${e => e.stopPropagation()}>
+      <button class="sc-x" aria-label="close" onClick=${() => setK(null)}><${I} n="close" /></button>
       <div class="sc-l">${L.upper}${L.lower}</div>
       <div class="sc-ipa">/${L.ipa}/</div>
       <div class="sc-who">Teacher, say the sound! · Everyone, say it!</div>
-      <div class="sc-m">${L.mouth}</div>
-    </div>`;
+      <div class="sc-row"><div><b>Mouth</b>${L.mouth}</div><div><b>Action</b>${L.action}</div></div>
+      <div class="sc-words">${L.words.map(id => html`<button class="sc-w" onClick=${() => SPL.Audio.word(id)}><${SPL.Photo} id=${id} reveal=${true} /><span>${SPL.W(id).word}</span></button>`)}</div>
+      <div class="tools" style="justify-content:center">
+        <button class="btn sm" onClick=${() => setKo(!ko)}>${ko ? '한국어 팁 닫기' : '한국어 발음 팁'}</button>
+        <button class="btn solid sm" onClick=${() => setK(null)}><${I} n="check" />OK</button></div>
+      ${ko && html`<div class="sc-ko ko">${L.tipKo}</div>`}
+    </div></div>`;
   }
 
   function Lesson() {

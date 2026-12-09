@@ -366,12 +366,18 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 }
 .lumi .bubble{flex:1}
 
-.soundcard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;background:var(--paper);border:8px solid var(--coral);border-radius:34px;padding:22px 40px;text-align:center;box-shadow:0 30px 60px rgba(22,38,74,.35);min-width:min(560px,90vw);animation:pop .25s ease-out;cursor:pointer}
+.scback{position:fixed;inset:0;z-index:80;background:rgba(22,38,74,.45);display:grid;place-items:center;padding:16px}
+.soundcard{position:relative;max-width:min(860px,96vw);max-height:94vh;overflow:auto;background:var(--paper);border:8px solid var(--coral);border-radius:34px;padding:22px 40px;text-align:center;box-shadow:0 30px 60px rgba(22,38,74,.35);min-width:min(560px,90vw);animation:pop .25s ease-out}
 .soundcard .sc-l{font-size:clamp(36px,6vh,64px);font-weight:700;color:var(--navy)}
 .soundcard .sc-ipa{font-size:clamp(90px,18vh,190px);font-weight:800;color:var(--coral);line-height:1}
 .soundcard .sc-who{font-size:var(--fs-m);font-weight:700;color:var(--navy);margin-top:6px}
 .soundcard .sc-m{font-size:var(--fs-s);color:var(--muted);margin-top:6px}
-@keyframes pop{from{transform:translate(-50%,-50%) scale(.85);opacity:0}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.sc-x{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:var(--cream2);display:grid;place-items:center}.sc-x svg{width:26px;height:26px}
+.sc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}.sc-row div{background:#fff7df;border:2px solid var(--gold2);border-radius:14px;padding:8px 12px;font-size:var(--fs-s);font-weight:600}.sc-row b{display:block;font-size:13px;color:var(--goldInk)}
+.sc-words{display:flex;gap:12px;justify-content:center;margin:12px 0}.sc-w{width:clamp(90px,13vh,130px);display:grid;gap:2px;font-weight:700}
+.sc-ko{margin-top:10px;background:#fff;border:2px dashed var(--coral);border-radius:14px;padding:10px 14px;text-align:left;font-size:17px}
+@media(max-width:600px){.sc-row{grid-template-columns:1fr}}
 
 .cluebox{display:flex;gap:12px;align-items:stretch;justify-content:center;flex-wrap:wrap}
 .cluebox button{display:flex;gap:10px;align-items:center;text-align:left;border-radius:18px;padding:10px 18px;font-size:var(--fs-m);font-weight:700;min-height:64px}
