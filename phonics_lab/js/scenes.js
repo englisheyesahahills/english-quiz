@@ -303,44 +303,70 @@
 
   /* ================= Spin & Say ================= */
   S.spinSay = function SpinSay({ ls }) {
-    const words = useMemo(() => SPL.shuffle(ls.type === 'review' ? ls.words : SPL.lessonWords(ls)).slice(0, 8), [ls]);
-    const [rot, setRot] = useState(0); const [res, setRes] = useState(null); const [frame, setFrame] = useState(0); const [spinning, setSpinning] = useState(false); const [picker, setPicker] = useState(false); const [show, setShow] = useState(false);
-    const n = words.length, seg = 360 / n;
+    const ctx = SPL.useCtx(); const cls = SPL.currentClass(ctx.settings);
+    const N = Math.max(8, Math.min(10, cls.students.length || 9));
+    const words = useMemo(() => {
+      const today = SPL.shuffle(ls.type === 'review' ? ls.words : SPL.lessonWords(ls));
+      const prev = SPL.shuffle(ls.type === 'review' ? [] : SPL.prevWords(ls));
+      const out = today.slice(0, N);
+      prev.forEach(w => { if (out.length < N) out.push(w); });
+      let i = 0; while (out.length < N) out.push(today[i++ % today.length]);
+      return SPL.shuffle(out);
+    }, [ls, N]);
+    const [mode, setMode] = useState('words');
+    const kids = useMemo(() => SPL.shuffle(cls.students).slice(0, 12), [cls.id]);
+    const segs = mode === 'words' ? words : kids.map(k => k.name);
+    const [rot, setRot] = useState(0); const [res, setRes] = useState(null); const [kid, setKid] = useState(null); const [frame, setFrame] = useState(0); const [spinning, setSpinning] = useState(false); const [show, setShow] = useState(false);
+    const n = segs.length || 1, seg = 360 / n;
     const spin = () => {
-      if (spinning) return;
+      if (spinning || !segs.length) return;
       const idx = Math.floor(Math.random() * n); const target = 360 * 5 + (360 - (idx * seg + seg / 2));
-      setSpinning(true); setRes(null); setShow(false); setFrame(Math.floor(Math.random() * SPL.D.frames.length));
+      setSpinning(true); setShow(false);
+      if (mode === 'words') { setRes(null); setFrame(Math.floor(Math.random() * SPL.D.frames.length)); }
       setRot(r => r - (r % 360) + target);
-      setTimeout(() => { setSpinning(false); setRes(words[idx]); SPL.Audio.word(words[idx]); }, 2600);
+      setTimeout(() => {
+        setSpinning(false);
+        if (mode === 'words') { setRes(words[idx]); SPL.Audio.word(words[idx]); }
+        else { setKid(segs[idx]); SPL.Audio.text(segs[idx] + ', your turn!'); }
+      }, 2600);
     };
     const blank = f => f.replace(/\{A\} \{w\}|\{a\} \{w\}|\{ws\}/, '___');
     const fill = (f, id) => { const p = id === 'four' ? 'four frogs' : SPL.withArt(id); return f.replace('{A} {w}', cap(p)).replace('{a} {w}', p).replace('{ws}', SPL.plural(id)); };
     const f = SPL.D.frames[frame];
     const sent = res ? fill(f, res) : blank(f);
     const answers = res && { basic: cap(W(res).word) + '.', standard: sent, advanced: sent + ' ' + W(res).clue };
-    const cols = ['#ff6f59', '#2f9be8', '#20b486', '#e7b23c', '#c2477a', '#7a5cff', '#16264a', '#ff9f1c'];
-    const talk = [["Who wants to spin?", "Me! Me!"], ["What is it?", res ? `It's ${SPL.withArt(res)}!` : "It's a ...!"], ["Stand up and say the sentence!", res ? sent : '...'], ["Everybody, say it together!", res ? sent : '...']];
-    return html`<${Act} gid="spinSay" talk=${talk} tools=${html`<${Btn} icon="dice" onClick=${() => setPicker(true)}>Who's next?</${Btn}>`}>
+    const cols = ['#ff6f59', '#2f9be8', '#20b486', '#e7b23c', '#c2477a', '#7a5cff', '#16264a', '#ff9f1c', '#0fa3b1', '#8c5e3c'];
+    const talk = mode === 'students' ? [["Who's next? Let's spin!", kid ? `Me! (${kid})` : 'Me! Me!'], [kid ? `${kid}, stand up, please!` : 'Stand up, please!', 'Okay!'], ["Now spin the picture wheel!", "Spin!"]]
+      : [["Who wants to spin?", "Me! Me!"], ["What is it?", res ? `It's ${SPL.withArt(res)}!` : "It's a ...!"], [kid ? `${kid}, say the sentence!` : "Stand up and say the sentence!", res ? sent : '...'], ["Everybody, say it together!", res ? sent : '...']];
+    return html`<${Act} gid="spinSay" talk=${talk} tools=${html`
+        <button class=${'tab' + (mode === 'words' ? ' on' : '')} onClick=${() => !spinning && setMode('words')}>Picture wheel</button>
+        <button class=${'tab' + (mode === 'students' ? ' on' : '')} onClick=${() => !spinning && setMode('students')}>Student wheel</button>`}>
       <div class="spinwrap">
         <div class="wheelbox">
           <svg viewBox="-110 -110 220 220" class="wheel" style=${`transform:rotate(${rot}deg)`} aria-label="spinner">
-            ${words.map((id, i) => { const a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180; const r = 100;
-              const tx = Math.cos((a0 + a1) / 2) * 64, ty = Math.sin((a0 + a1) / 2) * 64;
-              return html`<g key=${id}><path d=${`M0 0 L${Math.cos(a0) * r} ${Math.sin(a0) * r} A${r} ${r} 0 0 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r} Z`} fill=${cols[i % cols.length]} stroke="#fff" stroke-width="2"/>
-                <text x=${tx} y=${ty} fill="#fff" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" font-family="Lexend" transform=${`rotate(${(i + .5) * seg} ${tx} ${ty})`}>${i + 1}</text></g>`; })}
-            <circle r="16" fill="#fff" stroke="#16264a" stroke-width="4"/>
+            ${segs.map((lab, i) => { const a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180, mid = (a0 + a1) / 2; const r = 100;
+              const tx = Math.cos(mid) * 66, ty = Math.sin(mid) * 66; const sz = Math.min(34, 140 / n + 14);
+              return html`<g key=${i}><path d=${`M0 0 L${Math.cos(a0) * r} ${Math.sin(a0) * r} A${r} ${r} 0 0 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r} Z`} fill=${cols[i % cols.length]} stroke="#fff" stroke-width="2"/>
+                ${mode === 'words'
+                  ? html`<g transform=${`rotate(${(i + .5) * seg} ${tx} ${ty})`}><circle cx=${tx} cy=${ty} r=${sz / 2 + 2} fill="#fff"/>
+                      <image href=${SPL.img(W(lab))} x=${tx - sz / 2} y=${ty - sz / 2} width=${sz} height=${sz} preserveAspectRatio="xMidYMid meet"/></g>`
+                  : html`<text x=${tx} y=${ty} fill="#fff" font-size=${n > 9 ? 9 : 11} font-weight="700" text-anchor="middle" dominant-baseline="middle" font-family="Lexend" transform=${`rotate(${(i + .5) * seg - 90} ${tx} ${ty})`}>${lab}</text>`}</g>`; })}
+            <circle r="15" fill="#fff" stroke="#16264a" stroke-width="4"/>
           </svg>
           <div class="pointer" aria-hidden="true"></div>
           <button class="btn gold big" style="justify-content:center" disabled=${spinning} onClick=${spin}><${I} n="play" />Spin!</button>
         </div>
         <div style="display:grid;gap:12px;align-content:center">
-          ${res ? html`<div style="width:min(30vh,260px)"><${Card} id=${res} showWord=${show} /></div>` : html`<div class="sub" style="text-align:left">Spin the wheel!</div>`}
+          ${kid && html`<div class="chip" style="font-size:var(--fs-m);background:var(--mint);color:#fff;justify-self:start;padding:6px 18px">${kid}, your turn!</div>`}
+          ${mode === 'students' ? html`<div class="sub" style="text-align:left">${kid ? 'Now switch to the picture wheel and spin!' : 'Spin to choose who speaks.'}</div>
+              <div class="tools"><${Btn} cls="solid" icon="next" disabled=${!kid} onClick=${() => setMode('words')}>Picture wheel</${Btn}></div>`
+          : html`
+          ${res ? html`<div style="width:min(28vh,250px)"><${Card} id=${res} showWord=${show} /></div>` : html`<div class="sub" style="text-align:left">Spin the wheel!</div>`}
           <div class="chips">${SPL.D.frames.map((x, i) => html`<button class=${'tab' + (i === frame ? ' on' : '')} onClick=${() => setFrame(i)}>${blank(x)}</button>`)}</div>
           <div class="prompt" style="text-align:left;background:#fff;border-radius:18px;padding:10px 18px">${show || !res ? sent : blank(f)}</div>
-          ${res && html`<div class="tools"><${SPL.ThinkTimer} sec=${3} /><${Btn} cls="gold" icon="eye" onClick=${() => { setShow(true); SPL.Audio.text(sent); }}>Show sentence</${Btn}></div><${SPL.Answers} answers=${answers} />`}
+          ${res && html`<div class="tools"><${SPL.ThinkTimer} sec=${3} /><${Btn} cls="gold" icon="eye" onClick=${() => { setShow(true); SPL.Audio.text(sent); }}>Show sentence</${Btn}></div><${SPL.Answers} answers=${answers} />`}`}
         </div>
       </div>
-      ${picker && html`<${SPL.RandomPicker} onClose=${() => setPicker(false)} />`}
     </${Act}>`;
   };
 
