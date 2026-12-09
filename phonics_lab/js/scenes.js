@@ -143,29 +143,39 @@
 
   /* ================= Hide & Seek (kids ask: Is it a ...?) ================= */
   S.hideSeek = function HideSeek({ ls }) {
-    const pool = useMemo(() => SPL.shuffle(ls.type === 'review' ? ls.words : SPL.lessonWords(ls)).slice(0, 6), [ls]);
-    const [hidden, setHidden] = useState(null); const [no, setNo] = useState([]); const [found, setFound] = useState(false); const [secret, setSecret] = useState(false); const [picker, setPicker] = useState(false);
-    const hide = id => { setHidden(id || SPL.pick(pool)); setNo([]); setFound(false); SPL.Audio.text('Lumi is hiding. Ready?'); };
-    const guess = id => {
-      if (!hidden || found) return SPL.Audio.word(id);
-      if (id === hidden) { setFound(true); SPL.Audio.text('Yes, it is!'); }
-      else if (!no.includes(id)) { setNo(no.concat(id)); SPL.Audio.text("No, it isn't!"); }
-    };
-    const talk = !hidden ? [["Look! What can you see?", `I see ${SPL.withArt(pool[0])}.`], ["Lumi wants to hide one. Close your eyes!", "Okay!"]]
-      : found ? [["Yes, it is! Who found it?", "Me!"], ["Where was it?", `It was in the box!`]]
-      : [["Which one is in the box?", `Is it ${SPL.withArt(pool[0])}?`], ["Ask me! Is it ... ?", "Is it ...?"], ["No, it isn't. Try again!", `Is it ${SPL.withArt(pool[1] || pool[0])}?`]];
+    const [pool, setPool] = useState(() => SPL.shuffle(ls.type === 'review' ? ls.words : SPL.lessonWords(ls)).slice(0, 6));
+    /* phase: look → eyes (close your eyes) → ask (card is gone, kids ask) → found */
+    const [phase, setPhase] = useState('look'); const [hidden, setHidden] = useState(null); const [secret, setSecret] = useState(false); const [picker, setPicker] = useState(false); const [tries, setTries] = useState(0);
+    const hide = id => { setHidden(id || SPL.pick(pool)); setPool(p => SPL.shuffle(p)); setPhase('eyes'); setTries(0); SPL.Audio.text('Close your eyes!'); };
+    const open = () => { setPhase('found'); SPL.Audio.text('Yes, it is!'); };
+    const again = () => { setPhase('look'); setHidden(null); };
+    const h = hidden && W(hidden);
+    const talk = phase === 'look' ? [["Look! What can you see?", `I see ${SPL.withArt(pool[0])}.`], ["Let's say them all!", pool.map(id => W(id).word).join(', ') + '!'], ["Lumi wants to hide one. Ready?", "Ready!"]]
+      : phase === 'eyes' ? [["Close your eyes!", "(eyes closed)"], ["Open your eyes!", "Wow!"]]
+      : phase === 'ask' ? [["What's missing? Which one is in the box?", `Is it ${SPL.withArt(hidden)}?`], ["Ask me! Is it ...?", "Is it ...?"], ["No, it isn't. Try again!", "Is it ...?"]]
+      : [["Yes, it is! Who found it?", "Me!"], ["What's in the box?", `It's ${SPL.withArt(hidden)}!`], ["Let's play again!", "Yay!"]];
+    const shown = phase === 'look' || phase === 'found' ? pool : pool;
     return html`<${Act} gid="hideSeek" talk=${talk} tools=${html`
-        <${Btn} cls="gold" icon="eyeoff" onClick=${() => hide()}>Hide!</${Btn}>
+        ${phase === 'look' || phase === 'found' ? html`<${Btn} cls="gold" icon="eyeoff" onClick=${() => hide()}>Hide!</${Btn}>` : null}
         <${Btn} icon="dice" onClick=${() => setPicker(true)}>Who asks?</${Btn}>
-        <${Btn} cls="sm" onClick=${() => setSecret(!secret)}>Teacher: choose</${Btn}>`}>
+        ${(phase === 'look' || phase === 'found') && html`<${Btn} cls="sm" onClick=${() => setSecret(!secret)}>Teacher: choose</${Btn}>`}`}>
       ${secret && html`<div class="note">숨길 그림을 직접 고르세요 (술래 학생이 몰래 고르게 해도 좋아요): ${pool.map(id => html`<button class="btn sm" style="margin:2px" onClick=${() => { hide(id); setSecret(false); }}>${W(id).word}</button>`)}</div>`}
-      <div class="hs">
-        <div class=${gridCls(Math.min(pool.length, 3))}>${pool.map(id => html`<div key=${id} style=${no.includes(id) ? 'opacity:.3' : ''}>
-          <${Card} id=${id} speak=${false} onClick=${guess} state=${found && id === hidden ? 'good' : ''} showWord=${!!(found || no.includes(id)) ? true : undefined} />
-          ${no.includes(id) && html`<div class="badge" style="background:var(--coral);color:#fff">No</div>`}</div>`)}</div>
-        <div class="box">${found ? html`<div style="width:80%"><${SPL.Photo} id=${hidden} reveal=${true} /></div>` : html`<div class="boxlid">${hidden ? '?' : 'Box'}</div>`}
-          <div class="sub">${!hidden ? 'Press Hide!' : found ? 'Yes, it is!' : 'Is it a ...?'}</div></div>
-      </div>
+      ${phase === 'eyes' ? html`<div class="eyes"><div class="prompt" style="color:var(--gold)">Close your eyes!</div>
+          <div class="sub" style="color:var(--cream)">Lumi is hiding one picture in the box...</div>
+          <${Btn} cls="gold big" icon="eye" onClick=${() => { setPhase('ask'); SPL.Audio.text('Open your eyes! What is missing?'); }}>Open your eyes!</${Btn}></div>`
+      : html`<div class="hs">
+        <div class=${gridCls(Math.min(pool.length, 3))}>${shown.map(id => (phase === 'ask' && id === hidden)
+          ? html`<div key=${id} class="card" style="background:var(--cream2);box-shadow:none;border:4px dashed var(--line)"><div class="ph" style="background:transparent;font-size:clamp(60px,10vh,110px);color:var(--line);font-weight:800">?</div></div>`
+          : html`<div key=${id}><${Card} id=${id} speak=${true} onClick=${() => SPL.Audio.word(id)} state=${phase === 'found' && id === hidden ? 'good' : ''} showWord=${phase === 'found' && id === hidden ? true : undefined} /></div>`)}</div>
+        <div class="box">${phase === 'found' ? html`<div style="width:80%"><${SPL.Photo} id=${hidden} reveal=${true} /></div>` : html`<div class="boxlid">${phase === 'ask' ? '?' : 'Box'}</div>`}
+          <div class="sub">${phase === 'look' ? 'Press Hide!' : phase === 'found' ? `Yes! It's ${SPL.withArt(hidden)}!` : 'Is it a ...?'}</div>
+          ${phase === 'ask' && html`<div class="tools" style="justify-content:center">
+            <${Btn} cls="coral" onClick=${() => { setTries(tries + 1); SPL.Audio.text("No, it isn't!"); }}>No, it isn't!</${Btn}>
+            <${Btn} cls="mint" icon="check" onClick=${open}>Yes, it is! Open</${Btn}></div>
+            ${tries > 0 && html`<span class="counter">Tries: ${tries}</span>`}`}
+          ${phase === 'found' && html`<${Btn} icon="repeat" onClick=${again}>Play again</${Btn}>`}
+        </div>
+      </div>`}
       ${picker && html`<${SPL.RandomPicker} onClose=${() => setPicker(false)} />`}
     </${Act}>`;
   };
