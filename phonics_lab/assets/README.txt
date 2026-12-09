@@ -59,32 +59,32 @@ STELLA PHONICS LAB · AI-QV PHONICS 1A · 에셋 연결 안내
   zoo.png
 
 [노래 장면 그림] assets/images/scenes/  (교재 Phonics Song 문장 장면)
-  song_a.png   — An ant is in an apple.
-  song_b.png   — A bee is on a blue ball.
-  song_c.png   — A cat is in a can.
-  song_d.png   — A dog plays with a doll.
-  song_e.png   — An elephant has an egg.
-  song_f.png   — Four frogs are in a pond.
-  song_g.png   — A goat likes green grapes.
-  song_h.png   — A hippo says hello to a horse.
-  song_i.png   — Ink is in an igloo.
-  song_j.png   — Jam is next to a jug.
-  song_k.png   — A koala flies a kite.
-  song_l.png   — A lion licks a lemon.
-  song_m.png   — A monkey looks at the moon.
-  song_n.png   — A notebook is in a nest.
-  song_o.png   — An octopus juggles oranges.
-  song_p.png   — A panda picks a peach.
-  song_q.png   — A queen asks a question.
-  song_r.png   — A rocket flies to a rainbow.
-  song_s.png   — A snowman melts under the sun.
-  song_t.png   — A tiger wears a tie.
-  song_u.png   — My uncle has an umbrella.
-  song_v.png   — A vest hangs in a van.
-  song_w.png   — A watch is on a spider web.
-  song_x.png   — A fox takes an X-ray.
-  song_y.png   — I play with a yo-yo on a yacht.
-  song_z.png   — A zebra is in a zoo.
+  song_a.jpg   — An ant is in an apple.
+  song_b.jpg   — A bee is on a blue ball.
+  song_c.jpg   — A cat is in a can.
+  song_d.jpg   — A dog plays with a doll.
+  song_e.jpg   — An elephant has an egg.
+  song_f.jpg   — Four frogs are in a pond.
+  song_g.jpg   — A goat likes green grapes.
+  song_h.jpg   — A hippo says hello to a horse.
+  song_i.jpg   — Ink is in an igloo.
+  song_j.jpg   — Jam is next to a jug.
+  song_k.jpg   — A koala flies a kite.
+  song_l.jpg   — A lion licks a lemon.
+  song_m.jpg   — A monkey looks at the moon.
+  song_n.jpg   — A notebook is in a nest.
+  song_o.jpg   — An octopus juggles oranges.
+  song_p.jpg   — A panda picks a peach.
+  song_q.jpg   — A queen asks a question.
+  song_r.jpg   — A rocket flies to a rainbow.
+  song_s.jpg   — A snowman melts under the sun.
+  song_t.jpg   — A tiger wears a tie.
+  song_u.jpg   — My uncle has an umbrella.
+  song_v.jpg   — A vest hangs in a van.
+  song_w.jpg   — A watch is on a spider web.
+  song_x.jpg   — A fox takes an X-ray.
+  song_y.jpg   — I play with a yo-yo on a yacht.
+  song_z.jpg   — A zebra is in a zoo.
 
 [루미] assets/images/lumi/lumi.png
 

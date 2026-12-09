@@ -70,7 +70,7 @@
     const save = () => { const ov = {}; ['words', 'letters', 'lessons', 'scenes', 'frames', 'classroom', 'assets'].forEach(k => { ov[k] = draft[k]; }); SPL.Store.set('data:qv1a', ov); ctx.reload(); SPL.toast('저장했습니다 (이 기기). 원본 파일에 반영하려면 JSON 내보내기 후 data/qv1a.json 을 교체하세요.'); };
     const W = draft.words;
     return html`<div class="panel"><h2>콘텐츠 편집 · ${D.book}</h2>
-      <p class="help">이미지: ${D.assets.wordImages}<b>단어.png</b> · 노래 그림: ${D.assets.sceneImages}<b>song_a.png</b> · 단어 음원: ${D.assets.wordAudio}<b>단어.mp3</b> · 문장 음원: ${D.assets.sentenceAudio}<b>it_says_meow.mp3</b> · 낱소리: ${D.assets.phonemeAudio}<b>a.mp3</b> (TTS 사용 안 함)</p>
+      <p class="help">이미지: ${D.assets.wordImages}<b>단어.png</b> · 노래 그림: ${D.assets.sceneImages}<b>song_a.jpg</b> · 단어 음원: ${D.assets.wordAudio}<b>단어.mp3</b> · 문장 음원: ${D.assets.sentenceAudio}<b>it_says_meow.mp3</b> · 낱소리: 선생님이 직접 (발음 카드)</p>
       <div class="tabs" style="margin-bottom:12px">${secs.map(([k, l]) => html`<button class=${'tab' + (sec === k ? ' on' : '')} onClick=${() => setSec(k)}>${l}</button>`)}</div>
       ${sec === 'words' ? html`<div class="scrollx"><table class="t"><thead><tr><th>id</th><th>단어</th><th>관사</th><th>이미지</th><th>음원</th><th>단서 문장</th><th>질문</th></tr></thead><tbody>
         ${Object.keys(W).map(id => html`<tr key=${id}><td>${id}</td>${['word', 'art', 'image', 'audio', 'clue', 'q'].map(f => html`<td><input class="inp" value=${W[id][f] || ''} onInput=${e => { const n = clone(draft); n.words[id][f] = e.target.value; setDraft(n); }} /></td>`)}</tr>`)}
