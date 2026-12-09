@@ -456,14 +456,17 @@
 
       <div id="word-group">
       <div class="quick-group">단어 학습</div>
-      <div class="quick-grid">
-        <a class="quick-btn q3 small" href="https://englisheyesahahills.github.io/english-quiz/stellavocaB.html" target="_blank" rel="noopener">
+      <div class="quick-grid" id="word-grid" style="grid-template-columns:repeat(2,1fr)">
+        <a class="quick-btn q1 small" href="https://englisheyesahahills.github.io/english-quiz/stella_vocab_lab.html" target="_blank" rel="noopener">
+          <span class="ico">🦊</span>루미 단어랩<br>(유치·파닉스)
+        </a>
+        <a class="quick-btn q3 small elem-word" href="https://englisheyesahahills.github.io/english-quiz/stellavocaB.html" target="_blank" rel="noopener">
           <span class="ico">🔤</span>초등<br>단어
         </a>
-        <a class="quick-btn q3 small" href="https://englisheyesahahills.github.io/english-quiz/voca_learning.html" target="_blank" rel="noopener">
+        <a class="quick-btn q3 small elem-word" href="https://englisheyesahahills.github.io/english-quiz/voca_learning.html" target="_blank" rel="noopener">
           <span class="ico">📗</span>보카클리어<br>기본
         </a>
-        <a class="quick-btn q3 small" href="https://englisheyesahahills.github.io/english-quiz/voca_study.html" target="_blank" rel="noopener">
+        <a class="quick-btn q3 small elem-word" href="https://englisheyesahahills.github.io/english-quiz/voca_study.html" target="_blank" rel="noopener">
           <span class="ico">📘</span>보카클리어<br>실력
         </a>
       </div>
@@ -1130,7 +1133,9 @@ function setKinderUI(on){
     $('liveclass-link').style.display = 'none';
     $('kinder-hub-link').style.display = '';
     $('homework-grid').style.gridTemplateColumns = '1fr';
-    $('word-group').style.display = 'none';
+    $('word-group').style.display = '';
+    document.querySelectorAll('.elem-word').forEach(a => a.style.display = 'none');
+    $('word-grid').style.gridTemplateColumns = '1fr';
     const st = KINDER && KINDER.student;
     if (st && CURRENT) $('who-name').textContent = (CURRENT.name || st.name) + ' 학생' + (st.group ? ' · 유치부 ' + st.group : ' · 유치부');
   } else {
@@ -1150,6 +1155,8 @@ function setKinderUI(on){
     $('kinder-hub-link').style.display = 'none';
     $('homework-grid').style.gridTemplateColumns = LIVECLASS_URL ? '' : '1fr';
     $('word-group').style.display = '';
+    document.querySelectorAll('.elem-word').forEach(a => a.style.display = '');
+    $('word-grid').style.gridTemplateColumns = 'repeat(2,1fr)';
   }
 }
 
