@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write It Right with Lumi · 전자칠판 Level 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1F2A44;--mut:#4A5568;--blue:#2563A8;--bt:#E7F0FB;--green:#2F7D4F;--gt:#E4F3EA;--org:#A84F12;--ot:#FDEEE2;--red:#C53030;--rt:#FDE5E2;--line:#D5DCE6;--pur:#6B4FA0;--pt:#EFEAF8}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#F3F6FA;font-family:Nunito,sans-serif;color:var(--ink);display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;margin:0}
+.bar{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.bar img{height:40px}
+.bar b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.bar select{font:inherit;font-weight:800;border-radius:10px;padding:8px 10px;min-height:44px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:10px;padding:8px 14px;font-weight:800;background:#2E3D5C;color:#fff;min-height:44px}
+.tabs button.on{background:#fff;color:var(--ink)}
+.bar .sp{flex:1}
+.tool{display:flex;align-items:center;gap:6px;background:#2E3D5C;border-radius:12px;padding:4px 8px}
+.tool button{border:0;border-radius:8px;background:#46577A;color:#fff;font-weight:800;min-height:40px;min-width:40px;padding:4px 10px}
+#clock{font-family:Fredoka,sans-serif;font-size:24px;min-width:70px;text-align:center}
+#clock.end{color:#FFB4A8}
+.teams{display:flex;gap:6px}
+.team{display:flex;align-items:center;gap:4px;border-radius:10px;padding:2px 6px;font-weight:800}
+.team span{min-width:28px;text-align:center;font-family:Fredoka,sans-serif;font-size:22px}
+.team button{min-width:34px;min-height:36px}
+.stage{flex:1;overflow:auto;padding:22px 30px 40px}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.head .num{width:64px;height:64px;border-radius:16px;color:#fff;font-family:Fredoka,sans-serif;font-size:34px;display:flex;align-items:center;justify-content:center}
+.head h1{font-size:44px}
+.head p{margin:2px 0 0;font-size:22px;color:var(--mut)}
+.head img{height:90px;margin-left:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:#fff;border-radius:22px;padding:20px 24px;border:2px solid var(--line)}
+.panel h2{font-size:28px;margin-bottom:12px}
+.cardb{display:flex;align-items:center;gap:18px;background:#F7F9FB;border:2px solid var(--line);border-radius:18px;padding:16px 20px;font-size:34px;font-weight:800;cursor:pointer}
+.hl{transition:all .2s}
+.cardb.show .hl{background:#FFE08A;border-radius:8px;padding:0 4px;color:var(--blue)}
+.big{border:0;border-radius:16px;padding:14px 26px;font-weight:800;font-size:24px;min-height:60px;background:var(--blue);color:#fff}
+.big.alt{background:var(--green)}
+.big.ghost{background:#E2E8F0;color:var(--ink)}
+.rule{font-family:Fredoka,sans-serif;font-size:36px;background:#FFF4D6;border-radius:18px;padding:16px 22px;margin-top:14px}
+.line{font-size:34px;line-height:1.9;font-weight:700}
+.pick{border:3px solid var(--line);background:#fff;border-radius:14px;padding:4px 16px;font-weight:800;font-size:30px;margin:0 4px;min-height:56px}
+.pick.ok{background:var(--gt);border-color:var(--green);color:var(--green)}
+.pick.no{background:var(--rt);border-color:var(--red);color:var(--red)}
+.mrow{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800;margin:10px 0}
+.ans{display:inline-block;min-width:120px;border-bottom:4px solid var(--ink);text-align:center;color:transparent;cursor:pointer;border-radius:6px}
+.ans.show{color:var(--blue);background:#FFF4D6}
+.flip{perspective:800px;cursor:pointer;height:150px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-size:52px}
+.flip .f{background:var(--bt);color:var(--blue)}
+.flip .b{background:var(--gt);color:var(--green);transform:rotateY(180deg)}
+.cars{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:18px 0;min-height:110px}
+.car{min-width:150px;min-height:80px;border:3px dashed #9AA5B8;border-radius:18px;padding:16px 18px 22px;font-size:34px;font-weight:800;position:relative;background:#F7F9FB}
+.car small{position:absolute;top:-24px;left:6px;font-size:16px;letter-spacing:.06em;color:var(--mut)}
+.car.f{border-style:solid}
+.car::before,.car::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.car::before{left:18px}.car::after{right:18px}
+.slot{margin:10px 0}
+.slot b{display:inline-block;min-width:150px;font-size:18px;color:var(--mut);letter-spacing:.06em}
+.chip{border:3px solid;border-radius:999px;padding:6px 18px;font-weight:800;font-size:26px;margin:4px;min-height:56px;background:#fff}
+.verdict{font-family:Fredoka,sans-serif;font-size:36px;min-height:50px}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+.story{font-size:36px;line-height:2.1;background:#FFFBF6;border:2px solid var(--line);border-radius:20px;padding:20px 26px}
+.pics{display:flex;gap:30px;justify-content:center;margin-top:10px}
+.pics button{border:4px solid var(--line);background:#fff;border-radius:20px;padding:10px}
+.pics button.ok{border-color:var(--green);background:var(--gt)}
+.pics button.no{border-color:var(--red);background:var(--rt)}
+.ox{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:32px;font-weight:700;padding:8px 0;border-bottom:2px solid #EEF2F7}
+.ox .btns{display:flex;gap:8px}
+.ox .btns button{width:66px;height:60px;border-radius:14px;border:3px solid var(--line);background:#fff;font-family:Fredoka,sans-serif;font-size:34px}
+.diary{font-size:40px;line-height:2.1;background:#FFFBF6;border:2px solid var(--line);border-radius:20px;padding:18px 24px}
+.w{display:inline-block;border-radius:10px;padding:0 6px;cursor:pointer}
+.w.bad{background:var(--rt);color:var(--red);text-decoration:line-through}
+.w.miss{background:#E2E8F0}
+.fixw{color:var(--green);font-weight:800;margin-left:6px}
+.frame{font-size:38px;font-weight:700;line-height:2;padding:6px 0}
+.blank{display:inline-block;min-width:160px;border-bottom:4px solid var(--ink)}
+.model{font-size:30px;color:var(--green);font-weight:800}
+.hide{display:none!important}
+.lumi-say{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;background:var(--bt);border-radius:18px;padding:12px 18px;margin-top:16px}
+.lumi-say img{height:70px}
+@media (max-width:1100px){.grid2{grid-template-columns:1fr}.head h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="bar"><img src="img/wir/face_happy.png" alt=""><b>Write It Right · Board</b>
+<select id="unit" aria-label="Unit"></select>
+<div class="tabs" id="tabs"></div>
+<span class="sp"></span>
+<div class="tool" aria-label="Timer"><span id="clock">00:00</span><button type="button" data-t="60">1′</button><button type="button" data-t="180">3′</button><button type="button" data-t="300">5′</button><button type="button" id="tstop">■</button></div>
+<div class="teams" id="teams"></div>
+<button type="button" class="tool" id="fs" style="border:0;color:#fff;min-height:44px">⛶</button>
+</div>
+<div class="stage" id="stage"></div>
+<script src="wir_l4_data.js"></script>
+<script>
+var D=window.WIR_L4,IC=window.WIR_ICONS4;var U=D[0],C=0;
+var COR=[['Rule Finder','#2563A8','Look. Match. Find the rule!'],['Word Upgrade','#2563A8','Same meaning, new word!'],['Sentence Train','#2F7D4F','Build sentences, car by car!'],['Listen & Fill','#2F7D4F','Listen to Lumi. Fill in the blanks!'],['Lumi’s Mistake','#A84F12','Oops! Help Lumi fix it.'],['Build & Write','#A84F12','Say it first. Then write!']];
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function icon(n,s){if(!n)return '';var v=IC[n]||'';if(s)v=v.replace(/width="\d+" height="\d+"/,'width="'+s+'" height="'+s+'"');return v}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var voice=null;function pv(){try{var vs=speechSynthesis.getVoices();voice=vs.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}catch(e){}}try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
+function say(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||0.85;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+function pc(s){var m=s.match(/\(\s*(.+?)\s*\/\s*(.+?)\s*\)/);return {pre:s.slice(0,m.index),a:m[1],b:m[2],post:s.slice(m.index+m[0].length)}}
+var sel=document.getElementById('unit');D.forEach(function(u){sel.appendChild(el('<option value="'+u.n+'">Unit '+u.n+' · '+esc(u.title)+'</option>'))});sel.onchange=function(){U=D[sel.value-1];C=0;draw()};
+var tabs=document.getElementById('tabs');COR.forEach(function(c,i){var b=el('<button type="button">'+(i+1)+'. '+c[0]+'</button>');b.onclick=function(){C=i;draw()};tabs.appendChild(b)});
+// timer
+var tleft=0,tint=null,clk=document.getElementById('clock');function fmt(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){clearInterval(tint);tleft=+b.dataset.t;clk.className='';clk.textContent=fmt(tleft);tint=setInterval(function(){tleft--;clk.textContent=fmt(Math.max(0,tleft));if(tleft<=0){clearInterval(tint);clk.className='end';clk.textContent='TIME!'}},1000)}});
+document.getElementById('tstop').onclick=function(){clearInterval(tint);clk.className='';clk.textContent='00:00'};
+var TC=['#E53E3E','#2563A8','#2F9E44','#D69E2E'],sc=[0,0,0,0],tm=document.getElementById('teams');TC.forEach(function(c,i){var t=el('<div class="team" style="background:'+c+'"><button type="button" style="border:0;background:rgba(0,0,0,.2);color:#fff;border-radius:8px" aria-label="minus">−</button><span>0</span><button type="button" style="border:0;background:rgba(0,0,0,.2);color:#fff;border-radius:8px" aria-label="plus">+</button></div>');var s=t.querySelector('span');t.children[0].onclick=function(){sc[i]=Math.max(0,sc[i]-1);s.textContent=sc[i]};t.children[2].onclick=function(){sc[i]++;s.textContent=sc[i]};tm.appendChild(t)});
+document.getElementById('fs').onclick=function(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+var st=document.getElementById('stage');
+function head(){var c=COR[C];var img=['body_front','face_smile','body_side','face_happy','face_wow','face_wink'][C];return '<div class="head"><div class="num" style="background:'+c[1]+'">'+(C+1)+'</div><div><h1>'+c[0]+'</h1><p>Unit '+U.n+' · '+esc(U.title)+' — '+c[2]+'</p></div><img src="img/wir/'+img+'.png" alt=""></div>'}
+function pickRow(html,opts,ans){var r=el('<div class="line">'+html+'</div>');var span=r.querySelector('.slotq');opts.forEach(function(o){var b=el('<button type="button" class="pick">'+esc(o)+'</button>');b.onclick=function(){b.classList.add(o===ans?'ok':'no')};span.appendChild(b)});return r}
+function draw(){try{speechSynthesis.cancel()}catch(e){}[].forEach.call(tabs.children,function(b,i){b.classList.toggle('on',i==C)});st.innerHTML=head();[c1,c2,c3,c4,c5,c6][C]();st.scrollTop=0}
+function c1(){var g=el('<div class="grid2"></div>');U.cards.forEach(function(cd){var t=esc(cd[1]);U.hl.forEach(function(w){t=t.replace(new RegExp('\\b('+w.replace(/[?]/g,'\\?')+')\\b','g'),'<span class="hl">$1</span>')});var b=el('<div class="cardb" role="button" tabindex="0">'+icon(cd[0],84)+'<span>'+t+'</span></div>');b.onclick=function(){b.classList.toggle('show');say(cd[1])};g.appendChild(b)});st.appendChild(g);
+var rb=el('<div style="margin-top:16px"><button type="button" class="big">💡 What’s the rule?</button><div class="rule hide">'+esc(U.rule)+'</div></div>');rb.querySelector('button').onclick=function(){rb.querySelector('.rule').classList.remove('hide')};st.appendChild(rb);
+var g2=el('<div class="grid2" style="margin-top:18px"><div class="panel"><h2>Match!</h2></div><div class="panel"><h2>Circle the right word.</h2></div></div>');var m=g2.children[0];U.match.left.forEach(function(l,i){var r=el('<div class="mrow">'+icon(l[0],52)+'<span>'+esc(l[1])+'</span> → <span class="ans" role="button" tabindex="0">'+esc(U.match.right[U.match.ans[i]])+'</span></div>');r.querySelector('.ans').onclick=function(){this.classList.toggle('show')};m.appendChild(r)});
+U.choice.forEach(function(ch){var p=pc(ch[0]);g2.children[1].appendChild(pickRow(icon(ch[2],44)+' '+esc(p.pre)+'<span class="slotq"></span>'+esc(p.post),[p.a,p.b],ch[1]))});st.appendChild(g2)}
+function c2(){var g=el('<div class="grid2"></div>');var p1=el('<div class="panel"><h2>Twin Words · tap to flip</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div></div>');U.pairs.forEach(function(p){var f=el('<div class="flip" role="button" tabindex="0"><div class="in"><div class="f">'+esc(p[0])+'</div><div class="b">'+esc(p[1])+'</div></div></div>');f.onclick=function(){f.classList.toggle('on');say(f.classList.contains('on')?p[1]:p[0])};p1.lastElementChild.appendChild(f)});g.appendChild(p1);
+var p2=el('<div class="panel"><h2>Best word</h2></div>');U.wchoice.forEach(function(w){var p=pc(w[1]);p2.appendChild(pickRow(icon(w[0],48)+' '+esc(p.pre)+'<span class="slotq"></span>'+esc(p.post),[p.a,p.b],w[2]))});g.appendChild(p2);st.appendChild(g);
+var p3=el('<div class="panel" style="margin-top:18px"><h2>Write the new word · tap the blank</h2></div>');U.fill.forEach(function(f){var r=el('<div class="line">'+esc(f[0]).replace('___','<span class="ans" role="button" tabindex="0">'+esc(f[1])+'</span>')+'</div>');r.querySelector('.ans').onclick=function(){this.classList.toggle('show')};p3.appendChild(r)});st.appendChild(p3)}
+var CC=[['#6B4FA0','#EFEAF8'],['#A84F12','#FDEEE2'],['#1F6F8C','#E3F2F7'],['#2F7D4F','#E4F3EA']];
+function c3(){var cur=[];function init(){cur=U.slots.map(function(s){return s[1].length===1?s[1][0]:null})}init();var p=el('<div class="panel"><h2>Build a train! Tap one card from each row.</h2><div class="cars"></div><div class="verdict"></div><div class="slots"></div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><button type="button" class="big alt">🔊 Read it</button><button type="button" class="big ghost">↺ Clear</button><button type="button" class="big">🎯 Lumi’s Challenge</button></div><div class="lumi-say hide"><img src="img/wir/face_wink.png" alt=""><span></span></div></div>');
+var cars=p.querySelector('.cars'),vd=p.querySelector('.verdict'),sl=p.querySelector('.slots'),ls=p.querySelector('.lumi-say');var n=U.slots.length;
+function paint(){cars.innerHTML='';U.slots.forEach(function(s,i){var k=CC[i%4];var v=cur[i];cars.appendChild(el('<div class="car'+(v?' f':'')+'" style="'+(v?'border-color:'+k[0]+';background:'+k[1]:'')+'"><small>'+esc(s[0])+'</small>'+(v?esc(v[0]):'&nbsp;')+'</div>'))});
+var full=cur.every(Boolean);if(!full){vd.textContent='';vd.className='verdict';return}
+var tags=cur.map(function(c){return c[1]}).filter(function(t){return t});var ok=tags.every(function(t){return t===tags[0]});vd.className='verdict '+(ok?'ok':'no');vd.textContent=ok?'✓ Good train!':'✗ Something is wrong. Check the rule!'}
+U.slots.forEach(function(s,i){var k=CC[i%4];var r=el('<div class="slot"><b>'+esc(s[0])+'</b></div>');s[1].forEach(function(o){var b=el('<button type="button" class="chip" style="border-color:'+k[0]+';color:'+k[0]+'">'+esc(o[0])+'</button>');b.onclick=function(){cur[i]=o;paint()};r.appendChild(b)});sl.appendChild(r)});
+var bs=p.querySelectorAll('.big');bs[0].onclick=function(){say(cur.filter(Boolean).map(function(c){return c[0]}).join(' '))};bs[1].onclick=function(){init();paint()};bs[2].onclick=function(){var t=U.build[Math.floor(Math.random()*U.build.length)];ls.classList.remove('hide');ls.querySelector('span').innerHTML='Make this train: <b>'+esc(t.join(' '))+'</b>';say(t.join(' '))};
+paint();st.appendChild(p)}
+function c4(){var p=el('<div class="panel"><h2>'+esc(U.ltitle)+'</h2><div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><button type="button" class="big alt">🔊 Listen</button><button type="button" class="big" style="background:#6B4FA0">🐢 Slow</button><button type="button" class="big ghost">👀 Show all</button><button type="button" class="big ghost">🙈 Hide all</button></div><div class="story"></div></div>');
+var bs=p.querySelectorAll('.big');bs[0].onclick=function(){say(U.script,0.9)};bs[1].onclick=function(){say(U.script,0.65)};
+var sv=p.querySelector('.story');sv.innerHTML=esc(U.story).replace(/\[(.+?)\]/g,'<span class="ans" role="button" tabindex="0">$1</span>');sv.querySelectorAll('.ans').forEach(function(a){a.onclick=function(){a.classList.toggle('show')}});
+bs[2].onclick=function(){sv.querySelectorAll('.ans').forEach(function(a){a.classList.add('show')})};bs[3].onclick=function(){sv.querySelectorAll('.ans').forEach(function(a){a.classList.remove('show')})};st.appendChild(p);
+var g=el('<div class="grid2" style="margin-top:18px"></div>');U.lq.forEach(function(q){var c=el('<div class="panel"><h2>'+esc(q[0])+'</h2><div class="pics"></div></div>');q[1].forEach(function(o,i){var b=el('<button type="button" aria-label="choice '+(i+1)+'">'+icon(o,120)+'</button>');b.onclick=function(){b.classList.add(i===q[2]?'ok':'no')};c.querySelector('.pics').appendChild(b)});g.appendChild(c)});st.appendChild(g)}
+function c5(){var g=el('<div class="grid2"><div class="panel"><h2>Right (O) or wrong (X)?</h2></div><div class="panel"><h2>Choose the right fix.</h2></div></div>');U.ox.forEach(function(x){var r=el('<div class="ox"><span>'+esc(x[0])+'</span><div class="btns"><button type="button">O</button><button type="button">X</button></div></div>');var b=r.querySelectorAll('button');[0,1].forEach(function(k){b[k].onclick=function(){var right=(k===0)===!!x[1];b[k].style.background=right?'#E4F3EA':'#FDE5E2';b[k].style.borderColor=right?'#2F7D4F':'#C53030'}});g.children[0].appendChild(r)});
+U.fix.forEach(function(f){var p=pc(f[0]);g.children[1].appendChild(pickRow(p.pre+'<span class="slotq"></span>'+esc(p.post),[p.a,p.b],f[1]))});st.appendChild(g);
+var nw=Object.keys(U.dwrong).length;var d=el('<div class="panel" style="margin-top:18px"><h2>Lumi’s Diary · Find '+nw+' mistakes!</h2><div class="diary"></div><button type="button" class="big ghost" style="margin-top:12px">👀 Show answers</button></div>');var dv=d.querySelector('.diary');
+function bad(s,i){if(s.dataset.d)return;s.dataset.d=1;s.classList.add('bad');s.insertAdjacentHTML('afterend','<span class="fixw">'+esc(U.dwrong[i]||'(take it out)')+'</span>')}
+U.diary.split(' ').forEach(function(t,i){var s=el('<span class="w">'+esc(t)+'</span>');s.onclick=function(){if(U.dwrong.hasOwnProperty(i))bad(s,i);else{s.classList.add('miss');setTimeout(function(){s.classList.remove('miss')},500)}};s.dataset.i=i;dv.appendChild(s);dv.appendChild(document.createTextNode(' '))});
+d.querySelector('.big').onclick=function(){dv.querySelectorAll('.w').forEach(function(s){var i=+s.dataset.i;if(U.dwrong.hasOwnProperty(i))bad(s,i)})};st.appendChild(d)}
+function c6(){var p=el('<div class="panel"><h2>Say it first! Then write in your book (p.6).</h2></div>');U.frames.forEach(function(f,i){p.appendChild(el('<div class="frame"><b>'+(i+1)+'.</b> '+esc(f[0]).replace(/___/g,'<span class="blank"></span>')+'</div>'))});
+var m=el('<div style="margin-top:14px"><button type="button" class="big alt">✨ Show model sentences</button><div class="hide" style="margin-top:12px"></div></div>');U.build.forEach(function(b){m.lastElementChild.appendChild(el('<div class="model">• '+esc(b.join(' '))+'</div>'))});m.querySelector('button').onclick=function(){m.lastElementChild.classList.toggle('hide')};p.appendChild(m);
+p.appendChild(el('<div class="lumi-say"><img src="img/wir/face_smile.png" alt=""><span>Check: ✓ the rule · ✓ <b>C</b>apital letter · ✓ period <b>.</b> · ✓ an Upgrade word!</span></div>'));
+var tb=el('<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button type="button" class="big">⏱️ 5-minute writing</button><button type="button" class="big ghost">⭐ Partner Stars time</button></div>');tb.children[0].onclick=function(){document.querySelector('[data-t="300"]').click()};tb.children[1].onclick=function(){document.querySelector('[data-t="60"]').click()};p.appendChild(tb);st.appendChild(p)}
+var q=new URLSearchParams(location.search).get('unit');if(q&&D[+q-1]){U=D[+q-1];sel.value=q}
+draw();
+</script>
+</body>
+</html>

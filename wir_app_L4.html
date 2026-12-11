@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write It Right with Lumi · 자기주도 앱 Level 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1F2A44;--mut:#4A5568;--blue:#2563A8;--bt:#E7F0FB;--green:#2F7D4F;--gt:#E4F3EA;--org:#A84F12;--ot:#FDEEE2;--red:#C53030;--rt:#FDE5E2;--line:#D5DCE6}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F6FA;font-family:Nunito,sans-serif;color:var(--ink);font-size:18px}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{background:#fff;border-bottom:2px solid var(--ink);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top img{height:44px}
+.top b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.top .sp{flex:1}
+.top button{border:0;background:var(--bt);color:var(--blue);font-weight:800;border-radius:999px;padding:8px 16px;min-height:44px}
+.main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;margin:0}
+.hello{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 20px;margin-bottom:18px}
+.hello img{height:110px}
+.hello input{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:44px;width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.ucard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:110px;display:flex;flex-direction:column;gap:4px}
+.ucard:hover{border-color:var(--blue)}
+.ucard .n{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.ucard .t{font-family:Fredoka,sans-serif;font-size:20px}
+.ucard .g{font-size:13px;color:var(--mut)}
+.stars{color:#E8A33A;font-size:18px;letter-spacing:2px}
+.steps{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
+.steps span{flex:1;min-width:90px;text-align:center;font-size:13px;font-weight:800;padding:8px 4px;border-radius:10px;background:#E2E8F0;color:var(--mut)}
+.steps span.on{background:var(--blue);color:#fff}
+.steps span.done{background:var(--gt);color:var(--green)}
+.card{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;border:1.5px solid var(--line)}
+.card h3{font-size:19px;margin-bottom:10px;color:var(--blue)}
+.lumi{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lumi img{height:64px}
+.bub{background:var(--bt);border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.5}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px;min-width:56px}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--gt);border-color:var(--green);color:var(--green)}
+.opt.no{background:var(--rt);border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.icon svg{display:block}
+.sent{font-size:21px;line-height:1.9}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--ink);text-align:center;font-weight:800;color:var(--blue);padding:0 6px}
+.blank.sel{background:#FFF4D6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:2px solid var(--green);color:var(--green);background:var(--gt);border-radius:999px;padding:6px 14px;font-weight:800;min-height:44px}
+.chip.used{opacity:.35}
+.cars{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.car{min-width:90px;min-height:50px;border:2px dashed #9AA5B8;border-radius:12px;padding:10px 12px;font-weight:800;font-size:19px;position:relative;background:#F7F9FB}
+.car.f{border-style:solid;border-color:var(--green);background:var(--gt)}
+.car small{position:absolute;top:-16px;left:4px;font-size:11px;color:var(--mut);letter-spacing:.06em}
+.diary{font-size:23px;line-height:2.1;background:#FFFBF6;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.w{display:inline-block;border-radius:8px;padding:0 5px;cursor:pointer}
+.w:hover{background:#EEF2F7}
+.w.bad{background:var(--rt);color:var(--red);text-decoration:line-through}
+.w.miss{background:#FFF4D6}
+.fixw{color:var(--green);font-weight:800;text-decoration:none;margin-left:4px}
+input.type{font:inherit;font-size:20px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px}
+.fb{margin-top:8px;font-size:16px;font-weight:700;line-height:1.5}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.big{border:0;border-radius:14px;padding:12px 22px;font-weight:800;font-size:18px;min-height:52px;background:var(--blue);color:#fff}
+.big.ghost{background:#E2E8F0;color:var(--ink)}
+.play{border:0;background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
+.result{text-align:center}
+.result img{height:150px}
+.result .stars{font-size:44px}
+table.err{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:16px}
+table.err th,table.err td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.hide{display:none!important}
+.small{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="top"><img src="img/wir/face_happy.png" alt=""><b>Write It Right with Lumi · Level 4</b><span class="sp"></span><button type="button" id="homeBtn">🏠 Units</button></div>
+<div class="main" id="main"></div>
+<script src="wir_l4_data.js"></script>
+<script>
+var D=window.WIR_L4, IC=window.WIR_ICONS4;
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var $m=document.getElementById('main');
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function icon(n,s){if(!n)return '';var v=IC[n]||'';if(s)v=v.replace(/width="\d+" height="\d+"/,'width="'+s+'" height="'+s+'"');return '<span class="icon">'+v+'</span>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var voice=null;function pickVoice(){try{var vs=speechSynthesis.getVoices();voice=vs.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,rate){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=rate||0.85;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+function parseChoice(s){var m=s.match(/\(\s*(.+?)\s*\/\s*(.+?)\s*\)/);return {pre:s.slice(0,m.index),a:m[1],b:m[2],post:s.slice(m.index+m[0].length)}}
+var S=null; // session
+var STEPS=['Rule Finder','Word Upgrade','Sentence Train','Listen & Fill','Lumi’s Mistake','Build & Write'];
+function home(){speechCancel();var name=store.get('wir_name')||'';var prog=store.get('wir_l4_prog')||{};
+var h='<div class="hello"><img src="img/wir/body_front.png" alt=""><div><h2>Hi! I’m Lumi.</h2><p style="margin:6px 0 10px">Let’s write it right together! 오늘 할 유닛을 골라요.</p><input id="nm" placeholder="My name" value="'+esc(name)+'" aria-label="이름"></div></div><div class="grid">';
+D.forEach(function(u){var st=prog[u.n]||0;h+='<button type="button" class="ucard" data-u="'+u.n+'"><span class="n">UNIT '+u.n+'</span><span class="t">'+esc(u.title)+'</span><span class="g">'+esc(u.grammar)+'</span><span class="stars">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span></button>'});
+$m.innerHTML=h+'</div>';
+document.getElementById('nm').oninput=function(){store.set('wir_name',this.value)};
+$m.querySelectorAll('.ucard').forEach(function(b){b.onclick=function(){start(+b.dataset.u)}});window.scrollTo(0,0)}
+function speechCancel(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('homeBtn').onclick=home;
+function start(n){S={u:D[n-1],step:0,res:{},plan:{},k:0};render()}
+function nid(){return S.step+':'+(S.k++)}
+function mark(id,tag,first){if(S.res[id])return;S.res[id]={ok:first,tag:tag}}
+// generic choice task: returns element; cb on finish
+function choiceTask(container,html,opts,ans,tag,onDone){var id=nid(),tried=false,done=false;var w=el('<div class="row"><div class="sent" style="flex:1 1 100%">'+html+'</div></div>');
+opts.forEach(function(o){var b=el('<button type="button" class="opt">'+esc(o)+'</button>');b.onclick=function(){if(done)return;if(o===ans){b.classList.add('ok');done=true;mark(id,tag,!tried);w.querySelectorAll('.opt').forEach(function(x){x.disabled=true});onDone&&onDone()}else{b.classList.add('no');tried=true}};w.appendChild(b)});container.appendChild(w);return w}
+function header(){var u=S.u;var h='<div class="steps">'+STEPS.map(function(s,i){return '<span class="'+(i<S.step?'done':i==S.step?'on':'')+'">'+(i+1)+'. '+s+'</span>'}).join('')+'</div>';return h}
+function stepWrap(title,lumiTxt,face){var c=el('<div><div class="small">UNIT '+S.u.n+' · '+esc(S.u.title)+'</div>'+header()+'<div class="lumi"><img src="img/wir/'+(face||'face_wink')+'.png" alt=""><div class="bub">'+lumiTxt+'</div></div></div>');$m.innerHTML='';$m.appendChild(c);window.scrollTo(0,0);return c}
+function navBtns(c,canNext){var n=el('<div class="nav"><button type="button" class="big ghost">← Back</button><button type="button" class="big">Next →</button></div>');var bk=n.children[0],nx=n.children[1];bk.onclick=function(){if(S.step>0){S.step--;render()}else home()};nx.onclick=function(){S.step++;render()};c.appendChild(n);return nx}
+function render(){speechCancel();S.k=0;[step1,step2,step3,step4,step5,step6,result][S.step]();if(S.step<6)S.plan[S.step]=S.k+(S.step==2?1:0)}
+function step1(){var u=S.u;var c=stepWrap('','<b>Rule Finder</b> · Read the sentences. Tap 🔊 to listen. What changes?');
+var k=el('<div class="card"><h3>Look and listen</h3></div>');u.cards.forEach(function(cd){var t=cd[1];u.hl.forEach(function(w){t=t.replace(new RegExp('\\b('+w.replace(/[?]/g,'\\?')+')\\b','g'),'<b style="color:#2563A8;text-decoration:underline">$1</b>')});var r=el('<div class="row">'+icon(cd[0],48)+'<span class="sent" style="flex:1">'+t+'</span><button type="button" class="play">🔊</button></div>');r.querySelector('.play').onclick=function(){say(cd[1])};k.appendChild(r)});
+var rb=el('<button type="button" class="big" style="margin-top:6px">💡 Find the rule!</button>');var rt=el('<div class="bub hide" style="margin-top:10px;font-weight:800">'+esc(u.rule)+'</div>');rb.onclick=function(){rt.classList.remove('hide');rb.classList.add('hide')};k.appendChild(rb);k.appendChild(rt);c.appendChild(k);
+var m=el('<div class="card"><h3>Match!</h3></div>');u.match.left.forEach(function(l,i){choiceTask(m,icon(l[0],36)+' <b>'+esc(l[1])+'</b> →',u.match.right,u.match.right[u.match.ans[i]],'Rule')});c.appendChild(m);
+var q=el('<div class="card"><h3>Choose the right word.</h3></div>');u.choice.forEach(function(ch){var p=parseChoice(ch[0]);choiceTask(q,icon(ch[2],32)+' '+esc(p.pre)+'<span class="blank">?</span>'+esc(p.post),[p.a,p.b],ch[1],'Rule')});c.appendChild(q);navBtns(c)}
+function step2(){var u=S.u;var c=stepWrap('','<b>Word Upgrade</b> · Same feeling, new word! Find the twin words.','face_smile');
+var a=el('<div class="card"><h3>Twin Words</h3></div>');var twins=u.pairs.map(function(p){return p[1]});u.pairs.forEach(function(p){choiceTask(a,'<b>'+esc(p[0])+'</b> = ',shuffle(twins),p[1],'Word')});c.appendChild(a);
+var f=el('<div class="card"><h3>Write the new word</h3></div>');u.fill.forEach(function(x){choiceTask(f,esc(x[0]).replace('___','<span class="blank">?</span>'),shuffle(u.fill.map(function(y){return y[1]})),x[1],'Word')});c.appendChild(f);
+var d=el('<div class="card"><h3>Best word</h3></div>');u.wchoice.forEach(function(w){var p=parseChoice(w[1]);choiceTask(d,icon(w[0],36)+' '+esc(p.pre)+'<span class="blank">?</span>'+esc(p.post),[p.a,p.b],w[2],'Word')});c.appendChild(d);navBtns(c)}
+function trainTask(container,target,distract,last){var id=nid();var labels=S.u.slots.map(function(s){return s[0]});var box=el('<div class="card"><h3>Build the train!</h3><div class="cars"></div><div class="chips"></div><div class="fb"></div></div>');var cars=box.querySelector('.cars'),chips=box.querySelector('.chips'),fb=box.querySelector('.fb');var filled=[],tried=false,done=false;
+target.forEach(function(t,i){cars.appendChild(el('<div class="car"><small>'+esc(labels[i]||'')+'</small>&nbsp;</div>'))});
+var pool=shuffle(target.concat(distract.slice(0,2)));pool.forEach(function(p){var b=el('<button type="button" class="chip">'+esc(p)+'</button>');b.onclick=function(){if(done||b.classList.contains('used'))return;var i=filled.length;if(i>=target.length)return;filled.push(p);b.classList.add('used');var cc=cars.children[i];cc.innerHTML='<small>'+esc(labels[i]||'')+'</small>'+esc(p);cc.classList.add('f');if(filled.length==target.length)check()};chips.appendChild(b)});
+var rs=el('<button type="button" class="opt">↺ Reset</button>');rs.onclick=function(){if(done)return;filled=[];chips.querySelectorAll('.chip').forEach(function(x){x.classList.remove('used')});[].forEach.call(cars.children,function(cc,i){cc.classList.remove('f');cc.innerHTML='<small>'+esc(labels[i]||'')+'</small>&nbsp;'});fb.textContent=''};box.appendChild(rs);
+function check(){var ok=filled.join('|')===target.join('|');if(ok){done=true;mark(id,'Sentence',!tried);var s=target.join(' ');fb.className='fb ok';fb.innerHTML='✓ Great train! '+esc(s)+' <button type="button" class="play">🔊</button>';fb.querySelector('.play').onclick=function(){say(s)};say(s);if(last)typeTask(box,s)}else{tried=true;fb.className='fb no';fb.textContent='Hmm… check the order and the WHO rule. Tap Reset and try again!'}}
+container.appendChild(box)}
+function typeTask(box,s){var id=S.step+':type';var t=el('<div style="margin-top:12px"><div class="small">⌨️ Type it! (Capital letter + period)</div><input class="type" autocomplete="off" spellcheck="false"><button type="button" class="opt" style="margin-top:8px">Check</button><div class="fb"></div></div>');var inp=t.querySelector('input'),fb=t.querySelector('.fb'),tried=false,done=false;t.querySelector('button').onclick=function(){if(done)return;var v=inp.value.trim().replace(/\s+/g,' ');if(v===s){done=true;mark(id,'Typing',!tried);fb.className='fb ok';fb.textContent='✓ Perfect typing!'}else{tried=true;fb.className='fb no';var msg=[];if(v&&v[0]!==v[0].toUpperCase())msg.push('Start with a capital letter.');if(v&&!/[.!?]$/.test(v))msg.push('End with . ! or ?');if(!msg.length)msg.push('Look at each word again.');fb.textContent=msg.join(' ')}};box.appendChild(t)}
+function step3(){var u=S.u;var c=stepWrap('','<b>Sentence Train</b> · Tap the cars in order. Watch out for the tricky cars!','face_happy');
+u.build.forEach(function(b,i){trainTask(c,b,u.distract.filter(function(d){return b.indexOf(d)<0}),i==u.build.length-1)});navBtns(c)}
+function step4(){var u=S.u;var c=stepWrap('','<b>Listen &amp; Fill</b> · Listen to Lumi. Tap a blank, then tap a word.','face_happy');
+var k=el('<div class="card"><h3>'+esc(u.ltitle)+'</h3><div class="row"><button type="button" class="play">🔊 Listen</button><button type="button" class="play" style="background:#6B4FA0">🐢 Slow</button></div><div class="sent"></div><div class="chips"></div><div class="fb"></div></div>');
+k.querySelectorAll('.play')[0].onclick=function(){say(u.script,0.9)};k.querySelectorAll('.play')[1].onclick=function(){say(u.script,0.65)};
+var answers=[];var html=esc(u.story).replace(/\[(.+?)\]/g,function(_,w){answers.push(w);return '<span class="blank" data-i="'+(answers.length-1)+'">&nbsp;</span>'});var sent=k.querySelector('.sent');sent.innerHTML=html;var chips=k.querySelector('.chips');var sel=null;var state=answers.map(function(){return {done:false,tried:false,id:nid()}});
+function selB(b){sent.querySelectorAll('.blank').forEach(function(x){x.classList.remove('sel')});sel=b;if(b)b.classList.add('sel')}
+sent.querySelectorAll('.blank').forEach(function(b){b.style.cursor='pointer';b.onclick=function(){if(!state[+b.dataset.i].done)selB(b)}});selB(sent.querySelector('.blank'));
+shuffle(answers.filter(function(v,i,a){return a.indexOf(v)===i})).forEach(function(w){var b=el('<button type="button" class="chip">'+esc(w)+'</button>');b.onclick=function(){if(!sel)return;var i=+sel.dataset.i;if(w===answers[i]){sel.textContent=w;state[i].done=true;mark(state[i].id,'Listening',!state[i].tried);var nx=[].filter.call(sent.querySelectorAll('.blank'),function(x){return !state[+x.dataset.i].done})[0];selB(nx||null);if(!nx){k.querySelector('.fb').className='fb ok';k.querySelector('.fb').textContent='✓ All blanks done!'}}else{state[i].tried=true;sel.style.background='#FDE5E2';setTimeout(function(){if(sel)sel.style.background=''},400)}};chips.appendChild(b)});c.appendChild(k);
+var q=el('<div class="card"><h3>Listen again. Tap the picture.</h3></div>');u.lq.forEach(function(x){var id=nid(),tried=false,done=false;var r=el('<div class="row"><div class="sent" style="flex:1 1 100%">'+esc(x[0])+'</div></div>');x[1].forEach(function(o,i){var b=el('<button type="button" class="opt" aria-label="choice '+(i+1)+'">'+icon(o,64)+'</button>');b.onclick=function(){if(done)return;if(i===x[2]){b.classList.add('ok');done=true;mark(id,'Listening',!tried)}else{b.classList.add('no');tried=true}};r.appendChild(b)});q.appendChild(r)});c.appendChild(q);navBtns(c)}
+function step5(){var u=S.u;var c=stepWrap('','<b>Lumi’s Mistake</b> · Oops! Help me fix my sentences.','face_wow');
+var o=el('<div class="card"><h3>Right or wrong?</h3></div>');u.ox.forEach(function(x){choiceTask(o,esc(x[0]),['O','X'],x[1]?'O':'X','Fix')});c.appendChild(o);
+var f=el('<div class="card"><h3>Choose the right fix.</h3></div>');u.fix.forEach(function(x){var p=parseChoice(x[0]);choiceTask(f,p.pre+'<span class="blank">?</span>'+esc(p.post),[p.a,p.b],x[1],'Fix')});c.appendChild(f);
+var nw=Object.keys(u.dwrong).length;var d=el('<div class="card"><h3>Lumi’s Diary · Tap the '+nw+' wrong words!</h3><div class="diary"></div><div class="fb"></div></div>');var dv=d.querySelector('.diary'),fb=d.querySelector('.fb');var found=0,miss=0,id=nid();
+u.diary.split(' ').forEach(function(t,i){var s=el('<span class="w">'+esc(t)+'</span>');s.onclick=function(){if(s.dataset.d)return;if(u.dwrong.hasOwnProperty(i)){s.dataset.d=1;s.classList.add('bad');var fx=u.dwrong[i];if(fx)s.insertAdjacentHTML('afterend','<span class="fixw">'+esc(fx)+'</span>');else s.insertAdjacentHTML('afterend','<span class="fixw">(take it out)</span>');found++;if(found==nw){mark(id,'Fix',miss<2);fb.className='fb ok';fb.textContent='✓ You found all of Lumi’s mistakes! Thank you!'}}else{s.classList.add('miss');miss++;setTimeout(function(){s.classList.remove('miss')},500)}};dv.appendChild(s);dv.appendChild(document.createTextNode(' '))});c.appendChild(d);navBtns(c)}
+function checkSentence(v,frame){var u=S.u;var issues=[];v=v.trim().replace(/\s+/g,' ');if(!v)return ['Write a sentence!'];
+if(v[0]!==v[0].toUpperCase())issues.push('Start with a Capital letter.');if(!/[.!?]$/.test(v))issues.push('End with a period ( . ) or ! or ?');
+frame[1].forEach(function(w){if(v.toLowerCase().indexOf(w.toLowerCase())<0)issues.push('Use: “'+w+'”')});
+var fixedLen=frame[0].replace(/___/g,'').replace(/[^a-z]/gi,'').length;if(v.replace(/[^a-z]/gi,'').length<=fixedLen)issues.push('Fill in your own words.');
+u.bad.forEach(function(b){if(new RegExp(b[0],'i').test(v))issues.push('Check the rule: '+b[1])});return issues}
+function step6(){var u=S.u;var c=stepWrap('','<b>Build &amp; Write</b> · Say it first! Then type your sentences. Lumi will check them.','face_smile');
+var k=el('<div class="card"><h3>Write about you!</h3><div class="small">Model: '+esc(u.build[0].join(' '))+' <button type="button" class="play">🔊</button></div></div>');k.querySelector('.play').onclick=function(){say(u.build[0].join(' '))};
+u.frames.forEach(function(fr,i){var id=nid();var t=el('<div style="margin-top:14px"><div class="sent"><b>'+(i+1)+'.</b> '+esc(fr[0]).replace(/___/g,'<span class="blank">&nbsp;</span>')+'</div><input class="type" autocomplete="off" spellcheck="false" aria-label="sentence '+(i+1)+'"><button type="button" class="opt" style="margin-top:8px">Check</button><div class="fb"></div></div>');var inp=t.querySelector('input'),fb=t.querySelector('.fb'),tried=false,done=false;t.querySelector('button').onclick=function(){if(done)return;var is=checkSentence(inp.value,fr);if(!is.length){done=true;mark(id,'Writing',!tried);fb.className='fb ok';fb.innerHTML='✓ Great sentence! <button type="button" class="play">🔊</button>';fb.querySelector('.play').onclick=function(){say(inp.value)}}else{tried=true;fb.className='fb no';fb.innerHTML=is.map(esc).join('<br>')}};k.appendChild(t)});
+c.appendChild(k);var nx=navBtns(c);nx.textContent='Finish ✓'}
+function result(){var u=S.u;var total=0;for(var k in S.plan)total+=S.plan[k];var score=0,err={};for(var id in S.res){if(S.res[id].ok)score++;else err[S.res[id].tag]=(err[S.res[id].tag]||0)+1}var left=total-Object.keys(S.res).length;if(left>0)err['Skip']=left;S.score=score;S.total=total;S.err=err;var pct=S.total?Math.round(S.score/S.total*100):0;var st=pct>=90?3:pct>=70?2:pct>0?1:0;var prog=store.get('wir_l4_prog')||{};if(st>(prog[u.n]||0)){prog[u.n]=st;store.set('wir_l4_prog',prog)}
+var names={Rule:'규칙(문법) 고르기',Word:'단어 업그레이드',Sentence:'문장 순서 만들기',Typing:'따라 쓰기',Listening:'듣기',Fix:'틀린 문장 고치기',Writing:'문장 쓰기(대문자·마침표·규칙)',Skip:'아직 안 푼 문제'};var rows=Object.keys(S.err).filter(function(k){return S.err[k]}).map(function(k){return '<tr><td>'+names[k]+'</td><td>'+S.err[k]+(k=='Skip'?'개':'번')+'</td></tr>'}).join('');
+var name=store.get('wir_name')||'';
+$m.innerHTML='<div class="card result"><img src="img/wir/'+(st>=2?'face_smile':'face_wink')+'.png" alt=""><h2>'+(name?esc(name)+', ':'')+'Unit '+u.n+' Done!</h2><div class="stars">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p style="font-size:22px;font-weight:800">한 번에 맞힌 문제: '+S.score+' / '+S.total+' ('+pct+'%)</p>'+(rows?'<h3 style="text-align:left;margin-top:12px">다시 연습하면 좋은 부분</h3><table class="err"><tr><th>영역</th><th>틀린 횟수</th></tr>'+rows+'</table>':'<p>틀린 문제 없이 완벽해요! 🎉</p>')+'<div class="nav" style="margin-top:18px"><button type="button" class="big ghost" id="again">↺ 다시 하기</button><button type="button" class="big" id="hm">다른 유닛 →</button></div></div>';
+document.getElementById('again').onclick=function(){start(u.n)};document.getElementById('hm').onclick=home;window.scrollTo(0,0)}
+var q=new URLSearchParams(location.search).get('unit');if(q&&D[+q-1])start(+q);else home();
+</script>
+</body>
+</html>
