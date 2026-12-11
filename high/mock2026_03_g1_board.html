@@ -145,7 +145,7 @@ $('#tm').onclick=e=>{if(tP==='x'){tP=null;return}tmToggle()};
 function pick(){const m=+$('#pmax').value||8;$('#pick').classList.add('show');let k=0;const it=setInterval(()=>{$('#pk').textContent=1+Math.floor(Math.random()*m);if(++k>14)clearInterval(it)},70)}
 
 function home(){stopTTS();S.view='home';render()}
-function open(i,step){S.view='q';S.qi=i;S.step=step||'q';render();scrollTo(0,0)}
+function openQ(i,step){S.view='q';S.qi=i;S.step=step||'q';render();scrollTo(0,0)}
 function label(q){return q.n.length>1?q.n[0]+'~'+q.n[q.n.length-1]:String(q.n[0])}
 
 function render(){
@@ -159,7 +159,7 @@ function render(){
     <footer>제작: 스텔라원장 · 잉글리시아이 스텔라</footer>`;
     const hb=$('#hb');
     if(S.tab==='read'){
-      hb.innerHTML='<div class="grid">'+D.map((q,i)=>`<div class="uc ${done[label(q)]?'done':''}" onclick="open(${i})"><div class="no">${label(q)}번</div><div class="ty">${q.type}</div><p>${esc(q.sum||q.prompt)}</p></div>`).join('')+'</div>';
+      hb.innerHTML='<div class="grid">'+D.map((q,i)=>`<div class="uc ${done[label(q)]?'done':''}" onclick="openQ(${i})"><div class="no">${label(q)}번</div><div class="ty">${q.type}</div><p>${esc(q.sum||q.prompt)}</p></div>`).join('')+'</div>';
     }else if(S.tab==='listen'){
       hb.innerHTML='<div class="muted" style="font-size:.65em;margin-top:6px">🔊 실제 시험 음원으로 문항별 재생됩니다 (번호 안내 → 대본 → 답 고르는 시간 전까지).</div><div class="grid">'+LISTEN.map((q,i)=>`<div class="uc ${done['L'+label(q)]?'done':''}" onclick="openL(${i})"><div class="no">${label(q)}번</div><div class="ty">🎧 ${q.type}</div><p>${esc(q.qs[0].prompt)}</p></div>`).join('')+'</div>';
     }else{
@@ -178,7 +178,7 @@ function render(){
 }
 function go(d){if(S.step==='q'&&d>0){S.step='tr';return render()}if(S.step==='tr'&&d>0&&D[S.qi].gram.length){S.step='g';return render()}
   if(d<0&&S.step==='g'){S.step='tr';return render()}if(d<0&&S.step==='tr'){S.step='q';return render()}
-  const n=S.qi+d;if(n<0||n>=D.length)return home();open(n,d<0?(D[n].gram.length?'g':'tr'):'q')}
+  const n=S.qi+d;if(n<0||n>=D.length)return home();openQ(n,d<0?(D[n].gram.length?'g':'tr'):'q')}
 document.addEventListener('keydown',e=>{if(S.view==='l'){if(e.key==='ArrowRight')goL(1);if(e.key==='ArrowLeft')goL(-1);return}if(S.view!=='q'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 // 지문 한 줄을 단어 단위로 (형광펜·밑줄·빈칸·삽입 위치)
@@ -266,7 +266,7 @@ function gScore(){const all=document.querySelectorAll('.op').length,d=document.q
 
 // ===== 듣기 =====
 function openL(i){stopTTS();S.view='l';S.li=i;S.showScript=false;render();scrollTo(0,0)}
-function goL(d){const n=S.li+d;if(n<0)return home();if(n>=LISTEN.length){stopTTS();S.tab='read';return open(0)}openL(n)}
+function goL(d){const n=S.li+d;if(n<0)return home();if(n>=LISTEN.length){stopTTS();S.tab='read';return openQ(0)}openL(n)}
 let VO={};
 function pickVoices(){const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));if(!vs.length)return;
   const us=vs.filter(v=>/US/i.test(v.lang)).concat(vs);
