@@ -67,7 +67,7 @@
     const ctx = SPL.useCtx(); const D = SPL.D;
     const [sec, setSec] = useState('words'); const [draft, setDraft] = useState(() => strip(D));
     const secs = [['words', '단어(이미지·음원·단서)'], ['letters', '글자(소리·동작·노래·질문)'], ['lessons', '레슨 구성·순서'], ['scenes', '활동 가이드'], ['frames', '말하기 문장 틀'], ['classroom', '교실 영어']];
-    const save = () => { const ov = {}; ['words', 'letters', 'lessons', 'scenes', 'frames', 'classroom', 'assets'].forEach(k => { ov[k] = draft[k]; }); SPL.Store.set('data:qv1a', ov); ctx.reload(); SPL.toast('저장했습니다 (이 기기). 원본 파일에 반영하려면 JSON 내보내기 후 data/qv1a.json 을 교체하세요.'); };
+    const save = () => { const ov = {}; ['words', 'letters', 'lessons', 'scenes', 'frames', 'classroom', 'assets'].forEach(k => { ov[k] = draft[k]; }); SPL.Store.set('data:qv' + SPL.bookId, ov); ctx.reload(); SPL.toast('저장했습니다 (이 기기). 원본 파일에 반영하려면 JSON 내보내기 후 data/qv' + SPL.bookId + '.json 을 교체하세요.'); };
     const W = draft.words;
     return html`<div class="panel"><h2>콘텐츠 편집 · ${D.book}</h2>
       <p class="help">이미지: ${D.assets.wordImages}<b>단어.png</b> · 노래 그림: ${D.assets.sceneImages}<b>song_a.jpg</b> · 단어 음원: ${D.assets.wordAudio}<b>단어.mp3</b> · 문장 음원: ${D.assets.sentenceAudio}<b>it_says_meow.mp3</b> · 낱소리: 선생님이 직접 (발음 카드)</p>
@@ -78,8 +78,8 @@
       : html`<${JsonBox} key=${sec} value=${draft[sec]} onChange=${v => { const n = clone(draft); n[sec] = v; setDraft(n); }} help=${{ letters: '글자별 ipa, action(동작), mouth, tipKo(한국어 발음 팁), chant(교재 노래 4줄), qa(그림 질문/답), sightWords', lessons: '레슨별 letters, words(교재 단어 4개), flow(활동 순서: hello, peekaboo, meetLetter, yesNo, hideSeek, letterPop, firstLetter, singSay, traceWrite, spinSay, goodbye, soundBaskets, alphabetOrder, bingo, unitCheck)', scenes: '활동별 title, mode(참여 방식), objective, tipsKo, errors, correction, extension', frames: 'Spin & Say 문장 틀: {a} {w} = a bee, {ws} = bees, {A} {w} = A bee', classroom: '수업 시작·끝 교실 영어 [선생님, 학생]' }[sec]} />`}
       <div class="tools" style="margin-top:14px;position:sticky;bottom:0;background:#fff;padding:8px 0">
         <${Btn} cls="gold" icon="check" onClick=${save}>저장</${Btn}>
-        <${Btn} icon="note" onClick=${() => { const o = strip(D); SPL.exportText('qv1a.json', JSON.stringify(Object.assign(o, strip(draft)), null, 1), 'application/json'); }}>JSON 내보내기</${Btn}>
-        <${Btn} icon="reset" onClick=${() => { SPL.Store.remove('data:qv1a'); ctx.reload(); setDraft(strip(D._base)); SPL.toast('원본 파일 내용으로 되돌렸습니다.'); }}>원본으로 되돌리기</${Btn}>
+        <${Btn} icon="note" onClick=${() => { const o = strip(D); SPL.exportText('qv' + SPL.bookId + '.json', JSON.stringify(Object.assign(o, strip(draft)), null, 1), 'application/json'); }}>JSON 내보내기</${Btn}>
+        <${Btn} icon="reset" onClick=${() => { SPL.Store.remove('data:qv' + SPL.bookId); ctx.reload(); setDraft(strip(D._base)); SPL.toast('원본 파일 내용으로 되돌렸습니다.'); }}>원본으로 되돌리기</${Btn}>
         ${D._edited && html`<span class="chip">이 기기에서 수정된 버전 사용 중</span>`}</div></div>`;
   }
   function JsonBox({ value, onChange, help }) {

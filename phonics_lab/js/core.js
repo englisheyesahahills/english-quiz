@@ -39,7 +39,8 @@
   const MemAdapter = { get: k => mem[k], set: (k, v) => { mem[k] = v; return true; }, remove: k => { delete mem[k]; }, keys: () => Object.keys(mem) };
   let adapter = LocalAdapter;
   try { localStorage.setItem('spl:test', '1'); localStorage.removeItem('spl:test'); } catch (e) { adapter = MemAdapter; }
-  const P = 'spl:';
+  SPL.bookId = (() => { try { const b = (new URLSearchParams(location.search).get('book') || '1a').toLowerCase(); return /^1[ab]$/.test(b) ? b : '1a'; } catch (e) { return '1a'; } })();
+  const P = SPL.bookId === '1a' ? 'spl:' : 'spl' + SPL.bookId + ':';
   SPL.Store = {
     get(k, d) { const v = adapter.get(P + k); return v === undefined ? d : v; },
     set(k, v) { return adapter.set(P + k, v); },
@@ -160,8 +161,8 @@
 
   SPL.loadJSON = async (url) => { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' (' + r.status + ')'); return r.json(); };
   SPL.loadData = async () => {
-    const base = await SPL.loadJSON('data/qv1a.json');
-    const ov = SPL.Store.get('data:qv1a');
+    const base = await SPL.loadJSON('data/qv' + SPL.bookId + '.json');
+    const ov = SPL.Store.get('data:qv' + SPL.bookId);
     const d = ov ? Object.assign({}, base, ov) : base;
     d._base = base; d._edited = !!ov;
     return d;

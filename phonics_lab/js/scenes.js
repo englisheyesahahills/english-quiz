@@ -30,7 +30,7 @@
         <div class="prompt">Today's mission: ${ls.type === 'review' ? 'Review!' : 'Two new letters!'}</div>
         <button class="mission" onClick=${() => setMission(!mission)} aria-label="reveal today's letters">
           ${mission ? ls.letters.map(k => html`<span>${k.toUpperCase()}${k}</span>`) : html`<span style="font-size:.5em">Tap to open!</span>`}</button>
-        <div class="sub">${SPL.D.book} · ${ls.title} · p.${ls.page}</div></div>`}
+        <div class="sub">${SPL.D.book} · ${ls.title}${ls.page ? ' · p.' + ls.page : ''}</div></div>`}
       ${tab === 2 && (fw ? html`<div style="display:grid;gap:14px;justify-items:center">
         <div class="flash">${phase === 'show' || phase === 'answer' ? html`<${SPL.Photo} id=${fw} reveal=${phase === 'answer'} />` : html`<div class="flashcover">${phase === 'ready' ? 'Ready?' : '?'}</div>`}</div>
         <div class="tools" style="justify-content:center">
@@ -82,7 +82,7 @@
     useEffect(() => { setLine(-1); setVoice(null); }, [ti]);
     const w1 = W(L.words[0]), w2 = W(L.words[1]);
     const chant = k === 'x'
-      ? [`${L.upper} says ${SPL.ipa(k)}, ${SPL.ipa(k)}, ${SPL.ipa(k)}!`, `fox, box — ${SPL.ipa(k)} at the end!`, `${L.upper} is for X-ray!`]
+      ? [`${L.upper} says ${SPL.ipa(k)}, ${SPL.ipa(k)}, ${SPL.ipa(k)}!`, `${w1.word}, ${w2.word} — ${SPL.ipa(k)} at the end!`, (w1.word === 'fox' ? `${L.upper} is for X-ray!` : `${SPL.ipa(k)} ${SPL.ipa(k)} ${w2.word}!`)]
       : [`${L.upper} says ${SPL.ipa(k)}, ${SPL.ipa(k)}, ${SPL.ipa(k)}!`, `${SPL.ipa(k)} ${SPL.ipa(k)} ${w1.word}!`, `${SPL.ipa(k)} ${SPL.ipa(k)} ${w2.word}!`];
     const voices = ['in a whisper', 'loud', 'like a robot', 'like a tiny mouse', 'like a big lion', 'very slowly', 'very fast'];
     const talk = [["What's this letter?", `It's ${L.upper}!`], ["What's the letter name?", `${L.upper}!`], ["What sound does it make?", `${SPL.ipa(k)} ${SPL.ipa(k)} ${SPL.ipa(k)}!`], ["Show me the action!", `(action) ${SPL.ipa(k)} ${SPL.ipa(k)}!`], [`What starts with ${SPL.ipa(k)}?`, `${cap(w1.word)}! ${cap(w2.word)}!`]];
@@ -225,14 +225,14 @@
     }, [id]);
     const [got, setGot] = useState(null); const [tried, setTried] = useState([]);
     useEffect(() => { setGot(null); setTried([]); }, [id]);
-    const rest = w.word.slice(1);
+    const endX = k === 'x' && !/^x/.test(w.word); const rest = endX ? w.word.slice(0, -1) : w.word.slice(1);
     const tap = x => { if (x === k) { setGot(x); SPL.Audio.sound(k).then(() => SPL.Audio.word(id)); } else { setTried(tried.concat(x)); SPL.Audio.again(); } };
-    const talk = [["What is it?", `It's ${SPL.withArt(id)}.`], ["What's the first sound?", k === 'x' ? 'X! (X-ray)' : `${SPL.ipa(k)}!`], [`Which letter says ${SPL.ipa(k)}?`, `${k.toUpperCase()}!`], ["Let's say it together!", `${k.toUpperCase()} says ${SPL.ipa(k)}. ${cap(w.word)}!`]];
+    const talk = [["What is it?", `It's ${SPL.withArt(id)}.`], k === 'x' && !/^x/.test(w.word) ? ["Where is the X sound?", `At the end! ${SPL.ipa(k)}`] : ["What's the first sound?", k === 'x' ? 'X! (X-ray)' : `${SPL.ipa(k)}!`], [`Which letter says ${SPL.ipa(k)}?`, `${k.toUpperCase()}!`], ["Let's say it together!", `${k.toUpperCase()} says ${SPL.ipa(k)}. ${cap(w.word)}!`]];
     return html`<${Act} gid="firstLetter" talk=${talk} tools=${html`<span class="counter">${(i % items.length) + 1} / ${items.length}</span><${Btn} cls="solid" icon="next" onClick=${() => setI(i + 1)}>Next</${Btn}>`}>
       <div class="yn">
         <div style="width:min(42vh,380px)"><${Card} id=${id} /></div>
         <div style="display:grid;gap:18px;justify-items:center">
-          <div class="spell"><span class=${'blank' + (got ? ' filled' : '')}>${got || '?'}</span>${rest}</div>
+          <div class="spell">${endX ? rest : ''}<span class=${'blank' + (got ? ' filled' : '')}>${got || '?'}</span>${endX ? '' : rest}</div>
           <div class="tools" style="justify-content:center">${opts.map(x => html`<button key=${x} class=${'lt' + (got === x ? ' good' : tried.includes(x) ? ' dim' : '')} style="width:clamp(90px,14vh,150px)" onClick=${() => tap(x)}>${x}</button>`)}</div>
         </div>
       </div>
@@ -241,29 +241,30 @@
 
   /* ================= Sing & Say (book Phonics Song + picture talk) ================= */
   S.singSay = function SingSay({ ls }) {
-    const [ti, setTi] = useState(0); const k = ls.letters[ti]; const L = Lt(k);
+    const [ti, setTi] = useState(0); const isRead = !!(ls.read && ti >= ls.letters.length); const k = ls.letters[isRead ? 0 : ti]; const L = Lt(k);
+    const lines = isRead ? ls.read : L.chant; const pic = isRead ? SPL.D.assets.sceneImages + 'read_' + ls.id.toLowerCase() + '.jpg' : SPL.sceneImg(k);
     const [hl, setHl] = useState(-1); const [turn, setTurn] = useState(null); const run = useRef(0);
     useEffect(() => { run.current++; setHl(-1); setTurn(null); }, [ti]);
     useEffect(() => () => { run.current++; SPL.Audio.stop(); }, []);
     const playAll = async (echo) => {
       const id = ++run.current;
-      for (let i = 0; i < L.chant.length; i++) {
+      for (let i = 0; i < lines.length; i++) {
         if (run.current !== id) return;
-        setHl(i); setTurn(null); await SPL.Audio.text(L.chant[i]);
+        setHl(i); setTurn(null); await SPL.Audio.text(lines[i]);
         if (echo && run.current === id) { setTurn('Your turn!'); await SPL.wait(2600); }
         await SPL.wait(250);
       }
       if (run.current === id) { setHl(-1); setTurn(null); }
     };
-    const talk = L.qa.map(([q, a]) => [q, a]).concat([["Let's sing it again, louder!", L.chant[2]]]);
-    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => x.toUpperCase() + x + ' song')} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
+    const talk = isRead ? [["What do you see?", ls.read[0]], ["Let's read together!", ls.read[ls.read.length - 1]], ["Read it again, louder!", ls.read[1] || ls.read[0]]] : L.qa.map(([q, a]) => [q, a]).concat([["Let's sing it again, louder!", L.chant[2]]]);
+    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => x.toUpperCase() + x + ' song').concat(ls.read ? ["Let's Read"] : [])} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
         tools=${html`<${Btn} cls="gold" icon="play" onClick=${() => playAll(false)}>Sing</${Btn}><${Btn} icon="repeat" onClick=${() => playAll(true)}>Echo</${Btn}><${Btn} cls="sm" icon="close" onClick=${() => { run.current++; SPL.Audio.stop(); setHl(-1); setTurn(null); }}>Stop</${Btn}>`}>
       <div class="story">
-        <div style="height:100%;display:flex;align-items:center;justify-content:center;min-height:0"><div style="width:min(52vh,100%)"><${SPL.Photo} src=${SPL.sceneImg(k)} entry=${{ word: L.chant[2] }} reveal=${true} label=${L.chant[2]} /></div></div>
+        <div style="height:100%;display:flex;align-items:center;justify-content:center;min-height:0"><div style="width:min(52vh,100%)"><${SPL.Photo} src=${pic} entry=${{ word: lines[2] || lines[0] }} reveal=${true} label=${isRead ? "Let's Read" : L.chant[2]} /></div></div>
         <div style="display:grid;gap:12px;align-content:center">
-          ${L.chant.map((c, i) => html`<button key=${i} class=${'songline' + (hl === i ? ' on' : '')} onClick=${() => { run.current++; setHl(i); SPL.Audio.text(c).then(() => setHl(-1)); }}>${c}</button>`)}
+          ${lines.map((c, i) => html`<button key=${i} class=${'songline' + (hl === i ? ' on' : '')} onClick=${() => { run.current++; setHl(i); SPL.Audio.text(c).then(() => setHl(-1)); }}>${c}</button>`)}
           <div class="tools">${turn && html`<span class="chip" style="font-size:var(--fs-m);background:var(--sun)">${turn}</span>`}
-            <span class="counter">Sight words:</span>${(L.sightWords || []).map(s => html`<span class="chip">${s}</span>`)}</div>
+            <span class="counter">Sight words:</span>${((isRead ? ls.sightWords : L.sightWords) || []).map(s => html`<span class="chip">${s}</span>`)}</div>
         </div>
       </div>
     </${Act}>`;

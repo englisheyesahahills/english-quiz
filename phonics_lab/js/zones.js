@@ -29,7 +29,7 @@
             <span class="ln">${l.type === 'review' ? 'Review' : 'Lesson ' + l.lesson}</span><b>${l.type === 'review' ? l.title.replace('Review ', '') : l.title}</b>
             ${l.type !== 'review' && html`<span class="lw">${l.words.map(w => SPL.W(w).word).join(' · ')}</span>`}</button>`)}</div>`)}
         <div class="unitcol" style="--c:var(--gold)"><div class="uhead">Wrap-up</div>
-          <button class=${'lbtn rev' + (wrap.id === ls.id ? ' on' : '')} onClick=${() => pick(wrap.id)}><span class="ln">A to Z</span><b>Wrap-up</b><span class="lw">All 26 letters</span></button>
+          <button class=${'lbtn rev' + (wrap.id === ls.id ? ' on' : '')} onClick=${() => pick(wrap.id)}><span class="ln">${SPL.bookId === '1b' ? 'B to Z' : 'A to Z'}</span><b>Wrap-up</b><span class="lw">${SPL.bookId === '1b' ? 'All 21 consonants' : 'All 26 letters'}</span></button>
           <button class="lbtn tool" onClick=${() => go('review')}><span class="ln">Games</span><b>Review Zone</b><span class="lw">Mix any lessons</span></button>
           <button class="lbtn tool" onClick=${() => go('homepractice')}><span class="ln">At home</span><b>Home Practice</b><span class="lw">5–10 minutes</span></button>
           <button class="lbtn tool" onClick=${() => go('dashboard')}><span class="ln ko">강사용</span><b>Teacher Dashboard</b><span class="lw ko">반·평가·기록·편집</span></button>
@@ -37,7 +37,7 @@
       </section>
       <section class="unitpanel" aria-label="Selected lesson">
         <h2>${ls.id === 'WRAP' ? 'Wrap-up' : `Unit ${ls.unit} · ${ls.type === 'review' ? 'Review' : 'Lesson ' + ls.lesson}`} · ${ls.title}
-          <span class="chip" style="font-size:15px;vertical-align:middle">Book p.${ls.page}</span> <span class="chip" style="font-size:15px;vertical-align:middle">${ctx.settings.minutes || ls.minutes} min</span></h2>
+          ${ls.page && html`<span class="chip" style="font-size:15px;vertical-align:middle">Book p.${ls.page}</span>`} <span class="chip" style="font-size:15px;vertical-align:middle">${ctx.settings.minutes || ls.minutes} min</span></h2>
         <div><h3>Letters & sounds</h3><div class="chips">${ls.letters.map(k => html`<span class="chip sound" style="font-size:17px">${k.toUpperCase()}${k} ${SPL.ipa(k)}</span>`)}</div>
           <h3 style="margin-top:12px">Words</h3><div class="thumbs">${ls.words.map(id => html`<button class="thumb" onClick=${() => SPL.Audio.word(id)}><${SPL.Photo} id=${id} reveal=${true} /><span>${SPL.W(id).word}</span></button>`)}</div></div>
         <div><h3>Phonics Song & talk</h3>
