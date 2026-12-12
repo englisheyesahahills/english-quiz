@@ -106,7 +106,9 @@
             <${Btn} cls="sm" icon="dice" onClick=${() => setVoice(SPL.pick(voices))}>Say it ...</${Btn}>
             ${voice && html`<span class="chip" style="font-size:var(--fs-s);background:var(--sun)">Say it ${voice}!</span>`}
           </div>
-          <div class="tools">${L.words.map(id => html`<div style="width:clamp(90px,13vh,130px)" key=${id}><${Card} id=${id} speak=${false} onClick=${() => SPL.Audio.word(id)} /></div>`)}</div>
+          <div class="tools">${L.words.map(id => html`<div style="width:clamp(90px,13vh,130px)" key=${id}><${Card} id=${id} speak=${false} onClick=${() => SPL.Audio.word(id)} /></div>`)}
+            ${L.bonus && html`<div class="bonuscard" style="width:clamp(90px,13vh,130px)" key="bonus"><${Card} id=${L.bonus} speak=${false} onClick=${() => SPL.Audio.word(L.bonus)} /><span class="bstar">⭐ Lumi's word</span></div>`}
+            ${L.bonusSentence && html`<button class="bonussen" onClick=${() => SPL.Audio.text(L.bonusSentence)}><img src=${SPL.D.assets.lumi} alt="" /><span>${L.bonusSentence}</span></button>`}</div>
         </div>
       </div>
     </${Act}>`;
