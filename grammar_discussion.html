@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STELLA Grammar Discussion · 중등문법1 연계 12주</title>
+<title>STELLA Grammar Debate · 중등문법1 연계 20분 찬반토론</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
 <style>
@@ -134,7 +134,7 @@ body.fs main{max-width:none}
 </head>
 <body>
 <header>
-  <div class="brand">STELLA GRAMMAR DISCUSSION<small id="hsub">중등문법1 연계 · 12주 찬반 토론</small></div>
+  <div class="brand">STELLA GRAMMAR DEBATE<small id="hsub">중등문법1 연계 · 20분 찬반 토론</small></div>
   <div class="sp"></div>
   <button class="hbtn" id="homeBtn" title="처음으로">🏠 주차 선택</button>
   <button class="hbtn" id="fsBtn">⛶ 전체화면</button>
@@ -143,9 +143,9 @@ body.fs main{max-width:none}
   <section id="home">
     <div class="hero">
       <h1>문법으로 쓰고, 문법으로 찬반 토론한다</h1>
-      <p>중등문법1 UNIT 01~12를 배운 뒤, 매주 하나의 찬반 논제에 대해 그 문법으로 입론문을 쓰고, 4팀이 찬성·반대로 나뉘어 토론하는 60분 수업입니다.</p>
-      <div class="btnrow" style="margin-top:12px"><a class="btn" href="gd_ws_all.pdf" target="_blank">📄 학생용 워크시트 전체 (24쪽)</a><a class="btn" href="gd_ws_key.pdf" target="_blank">🧑‍🏫 교사용 예시 입론문</a></div>
-      <div class="flow"><span>① Warm-up 5'</span><span>② Grammar Focus 7'</span><span>③ Idea Map 6'</span><span>④ 입론문 쓰기 12'</span><span>⑤ Peer Check 5'</span><span>⑥ 찬반 토론 20'</span><span>⑦ Wrap-up 5'</span></div>
+      <p>문법 개념 설명·문제 풀이 후 <b>20분</b>: 그날 배운 문법으로 근거 2개를 쓰고, 4팀이 찬성·반대로 나뉘어 토론합니다.</p>
+      <div class="btnrow" style="margin-top:12px"><a class="btn" href="gd_ws_all.pdf" target="_blank">📄 학생용 워크시트 전체 (주차별 1쪽)</a><a class="btn" href="gd_ws_key.pdf" target="_blank">🧑‍🏫 교사용 예시</a></div>
+      <div class="flow"><span>① 논제·입장 2'</span><span>② 근거 2개 쓰기 5'</span><span>③ 찬반 토론 11'</span><span>④ 마무리 2'</span></div>
     </div>
     <div class="grid" id="weekGrid"></div>
   </section>
@@ -193,7 +193,7 @@ body.fs main{max-width:none}
       </aside>
     </div>
   </section>
-  <footer>STELLA GRAMMAR DISCUSSION · 제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
+  <footer>STELLA GRAMMAR DEBATE · 제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
 </main>
 
 <script>
@@ -204,6 +204,7 @@ const WEEKS=[
  g:[['I am / We are / They are ~','We <mark>are</mark> busy after school.','be동사 현재'],['am not / isn\'t / aren\'t','We <mark>aren\'t</mark> free on weekends.','be동사 부정'],['was / were','Last week I <mark>was</mark> at the academy every day.','be동사 과거']],
  warm:'Are you busy these days? When are you free?',
  pro:['academy every day','a lot of homework','no free time','always tired'],con:['free on weekends','time for games','busy = good habit'],
+ f3:["First, students are ___ after school.", "Second, last week I was ___."],
  frame:['We agree / disagree that middle school students are too busy.','First, students are ___ after school.','Second, we are / aren\'t ___ on weekends.','For example, last week I was ___.','Some people say students are ___, but ___.','So we think students are / aren\'t too busy.'],
  reb:['But that isn\'t true. Students are ___.','Last week we were ___, so ___.'],
  mpro:'We agree that middle school students are too busy. First, students are at the academy after school. Second, we aren\'t free on weekends. For example, last week I was tired every day. So we think students are too busy.',
@@ -213,6 +214,7 @@ const WEEKS=[
  g:[['3인칭 단수 + -s / -es','A student <mark>buys</mark> snacks. Mom <mark>gives</mark> me money.','주어가 he / she / it · 단수 명사'],['doesn\'t + 동사원형','A student <mark>doesn\'t need</mark> much money.','3인칭 단수 부정'],['Does ~ + 동사원형?','<mark>Does</mark> a student really <mark>need</mark> an allowance?','3인칭 단수 의문문']],
  warm:'What do you buy with your money?',
  pro:['learn to save','buy books & snacks','no asking every time','responsibility'],con:['waste on games','parents buy needs','junk food','compare with friends'],
+ f3:["First, a student ___ (동사+s) with an allowance.", "Second, a student doesn't ___."],
  frame:['We agree / disagree that every middle school student needs a weekly allowance.','First, a student ___ (동사+s) with an allowance.','Second, a student learns ___.','But a student doesn\'t ___.','For example, my friend ___ every week.','Does a student really ___?','So a middle school student needs / doesn\'t need a weekly allowance.'],
  reb:['But a student doesn\'t need ___.','Does a student really ___?'],
  mpro:'We agree that every student needs a weekly allowance. First, a student buys books and snacks with an allowance. Second, a student learns to save money. For example, my friend saves 5,000 won every week. So a middle school student needs a weekly allowance.',
@@ -222,6 +224,7 @@ const WEEKS=[
  g:[['과거시제 (규칙 · 불규칙)','In the past, people <mark>made</mark> cars by hand.','지나간 일'],['현재진행형 be + -ing','Now robots <mark>are cooking</mark> in restaurants.','지금 하고 있는 일'],['will / be going to','Robots <mark>will drive</mark> buses. I <mark>am going to</mark> be a nurse.','미래 · 계획']],
  warm:'Did you see a robot this week? What was it doing?',
  pro:['robot cafés','self-driving cars','factories','work 24 hours'],con:['need a warm heart','creative jobs','teachers & doctors','robots break down'],
+ f3:["In the past, people ___. Now, robots are ___.", "In the future, robots will / won't ___."],
  frame:['We agree / disagree that robots will do most of our jobs in the future.','In the past, people ___ (과거) by hand.','Now, robots are ___ (-ing) in ___.','For example, last week I saw a robot ___.','In the future, robots will ___.','But robots won\'t ___.','So robots will / won\'t do most of our jobs.'],
  reb:['But in the past, people also said ___.','Robots are ___, but they won\'t ___.'],
  mpro:'We agree. In the past, people made cars by hand. Now, robots are making cars in factories. Last week I saw a robot serving food in a restaurant. In the future, robots will drive buses too. So robots will do most of our jobs.',
@@ -231,6 +234,7 @@ const WEEKS=[
  g:[['can / can\'t','Students <mark>can</mark> look up words quickly.','능력 · 가능'],['must / must not · have to','Students <mark>must not</mark> play games. They <mark>have to</mark> focus.','의무 · 금지'],['should / shouldn\'t · don\'t have to','Teachers <mark>should</mark> make rules. Students <mark>don\'t have to</mark> bring phones.','충고 · 불필요']],
  warm:'What can you do with your phone at school?',
  pro:['look up words','emergency','school apps','photos of notes'],con:['games in class','cheating','less talking','lost phones'],
+ f3:["First, students can / must not ___.", "Second, teachers should ___."],
  frame:['We agree / disagree that students should be allowed to use phones at school.','First, students can ___.','Second, students have to ___.','But students must not ___.','Teachers should ___.','Some people say ___, but students don\'t have to ___.','So students should / shouldn\'t be allowed to use phones at school.'],
  reb:['But students can ___ without phones.','Students must not ___, so ___.'],
  mpro:'We agree. First, students can look up words quickly. Second, students have to contact parents in an emergency. Teachers should make clear rules. So students should be allowed to use phones at school.',
@@ -240,6 +244,7 @@ const WEEKS=[
  g:[['셀 수 있는 / 없는 명사','Students love <mark>cookies</mark>. Desserts have a lot of <mark>sugar</mark>.','복수형 vs 단수 취급'],['some / any','We need <mark>some</mark> fruit. We don\'t need <mark>any</mark> candy.','긍정 · 부정·의문'],['a piece of · a glass of · much / many','<mark>a piece of</mark> cake, <mark>a glass of</mark> juice, too <mark>much</mark> sugar','물질명사 세기 · 수량']],
  warm:'What is your favorite dessert?',
  pro:['students happy','energy for class','fruit = vitamins','yogurt = healthy'],con:['too much sugar','money','food waste','tooth problems'],
+ f3:["First, students eat a lot of ___.", "Second, we need some / don't need any ___."],
  frame:['We agree / disagree that our school should serve dessert every day.','Students love ___ (복수 명사) and ___.','A piece of ___ gives us ___.','But desserts have too much ___.','We need some ___, but we don\'t need any ___.','How many ___ do students eat a day?','So our school should / shouldn\'t serve dessert every day.'],
  reb:['But there is too much ___ in ___.','We don\'t need any ___.'],
  mpro:'We agree. Students love fruit and yogurt. A piece of fruit gives us energy. We need some vitamins every day. So our school should serve dessert every day.',
@@ -249,6 +254,7 @@ const WEEKS=[
  g:[['want / hope / plan + to부정사','I <mark>want to be</mark> a webtoon artist.','~하고 싶다'],['It is ~ to ~','<mark>It is</mark> hard <mark>to live</mark> without money.','가주어 it'],['enjoy + -ing · 동명사 주어','I <mark>enjoy drawing</mark>. <mark>Doing</mark> what you love <mark>makes</mark> you happy.','동명사']],
  warm:'What do you enjoy doing in your free time?',
  pro:['happy every day','work longer','creative ideas','no stress'],con:['support family','house & food','hobby after work','safe future'],
+ f3:["First, it is important to ___.", "Second, I enjoy ___ (-ing), but ___."],
  frame:['We agree / disagree that doing what you love is more important than making money.','First, it is important to ___.','Second, doing what you love ___.','I enjoy ___ (-ing), and I want to ___.','But it is not easy to ___.','Some people plan to ___ first.','So doing what you love is / isn\'t more important.'],
  reb:['But it is hard to ___ without ___.','Making money is ___, but ___.'],
  mpro:'We agree. First, it is important to be happy at work. Second, doing what you love gives you energy every day. I enjoy drawing, and I want to be a webtoon artist. So doing what you love is more important.',
@@ -258,6 +264,7 @@ const WEEKS=[
  g:[['look / sound / feel + 형용사','Pets <mark>look cute</mark> and <mark>feel soft</mark>.','감각동사 + 형용사'],['빈도부사 위치','Families are <mark>always</mark> happier. Owners <mark>sometimes</mark> forget.','be동사 뒤 · 일반동사 앞'],['형용사 vs -ly 부사','a <mark>quiet</mark> cat / walk the dog <mark>regularly</mark>','명사 꾸밈 vs 동사 꾸밈']],
  warm:'Do you have a pet? What does it look like?',
  pro:['feel happy','learn responsibility','exercise together','never lonely'],con:['expensive','allergies','alone at home','small house'],
+ f3:["First, pets look ___ and feel ___.", "Second, families are always / sometimes ___."],
  frame:['We agree / disagree that every family should have a pet.','Pets look ___ and feel ___.','Families are always ___ with a pet.','Kids usually ___ (부사 -ly).','But pets are sometimes ___.','Some families never ___.','So every family should have a pet. / Not every family should have a pet.'],
  reb:['But pets are sometimes ___.','That sounds ___, but ___.'],
  mpro:'We agree. Pets look cute and feel soft. Families are always happier with a pet. Kids usually take care of pets carefully. So every family should have a pet.',
@@ -267,6 +274,7 @@ const WEEKS=[
  g:[['who / what / when / where / why / how','<mark>Why</mark> do teachers give homework?','의문사 + do/does + 주어 + 동사원형'],['How much / How often / How long','<mark>How much</mark> time do you spend on homework?','How + 형용사 · 부사'],['의문사가 주어일 때','<mark>Who</mark> checks the homework?','do 없이 바로 동사']],
  warm:'How much homework do you have this week?',
  pro:['no free time','stress','copy answers','not enough sleep'],con:['review lessons','good habits','better scores','parents can check'],
+ f3:["First, ___ because ___.", "Question for the other team: Why / How ___?"],
  frame:['We agree / disagree that homework should be banned.','First, ___.','Second, ___.','Question for the other team ①: Why ___?','Question ②: How ___?','Question ③: What ___?','So homework should / shouldn\'t be banned.'],
  reb:['Why do you think ___?','How can students ___ without homework?'],
  mpro:'We agree. Students have no free time after school. Homework makes us stressed. Why do students copy answers? Because there is too much homework. So homework should be banned.',
@@ -276,6 +284,7 @@ const WEEKS=[
  g:[['명령문 (동사원형 / Don\'t)','<mark>Think</mark> about busy mornings. <mark>Don\'t</mark> judge people by clothes.','~해라 / ~하지 마라'],['Let\'s ~ · 감탄문','<mark>Let\'s</mark> keep uniforms. <mark>How</mark> neat we look!','제안 · 감탄'],['부가의문문','Uniforms are expensive, <mark>aren\'t they</mark>?','상대에게 동의 구하기']],
  warm:'What do you usually wear on weekends?',
  pro:['no clothes stress','team spirit','neat','equal'],con:['expensive','uncomfortable','no style','cold in winter'],
+ f3:["Think about ___. / Don't ___.", "Uniforms are ___, aren't they?"],
  frame:['We agree / disagree that students should wear school uniforms.','Think about ___. (명령문)','Don\'t ___.','Uniforms are ___, aren\'t they?','What a ___ idea it is! / How ___ it is!','Let\'s ___.','So students should / shouldn\'t wear school uniforms.'],
  reb:['But uniforms are ___, aren\'t they?','Don\'t forget ___.'],
  mpro:'We agree. Think about busy mornings. Don\'t waste time choosing clothes. Uniforms make everyone equal, don\'t they? Let\'s keep our school uniforms!',
@@ -285,6 +294,7 @@ const WEEKS=[
  g:[['There is / There are','<mark>There are</mark> many funny videos.','~이 있다'],['look / feel / become + 형용사','We <mark>feel lonely</mark>. People <mark>look perfect</mark>.','2형식'],['make + 목적어 + 형용사 · send + 사람 + 물건','It <mark>makes us happy</mark>. Friends <mark>send us</mark> photos.','5형식 · 4형식']],
  warm:'Which app do you use the most?',
  pro:['talk with friends','funny videos','share hobbies','learn new things'],con:['compare with others','feel lonely','less sleep','mean comments'],
+ f3:["Social media makes us ___ when ___.", "There are many ___ on social media."],
  frame:['We agree / disagree that social media makes teenagers happy.','There are many ___ on social media.','Social media makes us ___ when ___.','Friends send us ___.','But sometimes we feel ___ because ___.','Some people look ___ online.','So social media makes / doesn\'t make teenagers happy.'],
  reb:['But social media makes us ___.','There are also ___ online.'],
  mpro:'We agree. There are many funny videos on social media. Social media makes us happy when we talk with friends. Friends send us cute photos. So social media makes teenagers happy.',
@@ -294,6 +304,7 @@ const WEEKS=[
  g:[['비교급 + than','Online classes are <mark>more comfortable than</mark> classroom classes.','-er / more ~ than'],['the + 최상급','The <mark>biggest</mark> problem is sleepiness.','가장 ~한'],['as ~ as / much + 비교급','not <mark>as active as</mark> · <mark>much more</mark> fun','원급 비교 · 강조 (very ✗)']],
  warm:'Which is easier for you, reading on paper or on a screen?',
  pro:['comfortable at home','replay videos','no commute','own speed'],con:['see friends','focus better','ask questions','active activities'],
+ f3:["___ classes are much more ___ than ___ classes.", "The biggest problem with ___ classes is ___."],
  frame:['We agree / disagree that online classes are better than classroom classes.','Online classes are more ___ than classroom classes.','Classroom classes are much ___er than online classes.','Online classes are not as ___ as classroom classes.','The biggest problem with ___ classes is ___.','For me, ___ is the most important.','So online classes are / aren\'t better than classroom classes.'],
  reb:['But classroom classes are much ___er.','___ is not as ___ as ___.'],
  mpro:'We agree. Online classes are more comfortable than classroom classes. We can watch the videos again and again. The best thing is no long bus ride. So online classes are better than classroom classes.',
@@ -303,6 +314,7 @@ const WEEKS=[
  g:[['I think that ~ · because / because of','<mark>I think that</mark> it is a good idea <mark>because</mark> we can rest.','의견 + 이유'],['if (조건, 현재시제)','<mark>If</mark> we <mark>have</mark> a free day, we will do our hobbies.','if절에 will ✗'],['when / before / after · but / so','<mark>When</mark> we rest too long, we forget. ~, <mark>so</mark> they will worry.','시간 · 결과']],
  warm:'What would you do on a free Friday?',
  pro:['more rest','hobbies','family time','less stress'],con:['parents work','longer school days','forget lessons','kids alone'],
+ f3:["I think that ___ because ___.", "If we have a free day, we will ___."],
  frame:['We agree / disagree that schools should have a 4-day week.','First, I think that ___ because ___.','Second, if we have a free day, we will ___.','When students ___, they ___.','But some ___, so ___.','Before we change the rule, we should ___.','In conclusion, schools should / shouldn\'t have a 4-day week.'],
  reb:['If we ___, we will ___.','I see your point, but ___ because ___.'],
  mpro:'We agree. First, I think that students need more rest because they are always tired. Second, if we have a free day, we will do our hobbies. When students rest well, they study better. In conclusion, schools should have a 4-day week.',
@@ -311,30 +323,25 @@ const WEEKS=[
 ];
 
 const DEB=[
- ["🧩 팀 배정","Round 1: TEAM A 찬성 vs TEAM B 반대 · Round 2: TEAM C 찬성 vs TEAM D 반대. 쉬는 두 팀은 판정단: 설득력 + 타깃 문법 사용을 체크해요.",60],
- ["📣 입론 (찬성 → 반대)","각 팀 대표가 1분씩 입장 발표. 글쓰기 ④를 바탕으로, 보지 않고 말하기 도전!",120],
- ["🤝 작전 타임","상대 입론의 약점을 찾고, 반론 틀로 반론 문장 2개 준비",60],
- ["⚔️ 반론 (반대 → 찬성)","상대 주장을 먼저 말하고 반박: \"You said ~, but ~.\" (1분씩)",120],
- ["💬 자유 토론","두 팀이 번갈아 한 문장씩. 한 사람이 두 번 말하기 전에 팀원 모두 한 번씩!",120],
- ["🏁 최종 발언 (반대 → 찬성)","30초씩 마무리: \"In conclusion, ~.\"",60],
- ["⚖️ 판정","판정단 투표(설득력) → 승리 팀 +3 · 타깃 문법을 정확히 말한 횟수만큼 +1 → Round 2 진행",60]
+ ["🧩 팀 배정","TEAM A·C = 찬성 / TEAM B·D = 반대. 워크시트에 쓴 입장과 달라도 괜찮아요!",30],
+ ["📣 입론 (찬성 → 반대)","팀마다 1명씩, 워크시트에 쓴 근거 문장을 말하기 (팀당 30초)",120],
+ ["🤝 작전 타임","상대 주장 하나를 골라 워크시트 STEP 3 빈칸 채우기: You said ___, but ___.",60],
+ ["⚔️ 반론 (반대 → 찬성)","팀마다 1명씩: You said ~, but ~.",120],
+ ["💬 자유 토론","번갈아 한 문장씩. 아직 말 안 한 사람 먼저!",180],
+ ["🏁 최종 발언 · 판정","팀별 한 마디(In conclusion, ~) → 손들기 투표로 더 설득력 있던 편 팀마다 +3 · 타깃 문법을 정확히 말하면 +1",90]
 ];
 
 const STEPS=[
- {k:'warm',n:'Warm-up',ic:'💬',min:5},
- {k:'gram',n:'Grammar Focus',ic:'📘',min:7},
- {k:'idea',n:'Idea Map',ic:'🧠',min:6},
- {k:'write',n:'Writing (입론문)',ic:'✍️',min:12},
- {k:'peer',n:'Peer Check',ic:'🔍',min:5},
- {k:'disc',n:'찬반 토론',ic:'⚖️',min:20},
- {k:'wrap',n:'Wrap-up',ic:'🎫',min:5}
+ {k:'pos',n:'논제 · 입장',ic:'🎯',min:2},
+ {k:'write',n:'근거 2개 쓰기',ic:'✍️',min:5},
+ {k:'disc',n:'찬반 토론',ic:'⚖️',min:11},
+ {k:'wrap',n:'마무리',ic:'🎫',min:2}
 ];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const LS={get(k,d){try{const v=localStorage.getItem('sgd_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sgd_'+k,JSON.stringify(v))}catch(e){}}};
 let W=0,S=0,discStep=0,showModel=false;
-
 function blanks(t){return esc(t).replace(/_{3,}/g,'<span class="blank"></span>').replace(/\(([^)]*)\)/g,'<span class="tg">($1)</span>')}
 
 function renderHome(){
@@ -343,8 +350,7 @@ function renderHome(){
     ${done[i]?'<span class="done">✓ 수업 완료</span>':''}
     <span class="no">${i+1}주차</span><span class="u">UNIT ${w.u} ${esc(w.ut)}</span>
     <h3>${esc(w.m)}</h3><div class="g" style="margin-bottom:4px">${esc(w.ko)}</div>
-    <div class="g">🎯 ${w.g.map(g=>esc(g[0])).join(' · ')}</div>
-    <div class="f">⚖️ 찬성 vs 반대</div></button>`).join('');
+    <div class="g">🎯 ${w.g.map(g=>esc(g[0])).join(' · ')}</div></button>`).join('');
   document.querySelectorAll('.wk').forEach(b=>b.onclick=()=>openWeek(+b.dataset.w));
 }
 
@@ -353,7 +359,7 @@ function openWeek(i,s){
   history.replaceState(null,'','?w='+(i+1));
   $('#home').classList.add('hidden');$('#lesson').classList.remove('hidden');
   const w=WEEKS[i];
-  $('#lMeta').textContent=`${i+1}주차 · UNIT ${w.u} ${w.ut} · 찬반 토론 논제`;
+  $('#lMeta').textContent=`${i+1}주차 · UNIT ${w.u} ${w.ut} · 찬반 토론 20분`;
   $('#lTitle').textContent=w.m;
   $('#hsub').textContent=`${i+1}주차 · ${w.ut}`;
   $('#gLink').href='middle_grammar1.html?unit='+w.u;
@@ -362,58 +368,42 @@ function openWeek(i,s){
 }
 
 function renderSteps(){
-  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="stp ${i===S?'on':''} ${i<S?'ok':''}" data-s="${i}"><b>${i+1}</b>${s.ic} ${s.n}</button>`).join('');
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="stp ${i===S?'on':''} ${i<S?'ok':''}" data-s="${i}"><b>${i+1}</b>${s.ic} ${s.n} · ${s.min}분</button>`).join('');
   document.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{S=+b.dataset.s;discStep=0;renderStep()});
 }
-
 function ph(st,extra){return `<div class="ph"><span class="ic">${st.ic}</span><h3>${st.n}</h3><span class="min">${st.min}분</span>${extra||''}</div>`}
-function gd(t){return `<details class="guide" open><summary>🧑‍🏫 진행 가이드 (교사)</summary>${t}</details>`}
+function gd(t){return `<details class="guide"><summary>🧑‍🏫 진행 가이드 (교사) — 눌러서 보기</summary>${t}</details>`}
 function edKey(k){return `ed_${W}_${k}`}
 function edBox(k,ph){return `<div class="ed" contenteditable="true" data-k="${k}" data-ph="${esc(ph)}">${LS.get(edKey(k),'')}</div>`}
+const gramBox=w=>`<div class="gcards">${w.g.map(g=>`<div class="gc"><div class="pt">🎯 ${esc(g[0])}</div><div class="ex">${g[1]}</div></div>`).join('')}</div>`;
 
 function renderStep(){
   const w=WEEKS[W],st=STEPS[S];renderSteps();
   let h='';
-  if(st.k==='warm'){
-    h=ph(st)+gd('짝과 자유롭게 1~2분 대화 → 🎲로 2~3명 발표. 문법은 신경 쓰지 않고 자유롭게! 마지막에 오늘의 논제를 보여 주고 "찬성? 반대?" 손들기로 첫 의견을 확인하세요.')
-     +`<div class="ko">Talk with your partner</div><div class="bigq">${esc(w.warm)}</div>
-       <div class="ko">오늘의 찬반 논제 (Motion)</div><div class="bigq" style="font-size:26px;color:var(--burg)">${esc(w.m)}</div><div class="ko">${esc(w.ko)}</div>`;
-  }else if(st.k==='gram'){
-    h=ph(st,`<a class="btn" style="margin-left:auto" href="middle_grammar1.html?unit=${w.u}" target="_blank" rel="noopener">📘 UNIT ${w.u} 판서 열기</a>`)
-     +gd('오늘 글쓰기·토론에 꼭 쓸 문법 3가지만 짚어 주세요. 예문을 다 같이 따라 읽고, 학생에게 같은 틀로 자기 문장을 하나씩 말하게 합니다. 이 화면은 토론 내내 다시 띄워 "문법 박스"로 씁니다.')
-     +`<div class="gcards">${w.g.map(g=>`<div class="gc"><div class="pt">🎯 ${esc(g[0])}</div><div class="ex">${g[1]}</div><div class="kr">${esc(g[2])}</div></div>`).join('')}</div>`;
-  }else if(st.k==='idea'){
-    h=ph(st)+gd('문장 말고 <b>키워드</b>만! 찬성·반대 근거를 모두 생각해 봐야 반론을 준비할 수 있어요. 학생이 말한 근거를 양쪽 칸에 받아 적고(화면을 눌러 입력, 주차별 저장), 막히면 💡 힌트 버튼으로 키워드를 보여 주세요. 마지막에 각자 입장을 정합니다 (토론에서 팀 입장은 배정에 따라 달라질 수 있어요).')
-     +`<div class="bigq" style="font-size:26px">${esc(w.m)}</div>
-       <div class="idea"><div class="col a"><h4>👍 찬성 (Agree)</h4>${edBox('ideaA','찬성 근거 키워드')}<div class="hintk hidden">💡 ${w.pro.map(esc).join(' · ')}</div></div>
-       <div class="col b"><h4>👎 반대 (Disagree)</h4>${edBox('ideaB','반대 근거 키워드')}<div class="hintk hidden">💡 ${w.con.map(esc).join(' · ')}</div></div></div>
-       <div class="btnrow"><button class="btn" id="hintBtn">💡 힌트 키워드 보기</button></div>`;
+  if(st.k==='pos'){
+    h=ph(st)+gd('논제를 다 같이 읽고 뜻을 확인 → "Agree? Disagree?" 손들기로 첫 입장 확인 → 워크시트 STEP 1에 체크. 오늘 꼭 쓸 문법 3개를 짚고 바로 근거 쓰기로 넘어갑니다.')
+     +`<div class="ko">MOTION · 오늘의 찬반 논제</div><div class="bigq">${esc(w.m)}</div><div class="ko">${esc(w.ko)}</div>
+       <div class="vs" style="margin:14px 0 16px"><div class="vsp">👍 Agree</div><div class="vsm" style="font-size:18px;color:var(--sub)">손들기로 첫 입장 확인</div><div class="vsc">👎 Disagree</div></div>
+       <div class="ko" style="font-weight:800;color:var(--burg)">오늘 꼭 쓸 문법</div>${gramBox(w)}`;
   }else if(st.k==='write'){
-    h=ph(st)+gd(`<b>입론문</b> 쓰기: 첫 문장에서 agree / disagree 중 하나를 고르고, 빈칸을 채워 <b>${w.frame.length}문장</b>을 완성합니다. 타깃 문법을 쓴 부분에 형광펜! 빨리 끝난 학생은 반대 입장 입론문도 써 봅니다 (토론에서 어느 쪽이 배정돼도 OK). 예시는 10분이 지난 뒤 필요할 때만 보여 주세요.`)
-     +`<div class="ko">Motion: ${esc(w.m)}</div><ol class="frame">${w.frame.map(f=>`<li>${blanks(f)}</li>`).join('')}</ol>
-       <div class="btnrow"><button class="btn" data-m="pro">👍 찬성 예시</button><button class="btn burg" data-m="con">👎 반대 예시</button><button class="btn" data-m="">🙈 숨기기</button></div>
+    h=ph(st)+gd('워크시트 STEP 2: 근거 2개의 빈칸 채우기. 타깃 문법을 넣어서! 말할 때는 "I agree / disagree that ~."으로 시작해요. 막히면 💡 근거 힌트를 보여 주고, 4분이 지나면 필요할 때만 예시를 보여 주세요.')
+     +`<div class="ko">Motion: ${esc(w.m)}</div>
+       <ol class="frame">${w.f3.map(f=>`<li>${blanks(f)}</li>`).join('')}</ol>
+       <div class="btnrow"><button class="btn" id="hintBtn">💡 근거 힌트</button><button class="btn" data-m="pro">👍 찬성 예시</button><button class="btn burg" data-m="con">👎 반대 예시</button><button class="btn" data-m="">🙈 숨기기</button></div>
+       <div class="idea hintk hidden" style="margin-top:12px"><div class="col a" style="min-height:0"><h4>👍 Agree</h4><div style="font-size:19px">${w.pro.map(esc).join(' · ')}</div></div><div class="col b" style="min-height:0"><h4>👎 Disagree</h4><div style="font-size:19px">${w.con.map(esc).join(' · ')}</div></div></div>
        <div class="model ${showModel?'show':''}" id="mdl">${showModel?esc(showModel==='pro'?w.mpro:w.mcon):''}</div>`;
-  }else if(st.k==='peer'){
-    h=ph(st)+gd('짝과 글을 바꿔 아래 항목을 확인하고 체크 표시. 틀린 곳 1개를 찾아 연필로 동그라미 → 글쓴이가 직접 고칩니다. 칭찬 문장 1개를 꼭 말해 주기!')
-     +`<ul class="check">${w.g.map(g=>`<li><span class="bx"></span>🎯 ${esc(g[0])} 를 바르게 썼나요?</li>`).join('')}
-       <li><span class="bx"></span>첫 문장에 agree / disagree 입장이 분명한가요?</li><li><span class="bx"></span>근거가 2개 이상 있나요?</li>
-       <li><span class="bx"></span>문장 첫 글자는 대문자, 끝에는 마침표·물음표가 있나요?</li>
-       <li><span class="bx"></span>친구 글에서 가장 좋은 문장 1개에 ⭐ 표시했나요?</li></ul>`;
   }else if(st.k==='disc'){
-    const deb=DEB.map((d,i)=>i===4&&w.u==='08'?['❓ 교차 질문','의문사 질문만! 두 팀이 번갈아 Why / How / What 질문 → 상대 팀은 바로 대답. Yes/No 질문은 무효.',d[2]]:d);
-    h=ph(st,`<span class="min" style="background:#e8edfb;color:var(--navy)">2라운드 × 약 10분</span>`)
-     +gd('단계를 누르면 그 단계가 강조되고 타이머가 단계 시간으로 맞춰집니다. Round 1이 끝나면 첫 단계부터 Round 2를 진행하세요. 토론 중 틀린 문장은 고치지 말고 Wrap-up의 "오늘의 오류"에 적어 두세요.')
-     +`<div class="vs"><div class="vsp">👍 찬성 · Agree</div><div class="vsm">${esc(w.m)}</div><div class="vsc">👎 반대 · Disagree</div></div>
-       <div class="rounds"><span><b>Round 1</b> TEAM A 찬성 vs TEAM B 반대</span><span><b>Round 2</b> TEAM C 찬성 vs TEAM D 반대</span><span>쉬는 팀 = 판정단</span></div>
-       <ol class="fsteps">${deb.map((d,i)=>`<li data-i="${i}" data-t="${d[2]}" class="${i===discStep?'cur':i<discStep?'past':''}"><b>${d[0]}</b> <span class="tsec">${d[2]>=60?Math.round(d[2]/60)+'분':d[2]+'초'}</span><br><span style="font-size:17px">${esc(d[1])}</span></li>`).join('')}</ol>
-       <div class="ko" style="margin-top:12px;font-weight:800;color:var(--burg)">⚔️ 반론 틀 (타깃 문법)</div>
-       <div class="starters">${w.reb.map(r=>`<span>${esc(r)}</span>`).join('')}<span>You said ~, but ~.</span></div>
-       <div class="starters">${STARTERS.map(s=>`<span><b>${s[0]}</b> ${esc(s[1])}</span>`).join('')}</div>`;
+    const deb=DEB.map((d,i)=>i===4&&w.u==='08'?['❓ 교차 질문','의문사 질문만! 번갈아 Why / How / What 질문 → 상대 편은 바로 대답 (Yes/No 질문은 무효)',d[2]]:d);
+    h=ph(st)+gd('단계를 누르면 그 단계가 강조되고 타이머가 맞춰집니다. 타깃 문법을 정확히 말하면 오른쪽 점수판 +1. 틀린 문장은 고치지 말고 마무리의 "오늘의 오류"에 적어 두세요.')
+     +`<div class="vs"><div class="vsp">👍 찬성<br>TEAM A · C</div><div class="vsm">${esc(w.m)}</div><div class="vsc">👎 반대<br>TEAM B · D</div></div>
+       <ol class="fsteps">${deb.map((d,i)=>`<li data-i="${i}" data-t="${d[2]}" class="${i===discStep?'cur':i<discStep?'past':''}"><b>${d[0]}</b> <span class="tsec">${d[2]>=60?(d[2]/60)+'분':d[2]+'초'}</span><br><span style="font-size:17px">${esc(d[1])}</span></li>`).join('')}</ol>
+       <div class="ko" style="margin-top:12px;font-weight:800;color:var(--burg)">⚔️ 반론 틀</div>
+       <div class="starters">${w.reb.map(r=>`<span>${esc(r)}</span>`).join('')}<span>You said ~, but ~.</span><span>I see your point, but ~.</span></div>`;
   }else if(st.k==='wrap'){
-    h=ph(st)+gd('① 토론 후 내 최종 입장(처음과 바뀌었나요?)을 Exit 문장으로 쓰고 제출 → ② 토론 중 적어 둔 "오늘의 오류" 문장을 다 같이 고치기 → ③ 친구 발언 중 좋았던 문장 1개 공유 → ④ 점수판 확인 후 수업 완료 체크.')
-     +`<div class="ko">🎫 Exit Sentence</div><div class="bigq" style="font-size:28px">${esc(w.exit)}</div>
-       <div class="fix"><h4>🛠️ 오늘의 오류 (Fix-it)</h4>${edBox('fix','토론 중 들은 틀린 문장을 적어 두세요 → 다 같이 고치기')}</div>
-       <div class="fix" style="background:#eaf6ef"><h4 style="color:var(--green)">⭐ 오늘의 베스트 문장</h4>${edBox('best','친구가 말한 멋진 문장을 적어 두세요')}</div>
+    h=ph(st)+gd('① 워크시트 STEP 4 체크 (바뀐 학생 1~2명 인터뷰: Why did you change?) → ② 적어 둔 "오늘의 오류"를 다 같이 고치기 → ③ 점수판 확인 후 수업 완료.')
+     +`<div class="ko">Final position — 토론 후 내 입장은?</div><div class="bigq" style="font-size:26px">${esc(w.m)}</div>
+       <div class="fix"><h4>🛠️ 오늘의 오류 (Fix-it)</h4>${edBox('fix','토론 중 들은 틀린 문장 → 다 같이 고치기')}</div>
+       <div class="fix" style="background:#eaf6ef"><h4 style="color:var(--green)">⭐ 오늘의 베스트 문장</h4>${edBox('best','친구가 말한 멋진 문장')}</div>
        <div class="btnrow"><button class="btn pri" id="doneBtn">✓ ${W+1}주차 수업 완료</button></div>`;
   }
   $('#panel').innerHTML=h;
@@ -454,7 +444,7 @@ $('#teamReset').onclick=()=>{if(confirm('이번 주 팀 점수를 0으로 할까
 /* nav */
 $('#prevBtn').onclick=()=>{if(S>0){S--;discStep=0;renderStep()}};
 $('#nextBtn').onclick=()=>{if(S<STEPS.length-1){S++;discStep=0;renderStep()}else goHome()};
-function goHome(){stopT();history.replaceState(null,'',location.pathname);$('#lesson').classList.add('hidden');$('#home').classList.remove('hidden');$('#hsub').textContent='중등문법1 연계 · 12주 찬반 토론';renderHome()}
+function goHome(){stopT();history.replaceState(null,'',location.pathname);$('#lesson').classList.add('hidden');$('#home').classList.remove('hidden');$('#hsub').textContent='중등문법1 연계 · 20분 찬반 토론';renderHome()}
 $('#homeBtn').onclick=goHome;
 $('#fsBtn').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);document.body.classList.add('fs')}else{document.exitFullscreen&&document.exitFullscreen();document.body.classList.remove('fs')}};
 document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
