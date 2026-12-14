@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STELLA Grammar Discussion · 중등문법1 연계 12주</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--navy:#1f2a5c;--navy2:#2e3d7c;--burg:#8c1d40;--cream:#fdf8ec;--card:#fff;--line:#e4dccb;--ink:#1d2433;--sub:#5b6478;--gold:#f2b53a;--green:#1f8a5b;--sky:#e8edfb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px}
+header .brand{font-weight:900;letter-spacing:.5px;font-size:18px}
+header .brand small{display:block;font-weight:500;font-size:12px;opacity:.75;letter-spacing:0}
+header .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:15px;font-weight:700}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.hero{background:linear-gradient(120deg,var(--navy),#4a5fb0);color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:30px}
+.hero p{margin:4px 0;opacity:.9;font-size:16px;line-height:1.55}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.wk{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;transition:.15s}
+.wk:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,42,92,.12)}
+.wk .no{font-weight:900;color:#5b6ec4;font-size:14px}
+.wk .u{display:inline-block;background:var(--sky);color:var(--navy);font-weight:800;font-size:12px;border-radius:8px;padding:3px 8px;margin-left:6px}
+.wk h3{margin:8px 0 6px;font-size:18px;line-height:1.35;color:var(--navy)}
+.wk .g{font-size:13px;color:var(--sub);line-height:1.5}
+.wk .f{margin-top:8px;font-size:12px;font-weight:800;color:var(--burg)}
+.wk .done{float:right;font-size:12px;font-weight:800;color:var(--green)}
+/* lesson */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:12px}
+.top h2{margin:0;font-size:28px;color:var(--navy);line-height:1.25}
+.top .meta{font-size:14px;font-weight:800;color:var(--burg)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.stp{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800;color:var(--sub)}
+.stp b{color:#5b6ec4;margin-right:4px}
+.stp.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.stp.on b{color:var(--gold)}
+.stp.ok{border-color:#9fd3b9}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 24px;min-height:420px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph .ic{font-size:30px}
+.ph h3{margin:0;font-size:24px;color:var(--navy)}
+.ph .min{background:#fff3d6;color:#8a5a00;font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px}
+.guide{background:#fffaf0;border:1.5px dashed #e6c77c;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;color:#5a4a1d;margin-bottom:14px}
+.guide summary{font-weight:800;cursor:pointer}
+.bigq{font-size:34px;font-weight:900;color:var(--navy);line-height:1.3;margin:10px 0 18px}
+.ko{font-size:17px;color:var(--sub);margin-top:-8px;margin-bottom:12px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.gc{background:var(--sky);border-radius:14px;padding:14px 16px}
+.gc .pt{font-weight:900;color:var(--navy);font-size:19px;margin-bottom:6px}
+.gc .ex{font-size:18px;line-height:1.5}
+.gc .ex mark{background:#ffe08a;padding:0 3px;border-radius:4px}
+.gc .kr{font-size:14px;color:var(--sub);margin-top:4px}
+.frame{counter-reset:f;list-style:none;padding:0;margin:0}
+.frame li{counter-increment:f;font-size:23px;line-height:1.55;padding:9px 12px 9px 52px;position:relative;border-bottom:1px dashed var(--line)}
+.frame li::before{content:counter(f);position:absolute;left:8px;top:11px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--burg);margin:0 3px;height:1.1em;vertical-align:-2px}
+.tg{color:var(--burg);font-weight:800}
+.model{margin-top:16px;background:#f2faf5;border:1.5px solid #bfe3cf;border-radius:14px;padding:14px 18px;font-size:20px;line-height:1.65;display:none}
+.model.show{display:block}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{text-decoration:none;display:inline-block;border:0;border-radius:12px;padding:11px 16px;font-size:16px;font-weight:800;background:var(--sky);color:var(--navy)}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.burg{background:var(--burg);color:#fff}
+.btn:hover{filter:brightness(1.05)}
+.idea{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.idea{grid-template-columns:1fr}}
+.col{border-radius:14px;padding:14px;min-height:240px}
+.col h4{margin:0 0 8px;font-size:20px}
+.col.a{background:#eaf6ef}.col.a h4{color:var(--green)}
+.col.b{background:#fbecef}.col.b h4{color:var(--burg)}
+.col .ed{min-height:170px;background:#fff;border-radius:10px;padding:10px 12px;font-size:21px;line-height:1.6;outline:none;border:1.5px solid transparent}
+.col .ed:focus{border-color:var(--navy)}
+.ed:empty::before{content:attr(data-ph);color:#aab}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:12px;align-items:center;font-size:21px;padding:10px 6px;border-bottom:1px dashed var(--line)}
+.check li .bx{width:30px;height:30px;border:2.5px solid var(--navy);border-radius:8px;flex:none}
+.fsteps{counter-reset:s;list-style:none;padding:0;margin:0}
+.fsteps li{counter-increment:s;font-size:20px;line-height:1.55;padding:10px 12px 10px 52px;position:relative;border-radius:12px;margin-bottom:6px;background:#f7f5ef;cursor:pointer}
+.fsteps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:#c9c2b0;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.fsteps li.cur{background:#e8edfb;outline:2.5px solid var(--navy)}
+.fsteps li.cur::before{background:var(--navy)}
+.fsteps li.past{opacity:.55}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.starters span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:16px;font-weight:600}
+.starters span b{color:var(--burg)}
+.fix{margin-top:14px;background:#fbecef;border-radius:14px;padding:14px}
+.fix h4{margin:0 0 8px;color:var(--burg);font-size:19px}
+.fix .ed{background:#fff;border-radius:10px;padding:10px 12px;font-size:22px;min-height:52px;outline:none}
+/* side tools */
+.side{display:flex;flex-direction:column;gap:12px}
+.tool{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.tool h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.time{font-size:46px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--navy)}
+.time.warn{color:var(--burg)}
+.tbtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.tbtns button{border:0;border-radius:9px;padding:7px 10px;font-weight:800;background:var(--sky);color:var(--navy);font-size:14px}
+.pick{font-size:52px;font-weight:900;text-align:center;color:var(--burg);min-height:66px}
+.pickrow{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;color:var(--sub)}
+.pickrow input{width:56px;font-size:15px;padding:4px;border:1.5px solid var(--line);border-radius:8px;text-align:center}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{border-radius:12px;padding:8px;text-align:center;color:#fff}
+.team .nm{font-weight:900;font-size:15px}
+.team .sc{font-size:34px;font-weight:900;line-height:1.1}
+.team .bt{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.team .bt button{border:0;border-radius:7px;background:rgba(255,255,255,.25);color:#fff;font-weight:900;padding:4px 9px;font-size:14px}
+.t0{background:#c0392b}.t1{background:#2471a3}.t2{background:#1e8449}.t3{background:#b9770e}
+.gb{margin-top:8px;font-size:12px;color:var(--sub);text-align:center}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:24px 0 30px}
+.hidden{display:none!important}
+.link{color:var(--navy);font-weight:800}
+body.fs header{padding:6px 14px}
+body.fs main{max-width:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">STELLA GRAMMAR DISCUSSION<small id="hsub">중등문법1 연계 · 12주 글쓰기 + 토론</small></div>
+  <div class="sp"></div>
+  <button class="hbtn" id="homeBtn" title="처음으로">🏠 주차 선택</button>
+  <button class="hbtn" id="fsBtn">⛶ 전체화면</button>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <h1>문법으로 쓰고, 문법으로 토론한다</h1>
+      <p>중등문법1 UNIT 01~12를 배운 뒤, 그 문법으로 내 의견을 쓰고 친구와 토론하는 60분 수업입니다.</p>
+      <div class="flow"><span>① Warm-up 5'</span><span>② Grammar Focus 7'</span><span>③ Idea Map 8'</span><span>④ Writing 15'</span><span>⑤ Peer Check 5'</span><span>⑥ Discussion 15'</span><span>⑦ Wrap-up 5'</span></div>
+    </div>
+    <div class="grid" id="weekGrid"></div>
+  </section>
+
+  <section id="lesson" class="hidden">
+    <div class="top">
+      <div style="flex:1;min-width:280px">
+        <div class="meta" id="lMeta"></div>
+        <h2 id="lTitle"></h2>
+      </div>
+      <a class="btn" id="gLink" target="_blank" rel="noopener">📘 중등문법1 판서 열기</a>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="layout">
+      <div>
+        <div class="panel" id="panel"></div>
+        <div class="navrow">
+          <button class="btn" id="prevBtn">← 이전 단계</button>
+          <button class="btn pri" id="nextBtn">다음 단계 →</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="tool">
+          <h4>⏱ 타이머</h4>
+          <div class="time" id="time">05:00</div>
+          <div class="tbtns">
+            <button data-t="60">1분</button><button data-t="180">3분</button><button data-t="300">5분</button><button data-t="480">8분</button><button data-t="900">15분</button>
+          </div>
+          <div class="tbtns"><button id="tStart">▶ 시작</button><button id="tStop">⏸ 멈춤</button><button id="tReset">↺ 단계 시간</button></div>
+        </div>
+        <div class="tool">
+          <h4>🎲 발표자 뽑기 (중복 없이)</h4>
+          <div class="pick" id="pick">?</div>
+          <div class="pickrow">1 ~ <input type="number" id="pickN" value="12" min="2" max="40"> 번
+            <button class="btn" style="padding:6px 10px;font-size:14px" id="pickBtn">뽑기</button>
+            <button class="btn" style="padding:6px 10px;font-size:14px" id="pickReset">↺</button></div>
+          <div class="gb" id="pickLeft"></div>
+        </div>
+        <div class="tool">
+          <h4>🏆 4팀 점수판</h4>
+          <div class="teams" id="teams"></div>
+          <div class="gb">타깃 문법을 정확히 말하면 Grammar Bonus +1 · 주차별로 저장</div>
+          <div class="tbtns"><button id="teamReset">이번 주 점수 초기화</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <footer>STELLA GRAMMAR DISCUSSION · 제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
+</main>
+
+<script>
+const STARTERS=[['의견','I think (that) ~ because ~.'],['동의','I agree with ~. Also, ~.'],['반대','I see your point, but ~.'],['질문','Why do you think so?'],['예시','For example, ~.'],['정리','In conclusion, ~.'],['모를 때','How do you say ___ in English?']];
+
+const WEEKS=[
+{u:'01',ut:'be동사',q:'Are you a morning person or a night person?',ko:'너는 아침형 인간이니, 저녁형 인간이니?',
+ g:[['I am / I\'m not ~','I <mark>am</mark> a night person. I<mark>\'m not</mark> a morning person.','be동사 현재 · 부정'],['Are you ~? — Yes, I am.','<mark>Are</mark> you sleepy in the morning?','be동사 의문문'],['was / were','Yesterday I <mark>was</mark> tired.','be동사 과거']],
+ warm:'What time do you usually go to bed?',
+ sides:['🌞 Morning person','🌙 Night person'],
+ frame:['I am a ___ person.','I\'m not a ___ person.','In the morning, I am ___. (sleepy / fresh / busy)','At night, I am ___.','Yesterday I was ___ because ___.','Are you a morning person or a night person?'],
+ fmt:'4 Corners',steps:['교실 네 모서리: 완전 아침형 / 조금 아침형 / 조금 저녁형 / 완전 저녁형','자기 코너로 이동 → 코너 안에서 이유 2개 모으기 (I am ~ because ~.)','코너 대표가 발표 → 다른 코너가 "Are you really ~?" 질문 1개씩','가장 설득력 있는 코너에 박수 투표'],
+ model:'I am a night person. I\'m not a morning person. In the morning, I am very sleepy. At night, I am full of energy. Yesterday I was tired because I went to bed at 1. Are you a morning person or a night person?',
+ exit:'be동사로 "나는 ~형 인간이다 / 아니다"를 한 문장으로 쓰기'},
+{u:'02',ut:'일반동사',q:'Who works the hardest in your family?',ko:'너희 가족 중 누가 가장 열심히 일하니?',
+ g:[['3인칭 단수 + -s / -es','My mom <mark>gets</mark> up at 6. She <mark>washes</mark> the dishes.','he / she / it 뒤 동사'],['does / doesn\'t + 동사원형','She <mark>doesn\'t sleep</mark> in on weekdays.','3인칭 단수 부정'],['Does he / she ~?','<mark>Does</mark> your dad <mark>cook</mark> dinner?','3인칭 단수 의문문']],
+ warm:'What does your mom (dad) do every morning?',
+ sides:['👩 Mom / 👨 Dad','🧒 Brother / Sister / Me'],
+ frame:['My ___ works the hardest in my family.','He/She gets up at ___.','He/She ___ (동사+s) every day.','He/She also ___ (동사+es).','He/She doesn\'t ___ on weekdays.','I think he/she needs ___.','Does your ___ work hard, too?'],
+ fmt:'Find Someone Who',steps:['활동지: "Find someone whose dad cooks dinner / whose mom watches dramas / whose sister doesn\'t get up early …"','돌아다니며 "Does your dad cook dinner?"로 질문 → Yes면 이름 쓰기','자리로 와서 발표: "Minho\'s dad cooks dinner every Sunday." (3인칭 -s 체크!)','"가족 중 누가 제일 힘들까?" 반 투표'],
+ model:'My mom works the hardest in my family. She gets up at 6. She makes breakfast every day. She also washes the dishes after dinner. She doesn\'t sleep in on weekdays. I think she needs a long vacation. Does your mom work hard, too?',
+ exit:'가족 한 명이 매일 하는 일을 3인칭 단수 문장으로 쓰기'},
+{u:'03',ut:'시제',q:'Was life better before smartphones?',ko:'스마트폰이 없던 시절의 삶이 더 좋았을까?',
+ g:[['과거시제 (규칙 · 불규칙)','People <mark>wrote</mark> letters and <mark>used</mark> paper maps.','지나간 일'],['현재진행형 be + -ing','Now people <mark>are looking</mark> at their phones.','지금 하고 있는 일'],['will / be going to','In the future, people <mark>will</mark> use phones more.','미래·계획']],
+ warm:'What are you doing on your phone these days?',
+ sides:['👍 Yes, it was better','👎 No, it wasn\'t'],
+ frame:['In the past, people ___ (과거) without smartphones.','They ___ letters and ___ paper maps.','Now, people are ___ on their phones all the time.','These days, I am ___ a lot on my phone.','In my opinion, life was / wasn\'t better before smartphones.','That\'s because ___.','In the future, people will ___.','Tomorrow, I am going to ___.'],
+ fmt:'Agree–Disagree Line',steps:['바닥에 선: 왼쪽 Strongly agree ↔ 오른쪽 Strongly disagree','자기 위치에 서서 옆 사람과 이유 나누기 (1분)','양 끝 학생끼리 짝 지어 1:1 대화 → 설득당하면 위치 이동 가능','이동한 학생 인터뷰: "Why did you move?" (과거시제로 대답)'],
+ model:'In the past, people lived without smartphones. They wrote letters and used paper maps. Now, people are looking at their phones all the time. These days, I am watching short videos a lot. In my opinion, life wasn\'t better before smartphones. That\'s because I can talk with my friends anytime. In the future, people will use their phones even more. Tomorrow, I am going to turn off my phone for one hour.',
+ exit:'과거·현재진행·미래 중 2개를 써서 내 의견 한 문장'},
+{u:'04',ut:'조동사',q:'Should students use phones at school?',ko:'학생들이 학교에서 휴대폰을 써도 될까?',
+ g:[['can / can\'t','Students <mark>can</mark> look up words.','능력·허락'],['must / mustn\'t · have to','They <mark>must not</mark> play games. Teachers <mark>have to</mark> check.','의무·금지'],['should / shouldn\'t · may','Our school <mark>should</mark> make a rule. <mark>May</mark> I ~?','충고·허락 요청']],
+ warm:'What can you do with your phone at school?',
+ sides:['✅ Yes, they should','❌ No, they shouldn\'t'],
+ frame:['I think students should / shouldn\'t use phones at school.','Students can ___ with their phones.','But they must not ___.','Teachers have to ___.','Students don\'t have to ___.','Our school should make a rule: ___.','May I use my phone ___?'],
+ fmt:'2 vs 2 Mini Debate',steps:['4명 한 모둠 → 찬성 2명 / 반대 2명 (가위바위보로 결정, 자기 생각과 달라도 OK)','1분 준비 → 찬성 1분 → 반대 1분 → 자유 반박 3분 → 정리 30초씩','반박은 조동사로 시작: "But students can ~ / They don\'t have to ~."','모둠별 결과와 "가장 설득력 있던 문장" 1개 발표'],
+ model:'I think students shouldn\'t use phones in class. Students can look up words with their phones. But they must not play games during class. Teachers have to check the phones in the morning. Students don\'t have to bring phones every day. Our school should make a rule: phones only at lunchtime. May I use my phone in an emergency?',
+ exit:'should 또는 must로 학교 휴대폰 규칙 한 문장 만들기'},
+{u:'05',ut:'명사와 대명사',q:'What should be on our school lunch menu?',ko:'우리 학교 급식에 무엇이 나와야 할까?',
+ g:[['셀 수 있는 / 없는 명사','There are some <mark>carrots</mark>. There isn\'t much <mark>sugar</mark>.','복수형 vs 단수 취급'],['some / any','We don\'t need <mark>any</mark> soda. Do you want <mark>some</mark> dessert?','긍정 · 부정·의문'],['a bowl of / a glass of · a lot of','<mark>a bowl of</mark> soup, <mark>a glass of</mark> milk','물질명사 세기']],
+ warm:'What did you have for lunch today?',
+ sides:['🥗 Healthy food','🍕 Tasty food'],
+ frame:['Our dream lunch menu has ___ and ___.','There are some ___ (복수 명사) on the plate.','We also need a bowl of ___ and a glass of ___.','Students eat a lot of ___.','We don\'t need any ___.','There isn\'t much ___ in our menu because ___.','Do you want some ___?'],
+ fmt:'Team Proposal',steps:['4팀이 각각 "꿈의 급식 메뉴"를 짜서 포스터에 그림 + 문장 4개','팀별 1분 발표 → 다른 팀이 질문 1개: "Is there any fruit? How much sugar is in it?"','건강 · 맛 · 가격 3개 기준으로 스티커 투표 → 1등 메뉴 발표'],
+ model:'Our dream lunch menu has fried rice and chicken. There are some carrots on the plate. We also need a bowl of soup and a glass of milk. Students eat a lot of vegetables. We don\'t need any soda. There isn\'t much sugar in our menu because we want to be healthy. Do you want some dessert?',
+ exit:'some / any를 써서 급식에 필요한 것·필요 없는 것 쓰기'},
+{u:'06',ut:'to부정사와 동명사',q:'Do what you love, or do what pays well?',ko:'좋아하는 일을 할까, 돈을 잘 버는 일을 할까?',
+ g:[['want / hope / plan + to부정사','I <mark>want to be</mark> a game designer.','~하고 싶다'],['It is ~ to ~','<mark>It is</mark> important <mark>to love</mark> your job.','가주어 it'],['enjoy + -ing · 동명사 주어','I <mark>enjoy drawing</mark>. <mark>Doing</mark> what you love <mark>is</mark> exciting.','동명사']],
+ warm:'What do you enjoy doing in your free time?',
+ sides:['❤️ Do what you love','💰 Do what pays well'],
+ frame:['I want to be a ___ in the future.','I enjoy ___ (-ing).','It is important to ___.','Doing what you love is ___.','But it is not easy to ___.','I think it is better to ___ because ___.','I plan to ___ this year.'],
+ fmt:'Pyramid Discussion',steps:['혼자 결정 (사랑하는 일 vs 돈 잘 버는 일) → 짝과 합의 (2명)','짝 두 개가 합쳐 4명이 합의 → 4명 둘이 합쳐 8명이 합의','합칠 때마다 이유를 "It is ~ to ~ / ~ing is ~" 문장 하나로 정리','최종 2그룹 대표가 결론 발표'],
+ model:'I want to be a game designer in the future. I enjoy drawing characters. It is important to love your job. Doing what you love is exciting every day. But it is not easy to make a lot of money. I think it is better to do what you love because you can work longer. I plan to learn coding this year.',
+ exit:'It is ~ to ~ 구문으로 내 꿈에 대한 한 문장'},
+{u:'07',ut:'형용사와 부사',q:'Cats or dogs: which is the better pet?',ko:'고양이와 개, 어느 쪽이 더 좋은 반려동물일까?',
+ g:[['look / sound / feel + 형용사','They <mark>look friendly</mark> and <mark>feel soft</mark>.','감각동사 + 형용사'],['빈도부사 위치','They are <mark>always</mark> happy. They <mark>never</mark> ignore you.','be동사 뒤 · 일반동사 앞'],['형용사 vs -ly 부사','a <mark>quiet</mark> cat / play <mark>quietly</mark>','명사 꾸밈 vs 동사 꾸밈']],
+ warm:'Do you have a pet? What does it look like?',
+ sides:['🐱 Cats','🐶 Dogs'],
+ frame:['I think ___ are better pets.','They look ___ and feel ___.','They are always ___.','They usually ___ (부사 -ly).','They never ___.','___ are sometimes ___, but ___.','That sounds ___, doesn\'t it?'],
+ fmt:'Two Corners + Rebuttal',steps:['고양이 팀 / 강아지 팀으로 나누어 서기','번갈아 한 문장씩 장점 말하기 (형용사·부사 1개 이상 필수)','반박 라운드: 상대 문장을 받아 "Yes, but they sometimes ~."로 되받기','마지막 30초: 상대 팀 동물의 좋은 점 하나 인정하기'],
+ model:'I think dogs are better pets. They look friendly and feel soft. They are always happy to see you. They usually play quietly with kids. They never ignore you. Cats are sometimes cute, but they don\'t come when you call them. That sounds sad, doesn\'t it?',
+ exit:'감각동사 + 형용사로 내가 좋아하는 동물 묘사 한 문장'},
+{u:'08',ut:'의문사',q:'Is homework really helpful?',ko:'숙제는 정말 도움이 될까?',
+ g:[['who / what / when / where / why / how','<mark>Why</mark> do teachers give homework?','의문사 + do/does + 주어 + 동사원형'],['How often / How long / How much','<mark>How much</mark> time do you spend on homework?','How + 형용사/부사'],['의문사가 주어일 때','<mark>Who</mark> likes homework?','do 없이 바로 동사']],
+ warm:'How much homework do you have this week?',
+ sides:['📚 Helpful','😩 Not helpful'],
+ frame:['How much time do you spend on homework?','When do you usually do your homework?','Why do teachers give homework?','What homework is the most helpful?','How often do you skip your homework?','My opinion: Homework is / isn\'t helpful because ___.','The best homework is ___.','Students should do homework ___ times a week.'],
+ fmt:'Press Conference',steps:['4팀 중 1팀이 "기자회견 팀"(찬성 또는 반대 입장)으로 앞에 앉음','나머지 팀은 기자 → 의문사 질문만 가능 (Yes/No 질문 금지)','3분마다 기자회견 팀 교체 → 4팀 모두 한 번씩','의문사 질문을 가장 다양하게 한 팀 +2'],
+ model:'Homework is helpful because we can review what we learned. The best homework is short and fun, like a 10-minute quiz. Students should do homework three times a week. Why do you think students hate homework? How can teachers make it better?',
+ exit:'의문사 3개를 써서 선생님께 숙제에 대해 질문하기'},
+{u:'09',ut:'문장의 종류',q:'Let\'s make our class rules!',ko:'우리 반 규칙을 만들어 보자!',
+ g:[['명령문 (동사원형 / Be / Don\'t)','<mark>Turn off</mark> your phone. <mark>Be</mark> kind. <mark>Don\'t</mark> run.','~해라 / ~하지 마라'],['Let\'s ~ · 감탄문','<mark>Let\'s</mark> help each other. <mark>What a</mark> great class!','제안 · 감탄'],['부가의문문','These rules are fair, <mark>aren\'t they</mark>?','긍정 → 부정 꼬리']],
+ warm:'What is the most important rule in our class?',
+ sides:['✅ Must-have rules','🚫 No-need rules'],
+ frame:['Rule 1: ___ (동사원형) before class.','Rule 2: Be ___ to your friends.','Rule 3: Don\'t ___ in class.','Let\'s ___ together.','If we follow these rules, our class will be ___.','What a ___ class it will be!','These rules are fair, aren\'t they?'],
+ fmt:'Gallery Walk + Vote',steps:['팀별로 규칙 3개를 큰 종이에 써서 벽에 붙이기','다른 팀 포스터를 돌며 포스트잇 댓글: 감탄문 또는 부가의문문으로 ("How useful!", "This is hard, isn\'t it?")','각 팀이 받은 질문에 1분씩 답하기','반 전체 투표로 우리 반 규칙 3개 확정'],
+ model:'Rule 1: Turn off your phone before class. Rule 2: Be kind to your friends. Rule 3: Don\'t speak Korean in English class. Let\'s help each other together. If we follow these rules, our class will be happier. What a great class it will be! These rules are fair, aren\'t they?',
+ exit:'Let\'s 문장 + 부가의문문으로 우리 반에 제안하기'},
+{u:'10',ut:'문장의 형식',q:'Does social media make us happy?',ko:'SNS는 우리를 행복하게 만들까?',
+ g:[['There is / There are','<mark>There are</mark> many funny videos.','~이 있다'],['look / feel / become + 형용사','I <mark>feel lonely</mark>. They <mark>look perfect</mark>.','2형식'],['make + 목적어 + 형용사 · send + 사람 + 물건','It <mark>makes me happy</mark>. Friends <mark>send me</mark> memes.','5형식 · 4형식']],
+ warm:'Which app do you use the most?',
+ sides:['😊 It makes us happy','😞 It doesn\'t'],
+ frame:['There are many ___ on social media.','Social media makes me ___ when ___.','My friends often send me ___.','But sometimes I feel ___ because ___.','Some people look ___ online, but ___.','Too much social media can make us ___.','So I think social media makes / doesn\'t make us happy.'],
+ fmt:'Fishbowl',steps:['가운데 의자 4개(안쪽 원)에 토론자 4명, 나머지는 바깥 원에서 듣기','안쪽 원 4분 토론 → 바깥 학생은 친구가 쓴 타깃 문법 문장을 메모','바깥 학생이 안쪽 의자 어깨를 두드리면 교체, 3라운드 진행','바깥 원 메모 발표: "Jiwoo said, \'It makes me nervous.\'"'],
+ model:'There are many funny videos on social media. Social media makes me happy when I see my friends\' photos. My friends often send me memes. But sometimes I feel lonely because I don\'t get many likes. Some people look perfect online, but they are not. Too much social media can make us tired. So I think social media doesn\'t always make us happy.',
+ exit:'make + 목적어 + 형용사로 SNS에 대한 내 생각 한 문장'},
+{u:'11',ut:'비교 구문',q:'Online classes or classroom classes?',ko:'온라인 수업과 교실 수업, 어느 쪽이 더 나을까?',
+ g:[['비교급 + than','Online classes are <mark>more comfortable than</mark> classroom classes.','-er / more ~ than'],['the + 최상급','The <mark>biggest</mark> problem is sleepiness.','가장 ~한'],['as ~ as / much + 비교급','not <mark>as active as</mark> · <mark>much more</mark> fun','원급 비교 · 강조 (very ✗)']],
+ warm:'Which is easier for you, reading on paper or on a screen?',
+ sides:['💻 Online classes','🏫 Classroom classes'],
+ frame:['I think ___ classes are better than ___ classes.','Online classes are ___er / more ___ than classroom classes.','Classroom classes are much ___er than online classes.','Online classes are not as ___ as classroom classes.','The best thing about ___ classes is ___.','The biggest problem with ___ classes is ___.','For me, ___ is the most important.'],
+ fmt:'Value Line (1~5점)',steps:['바닥에 1~5점 선 (1 = 온라인이 훨씬 좋다, 5 = 교실 수업이 훨씬 좋다)','자기 점수 자리에 서서 이유를 비교급 문장 하나로 말하기','1점·5점 학생이 짝이 되어 2분 대화 → 다시 점수 자리 이동','점수 변화 정리: "The average went up!"'],
+ model:'I think classroom classes are better than online classes. Online classes are more comfortable than classroom classes. But classroom classes are much more fun than online classes. Online classes are not as active as classroom classes. The best thing about classroom classes is talking with friends. The biggest problem with online classes is sleepiness. For me, friends are the most important.',
+ exit:'비교급 + than과 최상급을 하나씩 써서 내 최종 선택 쓰기'},
+{u:'12',ut:'접속사와 전치사',q:'Is a 4-day school week a good idea?',ko:'주 4일 등교는 좋은 생각일까?',
+ g:[['I think that ~ · because / because of','<mark>I think that</mark> it is a good idea <mark>because</mark> we can rest.','의견 + 이유'],['if (조건, 현재시제)','<mark>If</mark> we <mark>have</mark> a free day, we will do our hobbies.','if절 will ✗'],['when / before / after · but / so','<mark>When</mark> I have free time, I ~. ~, <mark>so</mark> they will worry.','시간 · 결과']],
+ warm:'What would you do on a free Friday?',
+ sides:['👍 Good idea','👎 Bad idea'],
+ frame:['I think that a 4-day school week is a good / bad idea.','First, ___ because ___.','Second, if we have a free day, we will ___.','When I have free time, I usually ___.','But some students ___, so ___.','On Fridays, I would ___ in the morning and ___ in the afternoon.','Before we change the rule, we should ___.','In conclusion, ___.'],
+ fmt:'Final Debate (팀 대항)',steps:['찬성 2팀 vs 반대 2팀 (지금까지 팀 점수 1·2위가 입장 선택권)','입론 1분씩 (I think that ~ because ~) → 작전 1분 → 반론 1분씩 (If ~, ~ will ~) → 최종 정리 30초','심사: 반 학생 투표 + 교사 Grammar Bonus 합산','12주 최종 팀 순위 발표, 1위 팀 시상'],
+ model:'I think that a 4-day school week is a good idea. First, students will be less tired because they can rest more. Second, if we have a free day, we will do our hobbies. When I have free time, I usually play basketball. But some parents work on Fridays, so they will worry. On Fridays, I would study in the morning and exercise in the afternoon. Before we change the rule, we should ask parents and teachers. In conclusion, a 4-day week can make students happier.',
+ exit:'I think that ~ because ~ / If ~ 로 최종 의견 쓰기'}
+];
+
+const STEPS=[
+ {k:'warm',n:'Warm-up',ic:'💬',min:5},
+ {k:'gram',n:'Grammar Focus',ic:'📘',min:7},
+ {k:'idea',n:'Idea Map',ic:'🧠',min:8},
+ {k:'write',n:'Writing',ic:'✍️',min:15},
+ {k:'peer',n:'Peer Check',ic:'🔍',min:5},
+ {k:'disc',n:'Discussion',ic:'🗣️',min:15},
+ {k:'wrap',n:'Wrap-up',ic:'🎫',min:5}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LS={get(k,d){try{const v=localStorage.getItem('sgd_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sgd_'+k,JSON.stringify(v))}catch(e){}}};
+let W=0,S=0,discStep=0,showModel=false;
+
+function blanks(t){return esc(t).replace(/_{3,}/g,'<span class="blank"></span>').replace(/\(([^)]*)\)/g,'<span class="tg">($1)</span>')}
+
+function renderHome(){
+  const done=LS.get('done',{});
+  $('#weekGrid').innerHTML=WEEKS.map((w,i)=>`<button class="wk" data-w="${i}">
+    ${done[i]?'<span class="done">✓ 수업 완료</span>':''}
+    <span class="no">${i+1}주차</span><span class="u">UNIT ${w.u} ${esc(w.ut)}</span>
+    <h3>${esc(w.q)}</h3>
+    <div class="g">🎯 ${w.g.map(g=>esc(g[0])).join(' · ')}</div>
+    <div class="f">🗣️ ${esc(w.fmt)}</div></button>`).join('');
+  document.querySelectorAll('.wk').forEach(b=>b.onclick=()=>openWeek(+b.dataset.w));
+}
+
+function openWeek(i,s){
+  W=i;S=s||0;discStep=0;showModel=false;
+  history.replaceState(null,'','?w='+(i+1));
+  $('#home').classList.add('hidden');$('#lesson').classList.remove('hidden');
+  const w=WEEKS[i];
+  $('#lMeta').textContent=`${i+1}주차 · UNIT ${w.u} ${w.ut} · 토론 형식: ${w.fmt}`;
+  $('#lTitle').textContent=w.q;
+  $('#hsub').textContent=`${i+1}주차 · ${w.ut}`;
+  $('#gLink').href='middle_grammar1.html?unit='+w.u;
+  renderTeams();resetPick();renderStep();
+}
+
+function renderSteps(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="stp ${i===S?'on':''} ${i<S?'ok':''}" data-s="${i}"><b>${i+1}</b>${s.ic} ${s.n}</button>`).join('');
+  document.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{S=+b.dataset.s;discStep=0;renderStep()});
+}
+
+function ph(st,extra){return `<div class="ph"><span class="ic">${st.ic}</span><h3>${st.n}</h3><span class="min">${st.min}분</span>${extra||''}</div>`}
+function gd(t){return `<details class="guide" open><summary>🧑‍🏫 진행 가이드 (교사)</summary>${t}</details>`}
+function edKey(k){return `ed_${W}_${k}`}
+function edBox(k,ph){return `<div class="ed" contenteditable="true" data-k="${k}" data-ph="${esc(ph)}">${LS.get(edKey(k),'')}</div>`}
+
+function renderStep(){
+  const w=WEEKS[W],st=STEPS[S];renderSteps();
+  let h='';
+  if(st.k==='warm'){
+    h=ph(st)+gd('짝과 자유롭게 1~2분 대화 → 🎲로 2~3명 발표. 문법은 신경 쓰지 않고 자유롭게! 오늘 토론 질문을 미리 보여 주며 호기심을 만드세요.')
+     +`<div class="ko">Talk with your partner</div><div class="bigq">${esc(w.warm)}</div>
+       <div class="ko">오늘의 토론 질문 미리 보기</div><div class="bigq" style="font-size:26px;color:var(--burg)">${esc(w.q)}</div><div class="ko">${esc(w.ko)}</div>`;
+  }else if(st.k==='gram'){
+    h=ph(st,`<a class="btn" style="margin-left:auto" href="middle_grammar1.html?unit=${w.u}" target="_blank" rel="noopener">📘 UNIT ${w.u} 판서 열기</a>`)
+     +gd('오늘 글쓰기·토론에 꼭 쓸 문법 3가지만 짚어 주세요. 예문을 다 같이 따라 읽고, 학생에게 같은 틀로 자기 문장을 하나씩 말하게 합니다. 이 화면은 토론 내내 다시 띄워 "문법 박스"로 씁니다.')
+     +`<div class="gcards">${w.g.map(g=>`<div class="gc"><div class="pt">🎯 ${esc(g[0])}</div><div class="ex">${g[1]}</div><div class="kr">${esc(g[2])}</div></div>`).join('')}</div>`;
+  }else if(st.k==='idea'){
+    h=ph(st)+gd('문장이 아니라 <b>키워드</b>만! 학생들이 말한 이유를 양쪽 칸에 받아 적어 주세요 (화면을 눌러 바로 입력, 주차별로 저장). 학생은 자기 입장을 정하고 이유 키워드 3개를 노트에 적습니다.')
+     +`<div class="bigq" style="font-size:26px">${esc(w.q)}</div>
+       <div class="idea"><div class="col a"><h4>${esc(w.sides[0])}</h4>${edBox('ideaA','이유 키워드를 적어요 (예: energy, quiet, fun)')}</div>
+       <div class="col b"><h4>${esc(w.sides[1])}</h4>${edBox('ideaB','이유 키워드를 적어요')}</div></div>`;
+  }else if(st.k==='write'){
+    h=ph(st)+gd(`글쓰기 틀의 빈칸을 채워 <b>${w.frame.length}문장</b> 쓰기. 타깃 문법을 쓴 부분에는 형광펜! 빨리 끝난 학생은 반대 의견을 예상하고 답하는 문장 2개를 더 씁니다. 예시 글은 10분이 지난 뒤 필요할 때만 보여 주세요.`)
+     +`<ol class="frame">${w.frame.map(f=>`<li>${blanks(f)}</li>`).join('')}</ol>
+       <div class="btnrow"><button class="btn burg" id="mdlBtn">${showModel?'🙈 예시 글 숨기기':'👀 예시 글 보기'}</button></div>
+       <div class="model ${showModel?'show':''}" id="mdl">${esc(w.model)}</div>`;
+  }else if(st.k==='peer'){
+    h=ph(st)+gd('짝과 글을 바꿔 아래 항목을 확인하고 체크 표시. 틀린 곳 1개를 찾아 연필로 동그라미 → 글쓴이가 직접 고칩니다. 칭찬 문장 1개를 꼭 말해 주기!')
+     +`<ul class="check">${w.g.map(g=>`<li><span class="bx"></span>🎯 ${esc(g[0])} 를 바르게 썼나요?</li>`).join('')}
+       <li><span class="bx"></span>내 의견 + 이유(because)가 있나요?</li>
+       <li><span class="bx"></span>문장 첫 글자는 대문자, 끝에는 마침표·물음표가 있나요?</li>
+       <li><span class="bx"></span>친구 글에서 가장 좋은 문장 1개에 ⭐ 표시했나요?</li></ul>`;
+  }else if(st.k==='disc'){
+    h=ph(st,`<span class="min" style="background:#e8edfb;color:var(--navy)">${esc(w.fmt)}</span>`)
+     +gd('단계를 누르면 현재 단계가 강조됩니다. 토론 중 타깃 문법을 정확히 말하면 오른쪽 점수판에 +1 (Grammar Bonus). 틀린 문장은 그 자리에서 고치지 말고 Wrap-up의 "오늘의 오류"에 적어 두세요.')
+     +`<div class="bigq" style="font-size:28px">${esc(w.q)}</div>
+       <ol class="fsteps">${w.steps.map((s,i)=>`<li data-i="${i}" class="${i===discStep?'cur':i<discStep?'past':''}">${esc(s)}</li>`).join('')}</ol>
+       <div class="starters">${STARTERS.map(s=>`<span><b>${s[0]}</b> ${esc(s[1])}</span>`).join('')}</div>`;
+  }else if(st.k==='wrap'){
+    h=ph(st)+gd('① Exit 문장을 노트에 쓰고 제출 → ② 토론 중 적어 둔 "오늘의 오류" 문장을 다 같이 고치기 → ③ 친구 발언 중 좋았던 문장 1개 공유 → ④ 점수판 확인 후 수업 완료 체크.')
+     +`<div class="ko">🎫 Exit Sentence</div><div class="bigq" style="font-size:28px">${esc(w.exit)}</div>
+       <div class="fix"><h4>🛠️ 오늘의 오류 (Fix-it)</h4>${edBox('fix','토론 중 들은 틀린 문장을 적어 두세요 → 다 같이 고치기')}</div>
+       <div class="fix" style="background:#eaf6ef"><h4 style="color:var(--green)">⭐ 오늘의 베스트 문장</h4>${edBox('best','친구가 말한 멋진 문장을 적어 두세요')}</div>
+       <div class="btnrow"><button class="btn pri" id="doneBtn">✓ ${W+1}주차 수업 완료</button></div>`;
+  }
+  $('#panel').innerHTML=h;
+  document.querySelectorAll('.ed').forEach(e=>e.oninput=()=>LS.set(edKey(e.dataset.k),e.innerHTML));
+  const mb=$('#mdlBtn');if(mb)mb.onclick=()=>{showModel=!showModel;$('#mdl').classList.toggle('show',showModel);mb.textContent=showModel?'🙈 예시 글 숨기기':'👀 예시 글 보기'};
+  document.querySelectorAll('.fsteps li').forEach(li=>li.onclick=()=>{discStep=+li.dataset.i;renderStep()});
+  const db=$('#doneBtn');if(db)db.onclick=()=>{const d=LS.get('done',{});d[W]=1;LS.set('done',d);db.textContent='✓ 완료 저장됨';};
+  $('#prevBtn').disabled=S===0;$('#nextBtn').textContent=S===STEPS.length-1?'🏠 주차 선택으로':'다음 단계 →';
+  setTimer(st.min*60);
+}
+
+/* timer */
+let tLeft=300,tInt=null,tBase=300;
+function drawTime(){const m=Math.floor(tLeft/60),s=tLeft%60;$('#time').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#time').classList.toggle('warn',tLeft<=30)}
+function setTimer(sec){stopT();tLeft=tBase=sec;drawTime()}
+function stopT(){if(tInt){clearInterval(tInt);tInt=null}}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(e){}}
+$('#tStart').onclick=()=>{if(tInt||tLeft<=0)return;tInt=setInterval(()=>{tLeft--;drawTime();if(tLeft<=0){stopT();beep()}},1000)};
+$('#tStop').onclick=stopT;
+$('#tReset').onclick=()=>setTimer(STEPS[S].min*60);
+document.querySelectorAll('.tbtns button[data-t]').forEach(b=>b.onclick=()=>setTimer(+b.dataset.t));
+
+/* picker */
+let pool=[];
+function resetPick(){const n=Math.max(2,Math.min(40,+$('#pickN').value||12));LS.set('pickN',n);$('#pickN').value=n;pool=Array.from({length:n},(_,i)=>i+1);$('#pick').textContent='?';$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}
+$('#pickBtn').onclick=()=>{if(!pool.length)resetPick();const i=Math.floor(Math.random()*pool.length);const v=pool.splice(i,1)[0];let k=0;const t=setInterval(()=>{$('#pick').textContent=1+Math.floor(Math.random()*(+$('#pickN').value));if(++k>8){clearInterval(t);$('#pick').textContent=v;$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}},60)};
+$('#pickReset').onclick=resetPick;$('#pickN').onchange=resetPick;
+$('#pickN').value=LS.get('pickN',12);
+
+/* teams */
+const TN=['A','B','C','D'];
+function teamKey(){return 'teams_'+W}
+function renderTeams(){const sc=LS.get(teamKey(),[0,0,0,0]);$('#teams').innerHTML=sc.map((v,i)=>`<div class="team t${i}"><div class="nm">TEAM ${TN[i]}</div><div class="sc">${v}</div><div class="bt"><button data-i="${i}" data-d="-1">−</button><button data-i="${i}" data-d="1">+1</button></div></div>`).join('');
+  document.querySelectorAll('.team button').forEach(b=>b.onclick=()=>{const s=LS.get(teamKey(),[0,0,0,0]);s[+b.dataset.i]=Math.max(0,s[+b.dataset.i]+(+b.dataset.d));LS.set(teamKey(),s);renderTeams()})}
+$('#teamReset').onclick=()=>{if(confirm('이번 주 팀 점수를 0으로 할까요?')){LS.set(teamKey(),[0,0,0,0]);renderTeams()}};
+
+/* nav */
+$('#prevBtn').onclick=()=>{if(S>0){S--;discStep=0;renderStep()}};
+$('#nextBtn').onclick=()=>{if(S<STEPS.length-1){S++;discStep=0;renderStep()}else goHome()};
+function goHome(){stopT();history.replaceState(null,'',location.pathname);$('#lesson').classList.add('hidden');$('#home').classList.remove('hidden');$('#hsub').textContent='중등문법1 연계 · 12주 글쓰기 + 토론';renderHome()}
+$('#homeBtn').onclick=goHome;
+$('#fsBtn').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);document.body.classList.add('fs')}else{document.exitFullscreen&&document.exitFullscreen();document.body.classList.remove('fs')}};
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable||e.target.tagName==='INPUT'||$('#lesson').classList.contains('hidden'))return;if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
+
+renderHome();
+(()=>{const m=location.search.match(/[?&]w=(\d+)/);if(m){const i=+m[1]-1;if(i>=0&&i<WEEKS.length)openWeek(i)}})();
+</script>
+</body>
+</html>
