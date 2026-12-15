@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHONICS LISTENING</title>
+<!-- 흘려듣기 영상 · 판매 학원용 · 제작: 스텔라원장 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<script src="academies.js?v=1"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lexend,"Noto Sans KR",sans-serif;background:#F6EFE3;color:#263553}
+header{text-align:center;padding:28px 16px 8px}header img{width:84px}
+h1{margin:6px 0 2px;font-size:clamp(26px,6vw,40px);color:#2F7BD0;letter-spacing:.5px}
+.sub{font-size:14px;color:#6b7590}.ac{margin-top:6px;font-size:15px;font-weight:700}
+.tabs{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}
+.tabs button{border:0;border-radius:999px;padding:10px 22px;font:700 16px Lexend,sans-serif;background:#fff;color:#263553;box-shadow:0 3px 0 #ddd;cursor:pointer}
+.tabs button.on{background:#2F7BD0;color:#fff;box-shadow:0 3px 0 #1d5ea8}
+.tip{max-width:760px;margin:10px auto;padding:10px 16px;font-size:14px;line-height:1.6;color:#5a6378;text-align:center}
+.grid{max-width:1100px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #e2d9c8;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .b{padding:10px 14px 14px}.card .u{font-size:13px;color:#2F7BD0;font-weight:700}.card .t{font-size:16px;font-weight:700;margin-top:2px}
+.card .l{font-size:13px;color:#6b7590;margin-top:2px}.card.done .u:after{content:" ✓";color:#2a9d5c}
+#pl{position:fixed;inset:0;background:rgba(10,15,30,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;padding:12px}
+#pl.on{display:flex}#pl video{width:min(100%,1100px);max-height:78vh;border-radius:12px;background:#000}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ctl button{border:0;border-radius:999px;padding:10px 18px;font:700 15px Lexend,"Noto Sans KR",sans-serif;background:#fff;color:#263553;cursor:pointer}
+#nm{color:#fff;font-weight:700;margin-bottom:10px;font-size:18px;text-align:center}
+footer{text-align:center;font-size:12px;color:#9aa1b2;padding:0 0 24px}
+.stop{padding:80px 20px;text-align:center;font-size:18px;line-height:1.7}
+</style></head><body>
+<div id="app"></div>
+<div id="pl"><div id="nm"></div><video id="v" controls playsinline preload="metadata"></video>
+<div class="ctl"><button id="pv">◀ 이전</button><button id="lp">🔁 연속 재생: 켜짐</button><button id="nx">다음 ▶</button><button id="cl">✕ 닫기</button></div></div>
+<script>
+var V={"1A": [{"u": 1, "t": "The Busy Ant", "f": "qv1a_unit01_the_busy_ant", "l": "Aa Bb"}, {"u": 2, "t": "Where Is My Doll", "f": "qv1a_unit02_where_is_my_doll", "l": "Cc Dd"}, {"u": 3, "t": "Four Little Eggs", "f": "qv1a_unit03_four_little_eggs", "l": "Ee Ff"}, {"u": 4, "t": "A Day at the Farm", "f": "qv1a_unit04_a_day_at_the_farm", "l": "Gg Hh"}, {"u": 5, "t": "Breakfast in the Igloo", "f": "qv1a_unit05_breakfast_in_the_igloo", "l": "Ii Jj"}, {"u": 6, "t": "A Windy Day", "f": "qv1a_unit06_a_windy_day", "l": "Kk Ll"}, {"u": 7, "t": "Good Night Monkey", "f": "qv1a_unit07_good_night_monkey", "l": "Mm Nn"}, {"u": 8, "t": "Snack Time", "f": "qv1a_unit08_snack_time", "l": "Oo Pp"}, {"u": 9, "t": "The Queen's Question", "f": "qv1a_unit09_the_queen_s_question", "l": "Qq Rr"}, {"u": 10, "t": "The Snowman's Tie", "f": "qv1a_unit10_the_snowman_s_tie", "l": "Ss Tt"}], "1B": [{"u": 1, "t": "Bobo's Red Cap", "f": "qv1b_unit01_bobo_s_red_cap", "l": "Bb Cc"}, {"u": 2, "t": "Knock Knock Duck", "f": "qv1b_unit02_knock_knock_duck", "l": "Dd Ff"}, {"u": 3, "t": "The Gray Kitten", "f": "qv1b_unit03_the_gray_kitten", "l": "Gg Hh"}, {"u": 4, "t": "The King's Key", "f": "qv1b_unit04_the_king_s_key", "l": "Jj Kk"}, {"u": 5, "t": "Reading under the Lamp", "f": "qv1b_unit05_reading_under_the_lamp", "l": "Ll Mm"}, {"u": 6, "t": "The Giraffe's Cold", "f": "qv1b_unit06_the_giraffe_s_cold", "l": "Nn"}, {"u": 7, "t": "Pig's Quiz Day", "f": "qv1b_unit07_pig_s_quiz_day", "l": "Pp Qq"}, {"u": 8, "t": "Robot at the Beach", "f": "qv1b_unit08_robot_at_the_beach", "l": "Rr Ss"}, {"u": 9, "t": "Tiger Visits Grandma", "f": "qv1b_unit09_tiger_visits_grandma", "l": "Tt"}, {"u": 10, "t": "Fox's Little Concert", "f": "qv1b_unit10_fox_s_little_concert", "l": "Vv Ww"}, {"u": 11, "t": "Yak's Party", "f": "qv1b_unit11_yak_s_party", "l": "Xx Yy"}, {"u": 12, "t": "A Snowy Day at the Zoo", "f": "qv1b_unit12_a_snowy_day_at_the_zoo", "l": "Zz"}]};
+var p=new URLSearchParams(location.search),k=(p.get('k')||'').trim();
+try{if(k)localStorage.setItem('kit_vocab_code',k);else k=localStorage.getItem('kit_vocab_code')||'';}catch(e){}
+var A=(window.ACADEMIES||{})[k],app=document.getElementById('app');
+if(!A){app.innerHTML='<div class="stop">학원 전용 링크로 들어와 주세요.<br><small>링크는 학원에 문의해 주세요.</small></div>';}
+else{
+ var lv=(A.levels||['1A']).map(function(x){return x.toUpperCase()}).filter(function(x){return V[x]}),cur=lv[0],list=[],idx=0,loop=true,DK='kit_listen_done_'+k;
+ var done={};try{done=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
+ app.innerHTML='<header><img src="vocab_media/img/lumi.png" alt=""><h1>PHONICS LISTENING</h1><div class="sub">매일 틀어 두는 흘려듣기 · Listen every day</div>'+(A.name?'<div class="ac">'+A.name+'</div>':'')+'</header>'+
+  (lv.length>1?'<div class="tabs">'+lv.map(function(x){return '<button data-l="'+x+'">PHONICS '+x+'</button>'}).join('')+'</div>':'<div class="tabs"><button class="on">PHONICS '+cur+'</button></div>')+
+  '<div class="tip">집에서 하루 한 편, 놀면서 틀어 두세요. 단어 → 문장 → 이야기 → 질문 순서로 나와요.<br>Lumi가 질문하면 화면을 멈추지 말고 소리 내어 대답해 보세요!</div><div class="grid" id="g"></div><footer>PHONICS LISTENING</footer>';
+ function draw(){list=V[cur];document.querySelectorAll('.tabs button[data-l]').forEach(function(b){b.classList.toggle('on',b.dataset.l===cur)});
+  document.getElementById('g').innerHTML=list.map(function(x,i){return '<div class="card'+(done[x.f]?' done':'')+'" data-i="'+i+'"><img loading="lazy" src="vocab_media/video/poster/'+x.f+'.jpg" alt=""><div class="b"><div class="u">Unit '+x.u+'</div><div class="t">'+x.t+'</div><div class="l">'+x.l+'</div></div></div>'}).join('');
+  document.querySelectorAll('.card').forEach(function(c){c.onclick=function(){play(+c.dataset.i)}});}
+ document.querySelectorAll('.tabs button[data-l]').forEach(function(b){b.onclick=function(){cur=b.dataset.l;draw()}});
+ var pl=document.getElementById('pl'),v=document.getElementById('v');
+ function play(i){idx=(i+list.length)%list.length;var x=list[idx];v.src='vocab_media/video/'+x.f+'.mp4';document.getElementById('nm').textContent='PHONICS '+cur+' · Unit '+x.u+' · '+x.t;pl.classList.add('on');v.play().catch(function(){});}
+ v.onended=function(){var x=list[idx];done[x.f]=1;try{localStorage.setItem(DK,JSON.stringify(done))}catch(e){}draw();if(loop)play(idx+1)};
+ document.getElementById('nx').onclick=function(){play(idx+1)};document.getElementById('pv').onclick=function(){play(idx-1)};
+ document.getElementById('lp').onclick=function(){loop=!loop;this.textContent='🔁 연속 재생: '+(loop?'켜짐':'꺼짐')};
+ document.getElementById('cl').onclick=function(){v.pause();pl.classList.remove('on')};
+ document.title='PHONICS LISTENING'+(A.name?' · '+A.name:'');draw();
+}
+</script></body></html>
