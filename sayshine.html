@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 허브 · 제작: 스텔라원장 · 새 작업은 아래 ITEMS에 한 줄씩 추가 -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44}
+.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:34px 18px 30px}
+.hero img{width:84px;height:84px;border-radius:50%;background:#fff;padding:4px}
+.logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(34px,9vw,52px);letter-spacing:1px;margin:8px 0 0}
+.logo span{color:#F5C542}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 50px}
+h2{font-size:15px;color:#5a6378;margin:22px 4px 10px;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+a.card{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 3px 0 #e2d9c8;transition:transform .12s}
+a.card:hover{transform:translateY(-2px)}
+.ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.t{font-weight:800;font-size:16px}.d{font-size:13.5px;color:#6b7590;margin-top:3px;line-height:1.55}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle}
+.me{background:#16285A;color:#F5C542}.buy{background:#F5C542;color:#16285A}.soon{background:#eee;color:#888}
+a.card.off{opacity:.55;pointer-events:none}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:24px 0}
+</style></head><body>
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>Every sound becomes a sentence.</p></div>
+<main id="m"></main>
+<footer>SAY &amp; SHINE · 제작: 스텔라원장</footer>
+<script>
+/* who: me = 판매자(원장님) 전용, buy = 구매 원장님께 보내는 링크, soon = 준비 중 */
+var ITEMS = [
+ { sec: '판매 운영', items: [
+  { ic:'🧭', bg:'#E5ECFA', t:'판매 운영 페이지', who:'me', d:'학원 1곳마다 할 일 · 구매 원장님 첫 안내문 · 자료', href:'sayshine_seller.html' },
+  { ic:'🔑', bg:'#FFF1C2', t:'판매자 관리', who:'me', d:'학원 등록 · 전용 링크 만들기 · 중지 · 1년 연장', href:'seller_admin.html' },
+  { ic:'🏫', bg:'#E3F6EA', t:'구매 원장님 시작 페이지', who:'buy', d:'코드 복사 → 설치 → 학생 등록 → 아이들 안내', href:'sayshine_start.html' }
+ ]},
+ { sec: 'PHONICS 1A · 1B 세트 (체험)', items: [
+  { ic:'📚', bg:'#DDF0FF', t:'단어앱 1A 체험', d:'체험 PIN 4444', href:'phonics_vocab.html?k=demo1a' },
+  { ic:'📚', bg:'#DDF0FF', t:'단어앱 1B 체험', d:'체험 PIN 4444', href:'phonics_vocab.html?k=demo1b' },
+  { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1A', d:'Unit 1~10 · 하루 한 편', href:'phonics_listen.html?k=demo1a' },
+  { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1B', d:'Unit 1~12 · 하루 한 편', href:'phonics_listen.html?k=demo1b' }
+ ]},
+ { sec: '자료', items: [
+  { ic:'📄', bg:'#F2ECFF', t:'학원용 사용 안내서', d:'구매 원장님용 1장 PDF', href:'sales_kit/sayshine_guide.pdf' }
+ ]},
+ { sec: '준비 중', items: [
+  { ic:'🔤', bg:'#eee', t:'PHONICS 2A 세트', who:'soon', d:'단어앱 · 흘려듣기 · 교재' },
+  { ic:'📘', bg:'#eee', t:'SAY & SHINE 교재', who:'soon', d:'LISTEN & SPEAK · READ & WRITE 인쇄본' }
+ ]}
+];
+var TAG={me:['판매자용','me'],buy:['원장님께 보내기','buy'],soon:['준비 중','soon']};
+document.getElementById('m').innerHTML=ITEMS.map(function(g){return '<h2>'+g.sec+'</h2><div class="grid">'+g.items.map(function(x){var tg=TAG[x.who];
+ return '<a class="card'+(x.href?'':' off')+'" '+(x.href?'href="'+x.href+'" target="_blank"':'')+'><div class="ic" style="background:'+x.bg+'">'+x.ic+'</div><div><div class="t">'+x.t+(tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+'</div><div class="d">'+x.d+'</div></div></a>'}).join('')+'</div>'}).join('');
+</script></body></html>
