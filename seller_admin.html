@@ -35,7 +35,7 @@ header button{background:rgba(255,255,255,.2);color:#fff}
 pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px;font:13px/1.6 "Noto Sans KR",sans-serif;margin:8px 0 0}
 .stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#2F7BD0}
 </style></head><body>
-<header><img src="vocab_media/img/lumi.png" alt=""><div><b>판매자 관리</b><small>PHONICS 단어앱 + 흘려듣기 영상</small></div><button class="sm" id="out" style="display:none">잠금</button></header>
+<header><img src="vocab_media/img/lumi.png" alt=""><div><b>판매자 관리</b><small>SAY &amp; SHINE · PHONICS 단어앱 + 흘려듣기 영상</small></div><button class="sm" id="out" style="display:none">잠금</button></header>
 <main id="m"></main>
 <div class="modal" id="md"><div class="sheet" id="sh"></div></div>
 <div id="toast"></div>
@@ -77,15 +77,15 @@ function home(){
    (shown.length?shown.map(function(a){var s=ST[a.status];return '<div class="card"><div class="ac"><div><div class="nm">'+esc(a.name)+'</div><div class="meta">PHONICS '+esc(lvText(a))+' · 코드 '+esc(a.code)+'<br>'+(a.start||'')+' ~ '+(a.end||'기한 없음')+(a.phone?' · '+esc(a.phone):'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span></div>'+
      (a.api?'':'<div class="warnline">학원 구글 시트 웹앱 주소가 아직 없어요 → 학생 기록이 기기에만 저장돼요. 받으면 「수정」에서 넣어 주세요.</div>')+
      '<div class="row"><button class="sm" data-k="'+a.code+'" data-a="links">🔗 링크·안내문</button><button class="sm" data-k="'+a.code+'" data-a="edit">✏️ 수정</button>'+(a.status!=='off'?'<button class="sm" data-k="'+a.code+'" data-a="ext">＋1년 연장</button>':'')+'</div></div>'}).join(''):'<div class="card muted">아직 없어요.</div>')+
-   '<div class="card"><h2>📦 구매 원장님께 처음 보낼 것</h2><div class="muted">파일 2개(학원용_사용안내.pdf, VocabLab_구글시트용.gs)와 아래 안내문을 보내 주세요.</div><pre id="first">'+esc(firstMsg())+'</pre><div class="row"><button class="sm" id="cf">안내문 복사</button></div></div>';
+   '<div class="card"><h2>📦 구매 원장님께 처음 보낼 것</h2><div class="muted">아래 안내문만 보내면 돼요. 시작 페이지에 코드 복사·설치 방법이 다 있어요.</div><pre id="first">'+esc(firstMsg())+'</pre><div class="row"><button class="sm" id="cf">안내문 복사</button></div></div>';
   document.getElementById('add').onclick=function(){form(null)};document.getElementById('rf').onclick=function(){load().then(function(){toast('새로고침했어요')})};
   document.getElementById('cf').onclick=function(){copy(firstMsg())};
   M.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filter=b.dataset.f;home()}});
   M.querySelectorAll('[data-a]').forEach(function(b){var a=list.find(function(x){return x.code===b.dataset.k});b.onclick=function(){
     if(b.dataset.a==='links')links(a);else if(b.dataset.a==='edit')form(a);else if(confirm(a.name+' 이용 기간을 '+plus1y(a.end&&a.end>today?a.end:today)+'까지 늘릴까요?'))upd({code:a.code,end:plus1y(a.end&&a.end>today?a.end:today),on:true})}});
 }
-function firstMsg(){return '원장님, PHONICS 단어앱 + 흘려듣기 영상을 구매해 주셔서 감사합니다.\n\n보내 드린 「학원용_사용안내.pdf」의 1번 순서대로 구글 시트를 만들어 주세요. (약 5분)\n설치가 끝나면 아래 두 가지를 보내 주세요.\n① 웹 앱 주소 (…/exec 로 끝나는 주소)\n② 구글 시트 주소\n\n받는 대로 학원 전용 링크 2개를 보내 드릴게요.'}
-function msg(a){return '원장님, '+a.name+' 전용 링크입니다.\n\n📚 단어앱 (PHONICS '+lvText(a)+')\n'+link('phonics_vocab.html',a.code)+'\n\n🎬 흘려듣기 영상\n'+link('phonics_listen.html',a.code)+'\n\n'+(a.end?'이용 기간: '+(a.start||'')+' ~ '+a.end+'\n\n':'')+'학생 등록과 학부모 안내 방법은 사용 안내서 2~4번을 봐 주세요.\n궁금한 점은 언제든 연락 주세요!'}
+function firstMsg(){return '원장님, SAY & SHINE PHONICS 단어앱 + 흘려듣기 영상을 구매해 주셔서 감사합니다.\n\n아래 시작 페이지의 순서대로 설치해 주세요. (PC에서 약 5분)\n'+new URL('sayshine_start.html',location.href).href+'\n\n설치가 끝나면 4번에 나오는 「웹 앱 주소」(…/exec로 끝나는 주소)를 보내 주세요.\n받는 대로 학원 전용 링크 2개를 보내 드릴게요.'}
+function msg(a){return '원장님, '+a.name+' SAY & SHINE 전용 링크입니다.\n\n📚 단어앱 (PHONICS '+lvText(a)+')\n'+link('phonics_vocab.html',a.code)+'\n\n🎬 흘려듣기 영상\n'+link('phonics_listen.html',a.code)+'\n\n'+(a.end?'이용 기간: '+(a.start||'')+' ~ '+a.end+'\n\n':'')+'학생 등록과 학부모 안내 방법은 시작 페이지 5~6번을 봐 주세요.\n궁금한 점은 언제든 연락 주세요!'}
 function links(a){open_('<h2>🔗 '+esc(a.name)+'</h2>'+
   '<label>단어앱</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_vocab.html',a.code))+'"></div><div class="row"><button class="sm" id="c1">복사</button><a href="'+esc(link('phonics_vocab.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
   '<label>흘려듣기 영상</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_listen.html',a.code))+'"></div><div class="row"><button class="sm" id="c2">복사</button><a href="'+esc(link('phonics_listen.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+

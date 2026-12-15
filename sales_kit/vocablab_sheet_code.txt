@@ -1,0 +1,262 @@
+/**
+ * PHONICS VOCABULARY LAB ↔ 구글 시트 자동저장 (학생 명단 · 학습 기록)
+ * 제작: 스텔라원장
+ *
+ * [설치 방법] (처음 한 번, 약 5분)
+ * 1) 구글 드라이브 → 새로 만들기 → Google 스프레드시트 (이름 예: 단어앱 학생기록)
+ * 2) 메뉴 확장 프로그램 → Apps Script → 기존 코드를 모두 지우고 이 코드를 붙여넣기 → 💾 저장
+ * 3) 위쪽 함수 선택에서 setup 선택 → ▶ 실행 → 권한 허용
+ *    (「확인되지 않은 앱」 화면이 나오면 고급 → 이동 → 허용)
+ *    → 시트에 「학생」「설정」「안내」 탭이 생깁니다.
+ * 4) 배포 → 새 배포 → ⚙️ 유형: 웹 앱 → 실행: 나 / 액세스 권한: 모든 사용자 → 배포
+ * 5) 나온 웹 앱 URL(…/exec)과 이 스프레드시트 주소를 판매처에 보내 주세요.
+ *    학원 전용 앱 링크를 만들어 드립니다.
+ * ※ 코드를 고치면 「배포 관리 → ✏️ 수정 → 버전: 새 버전」으로 다시 배포해야 반영됩니다.
+ *
+ * [학생 등록] 「학생」 탭에 한 줄씩: 이름 · 반 · PIN(숫자 4자리)
+ *   - ID 칸은 비워 두세요(자동 생성). 그만둔 학생은 「숨기기」에 TRUE.
+ *   - 반 이름이 같으면 같은 반으로 묶여요.
+ *
+ * 보안: 학생 PIN은 이 서버에서만 확인합니다(앱에 PIN이 내려가지 않음).
+ *       기록 조회·채점은 「안내」 탭의 강사 키를 아는 기기만 가능합니다.
+ */
+
+const SH_STUDENT = '학생', SH_CONFIG = '설정', SH_INFO = '안내';
+const COLS = ['ID', '이름', '반', 'PIN', '아바타', '말하기레벨', '파닉스진도', '숨기기', '녹음 동의',
+  '최근 학습', '학습 단어', '숙달 단어', '연속 학습', '별', '최근 평가', '채점 대기'];
+const DATA_COL = COLS.length + 1;   // 앱데이터는 오른쪽 숨긴 칸들에 나눠 저장
+const DATA_CELLS = 6, CHUNK = 45000;
+
+// 시트에서 연 경우 그 시트를, 따로 만든 프로젝트면 「단어앱 학생기록」 시트를 자동으로 만들어 씁니다
+function ss_() {
+  const a = SpreadsheetApp.getActiveSpreadsheet(); if (a) return a;
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const n = SpreadsheetApp.create('단어앱 학생기록'); props.setProperty('SHEET_ID', n.getId()); return n;
+}
+
+// ---------------- 처음 설치 ----------------
+function setup() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(SH_STUDENT) || ss.insertSheet(SH_STUDENT);
+  const head = COLS.concat(Array.from({ length: DATA_CELLS }, (_, i) => '앱데이터' + (i + 1)));
+  sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#DCE9F8');
+  sh.setFrozenRows(1);
+  sh.getRange('D:D').setNumberFormat('@');            // PIN은 글자로 (0으로 시작해도 OK)
+  sh.hideColumns(1); sh.hideColumns(DATA_COL, DATA_CELLS);
+  sh.setColumnWidth(2, 110); sh.setColumnWidth(3, 130);
+  sh.getRange('H2:H').insertCheckboxes();
+  if (sh.getLastRow() < 2) sh.getRange(2, 2, 1, 3).setValues([['테스트학생', '테스트반', '1234']]);
+
+  const cf = ss.getSheetByName(SH_CONFIG) || ss.insertSheet(SH_CONFIG);
+  cf.getRange('A1').setValue('앱 설정 (손대지 마세요)'); cf.hideSheet();
+
+  const props = PropertiesService.getScriptProperties();
+  let key = props.getProperty('TEACHER_KEY');
+  if (!key) { key = 'kit-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12); props.setProperty('TEACHER_KEY', key); }
+
+  const info = ss.getSheetByName(SH_INFO) || ss.insertSheet(SH_INFO);
+  info.clear();
+  info.getRange(1, 1, 8, 2).setValues([
+    ['강사 키', key],
+    ['어디에 쓰나요?', '단어앱 → 선생님 화면 → 개인정보·데이터 → 동기화 키 칸에 입력 (선생님 기기에서 한 번만)'],
+    ['', ''],
+    ['학생 등록', '「학생」 탭에 이름 · 반 · PIN(숫자 4자리)을 한 줄씩 입력'],
+    ['학생 숨기기', '그만둔 학생은 「숨기기」 칸 체크 (기록은 남아요)'],
+    ['반 이동', '「반」 칸만 바꾸면 돼요'],
+    ['주의', '첫 줄(제목)과 숨겨진 칸은 지우지 마세요'],
+    ['제작', '스텔라원장'],
+  ]);
+  info.getRange('A1:A8').setFontWeight('bold'); info.setColumnWidth(1, 120); info.setColumnWidth(2, 560);
+  ss.setActiveSheet(info);
+  const d = ss.getSheetByName('시트1') || ss.getSheetByName('Sheet1'); if (d && ss.getSheets().length > 3) ss.deleteSheet(d);
+  Logger.log('설치 완료 · 강사 키: ' + key);
+  Logger.log('학생 명단 시트: ' + ss.getUrl());
+}
+
+// ---------------- 진입점 ----------------
+function doGet(e) {
+  const a = e && e.parameter && e.parameter.action;
+  if (a === 'roster') return json_(safe_(() => ({ students: roster_() })));
+  return json_({ ok: true, service: 'PHONICS VOCABULARY LAB' });
+}
+
+function doPost(e) {
+  return json_(safe_(() => {
+    const b = JSON.parse(e.postData.contents || '{}');
+    switch (b.action) {
+      case 'roster':      return { students: roster_() };
+      case 'login':       return login_(b);
+      case 'save':        return save_(b);
+      case 'teacherPull': teacher_(b); return { students: allStudents_(), config: getConfig_() };
+      case 'teacherSave': teacher_(b); return teacherSave_(b);
+      case 'saveConfig':  teacher_(b); return { saved: saveConfig_(b.config) };
+      case 'ping':        teacher_(b); return { pong: true };
+      default: throw new Error('알 수 없는 요청: ' + b.action);
+    }
+  }));
+}
+
+function safe_(fn) {
+  try { const r = fn(); r.ok = true; return r; }
+  catch (err) { console.error(err); return { ok: false, error: String(err && err.message || err) }; }
+}
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function key_() { return PropertiesService.getScriptProperties().getProperty('TEACHER_KEY') || ''; }
+function teacher_(b) { const k = key_(); if (!k || String(b.key || '') !== k) throw new Error('선생님 동기화 키가 올바르지 않습니다.'); }
+
+// ---------------- 시트 기본 ----------------
+function sheet_() {
+  const sh = ss_().getSheetByName(SH_STUDENT);
+  if (!sh) throw new Error('「학생」 탭이 없습니다. setup을 먼저 실행해 주세요.');
+  return sh;
+}
+const C = name => COLS.indexOf(name);
+function rows_() {
+  const sh = sheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const width = COLS.length + DATA_CELLS;
+  const vals = sh.getRange(2, 1, n, width).getValues();
+  const out = []; let newIds = false;
+  vals.forEach((r, i) => {
+    if (!String(r[C('이름')]).trim()) return;
+    if (!r[C('ID')]) { r[C('ID')] = Utilities.getUuid().replace(/-/g, ''); sh.getRange(i + 2, 1).setValue(r[C('ID')]); newIds = true; }
+    out.push({ row: i + 2, r: r });
+  });
+  if (newIds) SpreadsheetApp.flush();
+  return out;
+}
+function P_(x) {
+  const r = x.r;
+  const chk = v => v === true || String(v).toUpperCase() === 'TRUE' || v === 'O' || v === 'o';
+  return {
+    id: String(r[C('ID')]),
+    name: String(r[C('이름')]).trim(),
+    cls: String(r[C('반')]).trim(),
+    pin: String(r[C('PIN')]).replace(/\s/g, ''),
+    avatar: String(r[C('아바타')] || '').trim() || '🐻',
+    level: Number(r[C('말하기레벨')]) || 1,
+    phonics: Number(r[C('파닉스진도')]) || 0,
+    hidden: chk(r[C('숨기기')]),
+    consent: String(r[C('녹음 동의')] || '').trim(),
+    blob: r.slice(COLS.length, COLS.length + DATA_CELLS).join(''),
+  };
+}
+function find_(sid) {
+  const x = rows_().find(y => String(y.r[C('ID')]) === String(sid));
+  if (!x) throw new Error('학생을 찾을 수 없습니다.');
+  return x;
+}
+
+// 앱데이터: JSON → gzip → base64 → 칸마다 나눠 저장
+function pack_(obj) {
+  const gz = Utilities.gzip(Utilities.newBlob(JSON.stringify(obj), 'application/json'));
+  const s = Utilities.base64Encode(gz.getBytes());
+  if (s.length > CHUNK * DATA_CELLS) throw new Error('학습 데이터가 너무 큽니다');
+  const cells = []; for (let i = 0; i < DATA_CELLS; i++) cells.push(s.slice(i * CHUNK, (i + 1) * CHUNK));
+  return cells;
+}
+function unpack_(s) {
+  if (!s) return null;
+  try {
+    const blob = Utilities.newBlob(Utilities.base64Decode(s), 'application/x-gzip');
+    return JSON.parse(Utilities.ungzip(blob).getDataAsString('UTF-8'));
+  } catch (e) { console.error('unpack', e); return null; }
+}
+function write_(row, fields, cells) {
+  const sh = sheet_();
+  Object.keys(fields).forEach(k => { const c = C(k); if (c >= 0) sh.getRange(row, c + 1).setValue(fields[k]); });
+  if (cells) sh.getRange(row, DATA_COL, 1, DATA_CELLS).setValues([cells]);
+}
+
+// ---------------- 학생 ----------------
+function roster_() {
+  return rows_().map(P_).filter(p => !p.hidden && p.name && p.cls)
+    .map(p => ({ id: p.id, name: p.name, cls: p.cls, avatar: p.avatar, level: p.level, phonics: p.phonics }));
+}
+function token_(sid, pin) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(String(sid) + '|' + pin, key_() + '#tok')).slice(0, 32);
+}
+function studentOut_(p) {
+  return { id: p.id, name: p.name, cls: p.cls, avatar: p.avatar, level: p.level, phonics: p.phonics, hidden: p.hidden, consent: p.consent };
+}
+
+function login_(b) {
+  const cache = CacheService.getScriptCache(), ck = 'fail_' + b.sid;
+  const fails = Number(cache.get(ck) || 0);
+  if (fails >= 5) throw new Error('LOCKED');
+  const p = P_(find_(b.sid));
+  if (p.hidden) throw new Error('학생을 찾을 수 없습니다.');
+  if (!p.pin || String(b.pin) !== p.pin) { cache.put(ck, String(fails + 1), 60); throw new Error('WRONG_PIN'); }
+  cache.remove(ck);
+  return { token: token_(p.id, p.pin), student: studentOut_(p), data: unpack_(p.blob), config: getConfig_() };
+}
+
+const RANK = { 'in-progress': 0, submitted: 1, confirmed: 2 };
+function mergeAs_(oldList, inc, fromTeacher) {
+  const m = {}; (oldList || []).forEach(a => { m[a.id] = a; });
+  (inc || []).forEach(a => {
+    const o = m[a.id];
+    if (!o) { m[a.id] = a; return; }
+    const ro = RANK[o.status] || 0, ri = RANK[a.status] || 0;
+    if (ri > ro || (ri === ro && (fromTeacher ? a.status !== 'in-progress' : a.status === 'in-progress'))) m[a.id] = a;
+  });
+  return Object.keys(m).map(k => m[k]).sort((x, y) => (y.startedAt || 0) - (x.startedAt || 0)).slice(0, 8);
+}
+function summary_(s) {
+  const out = {}; if (!s) return out;
+  const n = v => (v == null || isNaN(Number(v))) ? '' : Number(v);
+  if (s.lastDate) out['최근 학습'] = s.lastDate;
+  out['학습 단어'] = n(s.learned); out['숙달 단어'] = n(s.mastered); out['연속 학습'] = n(s.streak);
+  out['별'] = n(s.stars); out['최근 평가'] = n(s.lastScore); out['채점 대기'] = n(s.pending);
+  return out;
+}
+
+function save_(b) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const x = find_(b.sid), p = P_(x);
+    if (p.hidden || !p.pin || b.token !== token_(p.id, p.pin)) throw new Error('AUTH');
+    const old = unpack_(p.blob) || {};
+    const data = { progress: b.progress || old.progress || null, assessments: mergeAs_(old.assessments, b.assessments, false), savedAt: new Date().toISOString() };
+    write_(x.row, summary_(b.summary), pack_(data));
+    return { savedAt: data.savedAt, assessments: data.assessments };
+  } finally { lock.releaseLock(); }
+}
+
+// ---------------- 선생님 ----------------
+function allStudents_() {
+  return rows_().map(P_).filter(p => p.name && p.cls).map(p => { const o = studentOut_(p); o.data = unpack_(p.blob); return o; });
+}
+function teacherSave_(b) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const x = find_(b.sid), p = P_(x);
+    const old = unpack_(p.blob) || {};
+    const data = { progress: old.progress || null, assessments: mergeAs_(old.assessments, b.assessments, true), savedAt: new Date().toISOString() };
+    const f = summary_(b.summary), g = b.fields || {};
+    if (g.level != null) f['말하기레벨'] = Number(g.level);
+    if (g.phonics != null) f['파닉스진도'] = Number(g.phonics);
+    if (g.consent != null) f['녹음 동의'] = String(g.consent).slice(0, 200);
+    if (g.avatar) f['아바타'] = String(g.avatar).slice(0, 8);
+    write_(x.row, f, pack_(data));
+    return { assessments: data.assessments };
+  } finally { lock.releaseLock(); }
+}
+
+function cfgSheet_() {
+  const ss = ss_();
+  return ss.getSheetByName(SH_CONFIG) || ss.insertSheet(SH_CONFIG);
+}
+function getConfig_() {
+  const v = cfgSheet_().getRange(2, 1, 1, DATA_CELLS).getValues()[0].join('');
+  return unpack_(v);
+}
+function saveConfig_(cfg) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { cfgSheet_().getRange(2, 1, 1, DATA_CELLS).setValues([pack_(cfg || {})]); return true; }
+  finally { lock.releaseLock(); }
+}
+
+/** 편집기에서 ▶ 실행해서 명단이 잘 읽히는지 확인하세요 */
+function testRoster() { Logger.log(JSON.stringify(roster_(), null, 1)); }

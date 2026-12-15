@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 학원 시작하기</title><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44;font-size:15.5px;line-height:1.65}
+.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:30px 18px 26px}
+.hero img{width:78px;height:78px;border-radius:50%;background:#fff;padding:4px}
+.logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(30px,8vw,46px);letter-spacing:1px;margin:8px 0 0}
+.logo span{color:#F5C542}.hero p{margin:4px 0 0;opacity:.9;font-size:14.5px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 50px}
+.card{background:#fff;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 0 #e2d9c8}
+h2{font-size:18px;margin:2px 0 10px;display:flex;align-items:center;gap:8px}
+h2 .n{background:#16285A;color:#F5C542;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:5px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font:700 15px "Noto Sans KR",sans-serif;background:#16285A;color:#fff;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn.gold{background:#F5C542;color:#16285A}.btn.lt{background:#eef2f9;color:#1f2a44}
+.note{background:#FFF6DC;border-radius:10px;padding:9px 12px;font-size:14px;margin-top:8px}
+.warn{background:#fde8e8;color:#8a2a2a}
+code{background:#eef2f9;border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
+.small{font-size:13px;color:#6b7590}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16285A;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none}
+#toast.on{opacity:1}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
+pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px 12px;font:14px/1.65 "Noto Sans KR",sans-serif;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}th,td{border:1px solid #e3dccd;padding:6px 8px;text-align:left}th{background:#F6EFE3}</style></head><body>
+<!-- SAY & SHINE · 제작: 스텔라원장 -->
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>PHONICS 단어앱 + 흘려듣기 영상 · 학원 시작하기</p></div>
+<main>
+<div class="card"><h2>👋 원장님, 환영합니다</h2>
+<div>아래 순서대로 <b>처음 한 번(약 5분)</b>만 설치하시면, 그다음부터는 학생 이름만 적고 링크를 보내면 돼요.<br>
+<span class="small">컴퓨터(PC)에서 하시는 걸 추천해요. 학생 기록은 원장님 구글 계정에만 저장돼요.</span></div>
+<div style="margin-top:8px"><a class="btn gold" href="sales_kit/sayshine_guide.pdf" target="_blank">📄 사용 안내서 (PDF)</a></div></div>
+
+<div class="card"><h2><span class="n">1</span>코드 복사하기</h2>
+<button class="btn" onclick="cpCode(this)">📋 코드 복사</button>
+<div class="small">버튼을 누르면 학원용 코드가 통째로 복사돼요.</div></div>
+
+<div class="card"><h2><span class="n">2</span>구글 Apps Script에 붙여넣기</h2>
+<ol><li><a href="https://script.google.com/home/projects/create" target="_blank"><b>여기를 눌러 새 프로젝트 열기</b></a> (구글 로그인)</li>
+<li>화면의 <code>function myFunction() { }</code>을 <b>모두 지우고</b> 복사한 코드를 붙여넣기 (Ctrl+V)</li>
+<li>💾 <b>저장</b> 누르기</li></ol></div>
+
+<div class="card"><h2><span class="n">3</span>setup 실행하기</h2>
+<ol><li>위쪽 함수 선택 칸에서 <b>setup</b> 고르기 → ▶ <b>실행</b></li>
+<li>권한 창이 뜨면 <b>계정 선택 → 고급 → (안전하지 않음)으로 이동 → 허용</b></li>
+<li>아래 실행 로그에 「설치 완료」가 나오면 성공!<br><span class="small">구글 드라이브에 「단어앱 학생기록」 시트가 생기고, 강사 키는 그 시트 「안내」 탭에 있어요.</span></li></ol></div>
+
+<div class="card"><h2><span class="n">4</span>웹 앱으로 배포하기</h2>
+<ol><li>오른쪽 위 <b>배포 ▾ → 새 배포</b></li>
+<li>⚙️ 유형 선택에서 <b>웹 앱</b></li>
+<li>실행할 사용자: <b>나</b> · 액세스 권한: <b>모든 사용자</b> → <b>배포</b></li>
+<li>나온 <b>웹 앱 URL</b> (https://script.google.com/macros/s/…/exec) <b>복사</b></li></ol>
+<div class="note">👉 이 웹 앱 주소를 <b>SAY &amp; SHINE 담당자에게 카톡으로 보내 주세요.</b> 학원 전용 링크 2개를 보내 드려요.</div></div>
+
+<div class="card"><h2><span class="n">5</span>학생 등록하기</h2>
+<div>「단어앱 학생기록」 시트의 <b>「학생」 탭</b>에 한 줄씩 적어 주세요.</div>
+<table><tr><th>이름</th><th>반</th><th>PIN (숫자 4자리)</th></tr><tr><td>김민지</td><td>1A 오후반</td><td>1234</td></tr><tr><td>이준호</td><td>1A 오후반</td><td>5678</td></tr></table>
+<ul><li>반 이름이 같은 아이들끼리 한 반으로 묶여요</li><li>그만둔 아이는 <b>숨기기</b> 칸만 체크 (지우지 않아도 돼요)</li><li>첫 줄(제목)과 숨겨진 칸은 건드리지 마세요</li></ul></div>
+
+<div class="card"><h2><span class="n">6</span>아이들에게 링크 보내기</h2>
+<div>전용 링크 2개를 받으면 반 단톡방에 보내 주세요. 아이는 <b>I'm a student → 반 → 이름 → PIN</b> 순서로 들어가요.</div>
+<pre id="pm">[SAY & SHINE 집에서 하는 파닉스]
+이번 달부터 집에서 단어앱과 흘려듣기 영상을 해요!
+① 단어앱: (링크) → I'm a student → 반 → 이름 → 비밀번호 4자리
+② 흘려듣기: (링크) → 하루 한 편, 놀면서 틀어 주세요.
+※ 카톡에서 열면 「크롬·사파리로 열기」를 눌러 주세요. (녹음이 잘 돼요)
+※ 아이 비밀번호는 따로 알려 드릴게요.</pre>
+<button class="btn lt" onclick="cpEl('pm')">📋 학부모 안내문 복사</button></div>
+
+<div class="card"><h2><span class="n">7</span>선생님 화면 (선택)</h2>
+<ul><li>앱 첫 화면 <b>선생님</b> → 원장 계정 만들기 (PIN 6자리)</li>
+<li><b>개인정보·데이터</b>에 시트 「안내」 탭의 <b>강사 키</b> 입력 (기기마다 한 번)</li>
+<li>반별 학습 현황 · 평가 채점 · 학부모 리포트를 볼 수 있어요</li></ul></div>
+
+<div class="card"><h2>❓ 자주 묻는 질문</h2>
+<ul><li><b>비밀번호를 잊었어요</b> → 시트 「학생」 탭 PIN 칸에서 확인·변경</li>
+<li><b>5번 틀렸어요</b> → 1분 뒤 다시</li>
+<li><b>녹음이 안 돼요</b> → 카톡 안이 아니라 크롬·사파리에서 열고 마이크 허용</li>
+<li><b>집·학원 기기가 달라도 되나요?</b> → 네, 기록이 시트에 저장돼서 이어서 해요</li>
+<li><b>녹음 파일은요?</b> → 서버로 보내지 않고 아이 기기에만 저장돼요</li></ul></div>
+<footer>SAY &amp; SHINE · 제작: 스텔라원장</footer>
+</main><div id="toast"></div><script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요')},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('복사했어요')})}
+function cpCode(b){b.textContent='불러오는 중…';fetch('sales_kit/vocablab_sheet_code.txt?v=1').then(function(r){return r.text()}).then(function(t){cp(t);b.textContent='✅ 코드 복사됨'}).catch(function(){b.textContent='📋 코드 복사';toast('다시 눌러 주세요')})}
+function cpEl(id){cp(document.getElementById(id).innerText)}
+</script></body></html>
