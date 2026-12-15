@@ -3,7 +3,7 @@
 <title>PHONICS LISTENING</title>
 <!-- 흘려듣기 영상 · 판매 학원용 · 제작: 스텔라원장 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&display=swap" rel="stylesheet">
-<script src="academies.js?v=1"></script>
+<script src="academies.js?v=2"></script><script src="kit_resolve.js?v=1"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Lexend,"Noto Sans KR",sans-serif;background:#F6EFE3;color:#263553}
 header{text-align:center;padding:28px 16px 8px}header img{width:84px}
@@ -31,10 +31,10 @@ footer{text-align:center;font-size:12px;color:#9aa1b2;padding:0 0 24px}
 <div class="ctl"><button id="pv">◀ 이전</button><button id="lp">🔁 연속 재생: 켜짐</button><button id="nx">다음 ▶</button><button id="cl">✕ 닫기</button></div></div>
 <script>
 var V={"1A": [{"u": 1, "t": "The Busy Ant", "f": "qv1a_unit01_the_busy_ant", "l": "Aa Bb"}, {"u": 2, "t": "Where Is My Doll", "f": "qv1a_unit02_where_is_my_doll", "l": "Cc Dd"}, {"u": 3, "t": "Four Little Eggs", "f": "qv1a_unit03_four_little_eggs", "l": "Ee Ff"}, {"u": 4, "t": "A Day at the Farm", "f": "qv1a_unit04_a_day_at_the_farm", "l": "Gg Hh"}, {"u": 5, "t": "Breakfast in the Igloo", "f": "qv1a_unit05_breakfast_in_the_igloo", "l": "Ii Jj"}, {"u": 6, "t": "A Windy Day", "f": "qv1a_unit06_a_windy_day", "l": "Kk Ll"}, {"u": 7, "t": "Good Night Monkey", "f": "qv1a_unit07_good_night_monkey", "l": "Mm Nn"}, {"u": 8, "t": "Snack Time", "f": "qv1a_unit08_snack_time", "l": "Oo Pp"}, {"u": 9, "t": "The Queen's Question", "f": "qv1a_unit09_the_queen_s_question", "l": "Qq Rr"}, {"u": 10, "t": "The Snowman's Tie", "f": "qv1a_unit10_the_snowman_s_tie", "l": "Ss Tt"}], "1B": [{"u": 1, "t": "Bobo's Red Cap", "f": "qv1b_unit01_bobo_s_red_cap", "l": "Bb Cc"}, {"u": 2, "t": "Knock Knock Duck", "f": "qv1b_unit02_knock_knock_duck", "l": "Dd Ff"}, {"u": 3, "t": "The Gray Kitten", "f": "qv1b_unit03_the_gray_kitten", "l": "Gg Hh"}, {"u": 4, "t": "The King's Key", "f": "qv1b_unit04_the_king_s_key", "l": "Jj Kk"}, {"u": 5, "t": "Reading under the Lamp", "f": "qv1b_unit05_reading_under_the_lamp", "l": "Ll Mm"}, {"u": 6, "t": "The Giraffe's Cold", "f": "qv1b_unit06_the_giraffe_s_cold", "l": "Nn"}, {"u": 7, "t": "Pig's Quiz Day", "f": "qv1b_unit07_pig_s_quiz_day", "l": "Pp Qq"}, {"u": 8, "t": "Robot at the Beach", "f": "qv1b_unit08_robot_at_the_beach", "l": "Rr Ss"}, {"u": 9, "t": "Tiger Visits Grandma", "f": "qv1b_unit09_tiger_visits_grandma", "l": "Tt"}, {"u": 10, "t": "Fox's Little Concert", "f": "qv1b_unit10_fox_s_little_concert", "l": "Vv Ww"}, {"u": 11, "t": "Yak's Party", "f": "qv1b_unit11_yak_s_party", "l": "Xx Yy"}, {"u": 12, "t": "A Snowy Day at the Zoo", "f": "qv1b_unit12_a_snowy_day_at_the_zoo", "l": "Zz"}]};
-var p=new URLSearchParams(location.search),k=(p.get('k')||'').trim();
-try{if(k)localStorage.setItem('kit_vocab_code',k);else k=localStorage.getItem('kit_vocab_code')||'';}catch(e){}
-var A=(window.ACADEMIES||{})[k],app=document.getElementById('app');
-if(!A){app.innerHTML='<div class="stop">학원 전용 링크로 들어와 주세요.<br><small>링크는 학원에 문의해 주세요.</small></div>';}
+var app=document.getElementById('app');
+kitResolve(function(A,why){
+var k=A?A.code:'';
+if(!A){app.innerHTML=kitStopPage(why);}
 else{
  var lv=(A.levels||['1A']).map(function(x){return x.toUpperCase()}).filter(function(x){return V[x]}),cur=lv[0],list=[],idx=0,loop=true,DK='kit_listen_done_'+k;
  var done={};try{done=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
@@ -53,4 +53,5 @@ else{
  document.getElementById('cl').onclick=function(){v.pause();pl.classList.remove('on')};
  document.title='PHONICS LISTENING'+(A.name?' · '+A.name:'');draw();
 }
+});
 </script></body></html>
