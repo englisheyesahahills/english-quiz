@@ -17,6 +17,9 @@
  *   - ID 칸은 비워 두세요(자동 생성). 그만둔 학생은 「숨기기」에 TRUE.
  *   - 반 이름이 같으면 같은 반으로 묶여요.
  *
+ * [시험 결과] SAY & SHINE 테스트(sayshine_test.html)를 보면 「시험결과」 탭이 자동으로 생기고
+ *   한 줄씩 쌓입니다. 학부모 결과지 링크는 선생님 화면 → 결과 보내기에서 복사하세요.
+ *
  * 보안: 학생 PIN은 이 서버에서만 확인합니다(앱에 PIN이 내려가지 않음).
  *       기록 조회·채점은 「안내」 탭의 강사 키를 아는 기기만 가능합니다.
  */
@@ -78,6 +81,7 @@ function setup() {
 function doGet(e) {
   const a = e && e.parameter && e.parameter.action;
   if (a === 'roster') return json_(safe_(() => ({ students: roster_() })));
+  if (a === 'examResult') return json_(safe_(() => ({ result: examResult_(e.parameter.r) })));
   return json_({ ok: true, service: 'PHONICS VOCABULARY LAB' });
 }
 
@@ -92,6 +96,8 @@ function doPost(e) {
       case 'teacherSave': teacher_(b); return teacherSave_(b);
       case 'saveConfig':  teacher_(b); return { saved: saveConfig_(b.config) };
       case 'ping':        teacher_(b); return { pong: true };
+      case 'examSave':    return examSave_(b);
+      case 'examList':    teacher_(b); return { list: examList_(b.exam) };
       default: throw new Error('알 수 없는 요청: ' + b.action);
     }
   }));
@@ -256,6 +262,63 @@ function saveConfig_(cfg) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try { cfgSheet_().getRange(2, 1, 1, DATA_CELLS).setValues([pack_(cfg || {})]); return true; }
   finally { lock.releaseLock(); }
+}
+
+// ---------------- 시험 결과 (SAY & SHINE 테스트) ----------------
+const SH_EXAM = '시험결과';
+const EX_COLS = ['결과번호', '제출 시각', '학생ID', '이름', '반', '시험ID', '시험명', '점수', '문항 수', '틀린 문항', '방법', '데이터'];
+function examSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(SH_EXAM);
+  if (!sh) {
+    sh = ss.insertSheet(SH_EXAM);
+    sh.getRange(1, 1, 1, EX_COLS.length).setValues([EX_COLS]).setFontWeight('bold').setBackground('#FFF1C2');
+    sh.setFrozenRows(1); sh.hideColumns(1); sh.hideColumns(3); sh.hideColumns(EX_COLS.length);
+    sh.getRange('B:B').setNumberFormat('yyyy-mm-dd hh:mm');
+  }
+  return sh;
+}
+function examSave_(b) {
+  const p = P_(find_(b.sid));
+  if (b.mode === 'teacher') teacher_(b);
+  else if (p.hidden || !p.pin || b.token !== token_(p.id, p.pin)) throw new Error('AUTH');
+  const rid = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+  const data = { ans: b.ans || [], answerKey: b.answerKey || [], exp: b.exp || {}, wrong: b.wrong || [], tags: b.tags || [] };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    examSheet_().appendRow([rid, new Date(Number(b.at) || Date.now()), p.id, p.name, p.cls, String(b.exam || ''), String(b.title || ''),
+      Number(b.score) || 0, Number(b.total) || 0, (b.wrong || []).join(', '), b.mode === 'teacher' ? '종이(선생님 입력)' : '태블릿·폰', JSON.stringify(data)]);
+  } finally { lock.releaseLock(); }
+  return { rid: rid };
+}
+function exRows_() {
+  const sh = examSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, EX_COLS.length).getValues();
+}
+function exOut_(r, full) {
+  const E = n => EX_COLS.indexOf(n);
+  const o = { rid: String(r[E('결과번호')]), at: new Date(r[E('제출 시각')]).getTime(), name: String(r[E('이름')]), cls: String(r[E('반')]),
+    exam: String(r[E('시험ID')]), title: String(r[E('시험명')]), score: Number(r[E('점수')]), total: Number(r[E('문항 수')]),
+    mode: String(r[E('방법')]).indexOf('종이') >= 0 ? 'teacher' : 'student' };
+  if (full) { const d = JSON.parse(r[E('데이터')] || '{}'); Object.keys(d).forEach(k => { o[k] = d[k]; }); }
+  return o;
+}
+// 학부모 결과지: 추측하기 어려운 결과번호로만 1건 조회
+function examResult_(rid) {
+  rid = String(rid || '').trim(); if (rid.length < 16) throw new Error('결과를 찾을 수 없어요.');
+  const r = exRows_().find(x => String(x[0]) === rid);
+  if (!r) throw new Error('결과를 찾을 수 없어요.');
+  return exOut_(r, true);
+}
+// 선생님: 시험별 결과 목록 (같은 학생은 가장 최근 1건)
+function examList_(exam) {
+  const seen = {}, out = [];
+  exRows_().reverse().forEach(r => {
+    if (String(r[5]) !== String(exam)) return;
+    if (seen[r[2]]) return; seen[r[2]] = 1; out.push(exOut_(r, false));
+  });
+  return out;
 }
 
 /** 편집기에서 ▶ 실행해서 명단이 잘 읽히는지 확인하세요 */
