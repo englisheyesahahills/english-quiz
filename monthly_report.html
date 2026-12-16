@@ -78,7 +78,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
 <div id="toast"></div>
 <script src="academies.js?v=3"></script>
 <script src="kit_resolve.js?v=1"></script>
-<script src="monthly_report.js?v=1"></script>
+<script src="monthly_report.js?v=2"></script>
 <script>
 (function () {
 'use strict';
@@ -184,7 +184,7 @@ function loadExams() {
     var tests = (cat.tests || []).filter(function (t) { return !LEVELS.length || LEVELS.indexOf(String(t.level).toUpperCase()) >= 0; });
     return Promise.all(tests.map(function (t) {
       return post(API, { action: 'examList', key: tkey(), exam: t.id }).then(function (d) {
-        (d.list || []).forEach(function (x) { EXAMS.push({ name: x.name, cls: x.cls, title: x.title || t.title, score: x.score, total: x.total, at: x.at, kind: t.kind === 'book' ? 'b' : 'u' }); });
+        (d.list || []).forEach(function (x) { EXAMS.push({ name: x.name, cls: x.cls, title: x.title || t.title, rid: x.rid || '', score: x.score, total: x.total, at: x.at, kind: t.kind === 'book' ? 'b' : 'u' }); });
       }).catch(function () {});
     }));
   }).catch(function () {});
@@ -197,6 +197,7 @@ function build(stu, m) {
   var wordsP = p.words || {};
   var uniq = function (a) { return (a || []).filter(function (x, i, arr) { return arr.indexOf(x) === i; }); };
   var o = { v: 1, ac: acName(), n: stu.name, c: clsName(stu.classId), m: m };
+  if (ACAD && ACAD.code) o.k = ACAD.code;
   var cs = COURSES.filter(function (x) { return x[0] === c.lv; })[0]; o.lv = cs ? cs[1] : (c.lv || '');
   o.st = { d: uniq(p.activityDays).filter(inM).length, md: uniq(p.missionDays).filter(inM).length, mt: Number(c.mt) || 0,
     wl: Object.keys(wordsP).filter(function (k) { return wordsP[k] && wordsP[k].learned; }).length,
@@ -221,7 +222,7 @@ function build(stu, m) {
   /* 교재 시험 */
   var ex = EXAMS.filter(function (e) { return e.name === stu.name && (!stu.cls || e.cls === stu.cls) && inM(localDay(e.at)); })
     .sort(function (a, b) { return a.at - b.at; })
-    .map(function (e) { return [e.title, e.score, e.total, localDay(e.at), e.kind]; });
+    .map(function (e) { return [e.title, e.score, e.total, localDay(e.at), e.kind, e.rid || '']; });
   if (c.bn && String(s.bs).trim() !== '') ex.push([c.bn, Number(s.bs), Number(c.bt) || 100, '', 'b']);
   if (ex.length) { o.ex = ex; if (c.en) o.en = c.en; }
   /* 흘려듣기 · 관찰 · 목표 */

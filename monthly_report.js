@@ -60,6 +60,12 @@
   function stars(n) { n = Number(n) || 0; var h = ''; for (var i = 1; i <= 3; i++) h += '<span class="' + (i <= n ? 'on' : '') + '">★</span>'; return h; }
   function bar(p, cls) { return '<div class="mr-bar"><i class="' + (cls || '') + '" style="width:' + Math.max(p > 0 ? 4 : 0, p) + '%"></i></div>'; }
   function tone(p) { return p >= 80 ? 'good' : p >= 60 ? 'mid' : 'low'; }
+  /* 시험 결과지(○／·해설) 링크: 시트에 저장된 시험만 (결과번호 e[5]) */
+  function paperLink(o, e) {
+    if (!e[5] || !o.k) return '';
+    var u = new URL('sayshine_result.html', location.href).href.split('#')[0].split('?')[0] + '?k=' + encodeURIComponent(o.k) + '&r=' + encodeURIComponent(e[5]);
+    return '<a class="mr-paper" href="' + esc(u) + '" target="_blank" rel="noopener">📄 틀린 문제 시험지로 보기</a>';
+  }
   function para(t) { return esc(t).replace(/\n/g, '<br>'); }
 
   /* ---------- 리포트 화면 (학부모 페이지·선생님 미리보기 공용) ---------- */
@@ -88,6 +94,7 @@
     '.mr-book .sc{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 6px var(--gold)}' +
     '.mr-book .sc b{font-size:24px;line-height:1}.mr-book .sc span{font-size:11px;color:var(--mute)}' +
     '.mr-book .tt{font-weight:800;font-size:16px}.mr-book .sub{font-size:13px;color:#C9D3EE}' +
+    '.mr-paper{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy);background:#FFF1C7;border-radius:999px;padding:3px 11px;text-decoration:none}.mr-book .mr-paper{background:var(--gold)}' +
     '.mr-obs{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.mr-obs:last-of-type{border-bottom:0}' +
     '.mr-obs b{font-size:15px}.mr-obs small{display:block;color:var(--mute);font-size:12px}' +
     '.mr-st{text-align:right;white-space:nowrap}.mr-st span{font-size:22px;color:#DCDCDC}.mr-st span.on{color:var(--gold);text-shadow:0 0 1px #C99A10}.mr-st em{display:block;font-style:normal;font-size:12px;color:var(--mute)}' +
@@ -122,12 +129,12 @@
       h += '<div class="mr-card"><h2>교재 시험 결과</h2>';
       ex.filter(function (e) { return e[4] === 'b'; }).forEach(function (e) {
         var p = MR.pct(e[1], e[2]);
-        h += '<div class="mr-book"><div class="sc"><b>' + esc(e[1]) + '</b><span>/ ' + esc(e[2]) + '</span></div><div><div class="sub">📘 교재 한 권 종합 시험</div><div class="tt">' + esc(e[0]) + '</div><div class="sub">' + (e[3] ? esc(MR.fmtDate(e[3])) + ' · ' : '') + '정답률 ' + p + '%</div></div></div>';
+        h += '<div class="mr-book"><div class="sc"><b>' + esc(e[1]) + '</b><span>/ ' + esc(e[2]) + '</span></div><div><div class="sub">📘 교재 한 권 종합 시험</div><div class="tt">' + esc(e[0]) + '</div><div class="sub">' + (e[3] ? esc(MR.fmtDate(e[3])) + ' · ' : '') + '정답률 ' + p + '%</div>' + paperLink(o, e) + '</div></div>';
       });
       var un = ex.filter(function (e) { return e[4] !== 'b'; });
       un.forEach(function (e) {
         var p = MR.pct(e[1], e[2]);
-        h += '<div class="mr-row"><div class="top">' + esc(e[0]) + ' <span>' + (e[3] ? esc(MR.fmtDate(e[3])) + ' · ' : '') + esc(e[1]) + ' / ' + esc(e[2]) + '</span></div>' + bar(p, tone(p)) + '</div>';
+        h += '<div class="mr-row"><div class="top">' + esc(e[0]) + ' <span>' + (e[3] ? esc(MR.fmtDate(e[3])) + ' · ' : '') + esc(e[1]) + ' / ' + esc(e[2]) + '</span></div>' + bar(p, tone(p)) + paperLink(o, e) + '</div>';
       });
       if (o.en) h += '<div class="mr-say">' + para(o.en) + '</div>';
       h += '</div>';
