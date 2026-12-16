@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Plus 1 · Speak & Play 말하기 게임</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--navy:#1f2a5c;--burg:#8c1d40;--cream:#fff8ec;--line:#ecdcc4;--ink:#1d2433;--sub:#5b6478;--gold:#f2b53a;--green:#1f8a5b;--sky:#e8edfb;--pink:#ff7aa8;--mint:#3cc9a5;--sun:#ffc93c;--sea:#4aa3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#1f2a5c,#3b4fa8);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 18px}
+header .brand{font-weight:900;font-size:19px}header .brand small{display:block;font-weight:500;font-size:12px;opacity:.8}
+header .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:15px;font-weight:700;text-decoration:none}
+main{max-width:1320px;margin:0 auto;padding:16px 18px}
+.hero{background:linear-gradient(120deg,#ffcf5c,#ff8fb1);border-radius:22px;padding:22px 26px;margin-bottom:16px;color:#3a1d2c}
+.hero h1{margin:0 0 4px;font-size:32px}
+.hero p{margin:2px 0;font-size:17px}
+.gtags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gtags span{background:rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;transition:.15s}
+.lcard:hover{transform:translateY(-3px);border-color:var(--navy)}
+.lcard .no{font-weight:900;color:#ff6b8b;font-size:14px}
+.lcard .em{font-size:30px;float:right}
+.lcard h3{margin:6px 0 4px;font-size:19px;color:var(--navy)}
+.lcard .k{font-size:14px;color:var(--sub)}
+.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.top h2{margin:0;font-size:28px;color:var(--navy)}
+.top .meta{font-weight:900;color:#ff6b8b;font-size:14px}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:900;color:var(--sub)}
+.gt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.stage{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 26px;min-height:560px;position:relative;overflow:hidden}
+.how{background:#fff7e0;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.6;color:#6b4e00;margin-bottom:14px}
+.how b{color:#b06a00}
+.pattern{display:inline-block;background:var(--sky);color:var(--navy);font-weight:900;border-radius:12px;padding:8px 14px;font-size:20px;margin-bottom:12px}
+/* spin */
+.reels{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
+.reel{min-width:230px;min-height:150px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff;padding:12px 18px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.reel small{font-size:15px;font-weight:700;opacity:.9;margin-bottom:4px}
+.reel .big{font-size:46px;line-height:1.1}
+.r0{background:linear-gradient(135deg,#ff7aa8,#ff9f6b)}.r1{background:linear-gradient(135deg,#4aa3ff,#6b7dff)}.r2{background:linear-gradient(135deg,#3cc9a5,#2fa37f)}
+.plus{font-size:40px;font-weight:900;color:#c9b99a}
+.reel.spin{animation:wob .12s infinite alternate}
+@keyframes wob{from{transform:translateY(-3px) rotate(-1deg)}to{transform:translateY(3px) rotate(1deg)}}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-size:19px;font-weight:900;background:var(--sky);color:var(--navy)}
+.btn.go{background:var(--sun);color:#5a3b00;box-shadow:0 4px 0 #d99f00}
+.btn.ok{background:var(--green);color:#fff}
+.btn.pk{background:#ff7aa8;color:#fff}
+.btn:active{transform:translateY(2px)}
+.answer{display:none;text-align:center;margin-top:14px;background:#e9f9f2;border:3px solid #9fe0c3;border-radius:18px;padding:14px;font-size:34px;font-weight:900;color:#127a52}
+.answer small{display:block;font-size:17px;color:#3f8a6b;font-weight:700;margin-top:4px}
+.show{display:block}
+/* fix */
+.wrong{font-size:40px;font-weight:900;text-align:center;color:var(--burg);background:#fff0f3;border:3px dashed #ffb3c6;border-radius:20px;padding:24px 18px;margin:10px 0}
+.wrong .x{display:block;font-size:16px;color:#c0506f;margin-bottom:6px}
+.counter{text-align:center;color:var(--sub);font-weight:800}
+.buzz{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.buzz button{border:0;border-radius:16px;padding:16px 6px;font-size:20px;font-weight:900;color:#fff}
+.buzz button.lit{outline:6px solid #ffd84d;transform:scale(1.04)}
+/* potato */
+.bomb{font-size:130px;text-align:center;line-height:1.1;margin:6px 0}
+.bomb.tick{animation:shake .25s infinite}
+.bomb.boom{animation:none;font-size:150px}
+@keyframes shake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+.cue{text-align:center;font-size:36px;font-weight:900;color:var(--navy)}
+.cue small{display:block;font-size:16px;color:var(--sub);font-weight:700}
+.msg{text-align:center;font-size:24px;font-weight:900;color:#ff4d6d;min-height:34px}
+/* mystery */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.mi{background:#f7f5ef;border-radius:16px;padding:12px;text-align:center;font-size:44px;border:3px solid transparent}
+.mi div{font-size:17px;font-weight:800;color:var(--navy)}
+.mi.hit{border-color:var(--green);background:#e9f9f2}
+.mi.out{opacity:.25}
+.box{width:220px;height:170px;margin:6px auto;border-radius:22px;background:linear-gradient(135deg,#a0522d,#cd853f);display:flex;align-items:center;justify-content:center;font-size:80px;color:#fff;box-shadow:0 8px 0 #7a3f1f}
+.frames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.frames span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:18px;font-weight:800;color:var(--navy)}
+.yn{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.yn button{border:0;border-radius:14px;padding:12px 22px;font-size:20px;font-weight:900;color:#fff}
+.qcount{text-align:center;font-size:18px;font-weight:900;color:var(--burg)}
+/* side */
+.side{display:flex;flex-direction:column;gap:12px}
+.tool{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px}
+.tool h4{margin:0 0 8px;color:var(--navy);font-size:16px}
+.pnum{font-size:54px;font-weight:900;text-align:center;color:#ff6b8b;min-height:64px}
+.pickrow{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;color:var(--sub)}
+.pickrow input{width:56px;font-size:15px;padding:4px;border:1.5px solid var(--line);border-radius:8px;text-align:center}
+.sm{border:0;border-radius:9px;padding:6px 10px;font-size:14px;font-weight:800;background:var(--sky);color:var(--navy)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{border-radius:14px;padding:8px;text-align:center;color:#fff}
+.team .nm{font-weight:900;font-size:15px}.team .sc{font-size:36px;font-weight:900;line-height:1.1}
+.team .bt{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.team .bt button{border:0;border-radius:7px;background:rgba(255,255,255,.28);color:#fff;font-weight:900;padding:4px 10px}
+.t0{background:#ff6b8b}.t1{background:#4aa3ff}.t2{background:#2fb98a}.t3{background:#f0a500}
+.gb{font-size:12px;color:var(--sub);text-align:center;margin-top:6px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GRAMMAR PLUS 1 · SPEAK & PLAY<small>배운 문법으로 말하는 게임 · 초등 3~4학년 · 전자칠판</small></div>
+  <div class="sp"></div>
+  <a class="hbtn" href="grammar_elem1.html" target="_blank">📘 개념 수업 화면</a>
+  <button class="hbtn" id="homeBtn">🏠 레슨 선택</button>
+  <button class="hbtn" id="fsBtn">⛶ 전체화면</button>
+</header>
+<main>
+  <section id="home">
+    <div class="hero"><h1>🎮 문법으로 말하기 게임!</h1>
+      <p>개념 수업이 끝나면, 오늘 배운 문법으로 <b>소리 내어 말하는</b> 게임을 해요. 모든 정답은 <b>완전한 문장</b>으로 말하기!</p>
+      <div class="gtags"><span>🎡 Spin & Say · 룰렛 돌려 문장 말하기</span><span>⚡ Fix It Fast · 틀린 문장 빨리 고쳐 말하기</span><span>💣 Hot Potato · 폭탄 돌리기</span><span>🎁 Mystery Box · 질문해서 맞히기</span></div></div>
+    <div class="lgrid" id="lgrid"></div>
+  </section>
+  <section id="lesson" class="hidden">
+    <div class="top"><div><div class="meta" id="lMeta"></div><h2 id="lTitle"></h2></div></div>
+    <div class="gtabs" id="gtabs"></div>
+    <div class="layout">
+      <div class="stage" id="stage"></div>
+      <aside class="side">
+        <div class="tool"><h4>🎲 누가 말할까? (중복 없이)</h4><div class="pnum" id="pick">?</div>
+          <div class="pickrow">1 ~ <input type="number" id="pickN" value="12" min="2" max="40"> 번 <button class="sm" id="pickBtn">뽑기</button><button class="sm" id="pickReset">↺</button></div>
+          <div class="gb" id="pickLeft"></div></div>
+        <div class="tool"><h4>🏆 팀 점수</h4><div class="teams" id="teams"></div>
+          <div class="gb">완전한 문장으로 말하면 +1</div>
+          <div style="text-align:center;margin-top:6px"><button class="sm" id="teamReset">점수 초기화</button></div></div>
+      </aside>
+    </div>
+  </section>
+  <footer>제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
+</main>
+<script>
+/* ---------- grammar helpers ---------- */
+const be=s=>{const l=s.toLowerCase();if(l==='i')return 'am';if(['you','we','they'].includes(l)||l.includes(' and ')||/s$/.test(l.split(' ').pop())&&l.startsWith('the '))return 'are';return 'is'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const art=w=>/^[aeiou]/i.test(w)?'an':'a';
+const pl=w=>/(s|x|ch|sh)$/.test(w)?w+'es':w+'s';
+const NEG={am:"I'm not",is:"isn't",are:"aren't"};
+const OBJ={i:'me',you:'you',he:'him',she:'her',it:'it',we:'us',they:'them'};
+const POSS={i:'my',you:'your',he:'his',she:'her',it:'its',we:'our',they:'their'};
+const MINE={i:'mine',you:'yours',he:'his',she:'hers',we:'ours',they:'theirs'};
+const PRON={tom:'he',mina:'she','my mom':'she','my dad':'he','the dog':'it','the dogs':'they','your mom':'she'};
+const pr=s=>PRON[s.toLowerCase()]||s.toLowerCase();
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const SUBJ=['I','You','He','She','It','We','They','Tom','My mom','The dogs'];
+const ADJ=[['😊','happy'],['😋','hungry'],['😴','sleepy'],['🥱','tired'],['🦒','tall'],['💖','kind'],['🏫','at school'],['🏠','at home']];
+
+/* ---------- lessons ---------- */
+const L=[
+{lab:['누구?','말할 내용'],n:'01',em:'🙋',t:'인칭대명사',k:'I, you, he, she, it, we, they',pat:'사람·동물을 대명사로 바꿔 말하기',
+ A:[['👦','Tom','He'],['👧','Mina','She'],['🐶','the dog','It'],['👦👧','Tom and Mina','They'],['🙋','나','I'],['🙋🧑','나와 친구','We'],['👉','너','You'],['👩','my mom','She'],['👨','my dad','He'],['🐱🐱','the cats','They']],
+ B:[['🤝','친구','friend'],['🏃','빠르다','fast'],['😊','행복하다','happy']],
+ gen(a,b){const p=a[2];const v=p==='I'?'am':['You','We','They'].includes(p)?'are':'is';
+   const c=b[2]!=='friend'?b[2]:p==='I'?'your friend':p==='We'?'friends':p==='They'?'my friends':'my friend';return {ans:`${p} ${v} ${c}.`,note:`${a[1]} → ${p}`}},
+ fix:[['Mina is kind. He is my sister.','She is my sister.'],['Tom and I are friends. They play soccer.','We play soccer.'],['My dad is tall. She is a cook.','He is a cook.'],['The cats are cute. It are small.','They are small.'],['You and Tom are smart. We are students.','You are students.'],['The dog is big. They is brown.','It is brown.']]},
+{lab:['누가?','어때?'],n:'02',em:'😊',t:'be동사',k:'am / are / is',pat:'주어 + am / are / is + ~',
+ A:SUBJ.map(s=>['🧑',s,s]),B:ADJ,
+ gen(a,b){return {ans:`${a[1]} ${be(a[1])} ${b[1]}.`,note:`${a[1]} → ${be(a[1])}`}},
+ fix:[['I is happy.','I am happy.'],['She are tall.','She is tall.'],['We is friends.','We are friends.'],['Tom am a student.','Tom is a student.'],['They is at home.','They are at home.'],['You is kind.','You are kind.']]},
+{lab:['누가?','어때?'],n:'03',em:'🙅',t:'be동사 부정문',k:'am not / isn\'t / aren\'t',pat:'주어 + be동사 + not + ~',
+ A:SUBJ.map(s=>['🧑',s,s]),B:ADJ,
+ gen(a,b){const v=be(a[1]);return {ans:v==='am'?`I'm not ${b[1]}.`:`${a[1]} ${NEG[v]} ${b[1]}.`,note:`${a[1]} ${v} not ${b[1]}.`}},
+ fix:[['He not is tired.','He is not tired.'],["I amn't sleepy.","I'm not sleepy."],["They isn't at school.","They aren't at school."],["She aren't a doctor.","She isn't a doctor."],['It are not big.','It is not big.'],['We is not hungry.','We are not hungry.']]},
+{lab:['누구?','어때?'],n:'04',em:'❓',t:'be동사 의문문',k:'Is she…? Are you…?',pat:'Be동사 + 주어 + ~? → Yes, ~ / No, ~',
+ A:['you','he','she','it','they','Tom','your mom','the dogs'].map(s=>['🧑',s,s]),B:ADJ,
+ gen(a,b){const s=a[1],p=pr(s);const v=p==='you'?'are':be(p);const ap=p==='you'?'I':cap(p);const av=p==='you'?'am':v;
+   const no=ap==='I'?"No, I'm not.":`No, ${ap.toLowerCase()} ${NEG[av]}.`;return {ans:`${cap(v)} ${s} ${b[1]}?`,note:`Yes, ${ap==='I'?'I':ap.toLowerCase()} ${av}. / ${no}`}},
+ fix:[['You are happy?','Are you happy?'],['Is they tired?','Are they tired?'],['Are she a cook?','Is she a cook?'],['Is he hungry? — Yes, he are.','Yes, he is.'],["Are you a student? — No, you aren't.","No, I'm not."],["Is it a lion? — Yes, it isn't.","Yes, it is. / No, it isn't."]],
+ mystery:{items:[['🦁','a lion'],['🐧','a penguin'],['🐰','a rabbit'],['🐘','an elephant'],['🦒','a giraffe'],['🐒','a monkey'],['🐢','a turtle'],['🐭','a mouse']],
+   frames:['Is it big?','Is it small?','Is it fast?','Is it black and white?','Is it gray?','Is it ___?'],say:'Is it a ___? — Yes, it is! / No, it isn\'t.'}},
+{lab:['어디 · 몇 개?','무엇?'],n:'05',em:'👉',t:'지시대명사',k:'this / that / these / those',pat:'가까이·멀리 × 하나·여러 개',
+ A:[['🤚','가까이 · 1개','this'],['👉','멀리 · 1개','that'],['🤚🤚','가까이 · 여러 개','these'],['👉👉','멀리 · 여러 개','those']],
+ B:[['🍎','apple'],['✏️','pencil'],['🐱','cat'],['⚽','ball'],['📘','book'],['⭐','star'],['🥚','egg'],['🧸','toy']],
+ gen(a,b){const d=a[2],w=b[1];const one=d==='this'||d==='that';return {ans:one?`${cap(d)} is ${art(w)} ${w}.`:`${cap(d)} are ${pl(w)}.`,note:one?`${d} + is + ${art(w)} ${w}`:`${d} + are + ${pl(w)}`}},
+ fix:[['This are a cat.','This is a cat.'],['These is pencils.','These are pencils.'],['That are my books.','Those are my books.'],['Those is a star.','That is a star.'],['This is apples.','These are apples.'],['That is an ball.','That is a ball.']],
+ mystery:{items:[['🍎','an apple'],['✏️','a pencil'],['⚽','a ball'],['📘','a book'],['🧸','a teddy bear'],['🍌','a banana'],['🔑','a key'],['🧦','a sock']],
+   frames:['Is this a ___?','Is it red?','Is it round?','Is it soft?','Is it long?'],say:'Is this a ___? — Yes, it is! / No, it isn\'t.'}},
+{lab:['누구의?','무엇?'],n:'06',em:'🏷️',t:'소유격',k:'my / your / his / her / its / our / their',pat:'This is + 소유격 + 물건.',
+ A:[['🙋','I','i'],['👉','you','you'],['👦','he','he'],['👧','she','she'],['🐶','it (the dog)','it'],['🙋🧑','we','we'],['👫','they','they'],['👦','Tom','he'],['👧','Mina','she']],
+ B:[['🎒','bag'],['✏️','pencil'],['🧢','cap'],['📘','book'],['🚲','bike'],['🦴','bone'],['🏫','teacher']],
+ gen(a,b){const p=POSS[a[2]];const nm=a[1]==='Tom'||a[1]==='Mina';return {ans:`This is ${p} ${b[1]}.`,note:nm?`${a[1]} → ${p} (= ${a[1]}'s ${b[1]})`:`${a[1]} → ${p}`}},
+ fix:[['This is I bag.','This is my bag.'],['That is he cap.','That is his cap.'],['She bike is red.','Her bike is red.'],['They dog is cute.','Their dog is cute.'],["The cat likes it's toy.",'The cat likes its toy.'],['We teacher is kind.','Our teacher is kind.']]},
+{lab:['동사','누구를?'],n:'07',em:'👋',t:'목적격',k:'me / you / him / her / it / us / them',pat:'주어 + 동사 + 목적격',
+ A:[['❤️','like','like'],['🥰','love','love'],['🤝','help','help'],['👀','see','see'],['📞','call','call'],['😢','miss','miss']],
+ B:[['👉','you','you'],['👦','he','he'],['👧','she','she'],['🐶','it','it'],['🙋🧑','we','we'],['👫','they','they'],['👦','Tom','he'],['👧','Mina','she'],['🐱🐱','the cats','they']],
+ gen(a,b){const o=OBJ[b[2]];const s=b[2]==='we'?'They':'I';return {ans:`${s} ${a[1]} ${o}.`,note:`${b[1]} → ${o}`}},
+ fix:[['I like he.','I like him.'],['She helps I.','She helps me.'],['We love they.','We love them.'],['Tom knows she.','Tom knows her.'],['They see we.','They see us.'],['I miss Mina. I call she.','I call her.']]},
+{lab:['누구 것?','무엇?'],n:'08',em:'🎁',t:'소유대명사',k:'mine / yours / his / hers / ours / theirs',pat:'Whose ~ is this? — It\'s + 소유대명사.',
+ A:[['🙋','I','i'],['👉','you','you'],['👦','he','he'],['👧','she','she'],['🙋🧑','we','we'],['👫','they','they'],['👦','Tom','he'],['👧','Mina','she']],
+ B:[['🎒','bag',1],['🧢','cap',1],['☂️','umbrella',1],['👟','shoes',2],['🧤','gloves',2]],
+ gen(a,b){const m=MINE[a[2]];const one=b[2]===1;return {ans:one?`Whose ${b[1]} is this? — It's ${m}.`:`Whose ${b[1]} are these? — They're ${m}.`,note:`${a[1]} → ${m}${a[1]==='Tom'||a[1]==='Mina'?` (= ${a[1]}'s)`:''}`}},
+ fix:[['This bag is my.','This bag is mine.'],['The cap is hers cap.','The cap is hers.'],['These shoes are your.','These shoes are yours.'],['Is this pen him?','Is this pen his?'],['The bike is our.','The bike is ours.'],['Those books are their.','Those books are theirs.']]},
+{lab:['몇 개?','무엇?'],n:'09',em:'🏠',t:'There is / are',k:'~이 있다',pat:'There is + 하나 / There are + 여러 개',
+ A:[['1️⃣','one',1],['2️⃣','two',2],['3️⃣','three',3],['4️⃣','four',4],['5️⃣','five',5],['🔢','many',9]],
+ B:[['🐱','cat'],['🐦','bird'],['🌳','tree'],['⚽','ball'],['🌸','flower'],['📦','box'],['🍎','apple']],
+ gen(a,b){const w=b[1];return {ans:a[2]===1?`There is ${art(w)} ${w}.`:`There are ${a[1]} ${pl(w)}.`,note:a[2]===1?'하나 → There is':'여러 개 → There are + 복수'}},
+ fix:[['There is two birds.','There are two birds.'],['There are a tree.','There is a tree.'],['There is three boxs.','There are three boxes.'],['There are an apple.','There is an apple.'],['There is many flowers.','There are many flowers.'],['There are a ball.','There is a ball.']]},
+{lab:['몇 개?','무엇?'],n:'10',em:'🧊',t:'There isn\'t / aren\'t',k:'~이 없다',pat:'There isn\'t + 하나 / There aren\'t any + 여러 개',
+ A:[['1️⃣','하나',1],['🔢','여러 개',2]],
+ B:[['🍎','apple'],['🥚','egg'],['🍪','cookie'],['🪑','chair'],['✏️','pencil'],['🧸','toy'],['🍌','banana']],
+ gen(a,b){const w=b[1];return {ans:a[2]===1?`There isn't ${art(w)} ${w}.`:`There aren't any ${pl(w)}.`,note:a[2]===1?'하나 → There isn\'t a(an)':'여러 개 → There aren\'t any + 복수'}},
+ fix:[["There isn't any apples.","There aren't any apples."],["There aren't a pencil.","There isn't a pencil."],['There not is an egg.',"There isn't an egg."],["There aren't some cookies.","There aren't any cookies."],["There isn't a eggs.","There aren't any eggs."],['There is not chairs.',"There aren't any chairs."]]},
+{lab:['몇 개?','무엇?'],n:'11',em:'🔍',t:'Is there…? / Are there…?',k:'~이 있니?',pat:'Is there + 하나 ~? / Are there any + 여러 개 ~?',
+ A:[['1️⃣','하나',1],['🔢','여러 개',2]],
+ B:[['📺','TV'],['🛏️','bed'],['🎹','piano'],['🐱','cat'],['📘','book'],['🪟','window'],['🧸','toy']],
+ gen(a,b){const w=b[1];const one=a[2]===1;return {ans:one?`Is there ${art(w)} ${w} in your room?`:`Are there any ${pl(w)} in your room?`,note:one?"Yes, there is. / No, there isn't.":"Yes, there are. / No, there aren't."}},
+ fix:[['Is there two beds?','Are there two beds?'],['Are there a TV?','Is there a TV?'],['There is a cat?','Is there a cat?'],['Is there a piano? — Yes, it is.','Yes, there is.'],["Are there any books? — No, there isn't.","No, there aren't."],['Is there any pencils?','Are there any pencils?']],
+ mystery:{items:[['📺','a TV'],['🎹','a piano'],['🐱','a cat'],['🧸','a teddy bear'],['⚽','a ball'],['📘','a book'],['🍪','a cookie'],['👟','a shoe']],
+   frames:['Is there a ___ in the box?','Is it big?','Is it soft?','Can I eat it?'],say:'Is there a ___ in the box? — Yes, there is! / No, there isn\'t.'}},
+{lab:['무엇이?','어디?','무엇의?'],n:'12',em:'📦',t:'위치 전치사',k:'in / on / under / next to',pat:'The ___ is + in / on / under / next to + the ___.',
+ A:[['⚽','ball','ball'],['🐱','cat','cat'],['🧸','teddy bear','teddy bear'],['📘','book','book'],['🐶','dog','dog']],
+ B:[['📥','in','in'],['⬆️','on','on'],['⬇️','under','under'],['↔️','next to','next to']],
+ C:[['📦','the box'],['🛏️','the bed'],['🪑','the chair'],['🗄️','the desk']],
+ gen(a,b,c){if(b[1]==='in'&&c[1]!=='the box')c=['📦','the box'];return {ans:`The ${a[1]} is ${b[1]} ${c[1]}.`,note:`= There is a ${a[1]} ${b[1]} ${c[1]}.`}},
+ fix:[['The ball is next the box.','The ball is next to the box.'],['The cat is under of the bed.','The cat is under the bed.'],['The books is on the desk.','The books are on the desk.'],['There is two cats in the box.','There are two cats in the box.'],['Where the ball is?','Where is the ball?'],['The teddy bear are on the bed.','The teddy bear is on the bed.']],
+ mystery:{items:[['📥','in the box'],['⬆️','on the box'],['⬇️','under the box'],['⬅️','next to the box'],['🛏️','under the bed'],['🪑','on the chair']],
+   frames:['Is it in the box?','Is it on the box?','Is it under the ___?','Is it next to the ___?'],say:'Where is the ball? — Is it under the box? — Yes, it is! / No, it isn\'t.'}}
+];
+L.forEach(l=>{l.B=l.B.map((b,i)=>Object.assign([...b],{i}))});
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem('gp1s_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gp1s_'+k,JSON.stringify(v))}catch(e){}}};
+let LI=0,G='spin',fixI=0,timers=[];
+function clearT(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
+function draw(l){const a=pick(l.A),b=pick(l.B);let c=l.C?pick(l.C):null;if(l.n==='12'&&b[1]==='in')c=['📦','the box'];return {a,b,c,...l.gen(a,b,c)}}
+
+function renderHome(){
+  $('#lgrid').innerHTML=L.map((l,i)=>`<button class="lcard" data-i="${i}"><span class="em">${l.em}</span><span class="no">LESSON ${l.n}</span><h3>${l.t}</h3><div class="k">${l.k}</div><div class="k" style="margin-top:6px">🎮 ${l.mystery?'게임 4종':'게임 3종'}</div></button>`).join('');
+  document.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>openL(+b.dataset.i));
+}
+function openL(i){LI=i;G='spin';fixI=0;history.replaceState(null,'','?l='+(i+1));$('#home').classList.add('hidden');$('#lesson').classList.remove('hidden');
+  const l=L[i];$('#lMeta').textContent=`LESSON ${l.n} · ${l.k}`;$('#lTitle').textContent=`${l.em} ${l.t}`;renderTeams();renderGame()}
+function renderTabs(){const l=L[LI];const gs=[['spin','🎡 Spin & Say'],['fix','⚡ Fix It Fast'],['potato','💣 Hot Potato']].concat(l.mystery?[['mys','🎁 Mystery Box']]:[]);
+  $('#gtabs').innerHTML=gs.map(g=>`<button class="gt ${G===g[0]?'on':''}" data-g="${g[0]}">${g[1]}</button>`).join('');
+  document.querySelectorAll('.gt').forEach(b=>b.onclick=()=>{G=b.dataset.g;fixI=0;renderGame()})}
+function reelHTML(x,k,lab){return `<div class="reel r${k}" id="reel${k}"><small>${lab}</small><span class="big">${x[0]}</span>${x[1]}</div>`}
+
+function renderGame(){clearT();renderTabs();const l=L[LI];const st=$('#stage');
+ if(G==='spin'){
+  st.innerHTML=`<div class="how"><b>🎡 Spin & Say</b> · 🎲로 뽑힌 친구가 <b>SPIN!</b> → 나온 카드로 <b>완전한 문장</b>을 말해요 → 정답 확인 후 맞으면 팀 +1</div>
+   <div class="pattern">🎯 ${l.pat}</div><div class="reels" id="reels"></div>
+   <div class="ctl"><button class="btn go" id="spinBtn">🎡 SPIN!</button><button class="btn ok" id="ansBtn">✅ 정답 보기</button></div>
+   <div class="answer" id="ans"></div>`;
+  let cur=draw(l);
+  const paint=(d,sp)=>{$('#reels').innerHTML=reelHTML(d.a,0,l.lab[0])+'<span class="plus">+</span>'+reelHTML(d.b,1,l.lab[1])+(d.c?'<span class="plus">+</span>'+reelHTML(d.c,2,l.lab[2]):'');
+    if(sp)document.querySelectorAll('.reel').forEach(r=>r.classList.add('spin'))};
+  paint(cur);$('#ans').innerHTML=cur.ans+`<small>${cur.note}</small>`;
+  $('#spinBtn').onclick=()=>{$('#ans').classList.remove('show');let k=0;const t=setInterval(()=>{paint(draw(l),true);if(++k>12){clearInterval(t);cur=draw(l);paint(cur);$('#ans').innerHTML=cur.ans+`<small>${cur.note}</small>`}},70);timers.push(t)};
+  $('#ansBtn').onclick=()=>$('#ans').classList.toggle('show');
+ }else if(G==='fix'){
+  const f=l.fix[fixI%l.fix.length];
+  st.innerHTML=`<div class="how"><b>⚡ Fix It Fast</b> · 틀린 문장이 나오면 고칠 수 있는 팀이 <b>팀 버튼</b>을 눌러요(먼저 누른 팀이 불 켜짐) → 그 팀 대표가 <b>바른 문장을 소리 내어</b> 말하면 +1</div>
+   <div class="counter">${fixI%l.fix.length+1} / ${l.fix.length}</div>
+   <div class="wrong"><span class="x">❌ 어디가 틀렸을까?</span>${f[0]}</div>
+   <div class="buzz">${['A','B','C','D'].map((t,i)=>`<button class="t${i}" data-t="${i}">🔔 TEAM ${t}</button>`).join('')}</div>
+   <div class="ctl" style="margin-top:14px"><button class="btn ok" id="ansBtn">✅ 바른 문장</button><button class="btn go" id="nextFix">다음 문장 →</button></div>
+   <div class="answer" id="ans">${f[1]}</div>`;
+  let locked=false;document.querySelectorAll('.buzz button').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;b.classList.add('lit')});
+  $('#ansBtn').onclick=()=>$('#ans').classList.toggle('show');
+  $('#nextFix').onclick=()=>{fixI++;renderGame()};
+ }else if(G==='potato'){
+  st.innerHTML=`<div class="how"><b>💣 Hot Potato</b> · 인형(공)을 옆 친구에게 돌려요. <b>💥 펑!</b> 하는 순간 들고 있는 친구가 카드로 문장을 말해요. 성공하면 팀 +1, 실패하면 다음 친구에게 기회!</div>
+   <div class="cue" id="cue"></div><div class="bomb" id="bomb">💣</div><div class="msg" id="msg">START를 누르면 시작!</div>
+   <div class="ctl"><button class="btn go" id="startB">▶ START</button><button class="btn ok" id="ansBtn">✅ 정답 보기</button><button class="btn" id="newCue">🔄 카드 바꾸기</button></div>
+   <div class="answer" id="ans"></div>`;
+  let cur;const newCue=()=>{cur=draw(l);$('#cue').innerHTML=`${cur.a[0]} ${cur.a[1]} + ${cur.b[0]} ${cur.b[1]}${cur.c?' + '+cur.c[0]+' '+cur.c[1]:''}<small>🎯 ${l.pat}</small>`;$('#ans').classList.remove('show');$('#ans').innerHTML=cur.ans+`<small>${cur.note}</small>`};
+  newCue();
+  $('#newCue').onclick=newCue;$('#ansBtn').onclick=()=>$('#ans').classList.toggle('show');
+  $('#startB').onclick=()=>{clearT();const ms=8000+Math.random()*14000;$('#bomb').textContent='💣';$('#bomb').className='bomb tick';$('#msg').textContent='돌려! 돌려! 🔄';
+    const t=setTimeout(()=>{$('#bomb').textContent='💥';$('#bomb').className='bomb boom';$('#msg').textContent='펑! 지금 들고 있는 친구가 말해요!';boom()},ms);timers.push(t)};
+ }else if(G==='mys'){
+  const m=l.mystery;let hidden=Math.floor(Math.random()*m.items.length),q=0,out=new Set();
+  const paint=(reveal)=>{st.innerHTML=`<div class="how"><b>🎁 Mystery Box</b> · 상자 속 비밀을 맞혀요! 팀별로 돌아가며 <b>오늘 문법으로 질문</b> → 선생님이 Yes / No로 대답. 적은 질문으로 맞힌 팀 +2</div>
+   <div class="box">${reveal?m.items[hidden][0]:'❓'}</div>
+   <div class="qcount">질문 수: ${q}</div>
+   <div class="frames">${m.frames.map(f=>`<span>${f}</span>`).join('')}</div>
+   <div class="mgrid">${m.items.map((it,i)=>`<div class="mi ${reveal&&i===hidden?'hit':''} ${out.has(i)?'out':''}" data-i="${i}">${it[0]}<div>${it[1]}</div></div>`).join('')}</div>
+   <div class="yn"><button style="background:#2fb98a" id="yesB">⭕ Yes!</button><button style="background:#ff6b8b" id="noB">❌ No!</button><button style="background:#7b8ab8" id="peek">👀 선생님만 보기</button><button style="background:#1f2a5c" id="revB">🎉 정답 공개</button><button style="background:#f0a500" id="newB">🔄 새 게임</button></div>
+   <div class="answer show" style="font-size:22px">${m.say}</div>`;
+   $('#yesB').onclick=()=>{q++;paint(false)};$('#noB').onclick=()=>{q++;paint(false)};
+   $('#peek').onclick=()=>{const b=$('#peek');b.textContent='🤫 '+m.items[hidden][1];setTimeout(()=>{if(b.isConnected)b.textContent='👀 선생님만 보기'},1500)};
+   $('#revB').onclick=()=>paint(true);$('#newB').onclick=()=>{hidden=Math.floor(Math.random()*m.items.length);q=0;out=new Set();paint(false)};
+   document.querySelectorAll('.mi').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;out.has(i)?out.delete(i):out.add(i);paint(false)});};
+  paint(false);
+ }
+}
+function boom(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(220,a.currentTime);o.frequency.exponentialRampToValueAtTime(40,a.currentTime+.6);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.7);o.start();o.stop(a.currentTime+.7)}catch(e){}}
+
+/* picker & teams */
+let pool=[];
+function resetPick(){const n=Math.max(2,Math.min(40,+$('#pickN').value||12));LS.set('pickN',n);$('#pickN').value=n;pool=Array.from({length:n},(_,i)=>i+1);$('#pick').textContent='?';$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}
+$('#pickN').value=LS.get('pickN',12);resetPick();
+$('#pickBtn').onclick=()=>{if(!pool.length)resetPick();const v=pool.splice(Math.floor(Math.random()*pool.length),1)[0];let k=0;const t=setInterval(()=>{$('#pick').textContent=1+Math.floor(Math.random()*(+$('#pickN').value));if(++k>8){clearInterval(t);$('#pick').textContent=v;$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}},60)};
+$('#pickReset').onclick=resetPick;$('#pickN').onchange=resetPick;
+function renderTeams(){const sc=LS.get('teams',[0,0,0,0]);$('#teams').innerHTML=sc.map((v,i)=>`<div class="team t${i}"><div class="nm">TEAM ${'ABCD'[i]}</div><div class="sc">${v}</div><div class="bt"><button data-i="${i}" data-d="-1">−</button><button data-i="${i}" data-d="1">+1</button></div></div>`).join('');
+ document.querySelectorAll('.team button').forEach(b=>b.onclick=()=>{const s=LS.get('teams',[0,0,0,0]);s[+b.dataset.i]=Math.max(0,s[+b.dataset.i]+(+b.dataset.d));LS.set('teams',s);renderTeams()})}
+$('#teamReset').onclick=()=>{if(confirm('팀 점수를 0으로 할까요?')){LS.set('teams',[0,0,0,0]);renderTeams()}};
+$('#homeBtn').onclick=()=>{clearT();history.replaceState(null,'',location.pathname);$('#lesson').classList.add('hidden');$('#home').classList.remove('hidden')};
+$('#fsBtn').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||function(){}).call(d)};
+renderHome();
+(()=>{const m=location.search.match(/[?&]l=(\d+)/);if(m){const i=+m[1]-1;if(i>=0&&i<L.length)openL(i)}})();
+</script>
+</body>
+</html>
