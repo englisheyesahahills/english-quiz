@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중2 윤정미 1과 심화 · to부정사 형용사적 용법 + make 목적어 형용사</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--navy:#1f2a5c;--burg:#8c1d40;--cream:#fdf8ec;--line:#e4dccb;--ink:#1d2433;--sub:#5b6478;--gold:#f2b53a;--green:#1f8a5b;--sky:#e8edfb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 18px}
+header .brand{font-weight:900;font-size:18px}header .brand small{display:block;font-weight:500;font-size:12px;opacity:.75}
+header .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:15px;font-weight:700}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.concept{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:900px){.concept{grid-template-columns:1fr}}
+.cc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px}
+.cc h3{margin:0 0 8px;color:var(--navy);font-size:21px}
+.cc .f{background:var(--sky);border-radius:12px;padding:10px 14px;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.cc ul{margin:6px 0 0;padding-left:20px;font-size:17px;line-height:1.7}
+.cc .x{color:var(--burg);font-weight:800}
+mark{background:#ffe08a;padding:0 3px;border-radius:4px}
+.sec{font-weight:900;color:var(--burg);font-size:18px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.45}
+.tile:hover{border-color:var(--navy)}
+.tile b{color:var(--navy);font-size:17px;margin-right:4px}
+.tile .tg{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:4px}
+.tg.p1{background:#eaf6ef;color:var(--green)}.tg.p2{background:#fbecef;color:var(--burg)}.tg.mix{background:#fff3d6;color:#8a5a00}
+.tile.done{background:#f2faf5;border-color:#9fd3b9}
+.layout{display:grid;grid-template-columns:1fr 290px;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 26px;min-height:480px}
+.qno{font-weight:900;color:var(--burg);font-size:16px}
+.qt{font-size:27px;font-weight:800;line-height:1.45;margin:8px 0 12px}
+.box{background:#f7f8fd;border:1.5px solid #c9cfe3;border-radius:14px;padding:12px 16px;font-size:24px;line-height:1.6;margin-bottom:12px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{font-size:24px;line-height:1.5;padding:9px 14px;border-radius:12px;margin-bottom:6px;border:1.5px solid transparent;cursor:pointer}
+.opts li:hover{background:#f7f5ef}
+.opts li.pick{border-color:var(--navy);background:var(--sky)}
+.opts li.ok{background:#e6f6ee;border-color:var(--green)}
+.opts li.no{background:#fbecef;border-color:var(--burg);text-decoration:line-through;opacity:.7}
+.opts li b{color:var(--navy);margin-right:6px}
+.cond{background:#fff8e6;border:1.5px dashed #e6c77c;border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.6;margin-bottom:12px}
+.cond b{color:#8a5a00}
+.wline{border-bottom:3px solid #c9cfe3;height:54px;margin:6px 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:800;background:var(--sky);color:var(--navy);text-decoration:none}
+.btn.pri{background:var(--navy);color:#fff}.btn.burg{background:var(--burg);color:#fff}.btn.grn{background:var(--green);color:#fff}
+.say{display:none;background:#f3f0fb;border-radius:14px;padding:12px 16px;margin-top:10px}
+.say h4{margin:0 0 6px;color:#4b3a8a;font-size:19px}
+.say li{font-size:21px;line-height:1.65}
+.ans{display:none;background:#e6f6ee;border-radius:14px;padding:12px 16px;margin-top:10px;font-size:24px;font-weight:800;color:#145c3c}
+.exp{display:none;background:#fffaf0;border-radius:14px;padding:12px 16px;margin-top:10px;font-size:20px;line-height:1.65}
+.show{display:block}
+.navrow{display:flex;justify-content:space-between;margin-top:14px}
+.side{display:flex;flex-direction:column;gap:12px}
+.tool{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.tool h4{margin:0 0 8px;color:var(--navy);font-size:16px}
+.pnum{font-size:52px;font-weight:900;text-align:center;color:var(--burg);min-height:64px}
+.pickrow{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;color:var(--sub)}
+.pickrow input{width:56px;font-size:15px;padding:4px;border:1.5px solid var(--line);border-radius:8px;text-align:center}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{border-radius:12px;padding:8px;text-align:center;color:#fff}
+.team .nm{font-weight:900;font-size:15px}.team .sc{font-size:34px;font-weight:900;line-height:1.1}
+.team .bt{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.team .bt button{border:0;border-radius:7px;background:rgba(255,255,255,.25);color:#fff;font-weight:900;padding:4px 9px}
+.t0{background:#c0392b}.t1{background:#2471a3}.t2{background:#1e8449}.t3{background:#b9770e}
+.gb{font-size:12px;color:var(--sub);text-align:center;margin-top:6px}
+.rule{font-size:14px;line-height:1.6;color:#5a4a1d;background:#fffaf0;border-radius:10px;padding:8px 10px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:22px 0}
+/* print */
+#printArea{display:none}
+@media print{
+ header,main,footer{display:none!important}
+ #printArea{display:block;font-family:'Noto Sans CJK KR',Pretendard,sans-serif;color:#000;font-size:10.5pt}
+ @page{size:A4;margin:12mm}
+ .ph{display:flex;justify-content:space-between;border-bottom:2px solid #1f2a5c;padding-bottom:4px;margin-bottom:8px;font-weight:800}
+ .pcols{column-count:2;column-gap:9mm}
+ .pq{break-inside:avoid;margin-bottom:10px;line-height:1.5}
+ .pq .bx{border:1px solid #999;border-radius:5px;padding:3px 6px;margin:3px 0}
+ .pq .ln{border-bottom:1px solid #888;height:8mm}
+ .psec{font-weight:900;color:#8c1d40;margin:6px 0;column-span:all}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">중2 윤정미 1과 · 심화 칠판 설명<small>to부정사의 형용사적 용법 · make + 목적어 + 형용사</small></div>
+  <div class="sp"></div>
+  <button class="hbtn" id="homeBtn">🏠 처음</button>
+  <button class="hbtn" id="printBtn">🖨️ 학생 문제지</button>
+  <button class="hbtn" id="printKeyBtn">🖨️ 정답지</button>
+  <button class="hbtn" id="fsBtn">⛶ 전체화면</button>
+</header>
+<main>
+  <section id="home">
+    <div class="concept">
+      <div class="cc"><h3>① to부정사의 형용사적 용법</h3>
+        <div class="f">명사 + <mark>to + 동사원형</mark> = ~할 (명사)</div>
+        <ul><li>a lot of homework <mark>to do</mark> · places <mark>to visit</mark></li>
+        <li><span class="x">함정 1</span> 전치사 필요: a friend to talk <mark>with</mark>, a chair to sit <mark>on</mark>, a pen to write <mark>with</mark></li>
+        <li><span class="x">함정 2</span> -thing + 형용사 + to V: something <mark>cold</mark> to drink (cold something ✗)</li>
+        <li><span class="x">함정 3</span> 부사적 용법(목적 ~하기 위해)과 구별</li></ul></div>
+      <div class="cc"><h3>② make + 목적어 + 형용사</h3>
+        <div class="f">make + <mark>목적어</mark> + <mark>형용사</mark> = (목적어)를 ~하게 만들다</div>
+        <ul><li>The news made <mark>us sad</mark>. (us = sad)</li>
+        <li><span class="x">함정 1</span> 부사 ✗: made me happily ✗ → happy</li>
+        <li><span class="x">함정 2</span> 감정 형용사: made me <mark>bored</mark> (내가 지루함) vs The movie was boring</li>
+        <li><span class="x">함정 3</span> 4형식과 구별: made me <mark>a cake</mark> (나에게 케이크를) vs made me <mark>happy</mark></li></ul></div>
+    </div>
+    <div class="rule">🗣️ <b>칠판 설명 규칙</b> · 🎲로 뽑힌 학생이 나와서 ① 답을 쓰고(고르고) ② "설명 틀"로 이유를 말해요. 정답 +1, 설명까지 정확하면 +1 더! 모르면 팀원에게 "Help!" 1회 가능.</div>
+    <div class="sec">A. 심화 객관식 (1~10)</div><div class="grid" id="gridA"></div>
+    <div class="sec">B. 조건 서술형 (11~20)</div><div class="grid" id="gridB"></div>
+  </section>
+
+  <section id="qview" class="hidden">
+    <div class="layout">
+      <div>
+        <div class="panel" id="panel"></div>
+        <div class="navrow"><button class="btn" id="prevBtn">← 이전 문제</button><button class="btn pri" id="nextBtn">다음 문제 →</button></div>
+      </div>
+      <aside class="side">
+        <div class="tool"><h4>🎲 설명할 사람 (중복 없이)</h4><div class="pnum" id="pick">?</div>
+          <div class="pickrow">1 ~ <input type="number" id="pickN" value="12" min="2" max="40"> 번
+          <button class="btn" style="padding:6px 10px;font-size:14px" id="pickBtn">뽑기</button>
+          <button class="btn" style="padding:6px 10px;font-size:14px" id="pickReset">↺</button></div>
+          <div class="gb" id="pickLeft"></div></div>
+        <div class="tool"><h4>🏆 4팀 점수판</h4><div class="teams" id="teams"></div>
+          <div class="gb">정답 +1 · 설명까지 정확하면 +1</div>
+          <div style="text-align:center;margin-top:6px"><button class="btn" style="padding:6px 10px;font-size:13px" id="teamReset">점수 초기화</button></div></div>
+      </aside>
+    </div>
+  </section>
+  <footer>제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
+</main>
+<div id="printArea"></div>
+
+<script>
+const N='①②③④⑤';
+const Q=[
+{t:'mc',p:'p1',q:'밑줄 친 to부정사의 쓰임이 &lt;보기&gt;와 같은 것은?',box:'&lt;보기&gt; I need a pen <u>to write with</u>.',
+ o:['I want <u>to visit</u> Jeju.','She went to the store <u>to buy</u> milk.','<u>To exercise</u> every day is important.','I was happy <u>to see</u> you.','There are many places <u>to visit</u> in Busan.'],a:4,
+ say:['&lt;보기&gt;의 to write with는 명사 ____ 를 꾸며요 → 형용사적 용법','정답 문장에서 to visit이 꾸미는 명사는 ____ 예요','나머지: ① 명사적(목적어) ② ____ (목적) ③ 명사적(주어) ④ 부사적(감정의 원인)'],
+ exp:'⑤ places를 뒤에서 꾸미는 <b>형용사적 용법</b>(방문할 장소). ① 명사적(want의 목적어) ② 부사적(목적: ~하기 위해) ③ 명사적(주어) ④ 부사적(감정의 원인)'},
+{t:'mc',p:'p1',q:'다음 중 어법상 <u>옳은</u> 문장은?',
+ o:['Give me something cold to drink.','I need a chair to sit.','She has no friends to play.','I want hot something to eat.','We have a lot of homework doing.'],a:0,
+ say:['-thing으로 끝나는 말은 형용사가 ____ 에 와요','② sit ____ a chair, ③ play ____ friends → 전치사가 필요해요','⑤ homework를 꾸미려면 ____ 형태'],
+ exp:'① -thing + 형용사 + to부정사 (O). ② a chair to sit <b>on</b> ③ friends to play <b>with</b> ④ <b>something hot</b> to eat ⑤ homework <b>to do</b>'},
+{t:'mc',p:'p2',q:'밑줄 친 made의 쓰임이 &lt;보기&gt;와 같은 것은?',box:'&lt;보기&gt; The news <u>made</u> us sad.',
+ o:['Mom <u>made</u> me a sweater.','He <u>made</u> a robot.','This song <u>makes</u> me sleepy.','She <u>made</u> dinner for us.','I <u>made</u> a mistake.'],a:2,
+ say:['&lt;보기&gt;: 목적어 ____ = 형용사 ____ 관계','정답 문장도 목적어 ____ 뒤에 형용사 ____','① me ≠ a sweater → 나에게 스웨터를 만들어 줌 (____형식)'],
+ exp:'③ make + 목적어(me) + 형용사(sleepy) = <b>~하게 만들다</b>. ① 4형식(~에게 …을 만들어 주다) ②④⑤ 3형식(~을 만들다)'},
+{t:'mc',p:'mix',q:'다음 중 어법상 <u>틀린</u> 문장의 개수는?',box:'ⓐ The movie made me boring.<br>ⓑ Exercise makes you healthy.<br>ⓒ I have a lot of things to do.<br>ⓓ Do you have a pen to write?<br>ⓔ Her smile made everyone happily.',
+ o:['1개','2개','3개','4개','5개'],a:2,
+ say:['ⓐ 내가 지루함을 느낀 것 → ____','ⓓ write ____ a pen → 전치사 필요','ⓔ 목적격 보어 자리에 부사 ✗ → ____'],
+ exp:'틀린 것 3개: ⓐ made me <b>bored</b> ⓓ a pen to write <b>with</b> ⓔ made everyone <b>happy</b>'},
+{t:'mc',p:'mix',q:'빈칸 (A), (B)에 들어갈 말이 바르게 짝지어진 것은?',box:'• I need a friend to talk (A) ______.<br>• Good news always makes us (B) ______.',
+ o:['with – excited','to – excitedly','with – excitedly','(없음) – excited','about – excitement'],a:0,
+ say:['(A) talk ____ a friend 이니까 전치사가 필요해요','(B) make + 목적어 + ____ (부사 ✗, 명사도 뜻이 어색)'],
+ exp:'(A) talk <b>with</b> a friend (to도 가능하지만 보기 짝 중 정답은 ①) (B) make + 목적어 + 형용사 <b>excited</b>'},
+{t:'mc',p:'p1',q:'우리말을 영어로 바르게 옮긴 것은?',box:'나는 마실 뜨거운 무언가가 필요하다.',
+ o:['I need hot something to drink.','I need something hot to drink.','I need something to drink hot.','I need to drink something hot.','I need something drinking hot.'],a:1,
+ say:['어순: something + ____ + to drink','④는 뜻이 "나는 뜨거운 걸 ____" 로 달라져요'],
+ exp:'② -thing + 형용사 + to부정사. ④ need의 목적어(명사적 용법) → "뜨거운 것을 마실 필요가 있다"로 뜻이 달라짐'},
+{t:'mc',p:'p1',q:'밑줄 친 to부정사의 쓰임이 나머지 넷과 <u>다른</u> 것은?',
+ o:['I have no time <u>to rest</u>.','She bought a book <u>to read</u> on the train.','He has a plan <u>to travel</u> abroad.','I\'m saving money <u>to buy</u> a bike.','We need a place <u>to stay</u>.'],a:3,
+ say:['①②③⑤ 각각 꾸미는 명사: time / ____ / ____ / place','④는 "자전거를 사기 ____" → 목적'],
+ exp:'④ <b>부사적 용법(목적)</b>: 자전거를 사기 위해. 나머지는 명사를 꾸미는 형용사적 용법 (② a book to read: 기차에서 읽을 책)'},
+{t:'mc',p:'p2',q:'다음 문장과 의미가 같은 것은?',box:'The long trip made him tired.',
+ o:['He made a tired trip.','He was tired because of the long trip.','He made the trip long.','The trip was tired.','He made himself a trip.'],a:1,
+ say:['목적어 ____ = 형용사 ____ → 그가 피곤해졌다','④ 여행이 피곤함을 "느낄" 수 있나요? → tired는 ____ 이 느끼는 감정'],
+ exp:'② 긴 여행이 그를 피곤하게 만들었다 = 그는 긴 여행 때문에 피곤했다. ④ tired는 사람이 느끼는 감정 (The trip was tiring.)'},
+{t:'mc',p:'mix',q:'밑줄 친 ①~⑤ 중 어법상 <u>틀린</u> 것은?',box:'I wanted ①<u>something special</u> ②<u>to give</u> my mom. I bought a scarf ③<u>to keep</u> her warm. It made her ④<u>happily</u>. Now she has ⑤<u>something warm</u> to wear.',
+ o:['① something special','② to give','③ to keep','④ happily','⑤ something warm'],a:3,
+ say:['made her ____ → 목적격 보어는 형용사','①⑤ -thing + 형용사 순서 OK, ② something을 꾸미는 형용사적 용법'],
+ exp:'④ made her <b>happy</b> (목적격 보어 = 형용사). ③ to keep her warm은 "따뜻하게 해 주기 위해"(목적) + keep + 목적어 + 형용사'},
+{t:'mc',p:'p1',q:'두 문장을 한 문장으로 바르게 바꾼 것은?',box:'I have a lot of friends. I can play with them.',
+ o:['I have a lot of friends to play.','I have a lot of friends playing with.','I have to play with a lot of friends.','I have a lot of friends with to play.','I have a lot of friends to play with.'],a:4,
+ say:['them = ____ → 명사를 앞으로 보내고 to play ____','①은 전치사 ____ 가 빠졌어요'],
+ exp:'⑤ friends를 꾸미는 to부정사 + 전치사 with (play with friends). ③ "많은 친구들과 놀아야 한다"로 뜻이 달라짐'},
+{t:'w',p:'p1',q:'다음 우리말을 &lt;조건&gt;에 맞게 영작하시오.',box:'나는 오늘 끝내야 할 숙제가 많다.',cond:['a lot of, finish를 사용할 것','to부정사를 사용할 것','9단어로 쓸 것'],
+ ans:'I have a lot of homework to finish today.',
+ say:['homework를 꾸미는 말: ____','단어 수 세기: I / have / a / lot / of / ____ / ____ / ____ / today'],
+ exp:'homework를 뒤에서 꾸미는 <b>to finish</b> (형용사적 용법). 9단어 확인!'},
+{t:'w',p:'p1',q:'다음 우리말을 &lt;조건&gt;에 맞게 영작하시오.',box:'그녀는 함께 이야기할 친구가 필요하다.',cond:['talk를 사용하고 알맞은 전치사를 넣을 것','7단어로 쓸 것'],
+ ans:'She needs a friend to talk with. (to talk to도 정답)',
+ say:['talk ____ a friend → 전치사가 필요한 이유','주어 She → 동사 ____ (3인칭 단수)'],
+ exp:'a friend to talk <b>with</b>: talk with a friend의 관계라서 전치사를 꼭 씀. needs의 -s도 확인'},
+{t:'w',p:'p1',q:'다음 우리말을 &lt;조건&gt;에 맞게 영작하시오.',box:'나에게 시원한 마실 것을 좀 줘.',cond:['something, cold, drink를 사용할 것','명령문, 6단어로 쓸 것'],
+ ans:'Give me something cold to drink.',
+ say:['명령문 → 동사원형 ____ 로 시작','어순: something + ____ + to drink'],
+ exp:'명령문 Give + me + <b>something cold to drink</b> (-thing + 형용사 + to부정사)'},
+{t:'w',p:'p1',q:'두 문장을 to부정사를 사용하여 한 문장으로 쓰시오.',box:'There are many places. You can visit them in Seoul.',cond:['to부정사를 사용할 것','them은 쓰지 말 것'],
+ ans:'There are many places to visit in Seoul.',
+ say:['them = ____','places를 꾸미는 to부정사: ____'],
+ exp:'places를 뒤에서 꾸미는 <b>to visit</b> (visit places → 전치사 필요 없음). them은 places라서 쓰면 중복'},
+{t:'w',p:'p2',q:'다음 우리말을 &lt;조건&gt;에 맞게 영작하시오.',box:'그 영화는 나를 슬프게 만들었다.',cond:['make, sad를 사용할 것 (필요하면 형태 변형)','5단어로 쓸 것'],
+ ans:'The movie made me sad.',
+ say:['과거 → make의 과거형 ____','목적어 ____ + 형용사 ____ (sadly ✗)'],
+ exp:'make + 목적어 + <b>형용사</b>. 과거형 made, 부사 sadly는 불가'},
+{t:'w',p:'p2',q:'다음 우리말을 &lt;조건&gt;에 맞게 영작하시오.',box:'매일 하는 운동은 너를 더 강하게 만들 것이다.',cond:['Daily exercise로 시작할 것','will, make, strong을 사용할 것 (필요하면 형태 변형)','6단어로 쓸 것'],
+ ans:'Daily exercise will make you stronger.',
+ say:['will 뒤 → 동사원형 ____','"더 강하게" → strong의 ____ 급','make + 목적어 ____ + 형용사 ____'],
+ exp:'will + <b>make</b>(원형) + you + <b>stronger</b>(형용사 비교급). makes ✗'},
+{t:'w',p:'mix',q:'다음 글에서 어법상 <u>틀린 문장 2개</u>를 찾아 바르게 고쳐 쓰시오.',box:'ⓐ The gift made her happily.<br>ⓑ I need a pencil to write.<br>ⓒ He has something important to tell you.<br>ⓓ The rain made the road wet.',cond:['틀린 문장의 기호를 쓰고 바르게 고칠 것'],
+ ans:'ⓐ The gift made her happy. / ⓑ I need a pencil to write with.',
+ say:['ⓐ 목적격 보어 자리 → ____','ⓑ write ____ a pencil','ⓒ -thing + 형용사 + to부정사 → 맞는 문장'],
+ exp:'ⓐ <b>happy</b> (부사 ✗) ⓑ to write <b>with</b> (전치사 필요). ⓒ ⓓ는 옳은 문장'},
+{t:'w',p:'p1',q:'🔥 상황을 보고 &lt;조건&gt;에 맞게 쓰시오.',box:'Minho is very hungry. He opens the fridge, but it is empty.',cond:['There is로 시작할 것','nothing, eat, in the fridge를 사용할 것','to부정사를 사용할 것'],
+ ans:'There is nothing to eat in the fridge.',
+ say:['"먹을 것이 아무것도 없다" → nothing + ____','nothing은 단수 → There ____'],
+ exp:'nothing을 뒤에서 꾸미는 <b>to eat</b>. nothing은 단수 취급 → There is'},
+{t:'w',p:'mix',q:'🔥 두 문법을 모두 사용하여 &lt;조건&gt;에 맞게 영작하시오.',box:'나는 엄마를 행복하게 만들 무언가를 찾고 있다.',cond:['I\'m looking for로 시작할 것','something, make, happy를 사용할 것','9단어로 쓸 것 (I\'m은 1단어)'],
+ ans:'I\'m looking for something to make my mom happy.',
+ say:['something을 꾸미는 to부정사: something ____','그 안에 make + 목적어 ____ + 형용사 ____'],
+ exp:'something을 꾸미는 <b>to make</b>(형용사적 용법) + make + my mom + <b>happy</b>(목적어 + 형용사). 9단어'},
+{t:'w',p:'p2',q:'🔥 make를 사용하여 각각 영작하고, 두 문장의 차이를 설명하시오.',box:'ⓐ 엄마는 나에게 케이크를 만들어 주셨다.<br>ⓑ 그 케이크는 나를 행복하게 만들었다.',cond:['ⓐ는 My mom, ⓑ는 The cake로 시작할 것','두 문장의 me 뒤에 오는 말의 차이를 설명할 것'],
+ ans:'ⓐ My mom made me a cake. / ⓑ The cake made me happy.',
+ say:['ⓐ me ≠ a cake → "나에게 ____ 을" (4형식)','ⓑ me = happy → "나를 ____ 하게" (목적어 + 형용사)'],
+ exp:'ⓐ make + 사람 + <b>물건(명사)</b> = ~에게 …을 만들어 주다 (4형식) ⓑ make + 목적어 + <b>형용사</b> = ~를 …하게 만들다 (목적어 = 형용사)'}
+];
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem('m2yl1_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('m2yl1_'+k,JSON.stringify(v))}catch(e){}}};
+const TAG={p1:['형용사적 to부정사','p1'],p2:['make + 목적어 + 형용사','p2'],mix:['두 문법 섞기','mix']};
+let cur=0;
+function strip(h){return h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>')}
+function renderHome(){
+  const seen=LS.get('seen',{});
+  const tile=(q,i)=>`<button class="tile ${seen[i]?'done':''}" data-i="${i}"><b>${i+1}</b>${q.q.includes('🔥')?'🔥':''}<span class="tg ${TAG[q.p][1]}">${TAG[q.p][0]}</span><br>${strip(q.q).replace('🔥 ','').slice(0,40)}</button>`;
+  $('#gridA').innerHTML=Q.map((q,i)=>q.t==='mc'?tile(q,i):'').join('');
+  $('#gridB').innerHTML=Q.map((q,i)=>q.t==='w'?tile(q,i):'').join('');
+  document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>openQ(+b.dataset.i));
+}
+function openQ(i){
+  cur=i;const q=Q[i];const s=LS.get('seen',{});s[i]=1;LS.set('seen',s);
+  history.replaceState(null,'','?q='+(i+1));
+  $('#home').classList.add('hidden');$('#qview').classList.remove('hidden');
+  let h=`<div class="qno">${i+1} / ${Q.length} · ${q.t==='mc'?'심화 객관식':'조건 서술형'} · <span class="tg ${TAG[q.p][1]}" style="font-size:13px;padding:2px 8px;border-radius:6px">${TAG[q.p][0]}</span></div>
+    <div class="qt">${i+1}. ${q.q}</div>${q.box?`<div class="box">${q.box}</div>`:''}`;
+  if(q.t==='mc')h+=`<ol class="opts">${q.o.map((o,k)=>`<li data-k="${k}"><b>${N[k]}</b>${o}</li>`).join('')}</ol>`;
+  else h+=`<div class="cond"><b>&lt;조건&gt;</b><br>${q.cond.map(c=>'• '+c).join('<br>')}</div><div class="wline"></div><div class="wline"></div>`;
+  h+=`<div class="btnrow"><button class="btn" id="sayBtn">🗣️ 설명 틀</button><button class="btn grn" id="ansBtn">✅ 정답</button><button class="btn burg" id="expBtn">📖 해설</button></div>
+    <div class="say" id="say"><h4>🗣️ 나와서 이렇게 설명해요 (빈칸을 말로 채우기)</h4><ol>${q.say.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <div class="ans" id="ans">정답: ${q.t==='mc'?N[q.a]+' '+q.o[q.a]:q.ans}</div>
+    <div class="exp" id="exp">${q.exp}</div>`;
+  $('#panel').innerHTML=h;
+  document.querySelectorAll('.opts li').forEach(li=>li.onclick=()=>{document.querySelectorAll('.opts li').forEach(x=>x.classList.remove('pick'));li.classList.add('pick')});
+  $('#sayBtn').onclick=()=>$('#say').classList.toggle('show');
+  $('#ansBtn').onclick=()=>{$('#ans').classList.toggle('show');if(q.t==='mc')document.querySelectorAll('.opts li').forEach(li=>{const k=+li.dataset.k;if($('#ans').classList.contains('show')){if(k===q.a)li.classList.add('ok');else if(li.classList.contains('pick'))li.classList.add('no')}else li.classList.remove('ok','no')})};
+  $('#expBtn').onclick=()=>$('#exp').classList.toggle('show');
+  $('#prevBtn').disabled=i===0;$('#nextBtn').textContent=i===Q.length-1?'🏠 처음으로':'다음 문제 →';
+}
+function goHome(){history.replaceState(null,'',location.pathname);$('#qview').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+$('#prevBtn').onclick=()=>{if(cur>0)openQ(cur-1)};
+$('#nextBtn').onclick=()=>{cur<Q.length-1?openQ(cur+1):goHome()};
+$('#homeBtn').onclick=goHome;
+document.addEventListener('keydown',e=>{if($('#qview').classList.contains('hidden')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
+$('#fsBtn').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||function(){}).call(d)};
+/* picker */
+let pool=[];
+function resetPick(){const n=Math.max(2,Math.min(40,+$('#pickN').value||12));LS.set('pickN',n);$('#pickN').value=n;pool=Array.from({length:n},(_,i)=>i+1);$('#pick').textContent='?';$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}
+$('#pickN').value=LS.get('pickN',12);resetPick();
+$('#pickBtn').onclick=()=>{if(!pool.length)resetPick();const v=pool.splice(Math.floor(Math.random()*pool.length),1)[0];let k=0;const t=setInterval(()=>{$('#pick').textContent=1+Math.floor(Math.random()*(+$('#pickN').value));if(++k>8){clearInterval(t);$('#pick').textContent=v;$('#pickLeft').textContent=`남은 번호 ${pool.length}개`}},60)};
+$('#pickReset').onclick=resetPick;$('#pickN').onchange=resetPick;
+/* teams */
+function renderTeams(){const sc=LS.get('teams',[0,0,0,0]);$('#teams').innerHTML=sc.map((v,i)=>`<div class="team t${i}"><div class="nm">TEAM ${'ABCD'[i]}</div><div class="sc">${v}</div><div class="bt"><button data-i="${i}" data-d="-1">−</button><button data-i="${i}" data-d="1">+1</button></div></div>`).join('');
+ document.querySelectorAll('.team button').forEach(b=>b.onclick=()=>{const s=LS.get('teams',[0,0,0,0]);s[+b.dataset.i]=Math.max(0,s[+b.dataset.i]+(+b.dataset.d));LS.set('teams',s);renderTeams()})}
+$('#teamReset').onclick=()=>{if(confirm('팀 점수를 0으로 할까요?')){LS.set('teams',[0,0,0,0]);renderTeams()}};
+renderTeams();
+/* print */
+function buildPrint(key){
+  const mc=Q.map((q,i)=>q.t!=='mc'?'':`<div class="pq"><b>${i+1}.</b> ${q.q}${q.box?`<div class="bx">${q.box}</div>`:''}${q.o.map((o,k)=>`<div>${N[k]} ${o}</div>`).join('')}${key?`<div style="color:#1f8a5b;font-weight:800">정답 ${N[q.a]} · ${q.exp}</div>`:''}</div>`).join('');
+  const w=Q.map((q,i)=>q.t!=='w'?'':`<div class="pq"><b>${i+1}.</b> ${q.q}<div class="bx">${q.box}<br><small>&lt;조건&gt; ${q.cond.join(' / ')}</small></div>${key?`<div style="color:#1f8a5b;font-weight:800">${q.ans}</div><div>${q.exp}</div>`:'<div class="ln"></div><div class="ln"></div>'}</div>`).join('');
+  $('#printArea').innerHTML=`<div class="ph"><span>중2 동아(윤정미) 1과 심화 · to부정사 형용사적 용법 + make 목적어 형용사 ${key?'(정답·해설)':''}</span><span>${key?'':'Name ____________'}</span></div><div class="pcols"><div class="psec">A. 심화 객관식</div>${mc}<div class="psec">B. 조건 서술형</div>${w}</div><div style="text-align:center;font-size:8pt;color:#888;margin-top:6px">제작: 스텔라원장 · 잉글리시아이 스텔라</div>`;
+  setTimeout(()=>window.print(),50);
+}
+$('#printBtn').onclick=()=>buildPrint(false);$('#printKeyBtn').onclick=()=>buildPrint(true);
+renderHome();
+(()=>{const m=location.search.match(/[?&]q=(\d+)/);if(m){const i=+m[1]-1;if(i>=0&&i<Q.length)openQ(i)}})();
+</script>
+</body>
+</html>
