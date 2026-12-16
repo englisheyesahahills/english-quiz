@@ -95,10 +95,16 @@ var ITEMS = [
    { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1B 체험', who:'demo', d:'Unit 1~12 · 하루 한 편', href:'phonics_listen.html?k=demo1b' }
   ]}
  ]},
- { id:'ppt', sec:'교사용 PPT', lead:'교재 차시에 맞춘 수업 PPT예요. 각 자료마다 미리보기 이미지 2~3장을 함께 올릴 예정이에요.', groups:[
-  { items:[
+ { id:'ppt', sec:'교사용 PPT', lead:'교재 차시에 맞춘 수업 PPT와, 구매 학원 선생님들을 위한 강사양성 PPT예요.', groups:[
+  { h:'수업 PPT', items:[
    { ic:'🖥️', bg:'#eee', t:'수업용 PPT', who:'soon', d:'차시별 · PC 수업과 인쇄용' },
    { ic:'👆', bg:'#eee', t:'전자칠판용 PPT', who:'soon', d:'큰 글씨 · 터치 활동 · 게임형 복습' }
+  ]},
+  { h:'강사양성 PPT (구매 학원 무료 · 4일 과정)', items:[
+   { ic:'1️⃣', bg:'#FFF1C2', t:'1일차 · SAY & SHINE 이해하기', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/Lygn7vTfrJQZoxtaUHN2N2' },
+   { ic:'2️⃣', bg:'#FFF1C2', t:'2일차 · 파닉스 수업법', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/91PJoJdAmmLg7URxpSuk3x' },
+   { ic:'3️⃣', bg:'#FFF1C2', t:'3일차 · 단어앱·흘려듣기 수업 활용', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/SQDVmYidTReR4dmvyeEsHk' },
+   { ic:'4️⃣', bg:'#FFF1C2', t:'4일차 · 디지털 운영 실습', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/KSgzcTNFv3AuL5J3gDia9n' }
   ]}
  ]},
  { id:'extra', sec:'수업 보조 자료 · 평가', lead:'수업과 복습에 바로 쓰는 인쇄 자료와, UNIT마다·책 한 권마다 실력을 확인하는 평가 자료예요.', groups:[
@@ -114,9 +120,10 @@ var ITEMS = [
  ], after:'omrBox' },
  { id:'buy', sec:'구매 안내', lead:'세트는 레벨별로 구매하실 수 있어요. 구매 후에는 시작 페이지 순서대로 처음 한 번만 설치하시면 돼요.', groups:[
   { items:[
+   { ic:'✨', bg:'#E5ECFA', t:'SAY & SHINE 소개 PPT', who:'buy', d:'처음 보시는 원장님께 보내는 소개 슬라이드', href:'https://claude.ai/artifact/QfCwFH51AWUsyrtE3zUKwH' },
    { ic:'📦', bg:'#E3F6EA', t:'세트 구성 · 가격 · 이용 기간', who:'soon', d:'레벨별 세트 구성과 가격표를 준비하고 있어요' },
    { ic:'🏫', bg:'#E3F6EA', t:'구매 원장님 시작 가이드', who:'buy', d:'코드 복사 → 설치 → 학생 등록 → 아이들 안내', href:'sayshine_start.html' },
-   { ic:'🎓', bg:'#FFF1C2', t:'구매 학원 무료 강사양성', who:'free', d:'구매 학원 선생님들께 수업 방법 교육을 무료로 드려요 · 다양한 방법으로 진행' },
+   { ic:'🎓', bg:'#FFF1C2', t:'구매 학원 무료 강사양성', who:'free', d:'구매 학원 선생님들께 4일 과정 교육을 무료로 드려요 · 다양한 방법으로 진행', go:'ppt' },
    { ic:'📄', bg:'#F2ECFF', t:'학원용 사용 안내서', who:'buy', d:'구매 원장님용 1장 PDF', href:'sales_kit/sayshine_guide.pdf' },
    { ic:'❓', bg:'#E5ECFA', t:'자주 묻는 질문', d:'설치 · 학생 기록 · 태블릿 · 이용 기간', go:'faq' },
    { ic:'💬', bg:'#eee', t:'문의하기', who:'soon', d:'문의 방법을 곧 안내해 드릴게요' }
