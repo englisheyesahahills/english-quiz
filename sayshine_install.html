@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 처음 설치 따라 하기</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF7EF;color:#1f2a44;font:16px/1.65 "Noto Sans KR",sans-serif}
+.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:28px 18px 24px}
+.hero img{width:72px;height:72px;border-radius:50%;background:#fff;padding:4px}
+.logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,7vw,42px);letter-spacing:1px;margin:6px 0 0}
+.logo span{color:#F5C542}.hero h1{margin:6px 0 0;font-size:clamp(19px,4.6vw,24px)}.hero p{margin:4px 0 0;opacity:.9;font-size:14.5px}
+main{max-width:820px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 3px 0 #e2d9c8}
+h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h2 .n{background:#16285A;color:#F5C542;border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+h2 .t{font-size:12.5px;font-weight:500;color:#6b7590;margin-left:auto;white-space:nowrap}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:6px 0}
+b.k{background:#FFF1C2;border-radius:6px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font:700 15px "Noto Sans KR",sans-serif;background:#16285A;color:#fff;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn.gold{background:#F5C542;color:#16285A}.btn.lt{background:#eef2f9;color:#1f2a44}
+.note{background:#FFF6DC;border-radius:10px;padding:10px 13px;font-size:14.5px;margin-top:10px}
+.warn{background:#fde8e8;color:#8a2a2a;border-radius:10px;padding:10px 13px;font-size:14.5px;margin-top:10px}
+.ok{background:#E3F6EA;color:#1d5b34;border-radius:10px;padding:10px 13px;font-size:14.5px;margin-top:10px}
+code{background:#eef2f9;border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
+.small{font-size:13.5px;color:#6b7590}
+.done{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:#2F5BB7;cursor:pointer;user-select:none}
+.done input{width:22px;height:22px;accent-color:#2F5BB7}
+.card.fin{opacity:.72}.card.fin h2 .n{background:#2e9b57;color:#fff}
+/* 진행 바 */
+.prog{position:sticky;top:0;z-index:5;background:#16285A;color:#fff;padding:8px 14px;font-size:14px;display:flex;align-items:center;gap:10px}
+.prog .bar{flex:1;height:10px;background:#2b3e74;border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:#F5C542;transition:.3s}
+/* 준비물 */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.need div{background:#F6EFE3;border-radius:12px;padding:10px 12px;font-size:14.5px}.need b{display:block;font-size:22px}
+/* 따라 하기 그림 (가짜 화면) */
+.scr{border:2px solid #d5dbe8;border-radius:12px;overflow:hidden;margin:12px 0 4px;background:#fff;font-size:13px;line-height:1.4;user-select:none}
+.scr .wb{background:#eef1f6;padding:6px 10px;display:flex;align-items:center;gap:6px;color:#5a6378;font-size:12px}
+.scr .wb i{width:10px;height:10px;border-radius:50%;background:#d0d5df;display:inline-block}
+.scr .wb .url{flex:1;background:#fff;border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #e6e9ef;flex-wrap:wrap}
+.gs .ttl{font-weight:700;font-size:14px;color:#1f2a44}
+.gs .sp{flex:1}
+.gbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid #c9d0dc;border-radius:6px;padding:3px 10px;background:#fff;color:#1f2a44;white-space:nowrap}
+.gbtn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.sel{border:1px solid #c9d0dc;border-radius:6px;padding:3px 10px;min-width:110px;display:inline-flex;justify-content:space-between;gap:8px}
+.ed{display:flex;min-height:120px}
+.ed .side{width:120px;background:#f7f8fb;border-right:1px solid #e6e9ef;padding:8px;color:#5a6378;font-size:12px}
+.ed .code{flex:1;padding:8px 12px;font:12.5px/1.6 Consolas,monospace;color:#37474f;background:#fff}
+.ed .code .ln{color:#b0b7c3;margin-right:10px}
+.log{border-top:1px solid #e6e9ef;background:#fbfbfd;padding:8px 12px;font:12.5px/1.7 Consolas,monospace}
+.log .h{font:700 12.5px "Noto Sans KR",sans-serif;margin-bottom:2px}
+.lv{display:inline-block;width:40px;color:#1a73e8}
+.dlg{margin:14px auto;max-width:430px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);background:#fff;padding:14px 16px;font-size:13.5px}
+.dlg h4{margin:0 0 8px;font-size:15px}
+.dlg .row{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.dlg .fld{border:1px solid #c9d0dc;border-radius:6px;padding:6px 10px;margin:6px 0;display:flex;justify-content:space-between;gap:10px}
+.dlg .fld span{color:#6b7590}.dlg .fld span.tag{color:#fff}
+.gray{background:#f1f3f6;padding:14px}
+.hl{position:relative;outline:3px solid #F5C542;outline-offset:2px;border-radius:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{outline-color:#F5C542}50%{outline-color:#ff8a00}}
+.tag{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e8453c;color:#fff;font:700 12px "Noto Sans KR",sans-serif;margin-left:4px;vertical-align:middle}
+.cap{font-size:12.5px;color:#6b7590;text-align:center;margin-bottom:6px}
+.lnk{color:#1a73e8;text-decoration:underline}
+.chk{display:flex;align-items:center;gap:6px}.chk i{width:14px;height:14px;border:2px solid #1a73e8;border-radius:3px;background:#1a73e8;display:inline-block}
+/* 웹앱 주소 보내기 */
+.inp{width:100%;font:15px "Noto Sans KR",sans-serif;padding:11px 12px;border:2px solid #c9d0dc;border-radius:12px;margin-top:6px}
+.inp:focus{outline:none;border-color:#2F5BB7}
+#chkRes{margin-top:8px;font-weight:700;font-size:14.5px}
+pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px 12px;font:14px/1.65 "Noto Sans KR",sans-serif;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}th,td{border:1px solid #e3dccd;padding:8px 9px;text-align:left;vertical-align:top}th{background:#F6EFE3}
+td:first-child{width:38%;font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16285A;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
+@media print{.prog,.btn,.done{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.hl{animation:none}}
+</style></head><body>
+<!-- SAY & SHINE · 처음 설치 따라 하기 · 제작: 스텔라원장 · 비밀 값(판매자 키·강사 키)은 이 페이지에 넣지 않음 -->
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div>
+<h1>처음 설치, 그림 보면서 따라 하기</h1><p>컴퓨터가 낯설어도 괜찮아요. 한 칸씩 따라 하고 ✅ 체크하세요.</p></div>
+<div class="prog"><span id="pt">0 / 8 완료</span><div class="bar"><i id="pb"></i></div></div>
+<main>
+
+<div class="card"><h2>🧰 시작 전에 준비할 것</h2>
+<div class="need">
+<div><b>💻</b>컴퓨터(PC·노트북)<br><span class="small">휴대폰으로는 설치가 어려워요</span></div>
+<div><b>🌐</b>크롬(Chrome) 브라우저<br><span class="small">다른 브라우저도 되지만 크롬이 편해요</span></div>
+<div><b>🔑</b>학원 구글 계정 (Gmail)<br><span class="small">학생 기록이 이 계정에 저장돼요</span></div>
+<div><b>⏱</b>약 10분<br><span class="small">처음 한 번만 하면 끝</span></div>
+</div>
+<div class="note">💡 이 페이지를 <b>왼쪽</b>에, 구글 화면을 <b>오른쪽</b>에 띄워 두면 보면서 따라 하기 편해요.<br>
+막히면 화면을 사진 찍어 SAY &amp; SHINE 담당자에게 카톡으로 보내 주세요. 원격으로 같이 해 드려요.</div>
+<div style="margin-top:8px"><a class="btn lt" href="#trouble">❓ 막혔을 때 먼저 보기</a><a class="btn lt" href="sayshine_start.html">🏫 시작 페이지로</a></div>
+</div>
+
+<!-- 1 -->
+<div class="card" data-s="1"><h2><span class="n">1</span>코드 복사하기<span class="t">10초</span></h2>
+<div>아래 노란 버튼을 한 번 누르세요. 학원용 코드가 통째로 복사돼요. <span class="small">(화면에 아무것도 안 보여도 복사된 거예요)</span></div>
+<button class="btn gold" onclick="cpCode(this)" style="margin-top:8px">📋 학원용 코드 복사</button>
+<label class="done"><input type="checkbox">✅ 복사 버튼이 「코드 복사됨」으로 바뀌었어요</label></div>
+
+<!-- 2 -->
+<div class="card" data-s="2"><h2><span class="n">2</span>Apps Script 새 프로젝트 열기<span class="t">1분</span></h2>
+<ol><li>아래 버튼을 누르면 새 창이 열려요. <b>학원 구글 계정</b>으로 로그인하세요.</li>
+<li>왼쪽 위 <b class="k">제목 없는 프로젝트</b>를 눌러 이름을 <b>SAY SHINE 단어앱</b>으로 바꾸고 <b>이름 바꾸기</b>를 누르세요.<br><span class="small">이름을 바꿔 두면 다음 단계 권한 화면에서 헷갈리지 않아요.</span></li></ol>
+<a class="btn" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">🚀 Apps Script 새 프로젝트 열기</a>
+<div class="scr"><div class="wb"><i></i><i></i><i></i><span class="url">script.google.com/…/edit</span></div>
+<div class="gs"><span style="color:#1a73e8;font-weight:900">⟨/⟩</span><span class="ttl hl">제목 없는 프로젝트<span class="tag">1</span></span><span class="sp"></span><span class="gbtn blue">배포 ▾</span></div>
+<div class="ed"><div class="side">📄 파일<br>&nbsp; Code.gs</div><div class="code"><span class="ln">1</span>function myFunction() {<br><span class="ln">2</span>&nbsp;<br><span class="ln">3</span>}</div></div></div>
+<div class="cap">새 프로젝트 화면 · ① 이름을 눌러 「SAY SHINE 단어앱」으로 바꾸기</div>
+<label class="done"><input type="checkbox">✅ 프로젝트 이름을 바꿨어요</label></div>
+
+<!-- 3 -->
+<div class="card" data-s="3"><h2><span class="n">3</span>코드 붙여넣고 저장하기<span class="t">1분</span></h2>
+<ol><li>가운데 코드 칸을 한 번 클릭하고 <b class="k">Ctrl + A</b> (맥은 ⌘ + A) → 원래 있던 글이 모두 파랗게 선택돼요.</li>
+<li><b class="k">Ctrl + V</b> (맥은 ⌘ + V) → 1번에서 복사한 코드로 바뀌어요.</li>
+<li>위쪽 <b class="k">💾 저장</b> 아이콘을 누르세요. (또는 Ctrl + S)</li></ol>
+<div class="scr"><div class="gs"><span class="ttl">SAY SHINE 단어앱</span><span class="gbtn hl">💾<span class="tag">3</span></span><span class="gbtn">▶ 실행</span><span class="sel">myFunction ▾</span><span class="sp"></span><span class="gbtn blue">배포 ▾</span></div>
+<div class="ed"><div class="side">📄 파일<br>&nbsp; Code.gs</div><div class="code hl" style="outline-offset:-4px"><span class="ln">1</span>/**<br><span class="ln">2</span>&nbsp;* PHONICS VOCABULARY LAB ↔ 구글 시트 자동저장<br><span class="ln">3</span>&nbsp;* 제작: 스텔라원장<br><span class="ln">…</span>&nbsp;… (약 260줄) <span class="tag">2</span></div></div></div>
+<div class="cap">② 코드가 「/** PHONICS VOCABULARY LAB…」로 시작하면 성공 · ③ 저장</div>
+<div class="note">💡 <code>function myFunction()</code> 글자가 남아 있으면 안 돼요. 꼭 <b>모두 지운 뒤</b> 붙여넣기 하세요.</div>
+<label class="done"><input type="checkbox">✅ 붙여넣고 저장했어요</label></div>
+
+<!-- 4 -->
+<div class="card" data-s="4"><h2><span class="n">4</span>setup 실행하기<span class="t">30초</span></h2>
+<ol><li>▶ 실행 버튼 오른쪽의 <b class="k">함수 선택 칸</b>을 눌러 <b>setup</b>을 고르세요.</li>
+<li><b class="k">▶ 실행</b>을 누르세요.</li></ol>
+<div class="scr"><div class="gs"><span class="ttl">SAY SHINE 단어앱</span><span class="gbtn">💾</span><span class="gbtn hl">▶ 실행<span class="tag">2</span></span><span class="sel hl">setup ▾<span class="tag">1</span></span><span class="sp"></span><span class="gbtn blue">배포 ▾</span></div></div>
+<div class="cap">① setup 고르기 → ② 실행</div>
+<div class="note">💡 setup은 <b>처음 한 번만</b> 실행해요. 학생 시트와 강사 키를 만들어 주는 버튼이에요.</div>
+<label class="done"><input type="checkbox">✅ setup을 골라 실행을 눌렀어요</label></div>
+
+<!-- 5 -->
+<div class="card" data-s="5"><h2><span class="n">5</span>권한 허용하기 <span style="font-size:14px;color:#e8453c">(가장 많이 막히는 곳)</span><span class="t">1분</span></h2>
+<div>처음 실행하면 구글이 「이 코드가 원장님 시트를 써도 되나요?」 하고 물어요. 아래 순서대로 누르면 돼요.</div>
+<div class="gray">
+<div class="dlg"><h4>승인 필요</h4>이 프로젝트에서 내 데이터에 액세스할 수 있는 권한이 필요합니다.<div class="row"><span class="gbtn">취소</span><span class="gbtn blue hl">권한 검토<span class="tag">1</span></span></div></div>
+<div class="dlg"><h4>계정 선택</h4><div class="fld hl">👤 학원 구글 계정 <span>@gmail.com</span><span class="tag">2</span></div></div>
+<div class="dlg"><h4>⚠ Google에서 확인하지 않은 앱</h4>이 앱은 Google에서 확인하지 않았습니다…<div style="margin-top:8px"><span class="lnk hl">고급<span class="tag">3</span></span></div><div style="margin-top:6px"><span class="lnk hl">SAY SHINE 단어앱(으)로 이동(안전하지 않음)<span class="tag">4</span></span></div><div class="row"><span class="gbtn blue">안전한 페이지로 돌아가기</span></div></div>
+<div class="dlg"><h4>SAY SHINE 단어앱에서 내 Google 계정에 액세스하려고 합니다</h4><div class="chk"><i></i> <b>모두 선택</b><span class="tag">5</span></div><div style="margin:4px 0 0 20px" class="small">스프레드시트 보기·수정 · 외부 서비스에 연결 …</div><div class="row"><span class="gbtn">취소</span><span class="gbtn blue hl">계속 / 허용<span class="tag">6</span></span></div></div>
+</div>
+<div class="cap">① 권한 검토 → ② 학원 계정 → ③ 고급 → ④ ○○(으)로 이동 → ⑤ 체크 칸이 보이면 「모두 선택」 → ⑥ 계속(허용)</div>
+<div class="warn">😮 「안전하지 않음」이라는 말에 놀라지 마세요. 원장님이 직접 만든(복사한) 코드라서 구글 심사를 받지 않았다는 뜻이에요. 이 코드는 <b>원장님 구글 드라이브의 「단어앱 학생기록」 시트만</b> 다루고, 메일·사진·다른 파일은 건드리지 않아요.</div>
+<div class="note">💡 ⑤번 체크 칸은 계정에 따라 안 나올 수도 있어요. 나오면 <b>반드시 「모두 선택」</b>을 해야 해요. 하나라도 빠지면 기록 저장이 안 돼요.</div>
+<label class="done"><input type="checkbox">✅ 허용까지 눌렀어요</label></div>
+
+<!-- 6 -->
+<div class="card" data-s="6"><h2><span class="n">6</span>「설치 완료」 확인하기<span class="t">30초</span></h2>
+<div>아래쪽 <b>실행 로그</b>에 이렇게 나오면 성공이에요.</div>
+<div class="scr"><div class="log"><div class="h">실행 로그</div>
+<span class="lv">알림</span>실행이 시작됨<br>
+<span class="lv">정보</span><span class="hl">설치 완료 · 강사 키: kit-●●●●●●●●●●●●</span><br>
+<span class="lv">정보</span>학생 명단 시트: https://docs.google.com/spreadsheets/d/…<br>
+<span class="lv">알림</span>실행이 완료됨</div></div>
+<ul><li>구글 드라이브에 <b>「단어앱 학생기록」</b> 시트가 새로 생겼어요. (로그의 시트 주소를 눌러도 열려요)</li>
+<li>시트에는 <b>학생 · 안내</b> 탭이 있어요. <b>강사 키</b>는 「안내」 탭에 적혀 있으니 따로 적어 두지 않아도 돼요.</li></ul>
+<div class="warn">🔒 <b>강사 키는 아무에게도 보내지 마세요.</b> SAY &amp; SHINE 담당자에게도 필요 없어요. 강사 키를 아는 사람은 학생 기록을 볼 수 있어요.</div>
+<div class="note">💡 로그에 빨간 글씨가 나오거나 권한 창이 또 뜨면, 4번으로 돌아가 <b>▶ 실행</b>을 한 번 더 눌러 주세요.</div>
+<label class="done"><input type="checkbox">✅ 「설치 완료」를 봤어요</label></div>
+
+<!-- 7 -->
+<div class="card" data-s="7"><h2><span class="n">7</span>웹 앱으로 배포하기<span class="t">2분</span></h2>
+<ol><li>오른쪽 위 파란 <b class="k">배포 ▾</b> → <b class="k">새 배포</b></li>
+<li>「유형 선택」 옆 <b class="k">⚙️ 톱니바퀴</b> → <b class="k">웹 앱</b></li>
+<li>설명: 아무거나 (예: 첫 배포)<br>
+<b>다음 사용자 인증 정보로 실행</b> → <b class="k">나</b><br>
+<b>액세스 권한이 있는 사용자</b> → <b class="k">모든 사용자</b></li>
+<li><b class="k">배포</b> 누르기 (권한 창이 또 뜨면 5번처럼 허용)</li></ol>
+<div class="gray">
+<div class="dlg"><h4>새 배포</h4>
+<div style="display:flex;gap:12px"><div style="width:120px;font-size:12.5px;color:#5a6378">유형 선택 <span class="hl" style="padding:0 3px">⚙️<span class="tag">2</span></span><div style="margin-top:6px;font-weight:700;color:#1a73e8">웹 앱</div></div>
+<div style="flex:1"><div class="fld"><span>설명</span>첫 배포</div>
+<div class="small">다음 사용자 인증 정보로 실행</div><div class="fld hl">나 (학원 계정) ▾<span class="tag">3</span></div>
+<div class="small">액세스 권한이 있는 사용자</div><div class="fld hl">모든 사용자 ▾<span class="tag">3</span></div></div></div>
+<div class="row"><span class="gbtn">취소</span><span class="gbtn blue hl">배포<span class="tag">4</span></span></div></div></div>
+<div class="warn">⚠ <b>「모든 사용자」</b>를 꼭 골라 주세요. 「Google 계정이 있는 모든 사용자」나 「나만」을 고르면 아이들이 앱에 못 들어가요.<br>
+<span class="small">걱정 마세요. 학생 PIN과 강사 키가 있어야만 기록을 볼 수 있게 만들어져 있어요.</span></div>
+<label class="done"><input type="checkbox">✅ 배포를 눌렀어요</label></div>
+
+<!-- 8 -->
+<div class="card" data-s="8"><h2><span class="n">8</span>웹 앱 주소 보내기<span class="t">1분</span></h2>
+<div>배포가 끝나면 <b>웹 앱 URL</b>이 나와요. 옆의 <b class="k">복사</b>를 누르고 <b class="k">완료</b>를 누르세요.</div>
+<div class="gray"><div class="dlg"><h4>새 배포 (완료 화면)</h4><div class="small">배포 ID</div><div class="fld"><span>AKfycb…</span>복사</div>
+<div class="small">웹 앱 · URL</div><div class="fld hl" style="font-size:12px">https://script.google.com/macros/s/AKfy…/exec<b style="color:#1a73e8">복사</b><span class="tag">!</span></div><div class="row"><span class="gbtn blue">완료</span></div></div></div>
+<div class="cap">「배포 ID」가 아니라 <b>웹 앱 URL</b>을 복사해요 (…/exec 로 끝나는 주소)</div>
+<div style="margin-top:12px;font-weight:700">👇 복사한 주소를 여기에 붙여넣어 보세요 (맞는 주소인지 확인해 드려요)</div>
+<input id="hn" class="inp" placeholder="학원 이름 (예: 해피잉글리시)" oninput="mk()">
+<input id="url" class="inp" placeholder="https://script.google.com/macros/s/…/exec" oninput="mk()">
+<div id="chkRes"></div>
+<pre id="msg" style="display:none"></pre>
+<div id="sendBox" style="display:none"><button class="btn gold" onclick="cpEl('msg')">📋 담당자에게 보낼 메시지 복사</button><span class="small">→ 카톡에 붙여넣어 SAY &amp; SHINE 담당자에게 보내 주세요.</span></div>
+<div class="small" style="margin-top:6px">※ 이 칸에 적은 내용은 어디에도 저장·전송되지 않아요. 메시지 만들기에만 써요.</div>
+<label class="done"><input type="checkbox">✅ 담당자에게 웹 앱 주소를 보냈어요</label>
+<div class="ok" style="margin-top:12px">🎉 <b>설치 끝!</b> 담당자가 <b>학원 전용 링크 2개</b>(단어앱·흘려듣기)를 보내 드려요. 그동안 「단어앱 학생기록」 시트의 <b>학생</b> 탭에 학생 이름·반·PIN을 적어 두세요. → <a href="sayshine_start.html">시작 페이지 5번부터</a></div>
+</div>
+
+<!-- 막혔을 때 -->
+<div class="card" id="trouble"><h2>❓ 막혔을 때</h2>
+<table>
+<tr><th>이렇게 보여요</th><th>이렇게 하세요</th></tr>
+<tr><td>붙여넣기를 해도 아무것도 안 생겨요</td><td>1번 노란 버튼을 다시 누른 뒤, 코드 칸을 한 번 클릭하고 Ctrl + V를 눌러 주세요.</td></tr>
+<tr><td>함수 선택 칸에 setup이 없어요</td><td>저장(💾)을 안 한 거예요. 저장을 누르면 나타나요.</td></tr>
+<tr><td>「SyntaxError」 빨간 글씨가 나와요</td><td>원래 있던 <code>function myFunction()</code>이 남아 있거나 코드가 잘렸어요. Ctrl + A로 모두 지우고 다시 붙여넣기 → 저장.</td></tr>
+<tr><td>「이 앱은 차단되었습니다」가 나와요</td><td>학교·회사 계정(구글 워크스페이스)은 관리자가 막아 둔 경우가 있어요. <b>개인 Gmail 계정</b>으로 다시 해 주세요.</td></tr>
+<tr><td>「고급」 링크가 안 보여요</td><td>창 왼쪽 아래 작은 글씨 <b>고급</b>을 찾아 주세요. 창이 작으면 아래로 스크롤해야 보여요.</td></tr>
+<tr><td>권한 창이 안 뜨고 멈췄어요</td><td>브라우저가 팝업을 막았어요. 주소창 오른쪽의 🚫 아이콘 → <b>항상 허용</b> → 다시 ▶ 실행.</td></tr>
+<tr><td>로그인 계정이 여러 개라 꼬였어요</td><td>크롬 <b>시크릿 창</b>(Ctrl + Shift + N)에서 학원 계정 하나로만 로그인하고 처음부터 해 주세요.</td></tr>
+<tr><td>주소가 …/dev 로 끝나요</td><td>「테스트 배포」 주소예요. <b>배포 → 새 배포</b>로 다시 만들어 …/exec 주소를 보내 주세요.</td></tr>
+<tr><td>웹 앱 주소를 잃어버렸어요</td><td>Apps Script → <b>배포 ▾ → 배포 관리</b>에서 웹 앱 URL을 다시 복사할 수 있어요.</td></tr>
+<tr><td>Apps Script 프로젝트를 다시 찾고 싶어요</td><td><a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com/home</a> → 「SAY SHINE 단어앱」</td></tr>
+<tr><td>그래도 안 돼요</td><td>화면을 사진 찍어 담당자에게 보내 주세요. 원격으로 같이 설치해 드려요.</td></tr>
+</table>
+<div class="note">🔁 나중에 코드가 새로 나오면 담당자가 따로 안내해 드려요. 그때도 웹 앱 주소는 바뀌지 않게 업데이트하는 방법을 알려 드려요.</div>
+</div>
+
+<footer>SAY &amp; SHINE · Every sound becomes a sentence. · 제작: 스텔라원장</footer>
+</main><div id="toast"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요')},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('복사했어요')})}
+function cpCode(b){b.textContent='불러오는 중…';fetch('sales_kit/vocablab_sheet_code.txt?v=1').then(function(r){return r.text()}).then(function(t){cp(t);b.textContent='✅ 코드 복사됨'}).catch(function(){b.textContent='📋 학원용 코드 복사';toast('다시 눌러 주세요')})}
+function cpEl(id){cp(document.getElementById(id).innerText)}
+/* 체크 진행 저장 (이 기기에만) */
+var KEY='ss_install_v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var cards=[].slice.call(document.querySelectorAll('.card[data-s]'));
+function upd(){var n=0;cards.forEach(function(c){var on=c.querySelector('.done input').checked;c.classList.toggle('fin',on);if(on)n++});
+document.getElementById('pt').textContent=n+' / '+cards.length+' 완료';document.getElementById('pb').style.width=(n/cards.length*100)+'%'}
+cards.forEach(function(c){var i=c.querySelector('.done input'),s=c.dataset.s;i.checked=!!st[s];i.addEventListener('change',function(){st[s]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();if(i.checked){var nx=c.nextElementSibling;if(nx&&nx.dataset.s)nx.scrollIntoView({behavior:'smooth',block:'start'})}})});
+upd();
+/* 웹앱 주소 확인 */
+function mk(){var u=document.getElementById('url').value.trim(),h=document.getElementById('hn').value.trim(),r=document.getElementById('chkRes'),m=document.getElementById('msg'),b=document.getElementById('sendBox');
+m.style.display=b.style.display='none';if(!u){r.textContent='';return}
+var ok=/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/exec\/?$/.test(u);
+if(/\/dev\/?$/.test(u)){r.innerHTML='<span style="color:#c0392b">❌ …/dev 주소예요. 배포 → 새 배포로 만든 …/exec 주소를 붙여넣어 주세요.</span>';return}
+if(/docs\.google\.com\/spreadsheets/.test(u)){r.innerHTML='<span style="color:#c0392b">❌ 시트 주소예요. Apps Script 배포 후 나온 웹 앱 URL(…/exec)이 필요해요.</span>';return}
+if(/^AKfy/.test(u)){r.innerHTML='<span style="color:#c0392b">❌ 배포 ID예요. 그 아래 칸의 웹 앱 URL을 복사해 주세요.</span>';return}
+if(!ok){r.innerHTML='<span style="color:#c0392b">❌ 주소가 조금 달라요. https://script.google.com/macros/s/ 로 시작하고 /exec 로 끝나야 해요.</span>';return}
+r.innerHTML='<span style="color:#2e9b57">✅ 맞는 주소예요!</span>';
+m.textContent='[SAY & SHINE 설치 완료]\n학원: '+(h||'(학원 이름)')+'\n웹 앱 주소: '+u+'\n학원 전용 링크 부탁드려요!';
+m.style.display='block';b.style.display='block'}
+</script></body></html>
