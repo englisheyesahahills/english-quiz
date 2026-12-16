@@ -85,13 +85,14 @@ function home(){
     if(b.dataset.a==='links')links(a);else if(b.dataset.a==='edit')form(a);else if(confirm(a.name+' 이용 기간을 '+plus1y(a.end&&a.end>today?a.end:today)+'까지 늘릴까요?'))upd({code:a.code,end:plus1y(a.end&&a.end>today?a.end:today),on:true})}});
 }
 function firstMsg(){return '원장님, SAY & SHINE PHONICS 단어앱 + 흘려듣기 영상을 구매해 주셔서 감사합니다.\n\n아래 시작 페이지의 순서대로 설치해 주세요. (PC에서 약 5분)\n'+new URL('sayshine_start.html',location.href).href+'\n\n설치가 끝나면 4번에 나오는 「웹 앱 주소」(…/exec로 끝나는 주소)를 보내 주세요.\n받는 대로 학원 전용 링크 2개를 보내 드릴게요.'}
-function msg(a){return '원장님, '+a.name+' SAY & SHINE 전용 링크입니다.\n\n📚 단어앱 (PHONICS '+lvText(a)+')\n'+link('phonics_vocab.html',a.code)+'\n\n🎬 흘려듣기 영상\n'+link('phonics_listen.html',a.code)+'\n\n'+(a.end?'이용 기간: '+(a.start||'')+' ~ '+a.end+'\n\n':'')+'학생 등록과 학부모 안내 방법은 시작 페이지 5~6번을 봐 주세요.\n궁금한 점은 언제든 연락 주세요!'}
+function msg(a){return '원장님, '+a.name+' SAY & SHINE 전용 링크입니다.\n\n📚 단어앱 (PHONICS '+lvText(a)+')\n'+link('phonics_vocab.html',a.code)+'\n\n🎬 흘려듣기 영상\n'+link('phonics_listen.html',a.code)+'\n\n📅 월간 학습 리포트 (선생님용 · 학부모께 매달 보내기)\n'+link('monthly_report.html',a.code)+'\n\n'+(a.end?'이용 기간: '+(a.start||'')+' ~ '+a.end+'\n\n':'')+'학생 등록과 학부모 안내 방법은 시작 페이지 5~6번을 봐 주세요.\n궁금한 점은 언제든 연락 주세요!'}
 function links(a){open_('<h2>🔗 '+esc(a.name)+'</h2>'+
   '<label>단어앱</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_vocab.html',a.code))+'"></div><div class="row"><button class="sm" id="c1">복사</button><a href="'+esc(link('phonics_vocab.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
   '<label>흘려듣기 영상</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_listen.html',a.code))+'"></div><div class="row"><button class="sm" id="c2">복사</button><a href="'+esc(link('phonics_listen.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
+  '<label>월간 학습 리포트 (선생님용)</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('monthly_report.html',a.code))+'"></div><div class="row"><button class="sm" id="c4">복사</button><a href="'+esc(link('monthly_report.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
   '<label>원장님께 보낼 안내문</label><pre>'+esc(msg(a))+'</pre><div class="row"><button class="pri" id="c3">안내문 복사</button><button id="x">닫기</button></div>');
   document.getElementById('c1').onclick=function(){copy(link('phonics_vocab.html',a.code))};document.getElementById('c2').onclick=function(){copy(link('phonics_listen.html',a.code))};
-  document.getElementById('c3').onclick=function(){copy(msg(a))};document.getElementById('x').onclick=close_}
+  document.getElementById('c3').onclick=function(){copy(msg(a))};document.getElementById('c4').onclick=function(){copy(link('monthly_report.html',a.code))};document.getElementById('x').onclick=close_}
 function form(a){var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:true};
   open_('<h2>'+(n?'＋ 새 학원 등록':'✏️ '+esc(a.name))+'</h2>'+
   '<label>학원명</label><input type="text" id="f_name" value="'+esc(a.name)+'" placeholder="예: 해피영어학원">'+
