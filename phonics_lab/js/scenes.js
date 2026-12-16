@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — lesson scenes for AI-QV PHONICS 1A
+/* SAY & SHINE PHONICS — lesson scenes for PHONICS 1A
    Every scene = a game the teacher runs in English + a Teacher/Kids talk strip. */
 (function () {
   const SPL = window.SPL, html = SPL.html, I = SPL.Icon, Btn = SPL.Btn, Card = SPL.Card, Act = SPL.Act;
