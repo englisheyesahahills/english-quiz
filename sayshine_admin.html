@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAY & SHINE 원장님 관리</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Lexend:wght@800&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 구매 학원 원장님 관리 페이지 · 제작: 스텔라원장
+     sayshine_admin.html?k=학원코드 → 앱·리포트·시험·학생 현황을 한곳에서. 강사 키는 이 기기에만 저장(단어앱과 같은 칸). -->
+<style>
+:root{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--ink:#263553;--mute:#6B7590;--cream:#FFF8EA;--line:#E7DCC4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;font-size:15px}
+.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;padding:20px 18px 18px;border-bottom:5px solid var(--gold);position:relative}
+.hero .logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:15px;letter-spacing:1px}.hero .logo span{color:var(--gold)}
+.hero h1{margin:4px 0 0;font-size:23px}
+.hero p{margin:2px 0 0;font-size:13px;color:#C9D3EE}
+.hero img{position:absolute;right:14px;bottom:10px;width:68px;height:68px}
+main{max-width:900px;margin:0 auto;padding:4px 12px 50px}
+h2{font-size:17px;color:var(--navy);margin:20px 4px 8px}
+h2 small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 13px;text-decoration:none;color:var(--ink);position:relative}
+.tile:hover{border-color:var(--blue)}
+.tile .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px}
+.tile b{display:block;font-size:15.5px;color:var(--navy)}
+.tile small{display:block;font-size:12.5px;color:var(--mute);line-height:1.45}
+.tile .cp{margin-top:6px;font:700 12px "Noto Sans KR",sans-serif;border:1.5px solid #DCE2F0;background:#fff;border-radius:999px;padding:3px 10px;color:var(--navy);cursor:pointer}
+.tile.off{opacity:.55}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:#F7F4EC;border-radius:12px;padding:8px 10px}
+.kpi small{display:block;font-size:12px;color:var(--mute)}.kpi b{font-size:21px;color:var(--navy)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+select,input{font:15px "Noto Sans KR",sans-serif;color:var(--ink);border:1.5px solid #D8DEEA;border-radius:10px;padding:7px 10px;background:#fff}
+button{font:700 14px "Noto Sans KR",sans-serif;border-radius:10px;border:2px solid #DCE2F0;background:#fff;color:var(--navy);padding:7px 12px;cursor:pointer}
+button.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{padding:7px 8px;border-bottom:1px solid #EEE7D8;text-align:left;white-space:nowrap}
+th{font-size:12.5px;color:var(--mute);font-weight:700;background:#FBF8F1}
+td.n{font-weight:700}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.t-ok{background:#E3F6EA;color:#1F7A44}.t-warn{background:#FFF1D6;color:#8A5A00}.t-bad{background:#FDE8E8;color:#9A2F2F}.t-gray{background:#EEF0F4;color:#6B7590}
+.msg{font-size:13px;color:var(--mute);margin-top:6px}
+.err{color:#B4442C}
+pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px 12px;font:14px/1.65 "Noto Sans KR",sans-serif;margin:8px 0 0}
+.todo li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:50;font-size:14px;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:20px 0 30px}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.tile{flex-direction:column;gap:6px}.hero img{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="logo">SAY <span>&amp;</span> SHINE</div><h1 id="acName">원장님 관리 페이지</h1><p>앱 · 학생 현황 · 리포트 · 시험을 한곳에서</p><img src="vocab_media/img/lumi.png" alt=""></div>
+<main id="main"><div class="card" style="margin-top:14px">불러오는 중…</div></main>
+<footer>SAY &amp; SHINE · Every sound becomes a sentence · 제작: 스텔라원장</footer>
+<div id="toast"></div>
+<script src="academies.js?v=3"></script>
+<script src="kit_resolve.js?v=1"></script>
+<script>
+(function () {
+'use strict';
+var main = document.getElementById('main');
+var A = null, CODE = '', PREFIX = '', DATA = null, ERR = '';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function copy(t) {
+  function fb() { var x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(x); x.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} x.remove(); return ok; }
+  return (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(t).then(function () { return true; }, fb) : Promise.resolve(fb())).then(function (ok) { toast(ok ? '복사했어요' : '복사가 안 됐어요'); });
+}
+function post(body) {
+  return fetch(A.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+    .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw new Error(d.error || '서버 오류'); return d; });
+}
+function url(file) { return new URL(file, location.href).href.split('?')[0] + '?k=' + encodeURIComponent(CODE); }
+function tkey() { return ls(PREFIX + 'tkey') || ''; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function daysAgo(s) { if (!s) return null; return Math.round((Date.parse(today()) - Date.parse(s)) / 864e5); }
+
+/* ---------- 메뉴 ---------- */
+var MENU = [
+  ['수업 · 숙제', [
+    ['📚', '#DDF0FF', '단어앱', '아이들 학습 · 선생님 화면(평가·채점·결과 보내기)', 'phonics_vocab.html', 1],
+    ['🎬', '#FDE7EF', '흘려듣기 영상', '하루 한 편 · 수업 시작 1분 · 집에서 듣기', 'phonics_listen.html', 1]
+  ]],
+  ['평가 · 학부모 리포트', [
+    ['📝', '#FFF1C2', '교재 시험 (OMR)', 'UNIT 시험 · 교재 한 권 종합 시험 · 종이 답 입력', 'sayshine_test.html', 0],
+    ['📅', '#E5F7EC', '월간 학습 리포트', '기록 자동 + 관찰 ★ → 학부모님께 매달 보내기', 'monthly_report.html', 0]
+  ]],
+  ['관리 · 도움말', [
+    ['🗂️', '#EEF2FA', '학생 명단 시트', '학생 추가 · 반 이동 · PIN · 숨기기', '#sheet', 0],
+    ['🏫', '#E3F6EA', '설치 · 사용 안내', '처음 설치 순서 · 학생 등록 · 아이들 안내', 'sayshine_start.html', 0]
+  ]]
+];
+function menuHTML() {
+  return MENU.map(function (g) {
+    return '<h2>' + esc(g[0]) + '</h2><div class="grid">' + g[1].map(function (m) {
+      var href = m[4] === '#sheet' ? (A.sheet && A.sheet !== '#' ? A.sheet : '') : (m[4] === 'sayshine_start.html' ? m[4] : url(m[4]));
+      return '<a class="tile' + (href ? '' : ' off') + '" ' + (href ? 'href="' + esc(href) + '" target="_blank" rel="noopener"' : '') + '><span class="ic" style="background:' + m[1] + '">' + m[0] + '</span><span><b>' + esc(m[2]) + '</b><small>' + esc(href ? m[3] : '시트 주소가 아직 등록되지 않았어요. 담당자에게 알려 주세요.') + '</small>' +
+        (m[5] ? '<button type="button" class="cp" data-cp="' + esc(url(m[4])) + '">아이들 링크 복사</button>' : '') + '</span></a>';
+    }).join('') + '</div>';
+  }).join('');
+}
+
+/* ---------- 학생 현황 ---------- */
+function summarize(u) {
+  var p = (u.data && u.data.progress) || {}, as = (u.data && u.data.assessments) || [];
+  var m = today().slice(0, 7), uniq = function (a) { return (a || []).filter(function (x, i, r) { return r.indexOf(x) === i; }); };
+  var act = uniq(p.activityDays).sort();
+  var score = function (a) { var s = 0, mx = 0, pend = 0; (a.items || []).forEach(function (it) { mx += +it.max || 0; if (it.score == null) pend++; else s += +it.score || 0; }); return { s: s, pend: pend }; };
+  var done = as.filter(function (a) { return a.status !== 'in-progress'; }).sort(function (a, b) { return (b.submittedAt || 0) - (a.submittedAt || 0); });
+  var last = done[0];
+  return { name: u.name, cls: u.cls, last: act[act.length - 1] || '', mDays: act.filter(function (d) { return d.slice(0, 7) === m; }).length,
+    mission: uniq(p.missionDays).filter(function (d) { return d.slice(0, 7) === m; }).length,
+    learned: Object.keys(p.words || {}).filter(function (k) { return p.words[k] && p.words[k].learned; }).length,
+    score: last ? score(last).s : null, scoreDate: last ? last.date : '',
+    pending: done.filter(function (a) { return a.status === 'submitted'; }).length };
+}
+function statusHTML() {
+  if (!A.api) return '<div class="card"><b>체험용 링크예요.</b><div class="msg">실제 학원 링크에서는 여기에 반별 학생 현황(최근 학습, 이번 달 학습 일수, 최근 평가, 채점 대기)이 나와요.</div></div>';
+  if (!tkey()) return '<div class="card"><b>🔑 강사 키를 한 번만 넣어 주세요</b><div class="msg">구글 시트 「단어앱 학생기록」 → 「안내」 탭 맨 위의 강사 키 (kit-로 시작). 단어앱 선생님 화면에 넣은 키와 같아요. 이 기기에만 저장돼요.</div>' +
+    (ERR ? '<div class="msg err">' + esc(ERR) + '</div>' : '') +
+    '<div class="tools" style="margin-top:8px"><input id="kin" placeholder="kit-…" style="width:220px"><button class="navy" id="kbtn">확인</button></div></div>';
+  if (!DATA) return '<div class="card">' + (ERR ? '<span class="err">' + esc(ERR) + '</span> <button id="re">다시 시도</button>' : '학생 기록을 불러오는 중…') + '</div>';
+  var cls = DATA.map(function (x) { return x.cls; }).filter(function (x, i, r) { return r.indexOf(x) === i; }).sort();
+  var sel = ls(PREFIX + 'admin_cls'); if (cls.indexOf(sel) < 0) sel = '';
+  var list = DATA.filter(function (x) { return !sel || x.cls === sel; }).sort(function (a, b) { return a.cls.localeCompare(b.cls, 'ko') || a.name.localeCompare(b.name, 'ko'); });
+  var td = today();
+  var todayN = list.filter(function (x) { return x.last === td; }).length;
+  var idle = list.filter(function (x) { var d = daysAgo(x.last); return d === null || d >= 7; }).length;
+  var pend = list.reduce(function (s, x) { return s + x.pending; }, 0);
+  var h = '<div class="card"><div class="tools"><select id="cls"><option value="">전체 반 (' + DATA.length + '명)</option>' + cls.map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><button id="re">🔄 새로고침</button></div>';
+  h += '<div class="kpis"><div class="kpi"><small>학생</small><b>' + list.length + '</b></div><div class="kpi"><small>오늘 학습</small><b>' + todayN + '</b></div><div class="kpi"><small>7일 넘게 쉼</small><b>' + idle + '</b></div><div class="kpi"><small>채점 대기</small><b>' + pend + '</b></div></div>';
+  h += '<div class="tbl"><table><tr><th>이름</th><th>반</th><th>최근 학습</th><th>이번 달</th><th>미션</th><th>외운 단어</th><th>최근 평가</th></tr>';
+  list.forEach(function (x) {
+    var d = daysAgo(x.last), tag = d === null ? '<span class="tag t-gray">기록 없음</span>' : d === 0 ? '<span class="tag t-ok">오늘</span>' : d < 7 ? '<span class="tag t-ok">' + d + '일 전</span>' : '<span class="tag t-bad">' + d + '일 전</span>';
+    h += '<tr><td class="n">' + esc(x.name) + '</td><td>' + esc(x.cls) + '</td><td>' + tag + '</td><td>' + x.mDays + '일</td><td>' + x.mission + '일</td><td>' + x.learned + '개</td><td>' +
+      (x.score == null ? '-' : x.score + '점') + (x.pending ? ' <span class="tag t-warn">채점 대기</span>' : '') + '</td></tr>';
+  });
+  h += '</table></div><div class="msg">채점 대기는 단어앱 선생님 화면 → 평가 관리에서 채점하세요. 7일 넘게 쉰 아이는 학부모님께 한 번 안내해 주세요.</div></div>';
+  return h;
+}
+function load() {
+  if (!A.api || !tkey()) return render();
+  DATA = null; ERR = ''; render();
+  post({ action: 'teacherPull', key: tkey() }).then(function (d) {
+    DATA = (d.students || []).filter(function (u) { return !u.hidden && u.name && u.cls; }).map(summarize); render();
+  }).catch(function (e) {
+    if (/키/.test(e.message)) { ls(PREFIX + 'tkey', null); ERR = '강사 키가 맞지 않아요. 시트 「안내」 탭을 다시 확인해 주세요.'; }
+    else ERR = '학원 시트에 연결하지 못했어요. (' + e.message + ')';
+    render();
+  });
+}
+
+/* ---------- 이번 달 할 일 · 안내문 ---------- */
+function todoHTML() {
+  var d = new Date().getDate();
+  var items = [
+    '학생이 새로 오면 시트 「학생」 탭에 이름 · 반 · PIN을 한 줄 추가',
+    '매주: 단어앱 평가 채점 → 📤 결과 보내기',
+    '단원 · 교재 한 권이 끝나면: 교재 시험 보기 → 결과 링크 보내기',
+    (d >= 25 || d <= 7 ? '<b>지금 할 때예요 👉</b> ' : '') + '매달 말 ~ 다음 달 초: 월간 학습 리포트 보내기'
+  ];
+  var msg = '[SAY & SHINE 집에서 하는 파닉스]\n\n📚 단어앱 (하루 10분 Daily Mission)\n' + url('phonics_vocab.html') + '\n\n🎬 흘려듣기 영상 (하루 한 편)\n' + url('phonics_listen.html') + '\n\n들어가는 법: I\'m a student → 반 → 이름 → PIN(학원에서 알려 드린 4자리)';
+  return '<h2>할 일 · 안내문</h2><div class="grid" style="grid-template-columns:1fr"><div class="card"><b>✅ 이렇게 운영해요</b><ul class="todo">' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="card"><b>💬 학부모 단톡방 안내문</b><pre>' + esc(msg) + '</pre><div class="tools" style="margin-top:8px"><button class="navy" id="cpMsg">안내문 복사</button></div><div class="msg">PIN은 단톡방에 올리지 말고 학부모님께 한 분씩 알려 주세요.</div></div></div>';
+}
+
+function render() {
+  document.getElementById('acName').textContent = (A.name && A.name !== '체험용' ? A.name + ' ' : '') + '원장님 관리';
+  main.innerHTML = '<h2>학생 현황<small>단어앱 기록 · 이번 달</small></h2>' + statusHTML() + menuHTML() + todoHTML() +
+    '<div class="msg" style="text-align:center;margin-top:18px">이 페이지를 휴대폰 홈 화면 · PC 즐겨찾기에 추가해 두면 편해요.' + (A.end ? ' · 이용 기간 ~ ' + esc(A.end) : '') + '</div>';
+  main.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); copy(b.getAttribute('data-cp')); }; });
+  var cm = document.getElementById('cpMsg'); if (cm) cm.onclick = function () { copy(main.querySelector('pre').textContent); };
+  var re = document.getElementById('re'); if (re) re.onclick = load;
+  var cs = document.getElementById('cls'); if (cs) cs.onchange = function () { ls(PREFIX + 'admin_cls', this.value); render(); };
+  var kb = document.getElementById('kbtn');
+  if (kb) kb.onclick = function () {
+    var k = document.getElementById('kin').value.trim(); if (!k) return;
+    kb.disabled = true;
+    post({ action: 'ping', key: k }).then(function () { ls(PREFIX + 'tkey', k); toast('강사 키를 저장했어요'); load(); })
+      .catch(function (e) { ERR = /키/.test(e.message) ? '강사 키가 맞지 않아요. 시트 「안내」 탭을 확인해 주세요.' : '연결이 안 돼요: ' + e.message; render(); });
+  };
+}
+
+kitResolve(function (c, why) {
+  if (!c) { document.body.innerHTML = kitStopPage(why); return; }
+  A = c; CODE = c.code; PREFIX = String(c.code).replace(/[^a-zA-Z0-9]/g, '') + '_vocab_';
+  load();
+});
+})();
+</script>
+</body>
+</html>

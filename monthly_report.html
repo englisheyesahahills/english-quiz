@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월간 학습 리포트 만들기 · SAY & SHINE</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 월간 학습 리포트 (선생님용) · 제작: 스텔라원장
+     단어앱 선생님 화면을 쓰는 기기에서 여세요. 학습 기록은 학원 구글 시트(「단어앱 학생기록」)에서 불러오고,
+     선생님 입력(관찰 ★·한 줄 평)은 이 기기에만 저장됩니다. 판매 학원: monthly_report.html?k=학원코드 -->
+<style>
+:root{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--ink:#263553;--mute:#6B7590;--cream:#FFF8EA;--line:#E7DCC4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;font-size:15px}
+header{background:var(--navy);color:#fff;padding:16px 18px 14px;border-bottom:5px solid var(--gold)}
+header .ac{color:var(--gold);font-weight:700;font-size:13px}
+header h1{margin:2px 0 0;font-size:21px}
+header p{margin:2px 0 0;font-size:13px;color:#C9D3EE}
+main{max-width:880px;margin:0 auto;padding:4px 12px 110px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.bar label{font-size:12px;color:var(--mute);display:block}
+input,select,textarea{font:15px "Noto Sans KR",sans-serif;color:var(--ink);border:1.5px solid #D8DEEA;border-radius:10px;padding:8px 10px;background:#fff}
+textarea{width:100%;resize:vertical;min-height:62px}
+input[type=number]{width:74px}
+button{font:700 14px "Noto Sans KR",sans-serif;border-radius:10px;border:2px solid #DCE2F0;background:#fff;color:var(--navy);padding:8px 12px;cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold)}
+button.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--mute);margin-top:8px}
+.msg.err{color:#B4442C}
+details summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid2 .full{grid-column:1/-1}
+.f label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:2px;font-weight:700}
+.f input:not([type=number]),.f select{width:100%}
+.stu{position:relative}
+.stu .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.stu .nm{font-size:18px;font-weight:800;color:var(--navy)}
+.stu .sent{font-size:12px;background:#E3F6EA;color:#1F7A44;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:#EEF2FA;border-radius:999px;padding:3px 10px;font-size:13px}
+.chip.warn{background:#FFF1D6;color:#8A5A00}
+.rowi{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;align-items:center}
+.rowi .f{display:flex;align-items:center;gap:6px}.rowi .f label{margin:0}
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.obs .o{background:#F7F4EC;border-radius:12px;padding:7px 8px;text-align:center}
+.obs .o b{font-size:13px;display:block}
+.obs .o .sb{display:flex;justify-content:center;gap:2px}
+.obs .o .sb button{border:0;background:none;font-size:26px;line-height:1;padding:2px 3px;color:#D5D5D5}
+.obs .o .sb button.on{color:var(--gold);text-shadow:0 0 1px #B98A00}
+.obs .o small{display:block;font-size:11.5px;color:var(--mute);min-height:16px}
+.cm{display:flex;gap:6px;margin-top:10px;align-items:flex-start}
+.cm textarea{flex:1}
+.acts{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;flex-wrap:wrap}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,234,.96);border-top:1.5px solid var(--line);padding:10px 12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:10}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.empty img{width:80px}
+.modal{position:fixed;inset:0;background:rgba(14,22,48,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
+.modal .box{background:#fff;border-radius:18px;width:100%;max-width:480px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0;padding:14px 16px;background:var(--navy);color:#fff;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.modal h3 button{background:none;border:0;color:#fff;font-size:22px;padding:0 4px}
+.modal .pv{overflow:auto;flex:1;background:#F3F1EA}
+.modal .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.modal .bt .wide{grid-column:1/-1}
+.modal .ms{padding:0 14px 12px;font-size:13px;color:#56607A;text-align:center;min-height:18px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:200;font-size:14px;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.obs .o .sb button{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="ac" id="acName">SAY &amp; SHINE</div><h1>📅 월간 학습 리포트 만들기</h1><p>단어앱 기록은 자동으로 · 선생님은 관찰 ★과 한 줄 평만</p></header>
+<main id="main"><div class="empty">불러오는 중…</div></main>
+<div class="foot" id="foot" hidden><button class="main" id="allBtn">📋 이 반 전체 링크 복사</button><button id="helpBtn">❔ 사용 방법</button></div>
+<div id="toast"></div>
+<script src="academies.js?v=3"></script>
+<script src="kit_resolve.js?v=1"></script>
+<script src="monthly_report.js?v=2"></script>
+<script>
+(function () {
+'use strict';
+var esc = MR.esc;
+var st0 = document.createElement('style'); st0.textContent = MR.CSS; document.head.appendChild(st0);
+
+/* ---------- 학원 설정 ---------- */
+var params = new URLSearchParams(location.search);
+var RAW_K = (params.get('k') || '').trim();
+/* 코드 없이 열면 우리 학원 단어앱(stella_vocab_lab.html) 기록을 씁니다 */
+var HOME_API = 'https://script.google.com/macros/s/AKfycbw9dTA864Y8UQqoow5XvkIpToH5xgLgScsXNpfL7wY88-5T1STj_Z4eKJiXXlPjoIf8/exec';
+var ACAD = null, PREFIX = '', API = '', LEVELS = [];
+var main = document.getElementById('main');
+
+var COURSES = [
+  ['1A', 'PHONICS 1A', '알파벳 26자의 이름과 대표 소리를 익혀요. (Aa~Zz 첫소리 단어)'],
+  ['1B', 'PHONICS 1B', '자음 소리 Bb~Zz를 정확히 듣고 말해요. 첫소리로 단어를 찾아요.'],
+  ['2A', 'PHONICS 2A', '단모음 a · e · i 소리와 짧은 단어 읽기 (cat, bed, pig)'],
+  ['2B', 'PHONICS 2B', '단모음 o · u 소리와 1~2권 종합 복습 (hot, sun)'],
+  ['3A', 'PHONICS 3A', '장모음 (magic e) 소리와 단어 읽기 (cake, bike, rope)'],
+  ['3B', 'PHONICS 3B', '블렌드·다이그래프 (bl, st, sh, ch, th) 소리 읽기'],
+  ['4A', 'PHONICS 4A', '모음 팀 (ai, ee, oa) 소리와 문장 읽기'],
+  ['4B', 'PHONICS 4B', 'R통제 모음 (ar, or, er) 소리와 짧은 글 읽기']
+];
+var HOME_HELP = '· 단어앱 Daily Mission을 하루 10분, 주 5일 해 주세요.\n· 흘려듣기 영상을 저녁에 하루 한 편 틀어 주세요. 따라 말하면 크게 칭찬해 주세요.\n· 배운 단어를 보면 "이건 무슨 소리로 시작해?" 하고 물어봐 주세요.';
+
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function post(api, body) {
+  return fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+    .then(function (r) { return r.json(); }).then(function (d) { if (!d.ok) throw new Error(d.error || '서버 오류'); return d; });
+}
+function localDay(t) { var d = new Date(Number(t)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dayStr(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+function thisMonth() { var d = new Date(); if (d.getDate() <= 7) d.setDate(0); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+
+/* ---------- 선생님 입력 저장 (이 기기) ---------- */
+var SAVE = {};
+function saveKey() { return PREFIX + 'monthly_v1'; }
+function loadSave() { try { SAVE = JSON.parse(ls(saveKey()) || '{}') || {}; } catch (e) { SAVE = {}; } SAVE.months = SAVE.months || {}; }
+function persist() { ls(saveKey(), JSON.stringify(SAVE)); }
+function monthBox(m) { var b = SAVE.months[m] || (SAVE.months[m] = { cls: {}, stu: {} }); b.cls = b.cls || {}; b.stu = b.stu || {}; return b; }
+function clsSet(m, cid) {
+  var b = monthBox(m), c = b.cls[cid];
+  if (!c) {
+    /* 지난달 설정을 이어받기 */
+    var prev = Object.keys(SAVE.months).filter(function (x) { return x < m && SAVE.months[x].cls && SAVE.months[x].cls[cid]; }).sort().pop();
+    var p = prev ? SAVE.months[prev].cls[cid] : null;
+    c = b.cls[cid] = { lv: p ? p.lv : (LEVELS[0] || '1A'), nx: '', hp: p ? p.hp : HOME_HELP, mt: p ? p.mt : 20, lt: p ? p.lt : 20, bn: '', bt: 100, en: '' };
+    /* 1A·1B는 한 권이 한 달 과정 → 지난달 기록이 있으면 다음 과정으로 넘겨 둠 (선생님이 바꿀 수 있음) */
+    if (p) { var ids = COURSES.map(function (x) { return x[0]; }), i = ids.indexOf(p.lv); if (i >= 0 && i < ids.length - 1) c.lv = ids[i + 1]; }
+    c.nx = nextCourse(c.lv);
+  }
+  return c;
+}
+function nextCourse(lv) { var i = COURSES.map(function (x) { return x[0]; }).indexOf(lv), nx = COURSES[Math.min(i + 1, COURSES.length - 1)]; return nx[1] + ': ' + nx[2]; }
+function stuSet(m, sid) { var b = monthBox(m); return b.stu[sid] || (b.stu[sid] = { ls: '', bs: '', ob: [0, 0, 0], cm: '', sent: 0 }); }
+
+/* ---------- 단어앱 기록 ---------- */
+var M = null;         // {classes, students, progress, assessments, words}
+var EXAMS = [];       // [{name, cls, title, score, total, at, kind}]
+var SRC = '';
+function fromLocal() {
+  var s = null; try { s = JSON.parse(ls(PREFIX + 'lab_v1') || 'null'); } catch (e) {}
+  if (!s || !s.students) return null;
+  var words = {}; (s.words || []).forEach(function (w) { words[w.id] = w; });
+  /* 반은 이름으로 구분 (시트에서 불러온 기록과 같은 설정을 쓰도록) */
+  var cn = {}; (s.classes || []).forEach(function (c) { cn[c.id] = c.name; });
+  return { classes: (s.classes || []).map(function (c) { return { id: 'c_' + c.name, name: c.name }; }),
+    students: (s.students || []).filter(function (u) { return cn[u.classId] != null; }).map(function (u) { return { id: u.id, name: u.name, classId: 'c_' + cn[u.classId], cls: cn[u.classId] }; }),
+    progress: s.progress || {}, assessments: s.assessments || [], words: words };
+}
+function fromPull(d, local) {
+  var cls = [], students = [], progress = {}, as = [];
+  (d.students || []).forEach(function (u) {
+    if (u.hidden || !u.name || !u.cls) return;
+    var cid = 'c_' + u.cls, sid = 'n_' + u.id;
+    if (!cls.some(function (c) { return c.id === cid; })) cls.push({ id: cid, name: u.cls });
+    students.push({ id: sid, name: u.name, classId: cid, cls: u.cls });
+    var dt = u.data || {};
+    if (dt.progress) progress[sid] = dt.progress;
+    (dt.assessments || []).forEach(function (a) { var x = Object.assign({}, a); x.studentId = sid; as.push(x); });
+  });
+  return { classes: cls, students: students, progress: progress, assessments: as, words: local ? local.words : {} };
+}
+function wordOf(id) {
+  var w = M.words[id];
+  if (w) return [w.emoji || '', w.word || id, w.korean || ''];
+  return ['', String(id).replace(/^[a-z0-9]+-/, ''), ''];
+}
+function asScore(a) {
+  var sc = 0, mx = 0, pend = 0;
+  (a.items || []).forEach(function (it) { mx += Number(it.max) || 0; if (it.score === null || it.score === undefined) pend++; else sc += Number(it.score) || 0; });
+  return { score: sc, max: mx, pending: pend };
+}
+function usable(a) { return a.status === 'confirmed' || (a.status === 'submitted' && asScore(a).pending === 0); }
+
+/* ---------- 교재 시험 (SAY & SHINE 테스트 「시험결과」 탭) ---------- */
+function loadExams() {
+  EXAMS = [];
+  if (!API || !tkey()) return Promise.resolve();
+  return fetch('sayshine_tests/catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (cat) {
+    var tests = (cat.tests || []).filter(function (t) { return !LEVELS.length || LEVELS.indexOf(String(t.level).toUpperCase()) >= 0; });
+    return Promise.all(tests.map(function (t) {
+      return post(API, { action: 'examList', key: tkey(), exam: t.id }).then(function (d) {
+        (d.list || []).forEach(function (x) { EXAMS.push({ name: x.name, cls: x.cls, title: x.title || t.title, rid: x.rid || '', score: x.score, total: x.total, at: x.at, kind: t.kind === 'book' ? 'b' : 'u' }); });
+      }).catch(function () {});
+    }));
+  }).catch(function () {});
+}
+
+/* ---------- 학생 한 명의 이번 달 리포트 ---------- */
+function build(stu, m) {
+  var inM = function (d) { return String(d || '').slice(0, 7) === m; };
+  var c = clsSet(m, stu.classId), s = stuSet(m, stu.id), p = M.progress[stu.id] || {};
+  var wordsP = p.words || {};
+  var uniq = function (a) { return (a || []).filter(function (x, i, arr) { return arr.indexOf(x) === i; }); };
+  var o = { v: 1, ac: acName(), n: stu.name, c: clsName(stu.classId), m: m };
+  if (ACAD && ACAD.code) o.k = ACAD.code;
+  var cs = COURSES.filter(function (x) { return x[0] === c.lv; })[0]; o.lv = cs ? cs[1] : (c.lv || '');
+  o.st = { d: uniq(p.activityDays).filter(inM).length, md: uniq(p.missionDays).filter(inM).length, mt: Number(c.mt) || 0,
+    wl: Object.keys(wordsP).filter(function (k) { return wordsP[k] && wordsP[k].learned; }).length,
+    wp: Object.keys(wordsP).filter(function (k) { var w = wordsP[k]; return w && w.lastDay != null && inM(dayStr(w.lastDay)); }).length,
+    s: p.stars || 0 };
+  /* 단어 평가 */
+  var mine = M.assessments.filter(function (a) { return a.studentId === stu.id && usable(a); }).sort(function (a, b) { return (a.date || '').localeCompare(b.date || '') || (a.submittedAt || 0) - (b.submittedAt || 0); });
+  var mon = mine.filter(function (a) { return inM(a.date); });
+  var before = mine.filter(function (a) { return String(a.date || '').slice(0, 7) < m; });
+  o.vt = mon.map(function (a) { return [a.date, asScore(a).score]; });
+  o.vp = before.length ? asScore(before[before.length - 1]).score : null;
+  if (mon.length) {
+    o.sec = [1, 2, 3, 4, 5].map(function (sec) {
+      var sc = 0, mx = 0;
+      mon.forEach(function (a) { (a.items || []).forEach(function (it) { if (it.section === sec) { mx += Number(it.max) || 0; sc += Number(it.score) || 0; } }); });
+      return mx ? Math.round(sc / mx * 100) : null;
+    });
+    var cnt = {};
+    mon.forEach(function (a) { (a.items || []).forEach(function (it) { if (it.wordId && it.score != null && Number(it.score) < Number(it.max)) cnt[it.wordId] = (cnt[it.wordId] || 0) + 1; }); });
+    o.ww = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 8).map(wordOf);
+  }
+  /* 교재 시험 */
+  var ex = EXAMS.filter(function (e) { return e.name === stu.name && (!stu.cls || e.cls === stu.cls) && inM(localDay(e.at)); })
+    .sort(function (a, b) { return a.at - b.at; })
+    .map(function (e) { return [e.title, e.score, e.total, localDay(e.at), e.kind, e.rid || '']; });
+  if (c.bn && String(s.bs).trim() !== '') ex.push([c.bn, Number(s.bs), Number(c.bt) || 100, '', 'b']);
+  if (ex.length) { o.ex = ex; if (c.en) o.en = c.en; }
+  /* 흘려듣기 · 관찰 · 목표 */
+  if (String(s.ls).trim() !== '') o.ls = [Number(s.ls) || 0, Number(c.lt) || 0];
+  o.ob = (s.ob || []).slice(0, 3);
+  if (s.cm) o.cm = s.cm;
+  if (c.nx) o.nx = c.nx;
+  if (c.hp) o.hp = c.hp;
+  return o;
+}
+
+/* 한 줄 평 자동 문장 (선생님이 고쳐 쓰는 초안) */
+function suggest(o) {
+  var out = [];
+  var ob = o.ob || [], st = o.st || {};
+  if (st.mt && st.md >= st.mt * 0.8) out.push('이번 달 Daily Mission을 꾸준히 해 주어 단어가 빠르게 늘었어요.');
+  else if (st.d >= 8) out.push('집에서도 단어앱을 ' + st.d + '일이나 학습했어요.');
+  else out.push('다음 달에는 집에서 단어앱 학습 날을 조금 더 늘려 보면 좋겠어요.');
+  if (ob[0] === 3) out.push('비슷한 소리도 정확하게 구별해요.');
+  else if (ob[0] === 1) out.push('비슷한 소리를 구별하는 연습을 수업에서 더 하고 있어요.');
+  if (ob[1] === 3) out.push('소리를 또박또박 자신 있게 따라 말해요.');
+  if (ob[2] === 3) out.push('배운 단어로 문장을 만들어 말하는 모습이 아주 멋져요.');
+  else if (ob[2] === 1) out.push('문장 말하기는 짧은 문장부터 차근차근 연습 중이에요.');
+  var bk = (o.ex || []).filter(function (e) { return e[4] === 'b'; })[0];
+  if (bk) out.push(MR.pct(bk[1], bk[2]) >= 90 ? '교재 종합 시험도 훌륭하게 마쳤어요!' : '교재 종합 시험에서 틀린 소리는 다음 달에 다시 짚어 줄게요.');
+  if (o.vt && o.vt.length && o.vp != null && o.vt[o.vt.length - 1][1] > o.vp) out.push('단어 평가 점수도 지난달보다 올랐어요.');
+  return out.join(' ');
+}
+
+/* ---------- 화면 ---------- */
+var CUR = { m: thisMonth(), cid: '' };
+function acName() { return (SAVE.ac != null && SAVE.ac !== '') ? SAVE.ac : (ACAD && ACAD.name && ACAD.name !== '체험용' ? ACAD.name : ''); }
+function clsName(cid) { var c = M.classes.filter(function (x) { return x.id === cid; })[0]; return c ? c.name : ''; }
+function stuList() { return M.students.filter(function (s) { return s.classId === CUR.cid; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); }); }
+function tkey() { return ls(PREFIX + 'tkey') || ''; }
+
+function render() {
+  document.getElementById('acName').textContent = acName() || 'SAY & SHINE';
+  if (!M || !M.students.length) return renderEmpty();
+  var withStu = M.classes.filter(function (c) { return M.students.some(function (s) { return s.classId === c.id; }); });
+  if (!withStu.some(function (c) { return c.id === CUR.cid; })) CUR.cid = (withStu[0] || {}).id || '';
+  var c = clsSet(CUR.m, CUR.cid); persist();
+  var h = '<div class="card"><div class="bar">' +
+    '<div><label>리포트 월</label><input type="month" id="mon" value="' + esc(CUR.m) + '"></div>' +
+    '<div><label>반</label><select id="cls">' + withStu.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === CUR.cid ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>' +
+    (API ? '<div><button id="pull">🔄 시트에서 최신 기록 불러오기</button></div>' : '') +
+    '</div><div class="msg" id="src">' + esc(SRC) + '</div></div>';
+
+  h += '<div class="card"><details' + (c.nx ? '' : ' open') + '><summary>⚙️ 반 공통 설정 <span class="msg">(과정 · 다음 달 목표 · 목표 일수 · 교재 시험)</span></summary><div class="grid2">' +
+    '<div class="f"><label>리포트 맨 위 학원 이름</label><input id="acIn" value="' + esc(acName()) + '" placeholder="예: OO영어학원"></div>' +
+    '<div class="f"><label>지금 배우는 과정</label><select id="lv">' + COURSES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === c.lv ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div class="f"><label>Daily Mission 목표 (일/월)</label><input type="number" min="0" max="31" id="mt" value="' + esc(c.mt) + '"></div>' +
+    '<div class="f"><label>흘려듣기 목표 (일/월)</label><input type="number" min="0" max="31" id="lt" value="' + esc(c.lt) + '"></div>' +
+    '<div class="f full"><label>🎯 다음 달에 배울 내용 <button type="button" id="nxNext" style="padding:2px 8px;font-size:12px;margin-left:4px">다음 과정으로 채우기</button></label><textarea id="nx">' + esc(c.nx) + '</textarea></div>' +
+    '<div class="f full"><label>🏠 집에서 이렇게 도와주세요</label><textarea id="hp" style="min-height:84px">' + esc(c.hp) + '</textarea></div>' +
+    '<div class="f full" style="border-top:1.5px dashed var(--line);padding-top:10px"><label>📘 교재 한 권 종합 시험 (이번 달에 봤다면 이름을 적고, 학생별 점수 칸에 입력)</label>' +
+    '<div class="bar"><input id="bn" style="flex:1;min-width:200px" placeholder="예: PHONICS 1A 종합 시험" value="' + esc(c.bn) + '"><span>만점 <input type="number" id="bt" min="1" value="' + esc(c.bt) + '"></span></div>' +
+    '<textarea id="en" style="margin-top:6px;min-height:46px" placeholder="(선택) 시험 안내 한 줄 · 예: 1A 26개 소리를 모두 다룬 종합 시험이에요.">' + esc(c.en) + '</textarea>' +
+    '<div class="msg">SAY &amp; SHINE 테스트(태블릿·종이 답 입력)로 본 시험은 「시험결과」 탭에서 자동으로 들어가요.</div></div>' +
+    '</div></details></div>';
+
+  var list = stuList();
+  list.forEach(function (stu) { h += stuCard(stu); });
+  main.innerHTML = h;
+  document.getElementById('foot').hidden = false;
+  bindTop(); list.forEach(bindStu);
+}
+function stuCard(stu) {
+  var o = build(stu, CUR.m), s = stuSet(CUR.m, stu.id), c = clsSet(CUR.m, stu.classId);
+  var chips = ['📚 학습 ' + o.st.d + '일', '🚀 미션 ' + o.st.md + (o.st.mt ? '/' + o.st.mt : '') + '일', '⭐ 외운 단어 ' + o.st.wl + '개'];
+  if (o.vt && o.vt.length) chips.push('📝 평가 ' + o.vt.map(function (t) { return t[1]; }).join('·') + '점');
+  else chips.push('📝 이번 달 평가 없음');
+  (o.ex || []).forEach(function (e) { chips.push((e[4] === 'b' ? '📘 ' : '🧪 ') + e[0] + ' ' + e[1] + '/' + e[2]); });
+  var pend = M.assessments.filter(function (a) { return a.studentId === stu.id && String(a.date || '').slice(0, 7) === CUR.m && !usable(a) && a.status !== 'in-progress'; }).length;
+  var h = '<div class="card stu" data-id="' + esc(stu.id) + '"><div class="hd"><div><span class="nm">' + esc(stu.name) + '</span>' + (s.sent ? '<span class="sent">✓ 보냄</span>' : '') + '</div></div>';
+  h += '<div class="chips">' + chips.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + (pend ? '<span class="chip warn">채점 확정 전 평가 ' + pend + '개 (빠짐)</span>' : '') + '</div>';
+  h += '<div class="rowi"><div class="f"><label>🎬 흘려듣기</label><input type="number" min="0" max="31" class="i-ls" value="' + esc(s.ls) + '" placeholder="-">일</div>' +
+    (c.bn ? '<div class="f"><label>📘 ' + esc(c.bn) + '</label><input type="number" min="0" class="i-bs" value="' + esc(s.bs) + '" placeholder="-">/ ' + esc(c.bt) + '</div>' : '') + '</div>';
+  h += '<div class="obs">' + MR.OBS.map(function (x, i) {
+    var v = s.ob[i] || 0;
+    return '<div class="o" data-i="' + i + '"><b>' + esc(x[0]) + '</b><div class="sb">' + [1, 2, 3].map(function (k) { return '<button type="button" data-v="' + k + '" class="' + (k <= v ? 'on' : '') + '" aria-label="' + k + '점">★</button>'; }).join('') + '</div><small>' + esc(MR.STAR_TXT[v] || '눌러서 선택') + '</small></div>';
+  }).join('') + '</div>';
+  h += '<div class="cm"><textarea class="i-cm" placeholder="선생님 한 줄 평 (학부모님께 보여요)">' + esc(s.cm) + '</textarea><button type="button" class="b-sg" title="기록과 ★로 초안 만들기">✨ 자동<br>문장</button></div>';
+  h += '<div class="acts"><button type="button" class="b-pv">👀 미리보기</button><button type="button" class="main b-send">📤 학부모에게 보내기</button></div></div>';
+  return h;
+}
+function bindTop() {
+  var m = CUR.m;
+  document.getElementById('mon').onchange = function () { if (this.value) { CUR.m = this.value; render(); } };
+  document.getElementById('cls').onchange = function () { CUR.cid = this.value; render(); };
+  var pb = document.getElementById('pull'); if (pb) pb.onclick = function () { pull(true); };
+  var c = clsSet(m, CUR.cid);
+  function bindIn(id, key, num, rerender) {
+    var e = document.getElementById(id);
+    e.addEventListener(rerender ? 'change' : 'input', function () { c[key] = num ? (this.value === '' ? '' : Number(this.value)) : this.value; persist(); if (rerender) render(); });
+  }
+  bindIn('mt', 'mt', true, true); bindIn('lt', 'lt', true, false); bindIn('nx', 'nx'); bindIn('hp', 'hp'); bindIn('bn', 'bn', false, true); bindIn('bt', 'bt', true, true); bindIn('en', 'en');
+  document.getElementById('lv').onchange = function () { c.lv = this.value; persist(); };
+  document.getElementById('nxNext').onclick = function () {
+    c.nx = nextCourse(c.lv); document.getElementById('nx').value = c.nx; persist();
+  };
+  document.getElementById('acIn').addEventListener('input', function () { SAVE.ac = this.value.trim(); persist(); document.getElementById('acName').textContent = acName() || 'SAY & SHINE'; });
+}
+function bindStu(stu) {
+  var card = main.querySelector('.stu[data-id="' + CSS.escape(stu.id) + '"]'); if (!card) return;
+  var s = stuSet(CUR.m, stu.id);
+  card.querySelector('.i-ls').addEventListener('input', function () { s.ls = this.value; persist(); });
+  var bs = card.querySelector('.i-bs'); if (bs) bs.addEventListener('input', function () { s.bs = this.value; persist(); });
+  card.querySelector('.i-cm').addEventListener('input', function () { s.cm = this.value; persist(); });
+  card.querySelectorAll('.obs .o').forEach(function (box) {
+    var i = Number(box.getAttribute('data-i'));
+    box.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        var v = Number(b.getAttribute('data-v')); s.ob[i] = s.ob[i] === v ? 0 : v; persist();
+        box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', Number(x.getAttribute('data-v')) <= s.ob[i]); });
+        box.querySelector('small').textContent = MR.STAR_TXT[s.ob[i]] || '눌러서 선택';
+      };
+    });
+  });
+  card.querySelector('.b-sg').onclick = function () {
+    var t = card.querySelector('.i-cm'), o = build(stu, CUR.m);
+    if (t.value.trim() && !confirm('지금 적힌 한 줄 평을 자동 문장으로 바꿀까요?')) return;
+    t.value = s.cm = suggest(o); persist();
+  };
+  card.querySelector('.b-pv').onclick = function () { openModal(stu, false); };
+  card.querySelector('.b-send').onclick = function () { openModal(stu, true); };
+}
+
+function checkReady(o) {
+  var miss = [];
+  if (!(o.ob || []).some(function (x) { return x; })) miss.push('수업 관찰 ★');
+  if (!o.cm) miss.push('한 줄 평');
+  return miss;
+}
+function openModal(stu, send) {
+  var o = build(stu, CUR.m), s = stuSet(CUR.m, stu.id);
+  var bg = document.createElement('div'); bg.className = 'modal';
+  bg.innerHTML = '<div class="box"><h3>' + (send ? '📤 학부모에게 보내기' : '👀 미리보기') + ' · ' + esc(stu.name) + '<button type="button" class="x">×</button></h3><div class="pv">' + MR.render(o) + '</div>' +
+    (send ? '<div class="bt"><button class="main wide b-sh" disabled>카카오톡 등으로 보내기</button><button class="b-msg" disabled>안내문+링크 복사</button><button class="b-ln" disabled>링크만 복사</button><button class="wide b-op" disabled>학부모 화면 열기 (인쇄·PDF)</button></div>' : '') +
+    '<div class="ms"></div></div>';
+  document.body.appendChild(bg);
+  function close() { bg.remove(); }
+  bg.querySelector('.x').onclick = close; bg.onclick = function (e) { if (e.target === bg) close(); };
+  var ms = bg.querySelector('.ms'); function say(t) { ms.textContent = t; }
+  var miss = checkReady(o); if (miss.length) say('⚠️ 아직 ' + miss.join(', ') + '이(가) 비어 있어요.');
+  if (!send) return;
+  MR.viewUrl(o).then(function (url) {
+    var msg = MR.message(o, url);
+    bg.querySelectorAll('.bt button').forEach(function (b) { b.disabled = false; });
+    var sh = bg.querySelector('.b-sh');
+    if (!navigator.share) { sh.disabled = true; sh.textContent = '이 기기는 바로 보내기가 안 돼요 → 아래 버튼 사용'; }
+    function mark() { s.sent = Date.now(); persist(); var c = main.querySelector('.stu[data-id="' + CSS.escape(stu.id) + '"] .hd > div'); if (c && !c.querySelector('.sent')) c.insertAdjacentHTML('beforeend', '<span class="sent">✓ 보냄</span>'); }
+    sh.onclick = function () { navigator.share({ title: '월간 학습 리포트', text: msg }).then(function () { mark(); say('보냈어요.'); }, function (e) { if (e && e.name !== 'AbortError') { MR.copy(msg); mark(); say('바로 보내기가 안 돼서 안내문을 복사했어요. 카톡에 붙여넣기 하세요.'); } }); };
+    bg.querySelector('.b-msg').onclick = function () { MR.copy(msg).then(function (ok) { if (ok) mark(); say(ok ? '안내문과 링크를 복사했어요. 학부모님 카톡 대화창에 붙여넣기 하세요.' : '복사가 안 됐어요. 학부모 화면을 열어 주소를 복사해 주세요.'); }); };
+    bg.querySelector('.b-ln').onclick = function () { MR.copy(url).then(function (ok) { if (ok) mark(); say(ok ? '링크를 복사했어요.' : '복사가 안 됐어요.'); }); };
+    bg.querySelector('.b-op').onclick = function () { window.open(url, '_blank'); };
+  });
+}
+function copyAll() {
+  var list = stuList();
+  if (!list.length) return;
+  var notReady = list.filter(function (stu) { return checkReady(build(stu, CUR.m)).length; });
+  if (notReady.length && !confirm('관찰 ★이나 한 줄 평이 빈 학생이 ' + notReady.length + '명 있어요 (' + notReady.map(function (x) { return x.name; }).join(', ') + ').\n그래도 전체 링크를 복사할까요?')) return;
+  Promise.all(list.map(function (stu) { var o = build(stu, CUR.m); return MR.viewUrl(o).then(function (u) { return '■ ' + stu.name + '\n' + u; }); })).then(function (rows) {
+    return MR.copy(rows.join('\n\n')).then(function (ok) { toast(ok ? rows.length + '명의 리포트 링크를 복사했어요. 단톡방이 아니라 한 분씩 보내 주세요.' : '복사하지 못했어요'); });
+  });
+}
+function renderEmpty(err) {
+  document.getElementById('foot').hidden = true;
+  var h = '<div class="card empty"><img src="vocab_media/img/lumi.png" alt=""><h2 style="color:var(--navy)">학생 기록이 아직 없어요</h2>';
+  if (err) h += '<p class="msg err">' + esc(err) + '</p>';
+  if (API) {
+    h += '<p>학원 구글 시트 「안내」 탭의 <b>강사 키</b>를 넣으면 학생 기록을 바로 불러와요.<br><span class="msg">(단어앱 선생님 화면에 넣은 키와 같아요. 이 기기에 한 번만 넣으면 돼요.)</span></p>' +
+      '<div class="bar" style="justify-content:center"><input id="kin" placeholder="강사 키 (kit-…)" style="width:220px"><button class="navy" id="kbtn">확인</button></div>';
+  } else {
+    h += '<p>이 기기에서 <b>단어앱</b>을 열어 학생이 학습하면, 그 기록으로 리포트를 만들 수 있어요.</p>';
+  }
+  main.innerHTML = h + '</div>';
+  var kb = document.getElementById('kbtn');
+  if (kb) kb.onclick = function () {
+    var k = document.getElementById('kin').value.trim(); if (!k) return;
+    kb.disabled = true;
+    post(API, { action: 'ping', key: k }).then(function () { ls(PREFIX + 'tkey', k); pull(true); })
+      .catch(function (e) { kb.disabled = false; toast(/키/.test(e.message) ? '강사 키가 맞지 않아요. 시트 「안내」 탭을 확인해 주세요.' : '연결이 안 돼요: ' + e.message); });
+  };
+}
+function pull(manual) {
+  var local = fromLocal();
+  if (!API || !tkey()) {
+    M = local; SRC = local ? '이 기기에 저장된 단어앱 기록으로 만들었어요.' : '';
+    return Promise.resolve(render());
+  }
+  var pb = document.getElementById('pull'); if (pb) { pb.disabled = true; pb.textContent = '불러오는 중…'; }
+  return post(API, { action: 'teacherPull', key: tkey() }).then(function (d) {
+    M = fromPull(d, local);
+    return loadExams().then(function () {
+      var t = new Date();
+      SRC = '학원 시트에서 ' + t.getHours() + ':' + String(t.getMinutes()).padStart(2, '0') + '에 불러왔어요.' + (EXAMS.length ? ' (시험 결과 ' + EXAMS.length + '건 포함)' : '');
+      render(); if (manual) toast('최신 기록을 불러왔어요.');
+    });
+  }).catch(function (e) {
+    if (/키/.test(e.message)) { ls(PREFIX + 'tkey', null); M = null; return renderEmpty('강사 키가 바뀌었어요. 다시 넣어 주세요.'); }
+    M = local; SRC = '⚠️ 시트에 연결하지 못해 이 기기에 저장된 기록으로 만들었어요. (' + e.message + ')';
+    if (M) render(); else renderEmpty('시트에 연결하지 못했어요: ' + e.message);
+  });
+}
+
+document.getElementById('allBtn').onclick = copyAll;
+document.getElementById('helpBtn').onclick = function () {
+  var bg = document.createElement('div'); bg.className = 'modal';
+  bg.innerHTML = '<div class="box"><h3>❔ 사용 방법<button type="button" class="x">×</button></h3><div class="pv" style="background:#fff;padding:14px 18px;font-size:14.5px"><ol style="padding-left:20px;margin:0">' +
+    '<li><b>리포트 월</b>과 <b>반</b>을 고르세요. (매달 1~7일에 열면 지난달이 먼저 나와요)</li>' +
+    '<li><b>반 공통 설정</b>에서 과정, 다음 달에 배울 내용, 집에서 도와주실 점을 확인하세요. 다음 달에도 이어서 쓰여요.</li>' +
+    '<li>학습한 날, Daily Mission, 외운 단어, 단어 평가는 <b>단어앱 기록에서 자동</b>으로 들어가요.</li>' +
+    '<li>학생마다 <b>관찰 ★ 3개</b>를 누르고 <b>한 줄 평</b>을 적으세요. ✨ 자동 문장으로 초안을 만든 뒤 고쳐 써도 돼요.</li>' +
+    '<li>흘려듣기는 집에서 본 날을 학부모님께 확인해 숫자로 적어 주세요. (비우면 리포트에 안 나와요)</li>' +
+    '<li>교재 한 권이 끝난 달에는 <b>종합 시험</b> 이름을 적고 점수를 넣으세요. SAY &amp; SHINE 테스트로 본 시험은 자동으로 들어가요.</li>' +
+    '<li><b>📤 학부모에게 보내기</b> → 카톡으로 한 분씩 보내 주세요. 링크를 받은 사람은 누구나 볼 수 있으니 단톡방에는 올리지 마세요.</li>' +
+    '</ol><p class="msg">선생님이 적은 ★과 한 줄 평은 이 기기에만 저장돼요. 같은 기기·같은 브라우저에서 이어서 작성해 주세요.</p></div></div>';
+  document.body.appendChild(bg);
+  bg.querySelector('.x').onclick = function () { bg.remove(); }; bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+};
+
+/* ---------- 시작 ---------- */
+function start() { loadSave(); pull(false); }
+if (!RAW_K) {
+  PREFIX = 'stella_vocab_'; API = HOME_API; LEVELS = [];
+  start();
+} else {
+  kitResolve(function (c, why) {
+    if (!c) { document.body.innerHTML = kitStopPage(why); return; }
+    ACAD = c; PREFIX = String(c.code).replace(/[^a-zA-Z0-9]/g, '') + '_vocab_'; API = c.api || '';
+    LEVELS = (c.levels || []).map(function (x) { return String(x).toUpperCase(); });
+    start();
+  });
+}
+})();
+</script>
+</body>
+</html>

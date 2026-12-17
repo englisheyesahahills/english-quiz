@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월간 학습 리포트</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="📅 우리 아이 월간 학습 리포트">
+<meta property="og:description" content="이번 달 학습 기록, 수업 관찰, 다음 달 목표를 확인해 보세요. · SAY &amp; SHINE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<!-- 학부모용 월간 리포트 보기 · 내용은 주소 # 뒤에 담겨 있고 서버에 저장되지 않습니다 · 제작: 스텔라원장 -->
+<style>
+body{margin:0;background:#FFF8EA;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:560px;margin:0 auto;background:#FFF8EA;min-height:100vh}
+.btns{display:flex;gap:8px;padding:14px}
+.btns button{flex:1;font:700 15px "Noto Sans KR",sans-serif;padding:13px 8px;border-radius:12px;border:2px solid #DCE2F0;background:#fff;color:#16285A;cursor:pointer}
+.btns button.main{background:#F5C542;border-color:#F5C542}
+.err{padding:60px 20px;text-align:center;color:#263553;line-height:1.7}
+@media print{.btns{display:none}body,.wrap{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="err">리포트를 불러오는 중…</div></div>
+<script src="monthly_report.js?v=2"></script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var st = document.createElement('style'); st.textContent = MR.CSS; document.head.appendChild(st);
+  function fail(msg) { app.innerHTML = '<div class="err"><img src="vocab_media/img/lumi.png" alt="" style="width:80px"><h2>리포트를 열 수 없어요</h2><p>' + MR.esc(msg) + '</p></div>'; }
+  var code = location.hash.slice(1);
+  if (!code) { fail('받으신 링크 전체가 주소창에 들어갔는지 확인해 주세요.'); return; }
+  MR.decode(code).then(function (o) {
+    document.title = (o.n || '') + ' · ' + MR.monthLabel(o.m) + ' 학습 리포트';
+    app.innerHTML = MR.render(o) + '<div class="btns"><button class="main" id="pr">🖨️ 인쇄 · PDF 저장</button><button id="sh">🔗 링크 복사</button></div>';
+    document.getElementById('pr').onclick = function () { window.print(); };
+    document.getElementById('sh').onclick = function () {
+      var b = this;
+      MR.copy(location.href).then(function (ok) { b.textContent = ok ? '✅ 복사했어요' : '복사가 안 됐어요'; setTimeout(function () { b.textContent = '🔗 링크 복사'; }, 2000); });
+    };
+  }).catch(function (e) {
+    fail(e && e.message === 'old' ? '휴대폰 브라우저가 오래되어 열리지 않아요. 브라우저(크롬·사파리)를 업데이트한 뒤 다시 열어 주세요.' : '링크가 잘렸거나 잘못되었어요. 학원에 다시 요청해 주세요.');
+  });
+})();
+</script>
+</body>
+</html>
