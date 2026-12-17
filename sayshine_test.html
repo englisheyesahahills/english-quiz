@@ -43,7 +43,7 @@ h1{font-size:22px;margin:6px 0 4px}.sub{color:var(--soft);font-size:14px;margin:
 .q-pic{width:96px;height:96px;object-fit:contain;background:#FAF7F0;border-radius:14px}
 .q-word{font-family:Lexend,sans-serif;font-size:38px;font-weight:800;letter-spacing:2px}.q-word u{text-decoration:none;border-bottom:4px solid var(--blue);color:var(--blue)}
 .q-big{font-family:Lexend,sans-serif;font-size:56px;font-weight:800;color:var(--navy)}
-.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.choices.c3{grid-template-columns:repeat(3,1fr)}
 .ch{position:relative;border:2px solid #e0d6c4;background:#fff;border-radius:16px;min-height:74px;display:flex;align-items:center;justify-content:center;padding:6px}
 .ch .n{position:absolute;left:6px;top:4px;font-size:13px;color:var(--soft)}
 .ch .c-txt{font-family:Lexend,sans-serif;font-size:34px;font-weight:600}
@@ -175,7 +175,7 @@ function stuExam(id) {
     var h = '<div class="examhead"><b>' + esc(ex.title) + '</b> <span class="sub">' + esc(ex.sub) + '</span><div class="nav" id="nav"></div></div>';
     ex.questions.forEach(function (q, i) {
       h += '<div class="qcard" id="q' + i + '"><div class="qhead"><span class="qno">' + q.no + '</span><span class="qtag">' + esc(q.tag) + '</span></div>' + SS.stemHTML(q) +
-        '<div class="choices">' + q.choices.map(function (c, j) { return '<button class="ch" data-i="' + i + '" data-j="' + (j + 1) + '"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</button>'; }).join('') + '</div></div>';
+        '<div class="choices c' + q.choices.length + '">' + q.choices.map(function (c, j) { return '<button class="ch" data-i="' + i + '" data-j="' + (j + 1) + '"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</button>'; }).join('') + '</div></div>';
     });
     $m.innerHTML = h; drawNav();
     $m.onclick = function (e) {
@@ -315,11 +315,11 @@ function printPaper(id) {
       '<div class="nm">' + esc(A.name) + '<br>이름 <b>&nbsp;</b></div></div>';
     ex.questions.forEach(function (q) {
       var stem = SS.stemHTML(q).replace(/<button[^>]*q-play[^>]*>🔊<\/button>/, '<span class="q-play">🔊 잘 들어요</span>');
-      h += '<div class="pq"><span class="qno">' + q.no + '.</span> ' + stem + '<div class="choices">' + q.choices.map(function (c, j) { return '<div class="ch"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</div>'; }).join('') + '</div></div>';
+      h += '<div class="pq"><span class="qno">' + q.no + '.</span> ' + stem + '<div class="choices c' + q.choices.length + '">' + q.choices.map(function (c, j) { return '<div class="ch"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</div>'; }).join('') + '</div></div>';
     });
-    var sc = ex.questions.filter(function (q) { return q.audio; });
+    var sc = ex.questions.filter(function (q) { return q.audio || q.audiof; });
     if (sc.length) h += '<div class="script"><h3>🔊 듣기 대본 (선생님용 · 학생에게 나눠 주지 마세요)</h3><p>각 단어를 두 번씩 또박또박 읽어 주세요.</p><ol style="list-style:none;padding:0;font-size:18px;line-height:2">' +
-      sc.map(function (q) { return '<li><b>' + q.no + '번</b> &nbsp; ' + esc(q.audio) + '</li>'; }).join('') + '</ol></div>';
+      sc.map(function (q) { return '<li><b>' + q.no + '번</b> &nbsp; ' + esc(SS.say(q)) + '</li>'; }).join('') + '</ol></div>';
     $m.style.maxWidth = '820px'; $m.innerHTML = h + '<p style="text-align:center;font-size:11px;color:#999">SAY &amp; SHINE · 제작: 스텔라원장</p></div>';
   });
 }

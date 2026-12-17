@@ -8,7 +8,8 @@
   SS.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   SS.CIRC = ['①', '②', '③', '④', '⑤'];
   SS.img = function (w) { return 'vocab_media/img/' + w + '.png'; };
-  SS.au = function (w) { return 'vocab_media/audio/' + w + '.mp3'; };
+  SS.au = function (w) { return /\.mp3$/.test(w) ? w : 'vocab_media/audio/' + w + '.mp3'; };
+  SS.say = function (q) { var a = q.audiof || q.audio || ''; return a.replace(/^.*\//, '').replace(/\.mp3$/, '').replace(/^(\w)(_\1)+$/, '/$1/ 소리').replace(/_/g, ' '); };
   SS.isDemo = function (a) { return !a || !a.api; };
 
   function getJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('파일을 불러오지 못했어요'); return r.json(); }); }
@@ -68,13 +69,16 @@
   // 문항 본문 (응시 화면·결과지 공용)
   SS.stemHTML = function (q) {
     var h = '<div class="q-q">' + SS.esc(q.q) + '</div><div class="q-stem">';
-    if (q.audio) h += '<button type="button" class="q-play" data-au="' + SS.esc(q.audio) + '" aria-label="듣기">🔊</button>';
+    var au = q.audiof || q.audio;
+    if (au) h += '<button type="button" class="q-play" data-au="' + SS.esc(au) + '" aria-label="듣기">🔊</button>';
     if (q.pic) h += '<img class="q-pic" src="' + SS.img(q.pic) + '" alt="">';
+    if (q.picf) h += '<img class="q-pic" src="' + BASE + SS.esc(q.picf) + '" alt="">';
     if (q.word) h += '<span class="q-word">' + SS.esc(q.word).replace('_', '<u>&nbsp;?&nbsp;</u>') + '</span>';
     if (q.big) h += '<span class="q-big">' + SS.esc(q.big) + '</span>';
     return h + '</div>';
   };
   SS.choiceHTML = function (c) {
+    if (/^pic:/.test(c)) return '<img src="' + BASE + SS.esc(c.slice(4)) + '" alt="">';
     if (/^img:/.test(c)) return '<img src="' + SS.img(c.slice(4)) + '" alt="">';
     return '<span class="c-txt">' + SS.esc(c) + '</span>';
   };

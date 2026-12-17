@@ -37,7 +37,7 @@ h2{font-size:16px;margin:22px 4px 10px;color:var(--navy)}
 .q-pic{width:76px;height:76px;object-fit:contain;background:#FAF7F0;border-radius:12px}
 .q-word{font-family:Lexend,sans-serif;font-size:30px;font-weight:800;letter-spacing:2px}.q-word u{text-decoration:none;border-bottom:3px solid var(--blue);color:var(--blue)}
 .q-big{font-family:Lexend,sans-serif;font-size:44px;font-weight:800;color:var(--navy)}
-.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.choices.c3{grid-template-columns:repeat(3,1fr)}
 .ch{position:relative;border:2px solid #e6dcc8;border-radius:12px;min-height:58px;display:flex;align-items:center;justify-content:center;padding:4px}
 .ch .n{position:absolute;left:5px;top:2px;font-size:12px;color:var(--soft)}
 .ch .c-txt{font-family:Lexend,sans-serif;font-size:26px;font-weight:600}.ch img{width:100%;max-width:60px;aspect-ratio:1;object-fit:contain}
@@ -121,7 +121,7 @@ function draw() {
     var bad = wrong.indexOf(q.no) >= 0; if (ONLYWRONG && !bad) return;
     var key = (R.answerKey || [])[i], mine = (R.ans || [])[i];
     h += '<div class="pq"><div class="qhead"><span class="qno">' + q.no + (bad ? SLASH : CIRCLE) + '</span><span class="qtag">' + esc(q.tag) + '</span></div>' + SS.stemHTML(q) +
-      '<div class="choices">' + q.choices.map(function (c, j) {
+      '<div class="choices c' + q.choices.length + '">' + q.choices.map(function (c, j) {
         var n = j + 1, isR = n === Number(key), isM = n === Number(mine);
         var cls = (isR ? ' right' : '') + (isM ? ' mine' : '');
         var lab = isR && isM ? '내 답 ✓' : isR ? '정답' : isM ? '내 답' : '';
