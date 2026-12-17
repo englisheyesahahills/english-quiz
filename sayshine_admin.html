@@ -47,7 +47,9 @@ td.n{font-weight:700}
 .msg{font-size:13px;color:var(--mute);margin-top:6px}
 .err{color:#B4442C}
 pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px 12px;font:14px/1.65 "Noto Sans KR",sans-serif;margin:8px 0 0}
-.todo li{margin:4px 0}
+.todo li{margin:6px 0}
+.sbtn{display:inline-block;margin-left:4px;font-size:13px;font-weight:700;color:var(--navy);background:#FFF1C7;border:1.5px solid var(--gold);border-radius:999px;padding:2px 11px;text-decoration:none;white-space:nowrap}
+.sbtn:hover{background:var(--gold)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:50;font-size:14px;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 footer{text-align:center;font-size:12px;color:#8a92a6;padding:20px 0 30px}
@@ -123,7 +125,7 @@ function summarize(u) {
 }
 function statusHTML() {
   if (!A.api) return '<div class="card"><b>체험용 링크예요.</b><div class="msg">실제 학원 링크에서는 여기에 반별 학생 현황(최근 학습, 이번 달 학습 일수, 최근 평가, 채점 대기)이 나와요.</div></div>';
-  if (!tkey()) return '<div class="card"><b>🔑 강사 키를 한 번만 넣어 주세요</b><div class="msg">구글 시트 「단어앱 학생기록」 → 「안내」 탭 맨 위의 강사 키 (kit-로 시작). 단어앱 선생님 화면에 넣은 키와 같아요. 이 기기에만 저장돼요.</div>' +
+  if (!tkey()) return '<div class="card"><b>🔑 강사 키를 한 번만 넣어 주세요</b><div class="msg">구글 시트 「단어앱 학생기록」 → 「안내」 탭 맨 위의 강사 키 (kit-로 시작). 단어앱 선생님 화면에 넣은 키와 같아요. 이 기기에만 저장돼요.' + sheetBtn('시트 열어서 강사 키 보기') + '</div>' +
     (ERR ? '<div class="msg err">' + esc(ERR) + '</div>' : '') +
     '<div class="tools" style="margin-top:8px"><input id="kin" placeholder="kit-…" style="width:220px"><button class="navy" id="kbtn">확인</button></div></div>';
   if (!DATA) return '<div class="card">' + (ERR ? '<span class="err">' + esc(ERR) + '</span> <button id="re">다시 시도</button>' : '학생 기록을 불러오는 중…') + '</div>';
@@ -134,7 +136,7 @@ function statusHTML() {
   var todayN = list.filter(function (x) { return x.last === td; }).length;
   var idle = list.filter(function (x) { var d = daysAgo(x.last); return d === null || d >= 7; }).length;
   var pend = list.reduce(function (s, x) { return s + x.pending; }, 0);
-  var h = '<div class="card"><div class="tools"><select id="cls"><option value="">전체 반 (' + DATA.length + '명)</option>' + cls.map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><button id="re">🔄 새로고침</button></div>';
+  var h = '<div class="card"><div class="tools"><select id="cls"><option value="">전체 반 (' + DATA.length + '명)</option>' + cls.map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><button id="re">🔄 새로고침</button>' + sheetBtn('학생 명단 시트') + '</div>';
   h += '<div class="kpis"><div class="kpi"><small>학생</small><b>' + list.length + '</b></div><div class="kpi"><small>오늘 학습</small><b>' + todayN + '</b></div><div class="kpi"><small>7일 넘게 쉼</small><b>' + idle + '</b></div><div class="kpi"><small>채점 대기</small><b>' + pend + '</b></div></div>';
   h += '<div class="tbl"><table><tr><th>이름</th><th>반</th><th>최근 학습</th><th>이번 달</th><th>미션</th><th>외운 단어</th><th>최근 평가</th></tr>';
   list.forEach(function (x) {
@@ -158,10 +160,15 @@ function load() {
 }
 
 /* ---------- 이번 달 할 일 · 안내문 ---------- */
+function sheetUrl() { return A.sheet && A.sheet !== '#' ? A.sheet : ''; }
+function sheetBtn(t) {
+  var u = sheetUrl();
+  return u ? ' <a class="sbtn" href="' + esc(u) + '" target="_blank" rel="noopener">🗂️ ' + esc(t || '시트 바로 열기') + '</a>' : '';
+}
 function todoHTML() {
   var d = new Date().getDate();
   var items = [
-    '학생이 새로 오면 시트 「학생」 탭에 이름 · 반 · PIN을 한 줄 추가',
+    '학생이 새로 오면 시트 「학생」 탭에 이름 · 반 · PIN을 한 줄 추가' + sheetBtn(),
     '매주: 단어앱 평가 채점 → 📤 결과 보내기',
     '단원 · 교재 한 권이 끝나면: 교재 시험 보기 → 결과 링크 보내기',
     (d >= 25 || d <= 7 ? '<b>지금 할 때예요 👉</b> ' : '') + '매달 말 ~ 다음 달 초: 월간 학습 리포트 보내기'
