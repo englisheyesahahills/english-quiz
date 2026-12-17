@@ -108,7 +108,7 @@ kitResolve(function (a, why) {
   document.getElementById('aca').textContent = a.name + (SS.isDemo(a) && a.name.indexOf('체험') < 0 ? ' · 체험' : '');
   var p = new URLSearchParams(location.search);
   SS.catalog().then(function (c) {
-    CAT = c.tests.filter(function (t) { return SS.isDemo(A) ? t.demo : SS.allowed(A, t); });
+    CAT = c.tests.filter(function (t) { return SS.allowed(A, t) && (!SS.isDemo(A) || t.demo); });
     if (p.get('print')) return printPaper(p.get('print'));
     home();
   }).catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
