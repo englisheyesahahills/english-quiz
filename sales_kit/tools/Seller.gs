@@ -11,6 +11,11 @@
  *
  * 이후에는 판매자 관리 화면(seller_admin.html)에서 학원을 등록·중지·연장하면 됩니다.
  * 시트에서 직접 고쳐도 바로 반영돼요.
+ *
+ * [시험(OMR) 채점] 「시험 정답」 탭: 시험ID · 레벨 · 정답·해설(JSON) 한 줄씩
+ *   정답은 공개 페이지에 두지 않고 여기서만 채점합니다 (sayshine_test.html이 action=grade로 부름).
+ *   새 시험을 만들면 Claude가 주는 한 줄을 이 탭에 붙여 넣으면 됩니다.
+ *   코드를 고친 뒤에는 배포 관리 → ✏️ 수정 → 버전: 새 버전 으로 다시 배포해야 반영돼요(주소는 그대로).
  */
 
 const SH = '판매 학원', COLS = ['코드', '학원명', '레벨', '웹앱 주소', '시트 주소', '시작일', '만료일', '사용', '연락처', '메모', '등록일'];
@@ -38,6 +43,7 @@ function setup() {
   info.clear();
   info.getRange(1, 1, 3, 2).setValues([['판매자 키', key], ['어디에 쓰나요?', '판매자 관리 화면에 처음 한 번 입력 (다른 사람에게 알려 주지 마세요)'], ['제작', '스텔라원장']]);
   info.getRange('A1:A3').setFontWeight('bold'); info.setColumnWidth(2, 520);
+  examSheet_();
   const d = ss.getSheetByName('시트1') || ss.getSheetByName('Sheet1'); if (d && ss.getSheets().length > 2) ss.deleteSheet(d);
   Logger.log('판매자 키: ' + key);
   Logger.log('판매 학원 목록 시트: ' + ss.getUrl());
@@ -79,7 +85,41 @@ function doGet(e) {
     if (st !== 'ok') return { found: true, status: st, name: a.name };
     return { found: true, status: 'ok', name: a.name, levels: a.levels, api: a.api, sheet: a.sheet || '#' };
   }));
+  if (p.action === 'grade') return json_(safe_(() => grade_(p)));
   return json_({ ok: true, service: 'seller' });
+}
+
+// ---------------- 시험(OMR) 채점 ----------------
+const SH_EXAM = '시험 정답';
+function examSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(SH_EXAM);
+  if (!sh) {
+    sh = ss.insertSheet(SH_EXAM);
+    sh.getRange(1, 1, 1, 3).setValues([['시험ID', '레벨', '정답·해설(JSON)']]).setFontWeight('bold').setBackground('#FFF1C2');
+    sh.setFrozenRows(1); sh.setColumnWidth(1, 120); sh.setColumnWidth(3, 600);
+  }
+  return sh;
+}
+function norm_(s) { return String(s == null ? '' : s).toLowerCase().replace(/[’']/g, "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim(); }
+function right_(k, a) {
+  if (Array.isArray(k)) return norm_(a) !== '' && k.some(x => norm_(x) === norm_(a));
+  return Number(a) === Number(k);
+}
+function grade_(p) {
+  const x = rows_().find(y => String(y.r[0]).trim() === String(p.k || '').trim());
+  if (!x) throw new Error('학원 코드를 찾을 수 없어요.');
+  const a = out_(x), st = status_(a);
+  if (st !== 'ok') throw new Error(st === 'expired' ? '이용 기간이 끝났어요.' : '지금은 사용할 수 없어요.');
+  const sh = examSheet_(), n = sh.getLastRow() - 1;
+  const row = n > 0 ? sh.getRange(2, 1, n, 3).getValues().find(r => String(r[0]).trim() === String(p.e || '').trim()) : null;
+  if (!row) throw new Error('시험을 찾을 수 없어요.');
+  const lv = String(row[1] || '').trim().toUpperCase();
+  if (lv && a.levels.indexOf(lv) < 0 && a.levels.indexOf('TEST') < 0 && a.levels.indexOf('ALL') < 0) throw new Error('이 학원에서 쓸 수 없는 시험이에요.');
+  const d = JSON.parse(row[2]), key = d.key || [], ans = JSON.parse(p.a || '[]');
+  const wrong = []; let score = 0;
+  key.forEach((k, i) => { if (right_(k, ans[i])) score++; else wrong.push(i + 1); });
+  return { score: score, total: key.length, wrong: wrong, key: key, exp: d.exp || {} };
 }
 
 function doPost(e) {

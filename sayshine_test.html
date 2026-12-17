@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 테스트</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;800&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 시험(OMR) 응시·선생님 답 입력 · 제작: 스텔라원장 · 사용: sayshine_test.html?k=학원코드 -->
+<style>
+:root{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--paper:#F6EFE3;--ink:#1f2a44;--soft:#6b7590;--ok:#1E9E6A;--red:#D7263D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;z-index:20}
+.top img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
+.logo{font-family:Lexend,sans-serif;font-weight:800;font-size:18px;letter-spacing:.5px}.logo span{color:var(--gold)}
+.top .aca{margin-left:auto;font-size:13px;opacity:.85}
+main{max-width:680px;margin:0 auto;padding:18px 14px 110px}
+h1{font-size:22px;margin:6px 0 4px}.sub{color:var(--soft);font-size:14px;margin:0 0 16px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigbtn{background:#fff;border:0;border-radius:20px;padding:24px 12px;box-shadow:0 4px 0 #e2d9c8;text-align:center}
+.bigbtn b{display:block;font-size:19px;margin-top:6px}.bigbtn small{color:var(--soft);font-size:13px}
+.bigbtn .e{font-size:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border:2px solid #d9cfbd;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.done{border-color:var(--ok)}.chip.done::after{content:" ✓";color:var(--ok)}
+.chip.on.done::after{color:var(--gold)}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 #e2d9c8;margin-bottom:12px}
+.tlist .card{display:flex;align-items:center;gap:12px;border:0;width:100%;text-align:left}
+.tlist .ic{font-size:26px;width:50px;height:50px;border-radius:14px;background:#DDF0FF;display:flex;align-items:center;justify-content:center;flex:none}
+.tlist b{font-size:17px}.tlist small{display:block;color:var(--soft)}
+.pin{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:14px 0}
+.pin button{height:62px;border-radius:16px;border:0;background:#fff;font-size:24px;font-weight:800;box-shadow:0 3px 0 #e2d9c8}
+.dots{display:flex;gap:12px;justify-content:center;margin-top:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--navy)}.dots i.on{background:var(--navy)}
+.err{color:var(--red);text-align:center;font-weight:700;min-height:22px}
+/* 문항 */
+.qcard{background:#fff;border-radius:18px;padding:16px 16px 18px;margin-bottom:14px;box-shadow:0 3px 0 #e2d9c8;scroll-margin-top:120px}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qno{font-family:Lexend,sans-serif;font-weight:800;font-size:20px;color:var(--navy)}
+.qtag{font-size:11px;font-weight:800;color:var(--navy);background:#FFF1C2;border-radius:999px;padding:2px 8px}
+.q-q{font-size:16px;font-weight:700;margin:2px 0 10px}
+.q-stem{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.q-play{width:64px;height:64px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 4px 0 #1d3f8a}
+.q-play.on{background:var(--gold);box-shadow:0 4px 0 #c79a1c}
+.q-pic{width:96px;height:96px;object-fit:contain;background:#FAF7F0;border-radius:14px}
+.q-word{font-family:Lexend,sans-serif;font-size:38px;font-weight:800;letter-spacing:2px}.q-word u{text-decoration:none;border-bottom:4px solid var(--blue);color:var(--blue)}
+.q-big{font-family:Lexend,sans-serif;font-size:56px;font-weight:800;color:var(--navy)}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch{position:relative;border:2px solid #e0d6c4;background:#fff;border-radius:16px;min-height:74px;display:flex;align-items:center;justify-content:center;padding:6px}
+.ch .n{position:absolute;left:6px;top:4px;font-size:13px;color:var(--soft)}
+.ch .c-txt{font-family:Lexend,sans-serif;font-size:34px;font-weight:600}
+.ch img{width:100%;max-width:84px;aspect-ratio:1;object-fit:contain}
+.ch.sel{border-color:var(--blue);background:#E9F0FF;box-shadow:inset 0 0 0 2px var(--blue)}
+.examhead{position:sticky;top:54px;z-index:10;background:var(--paper);padding:8px 0 10px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nav i{width:26px;height:26px;border-radius:50%;border:2px solid #d0c5b0;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--soft)}
+.nav i.a{background:var(--blue);border-color:var(--blue);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:12px 16px;display:flex;gap:10px;justify-content:center;z-index:20}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px;background:#ECE4D4;color:var(--ink)}
+.btn.pri{background:var(--navy);color:#fff}.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.done{text-align:center;padding:30px 10px}
+.score{font-family:Lexend,sans-serif;font-size:64px;font-weight:800;color:var(--navy)}.score small{font-size:26px;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;background:#ECE4D4}.tabs button.on{background:var(--navy);color:#fff}
+.omr{width:100%;border-collapse:collapse}.omr td{padding:6px 4px;border-bottom:1px dashed #e6dcc8}
+.omr td:first-child{font-family:Lexend,sans-serif;font-weight:800;color:var(--navy);width:40px}
+.bub{width:44px;height:44px;border-radius:50%;border:2px solid #b9ad97;background:#fff;font-size:16px;margin-right:6px}
+.bub.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.rlist .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee5d4}
+.rlist .row{flex-wrap:wrap}.rlist .row b{min-width:64px}.rlist .row .sc{font-family:Lexend,sans-serif;font-weight:800;color:var(--navy);white-space:nowrap}.rlist .btn.sm{white-space:nowrap}
+.rlist .row .dt{color:var(--soft);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.note{background:#FFF8E1;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b5a1d;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;display:none}
+input.key{width:100%;font-size:16px;padding:12px;border-radius:12px;border:2px solid #d9cfbd}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
+/* 인쇄용 시험지 */
+.paper{background:#fff;max-width:760px;margin:0 auto;padding:28px 30px}
+.paper .ph{border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+.paper .ph .nm{font-size:14px}.paper .ph .nm b{display:inline-block;border-bottom:1px solid #999;min-width:120px}
+.paper .pq{break-inside:avoid;padding:10px 0 14px;border-bottom:1px dashed #ccc}
+.paper .q-play{width:auto;height:auto;border-radius:8px;background:none;color:var(--navy);box-shadow:none;font-size:15px;border:1.5px solid var(--navy);padding:2px 8px}
+.paper .choices .ch{min-height:60px}.paper .ch img{max-width:60px}
+.script{break-before:page}
+@media print{.top,.bar,footer,.noprint{display:none!important}body{background:#fff}.paper{padding:0}}
+</style></head><body>
+<div class="top"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><div class="aca" id="aca"></div></div>
+<main id="m"><p class="sub" style="text-align:center;margin-top:60px">불러오는 중…</p></main>
+<div class="bar" id="bar" style="display:none"></div>
+<div class="toast" id="toast"></div>
+<footer>SAY &amp; SHINE · Every sound becomes a sentence. · 제작: 스텔라원장</footer>
+<script src="academies.js"></script>
+<script src="kit_resolve.js"></script>
+<script src="sayshine_omr.js"></script>
+<script>
+var A = null, CODE = '', CAT = [], ROSTER = [], ST = {};
+var DEMO_ROSTER = [{ id: 'd1', name: '김하늘', cls: '루미반' }, { id: 'd2', name: '이준', cls: '루미반' }, { id: 'd3', name: '박서아', cls: '샤인반' }, { id: 'd4', name: '최유나', cls: '샤인반' }];
+var $m = document.getElementById('m'), $bar = document.getElementById('bar');
+var esc = SS.esc;
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function () { e.style.display = 'none'; }, 2200); }
+function bar(html) { $bar.innerHTML = html || ''; $bar.style.display = html ? 'flex' : 'none'; }
+function tkeyName() { return CODE + '_vocab_tkey'; }   // 단어앱 선생님 화면과 같은 키를 씀
+function tkey() { try { return localStorage.getItem(tkeyName()) || ''; } catch (e) { return ''; } }
+function demoList() { try { return JSON.parse(localStorage.getItem('ss_demo_results_' + CODE) || '[]'); } catch (e) { return []; } }
+function demoPush(r) { var l = demoList().filter(function (x) { return !(x.exam === r.exam && x.name === r.name); }); l.unshift(r); try { localStorage.setItem('ss_demo_results_' + CODE, JSON.stringify(l.slice(0, 200))); } catch (e) {} }
+SS.bindPlay(document.body);
+
+kitResolve(function (a, why) {
+  if (!a) { document.getElementById('m').innerHTML = kitStopPage(why); return; }
+  A = a; CODE = a.code;
+  document.getElementById('aca').textContent = a.name + (SS.isDemo(a) && a.name.indexOf('체험') < 0 ? ' · 체험' : '');
+  var p = new URLSearchParams(location.search);
+  SS.catalog().then(function (c) {
+    CAT = c.tests.filter(function (t) { return SS.isDemo(A) ? t.demo : SS.allowed(A, t); });
+    if (p.get('print')) return printPaper(p.get('print'));
+    home();
+  }).catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+});
+
+function home() {
+  bar('');
+  $m.innerHTML = '<h1>테스트</h1><p class="sub">누가 사용하나요?</p><div class="big2">' +
+    '<button class="bigbtn" onclick="stuStart()"><div class="e">🧒</div><b>시험 보기</b><small>이름 고르고 PIN 입력</small></button>' +
+    '<button class="bigbtn" onclick="tStart()"><div class="e">📝</div><b>선생님</b><small>종이 시험 답 입력 · 결과 보내기</small></button></div>' +
+    (SS.isDemo(A) ? '<div class="note">체험용입니다. 학생 PIN은 <b>4444</b>예요. 체험 결과는 이 기기에만 저장돼요.</div>' : '');
+}
+
+/* ---------------- 학생 ---------------- */
+function loadRoster() {
+  if (SS.isDemo(A)) { ROSTER = DEMO_ROSTER; return Promise.resolve(ROSTER); }
+  return SS.post(A.api, { action: 'roster' }).then(function (d) { ROSTER = d.students || []; return ROSTER; });
+}
+function classes() { var s = []; ROSTER.forEach(function (x) { if (s.indexOf(x.cls) < 0) s.push(x.cls); }); return s; }
+function stuStart() {
+  $m.innerHTML = '<p class="sub">학생 명단을 불러오는 중…</p>';
+  loadRoster().then(function () { ST = {}; stuPick(); }).catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p><button class="btn" onclick="home()">처음으로</button>'; });
+}
+function stuPick() {
+  var cs = classes(); if (!ST.cls) ST.cls = cs[0];
+  $m.innerHTML = '<h1>내 이름을 골라요</h1><p class="sub">반을 먼저 고르세요.</p><div class="chips">' +
+    cs.map(function (c) { return '<button class="chip' + (c === ST.cls ? ' on' : '') + '" onclick="ST.cls=this.textContent;stuPick()">' + esc(c) + '</button>'; }).join('') +
+    '</div><div class="chips">' + ROSTER.filter(function (x) { return x.cls === ST.cls; }).map(function (x) {
+      return '<button class="chip" style="font-size:18px;padding:12px 20px" onclick="stuPin(\'' + esc(x.id) + '\')">' + esc(x.name) + '</button>'; }).join('') + '</div>';
+  bar('<button class="btn" onclick="home()">처음으로</button>');
+}
+function stuPin(id) {
+  ST.stu = ROSTER.filter(function (x) { return x.id === id; })[0]; ST.pin = '';
+  drawPin('');
+}
+function drawPin(err) {
+  $m.innerHTML = '<h1 style="text-align:center">' + esc(ST.stu.name) + '</h1><p class="sub" style="text-align:center">PIN 4자리를 눌러요</p>' +
+    '<div class="dots">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i < ST.pin.length ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    '<div class="err">' + esc(err || '') + '</div><div class="pin">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '↺', 0, '⌫'].map(function (n) { return '<button onclick="pinKey(\'' + n + '\')">' + n + '</button>'; }).join('') + '</div>';
+  bar('<button class="btn" onclick="stuPick()">뒤로</button>');
+}
+function pinKey(n) {
+  if (n === '↺') ST.pin = ''; else if (n === '⌫') ST.pin = ST.pin.slice(0, -1); else ST.pin = (ST.pin + n).slice(0, 4);
+  drawPin('');
+  if (ST.pin.length < 4) return;
+  var pin = ST.pin;
+  if (SS.isDemo(A)) { if (pin === '4444') return stuTests(); ST.pin = ''; return drawPin('PIN이 달라요. 다시 눌러요.'); }
+  $m.querySelector('.err').textContent = '확인 중…';
+  SS.post(A.api, { action: 'login', sid: ST.stu.id, pin: pin }).then(function (d) { ST.token = d.token; stuTests(); })
+    .catch(function (e) { ST.pin = ''; drawPin(/WRONG_PIN/.test(e.message) ? 'PIN이 달라요. 다시 눌러요.' : /LOCKED/.test(e.message) ? '잠시 후 다시 해 주세요.' : e.message); });
+}
+function testCards(fn) {
+  if (!CAT.length) return '<div class="note">아직 열린 시험이 없어요.</div>';
+  return '<div class="tlist">' + CAT.map(function (t) {
+    return '<button class="card" onclick="' + fn + '(\'' + esc(t.id) + '\')"><div class="ic">' + (t.kind === 'book' ? '🏆' : '📝') + '</div><div><b>' + esc(t.title) + '</b><small>' + esc(t.sub) + ' · ' + t.n + '문항</small></div></button>';
+  }).join('') + '</div>';
+}
+function stuTests() { $m.innerHTML = '<h1>' + esc(ST.stu.name) + ', 안녕! 👋</h1><p class="sub">볼 시험을 골라요.</p>' + testCards('stuExam'); bar('<button class="btn" onclick="home()">처음으로</button>'); }
+
+function stuExam(id) {
+  $m.innerHTML = '<p class="sub">시험지를 펴는 중…</p>';
+  SS.exam(id).then(function (ex) {
+    ST.exam = ex; ST.ans = ex.questions.map(function () { return null; });
+    var h = '<div class="examhead"><b>' + esc(ex.title) + '</b> <span class="sub">' + esc(ex.sub) + '</span><div class="nav" id="nav"></div></div>';
+    ex.questions.forEach(function (q, i) {
+      h += '<div class="qcard" id="q' + i + '"><div class="qhead"><span class="qno">' + q.no + '</span><span class="qtag">' + esc(q.tag) + '</span></div>' + SS.stemHTML(q) +
+        '<div class="choices">' + q.choices.map(function (c, j) { return '<button class="ch" data-i="' + i + '" data-j="' + (j + 1) + '"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</button>'; }).join('') + '</div></div>';
+    });
+    $m.innerHTML = h; drawNav();
+    $m.onclick = function (e) {
+      var b = e.target.closest('.ch'); if (!b) return;
+      var i = +b.dataset.i; ST.ans[i] = +b.dataset.j;
+      b.parentNode.querySelectorAll('.ch').forEach(function (x) { x.classList.toggle('sel', x === b); });
+      drawNav();
+    };
+    bar('<button class="btn" onclick="if(confirm(\'시험을 그만둘까요?\'))stuTests()">그만두기</button><button class="btn pri" onclick="stuSubmit()">제출하기</button>');
+    window.scrollTo(0, 0);
+  });
+}
+function drawNav() {
+  var n = document.getElementById('nav'); if (!n) return;
+  n.innerHTML = ST.ans.map(function (a, i) { return '<i class="' + (a ? 'a' : '') + '" onclick="document.getElementById(\'q' + i + '\').scrollIntoView({behavior:\'smooth\'})">' + (i + 1) + '</i>'; }).join('');
+}
+function stuSubmit() {
+  var miss = []; ST.ans.forEach(function (a, i) { if (!a) miss.push(i + 1); });
+  if (miss.length && !confirm(miss.join(', ') + '번을 아직 안 풀었어요. 그래도 제출할까요?')) return;
+  $m.onclick = null; bar('');
+  $m.innerHTML = '<div class="done"><div class="e" style="font-size:50px">⏳</div><p>채점하는 중…</p></div>';
+  submit({ stu: ST.stu, sid: ST.stu.id, token: ST.token, exam: ST.exam, ans: ST.ans, mode: 'student' }).then(function (rec) {
+    var url = SS.resultUrl(CODE, rec);
+    $m.innerHTML = '<div class="done"><img src="vocab_media/img/lumi.png" style="width:90px"><h1>잘했어요, ' + esc(rec.name) + '!</h1>' +
+      '<div class="score">' + rec.score + '<small> / ' + rec.total + '</small></div><p class="sub">결과는 선생님께 전달됐어요.</p>' +
+      '<a class="btn gold" style="display:inline-block;text-decoration:none" href="' + esc(url) + '" target="_blank">결과지 보기</a></div>';
+    bar('<button class="btn pri" onclick="home()">처음으로</button>');
+  }).catch(function (e) {
+    $m.innerHTML = '<div class="done"><p class="err">제출하지 못했어요: ' + esc(e.message) + '</p></div>';
+    bar('<button class="btn pri" onclick="stuSubmit()">다시 제출</button>');
+  });
+}
+
+/* 채점 + 저장 (학생·선생님 공용) */
+function submit(o) {
+  var ex = o.exam, at = Date.now();
+  var base = { exam: ex.id, title: ex.title + ' · ' + ex.sub, name: o.stu.name, cls: o.stu.cls, ans: o.ans, at: at, mode: o.mode };
+  if (SS.isDemo(A)) {
+    return SS.demoKey(ex.id).then(function (k) {
+      var g = SS.grade(ex, o.ans, k.key);
+      var rec = Object.assign(base, g); demoPush(rec); return rec;
+    });
+  }
+  return SS.sellerGrade(CODE, ex.id, o.ans).then(function (g) {
+    var body = Object.assign({ action: 'examSave', sid: o.sid }, base, { score: g.score, total: g.total, wrong: g.wrong, answerKey: g.key, exp: g.exp,
+      tags: ex.questions.map(function (q) { return q.tag; }) });
+    if (o.mode === 'teacher') body.key = tkey(); else body.token = o.token;
+    return SS.post(A.api, body).then(function (d) { return Object.assign(base, g, { rid: d.rid }); });
+  });
+}
+
+/* ---------------- 선생님 ---------------- */
+function tStart() {
+  if (SS.isDemo(A) || tkey()) return tLoad();
+  $m.innerHTML = '<h1>선생님 확인</h1><p class="sub">구글 시트 「안내」 탭의 <b>강사 키</b>를 한 번만 넣어 주세요. (단어앱에 넣었던 기기라면 다시 안 물어봐요)</p>' +
+    '<input class="key" id="tk" placeholder="kit-로 시작하는 강사 키"><div class="err" id="tkerr"></div>';
+  bar('<button class="btn" onclick="home()">처음으로</button><button class="btn pri" onclick="tKeySave()">확인</button>');
+}
+function tKeySave() {
+  var k = document.getElementById('tk').value.trim(); if (!k) return;
+  SS.post(A.api, { action: 'ping', key: k }).then(function () { localStorage.setItem(tkeyName(), k); tLoad(); })
+    .catch(function () { document.getElementById('tkerr').textContent = '강사 키가 맞지 않아요.'; });
+}
+function tLoad() {
+  $m.innerHTML = '<p class="sub">불러오는 중…</p>';
+  loadRoster().then(function () { ST = { tab: 'input', exam: CAT[0] && CAT[0].id, cls: classes()[0], done: {} }; tDraw(); })
+    .catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+function tDraw() {
+  var h = '<div class="tabs"><button class="' + (ST.tab === 'input' ? 'on' : '') + '" onclick="ST.tab=\'input\';tDraw()">✏️ 종이 시험 답 입력</button>' +
+    '<button class="' + (ST.tab === 'send' ? 'on' : '') + '" onclick="ST.tab=\'send\';tDraw()">📨 결과 보내기</button></div>';
+  h += '<div class="chips">' + CAT.map(function (t) { return '<button class="chip' + (t.id === ST.exam ? ' on' : '') + '" onclick="ST.exam=\'' + t.id + '\';ST.done={};tDraw()">' + esc(t.title.replace('PHONICS ', '')) + '</button>'; }).join('') + '</div>';
+  h += '<div class="chips">' + classes().map(function (c) { return '<button class="chip' + (c === ST.cls ? ' on' : '') + '" onclick="ST.cls=this.textContent;tDraw()">' + esc(c) + '</button>'; }).join('') + '</div>';
+  $m.innerHTML = h + '<div id="tb"></div>';
+  bar('<button class="btn" onclick="home()">처음으로</button><a class="btn" style="text-decoration:none" target="_blank" href="' + SS.pageUrl('sayshine_test.html', { k: CODE, print: ST.exam }) + '">🖨 시험지 인쇄</a>');
+  if (ST.tab === 'input') tInput(); else tSend();
+}
+function tInput() {
+  var tb = document.getElementById('tb');
+  tb.innerHTML = '<div class="note">아이들이 종이에 푼 답을 학생마다 번호만 눌러 넣으면, 태블릿으로 본 것과 똑같이 채점되고 결과지가 만들어져요.</div><div class="chips">' +
+    ROSTER.filter(function (x) { return x.cls === ST.cls; }).map(function (x) {
+      return '<button class="chip' + (ST.done[x.id] != null ? ' done' : '') + (ST.cur === x.id ? ' on' : '') + '" onclick="tOmr(\'' + esc(x.id) + '\')">' + esc(x.name) + (ST.done[x.id] != null ? ' ' + ST.done[x.id] : '') + '</button>'; }).join('') + '</div><div id="omr"></div>';
+  if (ST.cur) tOmr(ST.cur, true);
+}
+function tOmr(id, keep) {
+  ST.cur = id; var stu = ROSTER.filter(function (x) { return x.id === id; })[0];
+  if (!keep) { tInput(); return; }
+  SS.exam(ST.exam).then(function (ex) {
+    ST.ex = ex; ST.tans = ex.questions.map(function () { return null; });
+    var o = document.getElementById('omr');
+    o.innerHTML = '<div class="card"><b style="font-size:18px">' + esc(stu.name) + '</b> <span class="sub">· ' + esc(ex.title) + '</span><table class="omr">' +
+      ex.questions.map(function (q, i) { return '<tr><td>' + q.no + '</td><td>' + q.choices.map(function (c, j) { return '<button class="bub" data-i="' + i + '" data-j="' + (j + 1) + '">' + (j + 1) + '</button>'; }).join('') + '</td></tr>'; }).join('') +
+      '</table><div style="text-align:right;margin-top:10px"><button class="btn pri" id="tsave">채점·저장</button></div></div>';
+    o.onclick = function (e) {
+      var b = e.target.closest('.bub'); if (!b) return;
+      ST.tans[+b.dataset.i] = +b.dataset.j;
+      b.parentNode.querySelectorAll('.bub').forEach(function (x) { x.classList.toggle('on', x === b); });
+    };
+    document.getElementById('tsave').onclick = function () {
+      var miss = ST.tans.filter(function (a) { return !a; }).length;
+      if (miss && !confirm('빈 문항 ' + miss + '개는 틀린 것으로 채점해요. 저장할까요?')) return;
+      this.disabled = true; this.textContent = '저장 중…';
+      submit({ stu: stu, sid: stu.id, exam: ex, ans: ST.tans, mode: 'teacher' }).then(function (rec) {
+        ST.done[stu.id] = rec.score + '/' + rec.total; toast(stu.name + ' ' + rec.score + '/' + rec.total + ' 저장했어요');
+        var next = ROSTER.filter(function (x) { return x.cls === ST.cls && ST.done[x.id] == null; })[0];
+        ST.cur = next ? next.id : null; tInput();
+      }).catch(function (e) { toast('저장 실패: ' + e.message); });
+    };
+  });
+}
+function tSend() {
+  var tb = document.getElementById('tb');
+  tb.innerHTML = '<p class="sub">불러오는 중…</p>';
+  var p = SS.isDemo(A) ? Promise.resolve(demoList().filter(function (r) { return r.exam === ST.exam; }))
+    : SS.post(A.api, { action: 'examList', key: tkey(), exam: ST.exam }).then(function (d) { return d.list || []; });
+  p.then(function (list) {
+    list = list.filter(function (r) { return r.cls === ST.cls; });
+    ST.list = list;
+    if (!list.length) { tb.innerHTML = '<div class="note">아직 이 반에 제출된 결과가 없어요.</div>'; return; }
+    tb.innerHTML = '<div class="card rlist">' + list.map(function (r, i) {
+      return '<div class="row"><b>' + esc(r.name) + '</b><span class="sc">' + r.score + ' / ' + r.total + '</span><span class="dt">' + SS.fmtDate(r.at) + (r.mode === 'teacher' ? ' · 종이' : '') + '</span>' +
+        '<button class="btn sm" onclick="copyOne(' + i + ')">링크 복사</button><a class="btn sm" style="text-decoration:none" target="_blank" href="' + esc(SS.resultUrl(CODE, r)) + '">보기</a></div>'; }).join('') +
+      '</div><button class="btn gold" style="width:100%" onclick="copyAll()">📋 전체 링크 복사 (카톡·문자에 붙여넣기)</button>' +
+      '<div class="note">학원에서 쓰는 알림 앱이나 홈페이지가 있으면 거기에 붙여 넣어도 돼요.</div>';
+  }).catch(function (e) { tb.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+function msgFor(r) { return '[' + A.name + '] ' + r.name + ' · ' + r.title + '\n점수 ' + r.score + '/' + r.total + ' · 틀린 문제와 해설 보기 👉 ' + SS.resultUrl(CODE, r); }
+function copyOne(i) { SS.copy(msgFor(ST.list[i])).then(function () { toast('복사했어요'); }); }
+function copyAll() { SS.copy(ST.list.map(msgFor).join('\n\n')).then(function () { toast(ST.list.length + '명 복사했어요'); }); }
+
+/* ---------------- 종이 시험지 인쇄 ---------------- */
+function printPaper(id) {
+  document.querySelector('footer').style.display = 'none';
+  SS.exam(id).then(function (ex) {
+    var h = '<div class="noprint" style="text-align:center;margin-bottom:12px"><button class="btn pri" onclick="print()">🖨 인쇄하기</button></div><div class="paper">' +
+      '<div class="ph"><div><div class="logo" style="color:var(--navy)">SAY <span style="color:var(--blue)">&amp;</span> SHINE</div><b style="font-size:18px">' + esc(ex.title) + '</b> · ' + esc(ex.sub) + '</div>' +
+      '<div class="nm">' + esc(A.name) + '<br>이름 <b>&nbsp;</b></div></div>';
+    ex.questions.forEach(function (q) {
+      var stem = SS.stemHTML(q).replace(/<button[^>]*q-play[^>]*>🔊<\/button>/, '<span class="q-play">🔊 잘 들어요</span>');
+      h += '<div class="pq"><span class="qno">' + q.no + '.</span> ' + stem + '<div class="choices">' + q.choices.map(function (c, j) { return '<div class="ch"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + '</div>'; }).join('') + '</div></div>';
+    });
+    var sc = ex.questions.filter(function (q) { return q.audio; });
+    if (sc.length) h += '<div class="script"><h3>🔊 듣기 대본 (선생님용 · 학생에게 나눠 주지 마세요)</h3><p>각 단어를 두 번씩 또박또박 읽어 주세요.</p><ol style="list-style:none;padding:0;font-size:18px;line-height:2">' +
+      sc.map(function (q) { return '<li><b>' + q.no + '번</b> &nbsp; ' + esc(q.audio) + '</li>'; }).join('') + '</ol></div>';
+    $m.style.maxWidth = '820px'; $m.innerHTML = h + '<p style="text-align:center;font-size:11px;color:#999">SAY &amp; SHINE · 제작: 스텔라원장</p></div>';
+  });
+}
+</script></body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 시험 결과</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 학부모 결과지 · 제작: 스텔라원장 · 맞은 문항 ○ / 틀린 문항 ／ + 정답·해설 -->
+<style>
+:root{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--paper:#F6EFE3;--ink:#1f2a44;--soft:#6b7590;--red:#D7263D;--ok:#1E9E6A}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
+.logo{font-family:Lexend,sans-serif;font-weight:800;font-size:18px}.logo span{color:var(--gold)}
+.top .aca{margin-left:auto;font-size:13px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.head{background:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:0 3px 0 #e2d9c8;position:relative;min-height:130px}
+.head .ttl{font-size:19px;font-weight:800;color:var(--navy);padding-right:130px;line-height:1.4}
+.head .meta{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.7;padding-right:130px}.head .meta b{color:var(--ink)}
+.stamp{position:absolute;right:14px;top:14px;width:124px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);font-family:"Nanum Pen Script",cursive;transform:rotate(-6deg)}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%}.stamp b{font-size:48px;line-height:.85;font-weight:400}.stamp span{font-size:21px}
+.lumi{display:flex;gap:10px;align-items:center;background:#FFF8E1;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:14.5px;line-height:1.6}
+.lumi img{width:44px;height:44px}
+h2{font-size:16px;margin:22px 4px 10px;color:var(--navy)}
+.sumcard{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 #e2d9c8}
+.trow{display:flex;align-items:center;gap:10px;padding:6px 0}.trow .tn{width:110px;font-weight:700;font-size:14px}
+.trow .tb{flex:1;height:12px;background:#EFE8DA;border-radius:6px;overflow:hidden}.trow .tb i{display:block;height:100%;background:var(--blue)}
+.trow .tb i.low{background:var(--red)}.trow .tp{width:64px;text-align:right;font-size:13px;color:var(--soft)}
+.weak{margin-top:8px;font-size:14px}.weak b{color:var(--red)}
+.filter{display:flex;gap:8px;margin:0 0 10px}.filter button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;background:#ECE4D4}.filter button.on{background:var(--navy);color:#fff}
+.pq{background:#fff;border-radius:16px;padding:14px 16px 16px;margin-bottom:12px;box-shadow:0 3px 0 #e2d9c8;position:relative}
+.pq .qhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.qno{position:relative;font-family:Lexend,sans-serif;font-weight:800;font-size:20px;color:var(--navy);width:40px;height:36px;display:flex;align-items:center;justify-content:center}
+.qno svg{position:absolute;left:-4px;top:-4px;width:48px;height:44px}
+.qtag{font-size:11px;font-weight:800;color:var(--navy);background:#FFF1C2;border-radius:999px;padding:2px 8px}
+.q-q{font-size:15px;font-weight:700;margin:4px 0 8px}
+.q-stem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.q-play{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px}.q-play.on{background:var(--gold)}
+.q-pic{width:76px;height:76px;object-fit:contain;background:#FAF7F0;border-radius:12px}
+.q-word{font-family:Lexend,sans-serif;font-size:30px;font-weight:800;letter-spacing:2px}.q-word u{text-decoration:none;border-bottom:3px solid var(--blue);color:var(--blue)}
+.q-big{font-family:Lexend,sans-serif;font-size:44px;font-weight:800;color:var(--navy)}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ch{position:relative;border:2px solid #e6dcc8;border-radius:12px;min-height:58px;display:flex;align-items:center;justify-content:center;padding:4px}
+.ch .n{position:absolute;left:5px;top:2px;font-size:12px;color:var(--soft)}
+.ch .c-txt{font-family:Lexend,sans-serif;font-size:26px;font-weight:600}.ch img{width:100%;max-width:60px;aspect-ratio:1;object-fit:contain}
+.ch.right{border-color:var(--ok);background:#E6F6EE}
+.ch.mine{border-color:var(--red);background:#FDECEE}
+.ch.mine.right{border-color:var(--ok);background:#E6F6EE}
+.ch .lab{position:absolute;right:4px;bottom:2px;font-size:10px;font-weight:800}
+.ch.right .lab{color:var(--ok)}.ch.mine .lab{color:var(--red)}
+.exp{margin-top:10px;background:#FFF6F6;border-left:4px solid var(--red);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.6}
+.exp .ma{font-weight:800;color:var(--red)}
+.btns{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--navy);color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.msg{text-align:center;padding:60px 20px;font-size:17px;line-height:1.7}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:6px 0 30px}
+@media print{.top,.filter,.btns,.q-play{display:none!important}body{background:#fff}.pq,.head,.sumcard{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+</style></head><body>
+<div class="top"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><div class="aca" id="aca"></div></div>
+<main id="m"><div class="msg">결과지를 불러오는 중…</div></main>
+<footer>SAY &amp; SHINE · Every sound becomes a sentence. · 제작: 스텔라원장</footer>
+<script src="academies.js"></script>
+<script src="kit_resolve.js"></script>
+<script src="sayshine_omr.js"></script>
+<script>
+var esc = SS.esc, $m = document.getElementById('m'), R = null, EX = null, ONLYWRONG = false;
+var RED = '#D7263D';
+var CIRCLE = '<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M27 4 C12 3 3 12 4 23 C5 35 17 41 29 39 C41 37 48 28 46 18 C44 9 35 4 22 6" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/></svg>';
+var SLASH = '<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M42 3 C33 15 20 29 7 41" fill="none" stroke="' + RED + '" stroke-width="3.4" stroke-linecap="round"/></svg>';
+var RING = '<svg viewBox="0 0 160 90" aria-hidden="true"><path d="M86 6 C42 2 6 18 8 46 C10 74 52 88 96 84 C140 80 158 58 152 36 C146 14 116 4 70 9" fill="none" stroke="' + RED + '" stroke-width="3.2" stroke-linecap="round"/></svg>';
+SS.bindPlay(document.body);
+function stop(t) { $m.innerHTML = '<div class="msg"><img src="vocab_media/img/lumi.png" style="width:90px"><br>' + t + '</div>'; }
+
+kitResolve(function (A, why) {
+  if (!A) { $m.innerHTML = kitStopPage(why); return; }
+  document.getElementById('aca').textContent = A.name;
+  var p = new URLSearchParams(location.search);
+  var get;
+  if (p.get('r')) {
+    if (!A.api) return stop('결과를 찾을 수 없어요.');
+    get = SS.get(A.api + '?action=examResult&r=' + encodeURIComponent(p.get('r'))).then(function (d) { return d.result; });
+  } else if (p.get('e') && SS.isDemo(A)) {
+    var r0 = { exam: p.get('e'), name: p.get('n') || '', cls: p.get('c') || '', at: Number(p.get('t')) || Date.now(),
+      ans: (p.get('a') || '').split('.').map(function (x) { return x === '' ? null : (isNaN(x) ? x : Number(x)); }) };
+    get = Promise.all([SS.exam(r0.exam), SS.demoKey(r0.exam)]).then(function (v) {
+      var g = SS.grade(v[0], r0.ans, v[1].key);
+      return Object.assign(r0, g, { answerKey: v[1].key, exp: v[1].exp, title: v[0].title + ' · ' + v[0].sub });
+    });
+  } else return stop('결과 링크가 올바르지 않아요.<br><small>학원에 문의해 주세요.</small>');
+  get.then(function (r) {
+    if (!r) throw new Error('결과를 찾을 수 없어요.');
+    R = r; return SS.exam(r.exam);
+  }).then(function (ex) { EX = ex; R.academy = A.name; draw(); })
+    .catch(function (e) { stop(esc(e.message || '결과를 불러오지 못했어요.')); });
+});
+
+function cheer(p) {
+  if (p >= 100) return '만점이에요! 소리와 글자를 정확히 연결하고 있어요. 이 자신감으로 다음 단원도 즐겁게 가요!';
+  if (p >= 80) return '아주 잘했어요! 틀린 문제만 한 번 더 들어 보면 완벽해질 거예요.';
+  if (p >= 60) return '잘하고 있어요. 아래 빨간 표시 문제를 집에서 소리 내어 한 번 더 연습해 주세요.';
+  return '조금 더 연습이 필요해요. 아래 해설을 보며 소리를 함께 들어 보면 금방 좋아질 거예요.';
+}
+function draw() {
+  var pct = Math.round(R.score / R.total * 100), wrong = R.wrong || [];
+  var tagStat = {}, order = [];
+  EX.questions.forEach(function (q) {
+    if (!tagStat[q.tag]) { tagStat[q.tag] = { n: 0, ok: 0 }; order.push(q.tag); }
+    tagStat[q.tag].n++; if (wrong.indexOf(q.no) < 0) tagStat[q.tag].ok++;
+  });
+  var weak = order.filter(function (t) { return tagStat[t].ok / tagStat[t].n < 0.7; });
+  var h = '<div class="head"><div class="ttl">' + esc(R.title || EX.title) + '</div>' +
+    '<div class="meta"><b>' + esc(R.name) + '</b>' + (R.cls ? ' · ' + esc(R.cls) : '') + '<br>' + SS.fmtDate(R.at) + ' · ' + esc(R.academy) + '</div>' +
+    '<div class="stamp">' + RING + '<b>' + R.score + '</b><span>/ ' + R.total + '</span></div>' +
+    '<div class="lumi"><img src="vocab_media/img/lumi.png" alt=""><div>' + cheer(pct) + '</div></div></div>';
+  h += '<h2>📊 영역별 결과</h2><div class="sumcard">' + order.map(function (t) {
+    var s = tagStat[t], p = Math.round(s.ok / s.n * 100);
+    return '<div class="trow"><span class="tn">' + esc(t) + '</span><span class="tb"><i class="' + (p < 70 ? 'low' : '') + '" style="width:' + p + '%"></i></span><span class="tp">' + s.ok + '/' + s.n + '</span></div>';
+  }).join('') + (weak.length ? '<div class="weak">💡 더 연습할 부분: <b>' + weak.map(esc).join(', ') + '</b></div>' : '<div class="weak">💡 모든 영역을 잘 이해하고 있어요.</div>') + '</div>';
+  h += '<h2>📝 채점한 시험지</h2><div class="filter"><button class="' + (!ONLYWRONG ? 'on' : '') + '" onclick="ONLYWRONG=false;draw()">전체 ' + R.total + '문제</button>' +
+    '<button class="' + (ONLYWRONG ? 'on' : '') + '" onclick="ONLYWRONG=true;draw()">틀린 문제 ' + wrong.length + '개</button></div>';
+  EX.questions.forEach(function (q, i) {
+    var bad = wrong.indexOf(q.no) >= 0; if (ONLYWRONG && !bad) return;
+    var key = (R.answerKey || [])[i], mine = (R.ans || [])[i];
+    h += '<div class="pq"><div class="qhead"><span class="qno">' + q.no + (bad ? SLASH : CIRCLE) + '</span><span class="qtag">' + esc(q.tag) + '</span></div>' + SS.stemHTML(q) +
+      '<div class="choices">' + q.choices.map(function (c, j) {
+        var n = j + 1, isR = n === Number(key), isM = n === Number(mine);
+        var cls = (isR ? ' right' : '') + (isM ? ' mine' : '');
+        var lab = isR && isM ? '내 답 ✓' : isR ? '정답' : isM ? '내 답' : '';
+        return '<div class="ch' + cls + '"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + (lab ? '<span class="lab">' + lab + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    if (bad) h += '<div class="exp"><span class="ma">내 답 ' + (mine ? SS.CIRC[mine - 1] || esc(mine) : '없음') + ' → 정답 ' + (SS.CIRC[key - 1] || esc(key)) + '</span><br>' + esc((R.exp || {})[q.no] || '') + '</div>';
+    h += '</div>';
+  });
+  h += '<div class="btns"><button class="btn" onclick="print()">🖨 인쇄 · PDF 저장</button></div>';
+  $m.innerHTML = h;
+}
+</script></body></html>
