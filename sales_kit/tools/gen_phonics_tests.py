@@ -162,6 +162,7 @@ def head_html(t, n):
   <div class="brand">SAY &amp; SHINE PHONICS <b>{t["book"]}</b></div>
   <div class="ttl"><span class="badge">{badge}</span><h1>{t["title"]}</h1><div class="sub">{t["sub"]}</div></div>
   <div class="info"><div>Name <i></i></div><div>Date <i></i></div><div class="sc">Score <i></i><em>/ {n}</em></div></div>
+  <div class="hqr"><img src="{qr_uri(SITE + 'phonics_lab/tests/listen.html?t=' + t['id'] + '&m=s')}"><span>🎧 듣기</span></div>
 </header>'''
 
 def student_html(t):

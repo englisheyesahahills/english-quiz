@@ -37,7 +37,7 @@ h1{font:800 clamp(24px,4vw,44px) Lexend;line-height:1.1}
 const AUD='../../vocab_media/audio/';
 const P={A:['Listen and circle.','소리를 듣고 글자에 ○'],B:['Listen and circle.','단어를 듣고 그림에 ○']};
 let T=[],cur=null,player=null;
-const q=new URLSearchParams(location.search);
+const q=new URLSearchParams(location.search);const STU=q.get('m')==='s';
 function name(t){return `${t.book} · ${t.kind==='star'?'Star Test':'Unit '+t.id.split('_u')[1]}`}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
 async function playTwice(file,el){
@@ -65,12 +65,13 @@ function render(){
       b.onclick=()=>playTwice(i.audio,b);g.appendChild(b)});
     L.appendChild(g);
   });
-  history.replaceState(null,'','?t='+cur);
+  history.replaceState(null,'','?t='+cur+(STU?'&m=s':''));
 }
 document.getElementById('tog').onclick=()=>document.body.classList.toggle('show');
 document.getElementById('rst').onclick=()=>{player=null;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('done','playing'))};
 fetch('tests.json?v=1').then(r=>r.json()).then(d=>{T=d;cur=q.get('t')||d[0].id;
   const S=document.getElementById('sel');
   d.forEach(t=>{const b=document.createElement('button');b.textContent=name(t);b.dataset.id=t.id;b.onclick=()=>{cur=t.id;player=null;render()};S.appendChild(b)});
+  if(STU){document.getElementById('tog').style.display='none';S.style.display='none'}
   render();});
 </script></body></html>
