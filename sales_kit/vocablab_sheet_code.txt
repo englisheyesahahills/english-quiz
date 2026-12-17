@@ -287,7 +287,7 @@ function examSave_(b) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     examSheet_().appendRow([rid, new Date(Number(b.at) || Date.now()), p.id, p.name, p.cls, String(b.exam || ''), String(b.title || ''),
-      Number(b.score) || 0, Number(b.total) || 0, (b.wrong || []).join(', '), b.mode === 'teacher' ? '종이(선생님 입력)' : '태블릿·폰', JSON.stringify(data)]);
+      Number(b.score) || 0, Number(b.total) || 0, (b.wrong || []).join(', '), b.mode === 'teacher' ? (b.quick ? '종이(틀린 번호만)' : '종이(선생님 입력)') : '태블릿·폰', JSON.stringify(data)]);
   } finally { lock.releaseLock(); }
   return { rid: rid };
 }

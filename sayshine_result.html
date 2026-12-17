@@ -127,7 +127,7 @@ function draw() {
         var lab = isR && isM ? '내 답 ✓' : isR ? '정답' : isM ? '내 답' : '';
         return '<div class="ch' + cls + '"><span class="n">' + SS.CIRC[j] + '</span>' + SS.choiceHTML(c) + (lab ? '<span class="lab">' + lab + '</span>' : '') + '</div>';
       }).join('') + '</div>';
-    if (bad) h += '<div class="exp"><span class="ma">내 답 ' + (mine ? SS.CIRC[mine - 1] || esc(mine) : '없음') + ' → 정답 ' + (SS.CIRC[key - 1] || esc(key)) + '</span><br>' + esc((R.exp || {})[q.no] || '') + '</div>';
+    if (bad) h += '<div class="exp"><span class="ma">' + (mine ? '내 답 ' + (SS.CIRC[mine - 1] || esc(mine)) + ' → ' : '') + '정답 ' + (SS.CIRC[key - 1] || esc(key)) + '</span><br>' + esc((R.exp || {})[q.no] || '') + '</div>';
     h += '</div>';
   });
   h += '<div class="btns"><button class="btn" onclick="print()">🖨 인쇄 · PDF 저장</button></div>';
