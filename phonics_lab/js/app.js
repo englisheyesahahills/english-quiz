@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — app shell, routing, lesson runner */
+/* SAY & SHINE PHONICS — app shell, routing, lesson runner */
 (function () {
   const SPL = window.SPL, html = SPL.html, I = SPL.Icon, Btn = SPL.Btn;
   const { useState, useEffect, useRef, useMemo, useCallback } = React;
@@ -36,8 +36,8 @@
       if (location.hash !== '#' + name) location.hash = name;
       setR(name);
     }, []);
-    if (err) return html`<div class="boot"><div class="boot-logo">STELLA PHONICS LAB</div><div class="boot-msg ko">${err}</div></div>`;
-    if (!ready) return html`<div class="boot"><div class="boot-logo">STELLA PHONICS LAB</div><div class="boot-sub">Learn Sounds. Understand English. Speak Naturally.</div><div class="boot-msg">Loading…</div></div>`;
+    if (err) return html`<div class="boot"><div class="boot-logo">SAY & SHINE PHONICS</div><div class="boot-msg ko">${err}</div></div>`;
+    if (!ready) return html`<div class="boot"><div class="boot-logo">SAY & SHINE PHONICS</div><div class="boot-sub">Learn Sounds. Understand English. Speak Naturally.</div><div class="boot-msg">Loading…</div></div>`;
     const ctx = { settings, setSettings, go, reload: load, ver };
     let view;
     if (r === 'teacher-window') view = html`<${SPL.TeacherWindow} />`;
@@ -119,7 +119,7 @@
     return html`<div class="shell">
       <header>
         <div class="top">
-          <button class="brand" onClick=${() => go('home')} aria-label="Home"><svg class="star" viewBox="0 0 24 24" fill="#e7b23c"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span>STELLA<small>PHONICS LAB</small></span></button>
+          <button class="brand" onClick=${() => go('home')} aria-label="Home"><svg class="star" viewBox="0 0 24 24" fill="#e7b23c"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span>SAY & SHINE<small>PHONICS</small></span></button>
           <div class="crumb"><span class="unit">${ls.id === 'WRAP' ? 'Wrap-up' : `U${ls.unit} ${ls.type === 'review' ? 'Review' : 'L' + ls.lesson}`} · ${ls.title}</span><span class="act">${pos + 1}. ${sc.title}</span></div>
           <span class="tbtn" title="수업 시간" style=${el > mins * 60 ? 'background:var(--coral)' : ''}><${I} n="timer" /><span class="lbl">${Math.floor(el / 60)}:${String(el % 60).padStart(2, '0')} / ${mins}:00</span></span>
           ${teams.length > 0 && html`<div class="teams">${teams.map((t, i) => html`<div class="team" style=${'background:' + teamColors[i]}>${t.name} ★${t.n}<button aria-label=${'add star ' + t.name} onClick=${() => star(i)}>+</button></div>`)}</div>`}

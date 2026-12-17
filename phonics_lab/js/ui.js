@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — shared UI components */
+/* SAY & SHINE PHONICS — shared UI components */
 (function () {
   const SPL = window.SPL, html = SPL.html;
   const { useState, useEffect, useRef, useContext, createContext } = React;

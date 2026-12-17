@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — Teacher Dashboard (Korean admin UI) */
+/* SAY & SHINE PHONICS — Teacher Dashboard (Korean admin UI) */
 (function () {
   const SPL = window.SPL, html = SPL.html, I = SPL.Icon, Btn = SPL.Btn;
   const { useState, useMemo } = React;

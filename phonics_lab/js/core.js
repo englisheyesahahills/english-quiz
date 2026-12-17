@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — core: storage, audio, data, helpers
+/* SAY & SHINE PHONICS — core: storage, audio, data, helpers
    React + htm (no build step). Everything hangs on window.SPL. */
 (function () {
   const SPL = (window.SPL = window.SPL || {});

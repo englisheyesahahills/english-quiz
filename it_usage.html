@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>it의 4가지 쓰임 · 개념 설명 (지시대명사 · 비인칭 주어 · 가주어 · 강조구문)</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--navy:#1f2a5c;--burg:#8c1d40;--cream:#fdf8ec;--line:#e4dccb;--ink:#1d2433;--sub:#5b6478;--gold:#f2b53a;--green:#1f8a5b;--sky:#e8edfb;
+--c1:#2471a3;--c2:#1e8449;--c3:#8e44ad;--c4:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 18px}
+header .brand{font-weight:900;font-size:18px}header .brand small{display:block;font-weight:500;font-size:12px;opacity:.75}
+header .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:15px;font-weight:700;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:1280px;margin:14px auto 0;padding:0 18px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800;color:var(--sub)}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:14px 18px}
+.slide{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:28px 34px;min-height:560px}
+.kicker{font-weight:900;font-size:15px;letter-spacing:.5px}
+h2{margin:4px 0 14px;font-size:34px;color:var(--navy)}
+.lead{font-size:22px;line-height:1.6;margin-bottom:14px}
+.formula{border-radius:16px;padding:16px 20px;font-size:26px;font-weight:900;margin:10px 0 16px;line-height:1.5}
+.ex{list-style:none;padding:0;margin:0}
+.ex li{font-size:24px;line-height:1.5;padding:10px 14px;border-bottom:1px dashed var(--line);cursor:pointer}
+.ex li .ko{display:block;font-size:17px;color:var(--sub);margin-top:2px;visibility:hidden}
+.ex li.open .ko{visibility:visible}
+.ex li u{text-decoration-thickness:3px;text-underline-offset:4px}
+.it{font-weight:900;padding:0 4px;border-radius:6px;color:#fff}
+.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}
+.t1{color:var(--c1)}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:var(--c4)}
+.f1{background:#e8f1f8;color:var(--c1)}.f2{background:#e9f6ee;color:var(--c2)}.f3{background:#f3ebf8;color:var(--c3)}.f4{background:#fbecea;color:var(--c4)}
+mark{background:#ffe08a;padding:0 3px;border-radius:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.card{border-radius:16px;padding:16px 18px}
+.card h4{margin:0 0 8px;font-size:21px}
+.card p,.card li{font-size:19px;line-height:1.6;margin:0}
+.card ul{padding-left:20px;margin:0}
+.warn{background:#fff5e6;border:1.5px dashed #e6a93c;border-radius:14px;padding:12px 16px;font-size:19px;line-height:1.6;margin-top:14px}
+.warn b{color:#a05a00}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+@media(max-width:1000px){.grid4{grid-template-columns:1fr 1fr}}
+.g4{border-radius:16px;padding:16px;color:#fff;cursor:pointer;transition:.15s}
+.g4:hover{transform:translateY(-3px)}
+.g4 .n{font-size:14px;font-weight:800;opacity:.85}
+.g4 h3{margin:4px 0 8px;font-size:24px}
+.g4 .e{font-size:17px;line-height:1.5;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px;margin-top:8px}
+.g4 .tip{font-size:16px;line-height:1.5}
+.tbl{width:100%;border-collapse:collapse;font-size:19px;margin-top:6px}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.5}
+.tbl th{background:var(--sky);color:var(--navy)}
+.flow{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.fq{display:grid;grid-template-columns:56px 1fr 230px;gap:12px;align-items:center}
+.fq .s{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.fq .q{background:#f7f5ef;border-radius:14px;padding:12px 16px;font-size:20px;line-height:1.5}
+.fq .r{border-radius:14px;padding:12px;font-size:19px;font-weight:900;text-align:center;color:#fff}
+.fq .r small{display:block;font-weight:600;font-size:14px;opacity:.9}
+.arrow{font-size:15px;color:var(--sub);padding-left:70px}
+.quiz{list-style:none;padding:0;margin:0}
+.quiz li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;font-size:23px;padding:12px 14px;border-bottom:1px dashed var(--line)}
+.ch{display:flex;gap:6px;flex-wrap:wrap}
+.ch button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:15px;font-weight:800}
+.ch button.right{background:var(--green);border-color:var(--green);color:#fff}
+.ch button.wrong{background:#fbecef;border-color:var(--burg);color:var(--burg)}
+.qexp{grid-column:1/-1;font-size:17px;color:var(--sub);display:none}
+.qexp.show{display:block}
+.say{background:#f3f0fb;border-radius:14px;padding:14px 18px;margin-top:14px}
+.say h4{margin:0 0 6px;color:#4b3a8a;font-size:20px}
+.say li{font-size:20px;line-height:1.7}
+.navrow{display:flex;justify-content:space-between;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:800;background:var(--sky);color:var(--navy);text-decoration:none;display:inline-block}
+.btn.pri{background:var(--navy);color:#fff}
+.hint{font-size:14px;color:var(--sub);margin-top:6px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">it의 4가지 쓰임 · 개념 설명<small>지시대명사 · 비인칭 주어 · 가주어(to / that) · It ~ that 강조구문</small></div>
+  <div class="sp"></div>
+  <a class="hbtn" href="it_usage_20_student.pdf" target="_blank">📝 20문항 (학생용)</a>
+  <a class="hbtn" href="it_usage_20_with_key.pdf" target="_blank">🔑 정답·해설</a>
+  <button class="hbtn" id="fsBtn">⛶ 전체화면</button>
+</header>
+<div class="tabs" id="tabs"></div>
+<main>
+  <div class="slide" id="slide"></div>
+  <div class="navrow"><button class="btn" id="prev">← 이전</button><button class="btn pri" id="next">다음 →</button></div>
+  <footer>예문을 누르면 해석이 보여요 · 키보드 ← → 로 넘기기 · 제작: 스텔라원장 · 잉글리시아이 스텔라</footer>
+</main>
+<script>
+const EX=a=>`<ul class="ex">${a.map(([e,k])=>`<li>${e}<span class="ko">${k}</span></li>`).join('')}</ul>`;
+const IT=(n,t='It')=>`<span class="it k${n}">${t}</span>`;
+const S=[
+{tab:'🗺️ 한눈에',h:()=>`
+ <div class="kicker" style="color:var(--burg)">OVERVIEW</div><h2>같은 It, 네 가지 얼굴</h2>
+ <div class="lead">문장 맨 앞의 It이 <b>무엇을 하는지</b> 알아내는 것이 오늘의 목표! 카드를 누르면 그 개념으로 이동해요.</div>
+ <div class="grid4">
+  <div class="g4 k1" data-go="1"><div class="n">①</div><h3>지시대명사</h3><div class="tip">앞에 나온 명사를 가리킴<br>→ "그것"으로 해석</div><div class="e">I have a cat. <b>It</b> is cute.</div></div>
+  <div class="g4 k2" data-go="2"><div class="n">②</div><h3>비인칭 주어</h3><div class="tip">날씨·시간·날짜·거리·명암<br>→ 해석하지 않음</div><div class="e"><b>It</b> is cold today.</div></div>
+  <div class="g4 k3" data-go="3"><div class="n">③</div><h3>가주어</h3><div class="tip">뒤에 있는 진짜 주어<br>(to부정사 / that절) 대신</div><div class="e"><b>It</b> is fun <u>to swim</u>.</div></div>
+  <div class="g4 k4" data-go="5"><div class="n">④</div><h3>강조구문</h3><div class="tip">It is/was ___ that ~<br>→ "~한 것은 바로 ___"</div><div class="e"><b>It</b> was <u>Tom</u> that broke it.</div></div>
+ </div>
+ <div class="say"><h4>🗣️ 말해보기</h4><ol><li>"It is fun to swim."에서 It은 해석을 하나요, 안 하나요? 진짜 주어는 무엇일까요?</li></ol></div>`},
+{tab:'① 지시대명사',h:()=>`
+ <div class="kicker t1">① DEMONSTRATIVE it</div><h2>지시대명사 it — "그것"</h2>
+ <div class="formula f1">앞에 나온 <u>특정한 명사</u> → ${IT(1,'it')} 이 대신 가리킴 (해석: 그것)</div>
+ ${EX([[`I bought a new cap. ${IT(1)} is blue.`,'나는 새 모자를 샀다. 그것은 파란색이다. (It = a new cap)'],[`Where is my phone? — ${IT(1)}'s on the desk.`,'내 휴대폰 어디 있지? — 그것은 책상 위에 있어.'],[`I lost my key, but I found ${IT(1,'it')} later.`,'열쇠를 잃어버렸지만 나중에 그것을 찾았다. (목적어 자리도 OK)'],[`"What's this?" — "${IT(1)} is a gift for you."`,'"이게 뭐야?" — "그것은 너를 위한 선물이야."']])}
+ <div class="warn"><b>⚠ 구별 포인트</b> · 앞 문장에서 <b>가리키는 명사를 찾을 수 있으면</b> 지시대명사! · 같은 물건 → it / 같은 종류의 다른 것 → one (I lost my pen. I need to buy <b>one</b>.)</div>`},
+{tab:'② 비인칭 주어',h:()=>`
+ <div class="kicker t2">② IMPERSONAL it</div><h2>비인칭 주어 it — 해석하지 않아요</h2>
+ <div class="formula f2">날씨 · 시간 · 날짜 · 요일 · 계절 · 거리 · 명암 → 주어 자리에 ${IT(2)} (뜻 없음)</div>
+ <table class="tbl"><tr><th>날씨</th><td>${IT(2)} is raining. / ${IT(2)} is cold and windy.</td></tr>
+ <tr><th>시간 · 날짜 · 요일</th><td>${IT(2)} is 3 o'clock. / ${IT(2)} is May 5th. / ${IT(2)} is Monday today.</td></tr>
+ <tr><th>거리</th><td>${IT(2)} is 2 km from here to the station.</td></tr>
+ <tr><th>명암 · 계절</th><td>${IT(2)} is getting dark. / ${IT(2)} is spring now.</td></tr>
+ <tr><th>걸리는 시간</th><td>${IT(2)} takes 10 minutes to walk to school.</td></tr></table>
+ <div class="warn"><b>⚠ 구별 포인트</b> · "그것은 춥다"처럼 해석하면 어색 → <b>해석 안 하는 it</b>이면 비인칭! · 대답도 It으로: What time is it? — <b>It</b>'s 7.</div>`},
+{tab:'③ 가주어 (to)',h:()=>`
+ <div class="kicker t3">③ DUMMY SUBJECT it + to부정사</div><h2>가주어 it — 진짜 주어는 뒤에!</h2>
+ <div class="lead">주어가 길면 문장이 머리가 무거워요 → 긴 주어를 <b>뒤로</b> 보내고 빈자리에 <b>It</b>을 넣어요.</div>
+ <div class="formula f3"><s style="opacity:.5">To swim in the sea</s> is fun.<br>→ ${IT(3)} is fun <u>to swim in the sea</u>. &nbsp;<small>(가주어 It · 진주어 to부정사)</small></div>
+ ${EX([[`${IT(3)} is important <u>to exercise every day</u>.`,'매일 운동하는 것은 중요하다.'],[`${IT(3)} is not easy <u>to learn Chinese</u>.`,'중국어를 배우는 것은 쉽지 않다.'],[`${IT(3)} is hard <b>for me</b> <u>to wake up early</u>.`,'내가 일찍 일어나는 것은 어렵다. (의미상 주어 for + 목적격)'],[`${IT(3)} was kind <b>of you</b> <u>to help me</u>.`,'나를 도와주다니 너는 친절했구나. (성격 형용사 → of + 목적격)']])}
+ <div class="warn"><b>⚠ 구별 포인트</b> · 뒤의 <b>to부정사를 It 자리에 넣어도 말이 되면</b> 가주어! · It is important <u>learn</u> ✗ → <b>to learn</b> · 의미상 주어: 보통 <b>for</b> 사람 / kind·nice·smart·silly 등 성격이면 <b>of</b> 사람</div>`},
+{tab:'③ 가주어 (that)',h:()=>`
+ <div class="kicker t3">③ DUMMY SUBJECT it + that절</div><h2>가주어 it — that절이 진짜 주어</h2>
+ <div class="formula f3"><s style="opacity:.5">That he passed the test</s> is surprising.<br>→ ${IT(3)} is surprising <u>that he passed the test</u>.</div>
+ ${EX([[`${IT(3)} is true <u>that he won the prize</u>.`,'그가 상을 탄 것은 사실이다.'],[`${IT(3)} is strange <u>that she didn't come</u>.`,'그녀가 오지 않은 것은 이상하다.'],[`${IT(3)} is important <u>that we save energy</u>.`,'우리가 에너지를 절약하는 것은 중요하다.'],[`${IT(3)} is a pity <u>that you can't come</u>.`,'네가 올 수 없다니 유감이다. (It is + 명사 + that ~도 가능)']])}
+ <div class="warn"><b>⚠ 구별 포인트</b> · 모양: <b>It is + 형용사(명사) + that + 완전한 문장</b> · It is와 that을 지우면? → "True he won the prize." ✗ 문장이 안 됨 → <b>가주어</b> (강조구문이 아님!)</div>`},
+{tab:'④ 강조구문',h:()=>`
+ <div class="kicker t4">④ It ~ that EMPHASIS</div><h2>It is/was ___ that ~ 강조구문</h2>
+ <div class="lead">문장의 한 부분에 스포트라이트! "~한 것은 바로 ___이다"</div>
+ <div class="formula f4">Tom broke the window yesterday.<br>→ ${IT(4)} was <mark>Tom</mark> that broke the window yesterday. <small>(주어 강조)</small><br>→ ${IT(4)} was <mark>the window</mark> that Tom broke yesterday. <small>(목적어 강조)</small><br>→ ${IT(4)} was <mark>yesterday</mark> that Tom broke the window. <small>(시간 강조)</small></div>
+ <div class="two">
+  <div class="card f4"><h4>📌 규칙</h4><ul><li>현재 문장 → It <b>is</b> / 과거 문장 → It <b>was</b></li><li>강조하는 말이 사람 → that 대신 <b>who</b> 가능</li><li>사물 → that 대신 <b>which</b> 가능</li><li>장소·시간도 강조 가능 (at the park, in 2020, yesterday)</li></ul></div>
+  <div class="card" style="background:#f7f5ef"><h4>✏️ 해석 요령</h4><p>${IT(4)} was <u>at the library</u> that I met Jun.<br>→ "내가 Jun을 만난 곳은 바로 <b>도서관</b>이었다."<br><br>강조하는 말을 맨 마지막에 "바로 ~"로!</p></div>
+ </div>
+ <div class="warn"><b>⚠ 구별 포인트</b> · <b>It is/was와 that을 지웠을 때 완전한 문장</b>이 남으면 강조구문! (Tom broke the window yesterday. ✓)</div>`},
+{tab:'⚔️ 가주어 vs 강조',h:()=>`
+ <div class="kicker" style="color:var(--burg)">COMPARE</div><h2>가주어 vs 강조구문 — 지우기 테스트</h2>
+ <div class="lead">둘 다 <b>It is/was ~ that</b> 모양이라 시험에 가장 많이 나와요. <mark>It is/was</mark>와 <mark>that</mark>을 지워 보세요!</div>
+ <table class="tbl"><tr><th style="width:44%">문장</th><th>지우면?</th><th style="width:18%">정답</th></tr>
+ <tr><td>It was <b>Jisu</b> that won the race.</td><td>Jisu won the race. ✅ 완전</td><td class="t4"><b>강조구문</b></td></tr>
+ <tr><td>It is <b>true</b> that Jisu won the race.</td><td>True Jisu won the race. ❌</td><td class="t3"><b>가주어</b></td></tr>
+ <tr><td>It was <b>on Friday</b> that we had a party.</td><td>We had a party on Friday. ✅</td><td class="t4"><b>강조구문</b></td></tr>
+ <tr><td>It is <b>a pity</b> that you can't come.</td><td>A pity you can't come. ❌</td><td class="t3"><b>가주어</b></td></tr>
+ <tr><td>It was <b>a book</b> that I bought for her.</td><td>I bought a book for her. ✅</td><td class="t4"><b>강조구문</b></td></tr></table>
+ <div class="warn"><b>⚠ 한 줄 요약</b> · It is 뒤가 <b>형용사(true, clear, strange…)</b>면 거의 가주어 · It is/was 뒤가 <b>명사·부사구(사람, 물건, 장소, 시간)</b>이고 지웠을 때 완전하면 강조구문</div>`},
+{tab:'🧭 판별 순서',h:()=>`
+ <div class="kicker" style="color:var(--burg)">HOW TO FIND</div><h2>It을 만나면 이 순서로 질문하기</h2>
+ <div class="flow">
+  <div class="fq"><span class="s">1</span><div class="q">앞에 나온 <b>명사</b>를 가리키나요? "그것"으로 해석되나요?</div><div class="r k1">YES → 지시대명사<small>I have a dog. It is smart.</small></div></div>
+  <div class="arrow">NO ↓</div>
+  <div class="fq"><span class="s">2</span><div class="q"><b>날씨·시간·날짜·요일·거리·명암</b>을 말하나요? (해석 안 함)</div><div class="r k2">YES → 비인칭 주어<small>It is 3 o'clock.</small></div></div>
+  <div class="arrow">NO ↓</div>
+  <div class="fq"><span class="s">3</span><div class="q">It is/was와 that을 지웠을 때 <b>완전한 문장</b>이 남나요?</div><div class="r k4">YES → 강조구문<small>It was Tom that called.</small></div></div>
+  <div class="arrow">NO ↓</div>
+  <div class="fq"><span class="s">4</span><div class="q">뒤의 <b>to부정사 / that절</b>을 It 자리에 넣으면 말이 되나요?</div><div class="r k3">YES → 가주어<small>It is fun to swim.</small></div></div>
+ </div>`},
+{tab:'✅ 1분 체크',h:()=>{
+ const Q=[['<u>It</u> is snowing outside.',1,'날씨 → 비인칭 주어'],['I found a wallet. <u>It</u> was empty.',0,'a wallet을 가리킴 → 지시대명사'],['<u>It</u> is exciting to travel abroad.',2,'진주어 to travel abroad → 가주어'],['<u>It</u> was in Busan that I was born.',3,'지우면 I was born in Busan. ✅ → 강조구문'],['<u>It</u> is clear that she is honest.',2,'지우면 Clear she is honest. ❌ → 가주어(that)'],['<u>It</u> takes an hour to get there.',1,'걸리는 시간 → 비인칭 주어'],['<u>It</u> was my sister who ate the cake.',3,'사람 강조는 who도 가능 → 강조구문'],['<u>It</u> was kind of you to say so.',2,'진주어 to say so (of you = 의미상 주어) → 가주어']];
+ const L=['지시','비인칭','가주어','강조'];
+ return `<div class="kicker" style="color:var(--burg)">QUICK CHECK</div><h2>밑줄 친 It은 무엇일까?</h2>
+ <ul class="quiz">${Q.map((q,i)=>`<li data-a="${q[1]}"><span>${i+1}. ${q[0]}</span><span class="ch">${L.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</span><span class="qexp">💡 ${q[2]}</span></li>`).join('')}</ul>
+ <div class="hint">버튼을 누르면 바로 정답이 표시돼요. 🎲 한 명씩 나와서 이유까지 말해 보기!</div>`}},
+{tab:'🗣️ 설명해보기',h:()=>`
+ <div class="kicker" style="color:var(--burg)">YOUR TURN</div><h2>칠판에 나와서 설명해 보세요</h2>
+ <div class="say" style="margin-top:0"><h4>설명 틀 (빈칸을 말로 채우기)</h4><ol>
+ <li>이 It은 ______ 이에요. 왜냐하면 ______ 때문이에요.</li>
+ <li>(가주어) 진짜 주어는 ______ 이고, It 자리에 넣으면 "______ is ~"가 돼요.</li>
+ <li>(강조구문) It was와 that을 지우면 "______" 라는 완전한 문장이 남아요.</li>
+ <li>(지시대명사) It이 가리키는 것은 앞 문장의 ______ 예요.</li></ol></div>
+ <div class="two" style="margin-top:14px">
+  <div class="card" style="background:#f7f5ef"><h4>🎯 도전 문장</h4><p>① It is not easy to say sorry.<br>② It was last Sunday that we went hiking.<br>③ It is getting warmer.<br>④ I lost my umbrella. I can't find it.<br>⑤ It is surprising that he is only 12.</p></div>
+  <div class="card f3"><h4>📝 이어서 문제 풀기</h4><p>개념을 익혔다면 20문항(객관식 12 + 서술형 8, 🔥 심화 7)으로 확인해요.</p><p style="margin-top:10px"><a class="btn" href="it_usage_20_student.pdf" target="_blank">📝 학생용 20문항</a> <a class="btn" href="it_usage_20_with_key.pdf" target="_blank">🔑 정답·해설</a></p></div>
+ </div>`}
+];
+let cur=0;
+const $=s=>document.querySelector(s);
+function render(){
+  $('#tabs').innerHTML=S.map((s,i)=>`<button class="tab ${i===cur?'on':''}" data-i="${i}">${s.tab}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+  $('#slide').innerHTML=S[cur].h();
+  document.querySelectorAll('.ex li').forEach(li=>li.onclick=()=>li.classList.toggle('open'));
+  document.querySelectorAll('[data-go]').forEach(g=>g.onclick=()=>{cur=+g.dataset.go;render()});
+  document.querySelectorAll('.quiz li').forEach(li=>li.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const a=+li.dataset.a,k=+b.dataset.k;b.classList.add(k===a?'right':'wrong');if(k===a)li.querySelector('.qexp').classList.add('show')}));
+  $('#prev').disabled=cur===0;$('#next').textContent=cur===S.length-1?'처음으로 ↺':'다음 →';
+  history.replaceState(null,'','?s='+(cur+1));
+}
+$('#prev').onclick=()=>{if(cur>0){cur--;render()}};
+$('#next').onclick=()=>{cur=cur<S.length-1?cur+1:0;render()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+$('#fsBtn').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||function(){}).call(d)};
+(()=>{const m=location.search.match(/[?&]s=(\d+)/);if(m){const i=+m[1]-1;if(i>=0&&i<S.length)cur=i}})();
+render();
+</script>
+</body>
+</html>
