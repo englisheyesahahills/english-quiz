@@ -1,4 +1,4 @@
-/* STELLA PHONICS LAB — Home (book map), Review Zone, Home Practice, Teacher window */
+/* SAY & SHINE PHONICS — Home (book map), Review Zone, Home Practice, Teacher window */
 (function () {
   const SPL = window.SPL, html = SPL.html, I = SPL.Icon, Btn = SPL.Btn, Card = SPL.Card;
   const { useState, useEffect, useMemo, useRef } = React;
@@ -17,8 +17,8 @@
       <section class="hero">
         <div>
           <div style="display:flex;align-items:center;gap:12px"><svg class="star" viewBox="0 0 24 24" fill="#e7b23c"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-            <span style="color:var(--cream);font-weight:600">English Eye Stella Academy · ${D.book}</span></div>
-          <h1>STELLA PHONICS LAB</h1>
+            <span style="color:var(--cream);font-weight:600">SAY & SHINE · ${D.book}</span></div>
+          <h1>SAY & SHINE PHONICS</h1>
           <p>Learn Sounds. Understand English. Speak Naturally.</p>
         </div>
         <${SPL.Lumi} msg=${`Hi, friends! Today: ${ls.title}. Let's talk, play and sing in English!`} />
@@ -101,7 +101,7 @@
       <div class="note">부모님께: 새로 가르치기보다, 아이가 학원에서 배운 단어·소리·노래 문장을 스스로 떠올려 소리 내어 말하도록 기다려 주세요. 하루 5~10분이면 충분합니다.</div>`;
     else if (act === 'song') body = html`<div style="display:grid;gap:12px">${ls.letters.map(k => html`<div class="panel"><h2>${k.toUpperCase()}${k} song</h2>
         ${SPL.Lt(k).chant.map(c => html`<button class="songline" onClick=${() => SPL.Audio.text(c)}>${c}</button>`)}</div>`)}</div>`;
-    else if (n >= N) body = html`<div class="done"><div class="stars">${'★'.repeat(stars)}</div><${SPL.Lumi} msg="Amazing! You did it! See you at Stella!" />
+    else if (n >= N) body = html`<div class="done"><div class="stars">${'★'.repeat(stars)}</div><${SPL.Lumi} msg="Amazing! You did it! See you next time!" />
       <div class="tools"><${Btn} cls="gold" icon="repeat" onClick=${() => begin(act)}>Again</${Btn}><${Btn} icon="left" onClick=${() => setAct(null)}>More</${Btn}></div></div>`;
     else if (item.t === 'listen') body = html`<div class="prompt">Listen and touch.</div><div class="tools" style="justify-content:center"><${Btn} cls="gold" icon="speaker" onClick=${() => SPL.Audio.word(item.id)}>Listen</${Btn}></div>
       <div class="grid g3">${item.opts.map(id => html`<${Card} key=${id} id=${id} speak=${false} state=${tried.includes(id) ? 'try' : ''} onClick=${x => x === item.id ? ok() : (setTried(tried.concat(x)), SPL.Audio.again())} />`)}</div>`;

@@ -15,13 +15,13 @@ boot='''<script src="academies.js?v=3"></script><script src="kit_resolve.js?v=1"
 document.addEventListener('DOMContentLoaded',function(){kitResolve(function(c,why){
 if(!c){document.body.innerHTML=kitStopPage(why);return;}
 var t=[];(c.levels||['1A']).forEach(function(l){l=String(l).toUpperCase();var id=l==='1B'?'qv1b':'qv1a';if(t.indexOf(id)<0)t.push(id);});
-window.__KIT={code:String(c.code).replace(/[^a-zA-Z0-9]/g,''),name:c.name||'',api:c.api||'',sheet:c.sheet||'#',title:c.title||'PHONICS VOCABULARY LAB',topics:t};
+window.__KIT={code:String(c.code).replace(/[^a-zA-Z0-9]/g,''),name:c.name||'',api:c.api||'',sheet:c.sheet||'#',title:c.title||'SAY & SHINE VOCABULARY',topics:t};
 document.title=window.__KIT.title+(c.name?' · '+c.name:'');
 var s=document.createElement('script');s.textContent=document.getElementById('kitapp').textContent;document.body.appendChild(s);});});</script>
 '''
 rep('<script>"use strict";(()=>{var','\n'+boot+'<script type="text/plain" id="kitapp">"use strict";(()=>{var',1)
-rep('<title>STELLA VOCABULARY LAB</title>','<title>PHONICS VOCABULARY LAB</title>',1)
-rep('STELLA VOCABULARY LAB 불러오는 중…','불러오는 중…',1)
+rep('<title>SAY &amp; SHINE VOCABULARY</title>','<title>SAY &amp; SHINE VOCABULARY</title>',1)
+rep('SAY & SHINE VOCABULARY 불러오는 중…','불러오는 중…',1)
 # 1) 서버 주소
 import re
 s,n=re.subn(r'var sr="https://script\.google\.com/macros/s/[^"]*"','var sr='+K+'.api',s); assert n==1
@@ -39,15 +39,14 @@ rep('DEMO \\uD559\\uC0DD PIN: \\uD558\\uB298 1111 \\xB7 \\uBC14\\uB2E4 2222 \\xB
 a='for(let i of s)e.classes.some(l=>l.id===Xi(i))||e.classes.push({id:Xi(i),name:i,remote:!0});'
 rep(a,a+'for(let i of s){let id=Xi(i),T='+K+'.topics;e.assignments.some(x=>x.classId===id)||e.assignments.push({classId:id,topicId:T[0],week:1,wordIds:e.words.filter(w=>T.includes(w.topicId)).map(w=>w.id),weeklyTarget:8,missionEnabled:!0,testDate:null,newRatio:70})}',1)
 # 5) 브랜드·노션 문구
-rep('"STELLA VOCABULARY LAB"',K+'.title',3)
-rep('"STELLA VOCABULARY REPORT"',K+'.title.replace("LAB","REPORT")',1)
-rep(' \\uC789\\uAE00\\uB9AC\\uC2DC\\uC544\\uC774\\uC2A4\\uD154\\uB77C \\xB7 STELLA VOCABULARY LAB"',' "+'+K+'.name+" \\xB7 "+'+K+'.title',1)
+rep('"SAY & SHINE VOCABULARY"',K+'.title',3)
+rep('"SAY & SHINE VOCABULARY REPORT"',K+'.title+" REPORT"',1)
+rep(' SAY & SHINE VOCABULARY"',' "+'+K+'.name+" \\xB7 "+'+K+'.title',1)
 rep('Ch="https://app.notion.com/p/431f4df01d56814a80c2c6c3efaa5d87"','Ch='+K+'.sheet',1)
 SHEET='\\uAD6C\\uAE00 \\uC2DC\\uD2B8'
-rep('\\uB178\\uC158 \\u300CSTELLA VOCABULARY LAB \\uB370\\uC774\\uD130\\u300D','\\uD559\\uC6D0 '+SHEET,1)
+rep('\\uB178\\uC158 \\u300CVOCABULARY \\uB370\\uC774\\uD130\\u300D','\\uD559\\uC6D0 '+SHEET,1)
 rep('\\uB178\\uC158 \\uC6CC\\uD06C\\uC2A4\\uD398\\uC774\\uC2A4',SHEET,1)
 rep('\\u300CVOCAB \\uD559\\uC0DD\\u300D','\\u300C\\uD559\\uC0DD\\u300D \\uD0ED')
 rep('\\uB178\\uC158',SHEET)
-rep('\\uC2A4\\uD154\\uB77C\\uC6D0\\uC7A5','\\uAE40\\uC6D0\\uC7A5',1)
 open(R+'phonics_vocab.html','w',encoding='utf-8').write(s)
 print('left STELLA:',s.count('STELLA'),' notion:',s.count('notion'))
