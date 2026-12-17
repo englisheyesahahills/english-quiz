@@ -92,7 +92,7 @@ footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
 <script src="kit_resolve.js"></script>
 <script src="sayshine_omr.js"></script>
 <script>
-var A = null, CODE = '', CAT = [], ROSTER = [], ST = {};
+var A = null, CODE = '', CAT = [], ROSTER = [], ST = {}, TAB0 = 'input';
 var DEMO_ROSTER = [{ id: 'd1', name: '김하늘', cls: '루미반' }, { id: 'd2', name: '이준', cls: '루미반' }, { id: 'd3', name: '박서아', cls: '샤인반' }, { id: 'd4', name: '최유나', cls: '샤인반' }];
 var $m = document.getElementById('m'), $bar = document.getElementById('bar');
 var esc = SS.esc;
@@ -112,6 +112,7 @@ kitResolve(function (a, why) {
   SS.catalog().then(function (c) {
     CAT = c.tests.filter(function (t) { return SS.allowed(A, t) && (!SS.isDemo(A) || t.demo); });
     if (p.get('print')) return printPaper(p.get('print'));
+    if (p.get('mode') === 'teacher') { TAB0 = { quick: 'quick', send: 'send' }[p.get('tab')] || 'input'; return tStart(); }   // 원장님 관리 페이지에서 바로 선생님 화면
     home();
   }).catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
 });
@@ -244,7 +245,7 @@ function tKeySave() {
 }
 function tLoad() {
   $m.innerHTML = '<p class="sub">불러오는 중…</p>';
-  loadRoster().then(function () { ST = { tab: 'input', exam: CAT[0] && CAT[0].id, cls: classes()[0], done: {} }; tDraw(); })
+  loadRoster().then(function () { ST = { tab: TAB0, exam: CAT[0] && CAT[0].id, cls: classes()[0], done: {} }; tDraw(); })
     .catch(function (e) { $m.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
 }
 function tDraw() {
