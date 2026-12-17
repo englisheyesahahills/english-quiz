@@ -1,54 +1,186 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>SAY & SHINE</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&display=swap" rel="stylesheet">
-<!-- SAY & SHINE 허브 · 제작: 스텔라원장 · 새 작업은 아래 ITEMS에 한 줄씩 추가 -->
+<!-- SAY & SHINE 허브(판매 카탈로그) · 제작: 스텔라원장
+     새 자료는 아래 ITEMS의 알맞은 카테고리에 한 줄씩 추가합니다.
+     who: sale=판매 중 · free=무료 · demo=체험 · buy=원장님께 보내기 · soon=준비 중 · me=판매자용
+     판매자 전용(SELLER)은 sayshine.html?seller 로 열 때만 보입니다. 비밀 값(판매자 키·강사 키)은 넣지 않습니다. -->
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44}
 .hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:34px 18px 30px}
 .hero img{width:84px;height:84px;border-radius:50%;background:#fff;padding:4px}
 .logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(34px,9vw,52px);letter-spacing:1px;margin:8px 0 0}
 .logo span{color:#F5C542}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
-main{max-width:860px;margin:0 auto;padding:16px 14px 50px}
-h2{font-size:15px;color:#5a6378;margin:22px 4px 10px;letter-spacing:.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-a.card{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 3px 0 #e2d9c8;transition:transform .12s}
+.hero .sub{font-size:13.5px;opacity:.8;margin-top:8px}
+nav{position:sticky;top:0;z-index:5;background:#16285A;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+nav a:hover{background:#F5C542;color:#16285A}
+main{max-width:900px;margin:0 auto;padding:10px 14px 50px}
+section{scroll-margin-top:56px}
+h2{font-size:19px;color:#16285A;margin:30px 4px 4px;display:flex;align-items:center;gap:8px}
+h2 .n{background:#16285A;color:#F5C542;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.lead{font-size:13.5px;color:#6b7590;margin:0 4px 12px;line-height:1.6}
+h3{font-size:14px;color:#5a6378;margin:16px 4px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 3px 0 #e2d9c8;transition:transform .12s}
 a.card:hover{transform:translateY(-2px)}
+.card.off{opacity:.62}
 .ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
 .t{font-weight:800;font-size:16px}.d{font-size:13.5px;color:#6b7590;margin-top:3px;line-height:1.55}
-.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle}
-.me{background:#16285A;color:#F5C542}.buy{background:#F5C542;color:#16285A}.soon{background:#eee;color:#888}
-a.card.off{opacity:.55;pointer-events:none}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.sale{background:#2F5BB7;color:#fff}.demo{background:#DDF0FF;color:#16285A}.buy{background:#F5C542;color:#16285A}.soon{background:#eee;color:#888}.me{background:#16285A;color:#F5C542}.free{background:#E3F6EA;color:#1d7a43}
+/* 파닉스 로드맵 */
+.road{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 #e2d9c8}
+.road .rt{font-weight:800;font-size:16px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.st{border-radius:14px;padding:10px 8px;text-align:center;background:#f3f1ec;color:#8a92a6;border:2px dashed #ddd6c8}
+.st b{display:block;font-family:Lexend,sans-serif;font-size:18px;color:#5a6378}
+.st span{display:block;font-size:12px;margin-top:2px;line-height:1.4}
+.st.on{background:#16285A;color:#fff;border:2px solid #16285A}.st.on b{color:#F5C542}
+.st.next{background:#FFF6DC;border:2px solid #F5C542;color:#16285A}.st.next b{color:#16285A}
+.legend{font-size:12px;color:#6b7590;margin-top:10px}
+/* 평가 시스템 안내 박스 */
+.box{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 #e2d9c8;margin-top:12px;font-size:14.5px;line-height:1.7}
+.box .bt{font-weight:800;font-size:16px;margin-bottom:6px}
+.box ol,.box ul{margin:4px 0;padding-left:20px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;font-size:13px}
+.flow span{background:#E5ECFA;color:#16285A;border-radius:999px;padding:4px 10px;font-weight:700}
+.flow i{font-style:normal;color:#F5C542;font-weight:800}
+/* FAQ */
+details{background:#fff;border-radius:14px;margin:8px 0;box-shadow:0 2px 0 #e2d9c8}
+summary{cursor:pointer;font-weight:700;padding:13px 16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"Q. ";color:#2F5BB7;font-weight:800}
+details p{margin:0;padding:0 16px 14px;font-size:14px;color:#4a5370;line-height:1.7}
+#seller{display:none;margin-top:36px;border-top:3px dashed #16285A;padding-top:6px}
+body.seller #seller{display:block}
 footer{text-align:center;font-size:12px;color:#8a92a6;padding:24px 0}
 </style></head><body>
-<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>Every sound becomes a sentence.</p></div>
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>Every sound becomes a sentence.</p>
+<div class="sub">파닉스부터 말하기·쓰기까지, 교재와 디지털 콘텐츠를 함께 드려요.</div></div>
+<nav id="nav"></nav>
 <main id="m"></main>
 <footer>SAY &amp; SHINE · 제작: 스텔라원장</footer>
 <script>
-/* who: me = 판매자(원장님) 전용, buy = 구매 원장님께 보내는 링크, soon = 준비 중 */
-var ITEMS = [
- { sec: '판매 운영', items: [
-  { ic:'🧭', bg:'#E5ECFA', t:'판매 운영 페이지', who:'me', d:'학원 1곳마다 할 일 · 구매 원장님 첫 안내문 · 자료', href:'sayshine_seller.html' },
-  { ic:'🔑', bg:'#FFF1C2', t:'판매자 관리', who:'me', d:'학원 등록 · 전용 링크 만들기 · 중지 · 1년 연장', href:'seller_admin.html' },
-  { ic:'🏫', bg:'#E3F6EA', t:'구매 원장님 시작 페이지', who:'buy', d:'코드 복사 → 설치 → 학생 등록 → 아이들 안내', href:'sayshine_start.html' }
- ]},
- { sec: 'PHONICS 1A · 1B 세트 (체험)', items: [
-  { ic:'📚', bg:'#DDF0FF', t:'단어앱 1A 체험', d:'체험 PIN 4444', href:'phonics_vocab.html?k=demo1a' },
-  { ic:'📚', bg:'#DDF0FF', t:'단어앱 1B 체험', d:'체험 PIN 4444', href:'phonics_vocab.html?k=demo1b' },
-  { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1A', d:'Unit 1~10 · 하루 한 편', href:'phonics_listen.html?k=demo1a' },
-  { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1B', d:'Unit 1~12 · 하루 한 편', href:'phonics_listen.html?k=demo1b' }
- ]},
- { sec: 'WRITE IT RIGHT (라이팅)', items: [
-  { ic:'🎓', bg:'#E7F0FB', t:'Write It Right 강사 양성 연수', d:'연수용 슬라이드 16장 · 6코너 진행법 · 전자칠판 도구', href:'https://claude.ai/artifact/UsZvd8pMXM3dJeseXsyidv' }
- ]},
- { sec: '자료', items: [
-  { ic:'📄', bg:'#F2ECFF', t:'학원용 사용 안내서', d:'구매 원장님용 1장 PDF', href:'sales_kit/sayshine_guide.pdf' }
- ]},
- { sec: '준비 중', items: [
-  { ic:'🔤', bg:'#eee', t:'PHONICS 2A 세트', who:'soon', d:'단어앱 · 흘려듣기 · 교재' },
-  { ic:'📘', bg:'#eee', t:'SAY & SHINE 교재', who:'soon', d:'LISTEN & SPEAK · READ & WRITE 인쇄본' }
- ]}
+var PHONICS = [
+ { lv:'1A', s:'on',   d:'자음 ①' },
+ { lv:'1B', s:'on',   d:'자음 ②' },
+ { lv:'2A', s:'next', d:'단모음 a·e·i' },
+ { lv:'2B', s:'',     d:'단모음 o·u + 종합' },
+ { lv:'3A', s:'',     d:'장모음' },
+ { lv:'3B', s:'',     d:'블렌드·다이그래프' },
+ { lv:'4A', s:'',     d:'모음 팀' },
+ { lv:'4B', s:'',     d:'R통제 모음' }
 ];
-var TAG={me:['판매자용','me'],buy:['원장님께 보내기','buy'],soon:['준비 중','soon']};
-document.getElementById('m').innerHTML=ITEMS.map(function(g){return '<h2>'+g.sec+'</h2><div class="grid">'+g.items.map(function(x){var tg=TAG[x.who];
- return '<a class="card'+(x.href?'':' off')+'" '+(x.href?'href="'+x.href+'" target="_blank"':'')+'><div class="ic" style="background:'+x.bg+'">'+x.ic+'</div><div><div class="t">'+x.t+(tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+'</div><div class="d">'+x.d+'</div></div></a>'}).join('')+'</div>'}).join('');
+
+var ITEMS = [
+ { id:'book', sec:'교재', lead:'레벨별로 이어지는 3개 시리즈예요. 각 교재마다 표지·목차·샘플 페이지를 미리 보실 수 있게 준비하고 있어요.', groups:[
+  { h:'PHONICS 시리즈', roadmap:true, items:[] },
+  { h:'스피킹 · 라이팅 시리즈', items:[
+   { ic:'🎤', bg:'#E5ECFA', t:'스피킹 시리즈', who:'soon', d:'SAY & SHINE LISTEN & SPEAK · 듣고 따라 말하며 문장으로 말하기' },
+   { ic:'✍️', bg:'#FFF1C2', t:'라이팅 시리즈', who:'soon', d:'SAY & SHINE READ & WRITE · 읽고 문장으로 쓰기' }
+  ]}
+ ]},
+ { id:'digital', sec:'디지털 콘텐츠', lead:'구매 학원마다 전용 링크를 드려요. 아이들은 링크와 PIN 4자리로 바로 시작하고, 학습 기록은 원장님 구글 시트에 저장돼요.', groups:[
+  { h:'판매 중인 세트', items:[
+   { ic:'🅰️', bg:'#DDF0FF', t:'PHONICS 1A 세트', who:'sale', d:'단어앱 + 흘려듣기 영상 10편 (Unit 1~10)' },
+   { ic:'🅱️', bg:'#DDF0FF', t:'PHONICS 1B 세트', who:'sale', d:'단어앱 + 흘려듣기 영상 12편 (Unit 1~12)' },
+   { ic:'🔤', bg:'#eee', t:'PHONICS 2A 세트', who:'soon', d:'단모음 a·e·i · 단어앱 + 흘려듣기 영상' }
+  ]},
+  { h:'바로 체험해 보기 (체험 PIN 4444)', items:[
+   { ic:'📚', bg:'#DDF0FF', t:'단어앱 1A 체험', who:'demo', d:'단어 듣기 · 고르기 · 철자 맞히기', href:'phonics_vocab.html?k=demo1a' },
+   { ic:'📚', bg:'#DDF0FF', t:'단어앱 1B 체험', who:'demo', d:'단어 듣기 · 고르기 · 철자 맞히기', href:'phonics_vocab.html?k=demo1b' },
+   { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1A 체험', who:'demo', d:'Unit 1~10 · 하루 한 편', href:'phonics_listen.html?k=demo1a' },
+   { ic:'🎬', bg:'#FDE7EF', t:'흘려듣기 영상 1B 체험', who:'demo', d:'Unit 1~12 · 하루 한 편', href:'phonics_listen.html?k=demo1b' }
+  ]}
+ ]},
+ { id:'ppt', sec:'교사용 PPT', lead:'교재 차시에 맞춘 수업 PPT와, 구매 학원 선생님들을 위한 강사양성 PPT예요.', groups:[
+  { h:'수업 PPT', items:[
+   { ic:'🖥️', bg:'#eee', t:'수업용 PPT', who:'soon', d:'차시별 · PC 수업과 인쇄용' },
+   { ic:'👆', bg:'#eee', t:'전자칠판용 PPT', who:'soon', d:'큰 글씨 · 터치 활동 · 게임형 복습' }
+  ]},
+  { h:'강사양성 PPT (구매 학원 무료 · 4일 과정)', items:[
+   { ic:'1️⃣', bg:'#FFF1C2', t:'1일차 · SAY & SHINE 이해하기', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/Lygn7vTfrJQZoxtaUHN2N2' },
+   { ic:'2️⃣', bg:'#FFF1C2', t:'2일차 · 파닉스 수업법', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/91PJoJdAmmLg7URxpSuk3x' },
+   { ic:'3️⃣', bg:'#FFF1C2', t:'3일차 · 단어앱·흘려듣기 수업 활용', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/SQDVmYidTReR4dmvyeEsHk' },
+   { ic:'4️⃣', bg:'#FFF1C2', t:'4일차 · 디지털 운영 실습', who:'buy', d:'강사양성 슬라이드', href:'https://claude.ai/artifact/KSgzcTNFv3AuL5J3gDia9n' }
+  ]},
+  { h:'WRITE IT RIGHT (라이팅) 강사 연수', items:[
+   { ic:'🎓', bg:'#E7F0FB', t:'Write It Right 강사 양성 연수', who:'buy', d:'연수용 슬라이드 16장 · 6코너 진행법 · 전자칠판 도구', href:'https://claude.ai/artifact/UsZvd8pMXM3dJeseXsyidv' }
+  ]}
+ ]},
+ { id:'extra', sec:'수업 보조 자료 · 평가', lead:'수업과 복습에 바로 쓰는 인쇄 자료와, UNIT마다·책 한 권마다 실력을 확인하는 평가 자료예요.', groups:[
+  { h:'인쇄 자료', items:[
+   { ic:'📝', bg:'#eee', t:'워크시트', who:'soon', d:'UNIT별 활동지 PDF' },
+   { ic:'🃏', bg:'#eee', t:'단어카드 · 플래시카드', who:'soon', d:'그림 + 단어 · 인쇄해서 바로 수업에' }
+  ]},
+  { h:'평가', items:[
+   { ic:'🧪', bg:'#eee', t:'UNIT 테스트 · 권말 테스트', who:'soon', d:'파닉스·라이팅 시리즈 · UNIT마다 1장 + 책 한 권 끝나면 종합 1장' },
+   { ic:'✅', bg:'#eee', t:'평가 시스템 (OMR 자동 채점)', who:'soon', d:'시험 결과가 바로 채점되고, 학부모님께 문항별 결과와 해설이 전달돼요', go:'omr' },
+   { ic:'📅', bg:'#E3F6EA', t:'월간 학습 리포트', who:'buy', d:'단어앱 기록 자동 + 관찰 ★ · 학부모 링크로 매달 보내기 (체험)', href:'monthly_report.html?k=demo1a' },
+   { ic:'📊', bg:'#eee', t:'리포트 양식', who:'soon', d:'학생별 약점 정리 · 상담용 리포트' }
+  ]}
+ ], after:'omrBox' },
+ { id:'buy', sec:'구매 안내', lead:'세트는 레벨별로 구매하실 수 있어요. 구매 후에는 시작 페이지 순서대로 처음 한 번만 설치하시면 돼요.', groups:[
+  { items:[
+   { ic:'✨', bg:'#E5ECFA', t:'SAY & SHINE 소개 PPT', who:'buy', d:'처음 보시는 원장님께 보내는 소개 슬라이드', href:'https://claude.ai/artifact/QfCwFH51AWUsyrtE3zUKwH' },
+   { ic:'📦', bg:'#E3F6EA', t:'세트 구성 · 가격 · 이용 기간', who:'soon', d:'레벨별 세트 구성과 가격표를 준비하고 있어요' },
+   { ic:'🏫', bg:'#E3F6EA', t:'구매 원장님 시작 가이드', who:'buy', d:'코드 복사 → 설치 → 학생 등록 → 아이들 안내', href:'sayshine_start.html' },
+   { ic:'🎓', bg:'#FFF1C2', t:'구매 학원 무료 강사양성', who:'free', d:'구매 학원 선생님들께 4일 과정 교육을 무료로 드려요 · 다양한 방법으로 진행', go:'ppt' },
+   { ic:'📄', bg:'#F2ECFF', t:'학원용 사용 안내서', who:'buy', d:'구매 원장님용 1장 PDF', href:'sales_kit/sayshine_guide.pdf' },
+   { ic:'❓', bg:'#E5ECFA', t:'자주 묻는 질문', d:'설치 · 학생 기록 · 태블릿 · 이용 기간', go:'faq' },
+   { ic:'💬', bg:'#eee', t:'문의하기', who:'soon', d:'문의 방법을 곧 안내해 드릴게요' }
+  ]}
+ ], after:'faqBox' }
+];
+
+/* 판매자 전용 · sayshine.html?seller 로 열 때만 보입니다 */
+var SELLER = [
+ { ic:'🧭', bg:'#E5ECFA', t:'판매 운영 페이지', who:'me', d:'학원 1곳마다 할 일 · 구매 원장님 첫 안내문 · 자료', href:'sayshine_seller.html' },
+ { ic:'🔑', bg:'#FFF1C2', t:'판매자 관리', who:'me', d:'학원 등록 · 전용 링크 만들기 · 중지 · 1년 연장', href:'seller_admin.html' }
+];
+
+var FAQ = [
+ ['설치가 어렵지 않나요?', 'PC에서 시작 가이드 순서대로 코드를 붙여넣고 한 번 실행하면 끝나요. 처음 한 번, 약 5분이면 돼요.'],
+ ['학생 학습 기록은 어디에 저장되나요?', '원장님 구글 계정의 구글 시트에 저장돼요. 다른 학원이나 판매자는 볼 수 없어요.'],
+ ['학생은 어떻게 들어가나요?', '원장님 학원 전용 링크를 보내 주시면, 아이들은 자기 이름과 PIN 4자리로 들어가요. 스마트폰·태블릿·PC 모두 돼요.'],
+ ['학원에 태블릿이 많지 않아도 되나요?', '네. 단어앱과 영상은 집에서 부모님 폰으로 하는 숙제용이에요. 평가도 종이 시험지로 보고 결과만 입력하는 방식을 준비하고 있어요. 아래 \'평가 시스템\' 안내를 참고해 주세요.'],
+ ['선생님 교육도 받을 수 있나요?', '네. 구매 학원에는 강사양성 교육을 무료로 드려요. 학원 상황에 맞게 다양한 방법으로 진행해요.'],
+ ['체험해 볼 수 있나요?', '디지털 콘텐츠의 체험 링크에서 PIN 4444로 바로 써 보실 수 있어요.'],
+ ['이용 기간이 끝나면 어떻게 되나요?', '학원 전용 링크가 잠기고, 연장하시면 같은 링크 그대로 다시 열려요. 학생 기록은 원장님 시트에 그대로 남아 있어요.']
+];
+
+function card(x){
+ var tg={sale:'판매 중',demo:'체험',buy:'원장님께 보내기',soon:'준비 중',me:'판매자용',free:'무료'}[x.who];
+ var inner='<div class="ic" style="background:'+x.bg+'">'+x.ic+'</div><div><div class="t">'+x.t+(tg?'<span class="tag '+x.who+'">'+tg+'</span>':'')+'</div><div class="d">'+x.d+'</div></div>';
+ if(x.href) return '<a class="card" href="'+x.href+'" target="_blank">'+inner+'</a>';
+ if(x.go) return '<a class="card'+(x.who==='soon'?' off':'')+'" href="#'+x.go+'">'+inner+'</a>';
+ return '<div class="card'+(x.who==='soon'?' off':'')+'">'+inner+'</div>';
+}
+function roadmap(){
+ return '<div class="road"><div class="rt">🔤 PHONICS 1A → 4B 로드맵</div><div class="steps">'+PHONICS.map(function(p){
+  return '<div class="st '+p.s+'"><b>'+p.lv+'</b><span>'+p.d+'</span><span>'+(p.s==='on'?'판매 중':p.s==='next'?'다음 출시':'준비 중')+'</span></div>'}).join('')+
+  '</div><div class="legend">한 권이 끝나면 다음 레벨로 자연스럽게 이어져요. 레벨마다 교재 · 단어앱 · 흘려듣기 영상이 한 세트예요.</div></div>';
+}
+var BOX={
+ omrBox:'<div class="box" id="omr"><div class="bt">✅ 평가 시스템 (준비 중)</div>'+
+  'UNIT 테스트와 권말 테스트를 OMR 웹으로 채점해요. 아이가 답을 내면 바로 점수가 나오고, 학부모님께는 시험지 화면 그대로 맞은 문항 · 틀린 문항과 해설이 전달돼요. 아이의 약점을 시험 당일에 바로 확인할 수 있어요.'+
+  '<div class="flow"><span>시험</span><i>→</i><span>자동 채점</span><i>→</i><span>학부모님께 결과 + 해설</span><i>→</i><span>약점 복습</span></div>'+
+  '<div style="margin-top:10px"><b>태블릿이 많지 않은 학원도 쓸 수 있게</b></div><ul>'+
+  '<li><b>종이 시험 + 답만 입력</b> · 아이들은 인쇄한 시험지로 풀고, 원장님이 PC나 폰 한 대로 답만 눌러 넣으면 채점과 학부모 결과 전송이 똑같이 돼요.</li>'+
+  '<li><b>집에서 응시</b> · 시험 링크를 숙제로 보내면 부모님 폰으로 풀어요. 결과는 학원 시트에 저장돼요.</li>'+
+  '<li><b>태블릿 2~3대 돌려 쓰기</b> · 먼저 끝난 아이부터 순서대로 응시해요.</li></ul></div>',
+ faqBox:'<div id="faq"><h3>자주 묻는 질문</h3>'+FAQ.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')+'</div>'
+};
+
+var seller=/[?&]seller\b/.test(location.search);
+if(seller) document.body.className='seller';
+document.getElementById('nav').innerHTML=ITEMS.map(function(s){return '<a href="#'+s.id+'">'+s.sec+'</a>'}).join('')+(seller?'<a href="#seller">판매자 전용</a>':'');
+document.getElementById('m').innerHTML=ITEMS.map(function(s,i){
+ return '<section id="'+s.id+'"><h2><span class="n">'+(i+1)+'</span>'+s.sec+'</h2><p class="lead">'+s.lead+'</p>'+
+  s.groups.map(function(g){return (g.h?'<h3>'+g.h+'</h3>':'')+(g.roadmap?roadmap():'<div class="grid">'+g.items.map(card).join('')+'</div>')}).join('')+
+  (s.after?BOX[s.after]:'')+'</section>';
+}).join('')+
+ '<section id="seller"><h2><span class="n">🔒</span>판매자 전용</h2><p class="lead">이 칸은 sayshine.html?seller 주소로 열 때만 보여요. 원장님들께는 ?seller 없는 주소를 보내 주세요.</p><div class="grid">'+SELLER.map(card).join('')+'</div></section>';
 </script></body></html>

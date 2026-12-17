@@ -1,0 +1,65 @@
+@font-face{font-family:Andika;src:url(file:///home/claude/tests/andika-latin-400-normal.woff2)}
+@font-face{font-family:Andika;font-weight:700;src:url(file:///home/claude/tests/andika-latin-700-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:600;src:url(file:///home/claude/tests/lexend-latin-600-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:800;src:url(file:///home/claude/tests/lexend-latin-800-normal.woff2)}
+@page{size:A4;margin:11mm 12mm 13mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans CJK KR',sans-serif;color:#1f2a44;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd{display:grid;grid-template-columns:1fr 66mm;grid-template-areas:"brand brand" "ttl info";gap:1.5mm 6mm;border:2px solid #1f2a44;border-radius:5mm;padding:3.5mm 5mm 4mm;margin-bottom:4mm;background:linear-gradient(120deg,#fff 55%,#fff6d6)}
+.hd.star{background:linear-gradient(120deg,#fff 45%,#ffe58a)}
+.brand{grid-area:brand;font:600 8.5pt Lexend;letter-spacing:.12em;color:#e0a100}
+.brand b{color:#1f2a44}
+.ttl{grid-area:ttl}
+.badge{display:inline-block;font:600 7.5pt Lexend;letter-spacing:.1em;background:#1f2a44;color:#fff;border-radius:3mm;padding:.6mm 2.5mm}
+h1{font:800 22pt Lexend;line-height:1.1;margin-top:1mm}
+.sub{font:700 12pt Andika;color:#5a6785}
+.info{grid-area:info;display:flex;flex-direction:column;gap:2.2mm;justify-content:center;font:600 9pt Lexend}
+.info div{display:flex;align-items:flex-end;gap:2mm}
+.info i{flex:1;border-bottom:1.2px solid #1f2a44;height:5mm}
+.info .sc i{flex:0 0 14mm}.info em{font-style:normal}
+.part{margin-bottom:3.5mm}
+.ph{display:flex;align-items:center;gap:2.5mm;margin-bottom:2.2mm;break-after:avoid}
+.pl{width:7.5mm;height:7.5mm;border-radius:50%;background:#ffc824;font:800 12pt Lexend;display:flex;align-items:center;justify-content:center}
+.ph b{font:600 11.5pt Lexend}.ph .ko{font-size:9pt;color:#5a6785}
+.lis{margin-left:auto;font-size:8pt;background:#e8f1ff;color:#2457c5;border-radius:3mm;padding:.5mm 2.5mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 4mm}
+.q{display:flex;align-items:center;gap:2.5mm;border:1.3px solid #c9d2e3;border-radius:4mm;padding:2.2mm 3mm;break-inside:avoid}
+.qn{flex:0 0 6mm;font:800 12pt Lexend;color:#1f2a44}
+.stim{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.stim.spk{width:10mm;height:10mm;border-radius:50%;background:#2f6bff}
+.stim.spk svg{width:6.5mm;height:6.5mm}
+.stim.pic img{width:23mm;height:23mm;border-radius:2.5mm;object-fit:cover;border:1px solid #e3e8f2}
+.stim.big{width:17mm;height:19mm;border-radius:3mm;background:#fff6d6;border:1.3px solid #ffc824;font:700 30pt Andika}
+.opts{flex:1;display:flex;justify-content:space-around;gap:1.5mm}
+.opt{display:flex;flex-direction:column;align-items:center;gap:.8mm}
+.ob{display:flex;align-items:center;justify-content:center;border:1.2px solid #c9d2e3;border-radius:2.5mm;background:#fff}
+.let .ob{width:13mm;height:14mm;font:700 24pt Andika;line-height:1}
+.word .ob{min-width:15mm;height:11mm;padding:0 2mm;font:700 15pt Andika}
+.pic .ob{width:21mm;height:21mm;overflow:hidden}
+.pic .ob img{width:100%;height:100%;object-fit:cover}
+.ol{font-size:10pt;color:#5a6785}
+.pB .opts{justify-content:space-between}
+.foot{position:fixed;bottom:-8mm;left:0;right:0;text-align:center;font:600 7pt Lexend;color:#9aa6bf;letter-spacing:.08em}
+/* teacher */
+.tch .hd{grid-template-columns:1fr;grid-template-areas:"brand" "ttl"}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th,td{border:1px solid #c9d2e3;padding:1.1mm 1.5mm;text-align:center}
+th{background:#1f2a44;color:#fff;font-weight:600}
+td.pr{font-family:Andika;font-weight:700}
+td.an{font-size:12pt;font-weight:700;color:#d23c3c}
+.keyline{margin:3mm 0;font-size:9pt}.keyline code{font:700 10pt Lexend;letter-spacing:.05em}
+.two{display:grid;grid-template-columns:1fr 66mm;gap:4mm;margin-bottom:3mm}
+.box{border:1.3px solid #c9d2e3;border-radius:4mm;padding:3mm 4mm;margin-bottom:3mm;font-size:9pt;line-height:1.55}
+.box h3{font-size:10.5pt;margin-bottom:1.5mm}
+.scr{columns:2;padding-left:0;list-style:none;font-family:Andika;font-size:10.5pt}
+.box ol{padding-left:5mm}.scr{padding-left:0}
+.qrs{display:flex;justify-content:space-around;text-align:center}
+.qrs img{width:24mm;height:24mm;display:block;margin:0 auto 1mm}
+.small{color:#8a95ad;font-size:8pt;margin-top:1mm}
+.pB .pic .ob{width:19.5mm;height:19.5mm}
+.tch th,.tch td{padding:.55mm 1.2mm;font-size:8.5pt}
+.tch .box{break-inside:avoid;margin-bottom:2mm;padding:2.5mm 4mm}
+.tch .hd{margin-bottom:3mm;padding:3mm 5mm}
+.tch .scr{font-size:9.5pt;line-height:1.45}
+.tch .qrs img{width:21mm;height:21mm}
