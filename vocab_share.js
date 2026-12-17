@@ -1,5 +1,5 @@
 /* SAY & SHINE 단어 평가 결과 → 학부모 전송 (이미지 + 링크) · 제작: 스텔라원장
-   단어앱(stella_vocab_lab.html, phonics_vocab.html)과 결과 보기 페이지(vocab_result.html)가 함께 씁니다.
+   단어앱(원본 앱·phonics_vocab.html)과 결과 보기 페이지(vocab_result.html)가 함께 씁니다.
    결과는 서버에 저장하지 않고 링크(# 뒤)에 담깁니다. 링크를 받은 사람만 볼 수 있어요. */
 (function(){
 'use strict';
