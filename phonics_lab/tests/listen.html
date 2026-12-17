@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAY & SHINE PHONICS · 시험 듣기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Lexend:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;background:#152038;color:#fff;min-height:100vh;padding:clamp(14px,3vw,36px)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font:600 13px Lexend;letter-spacing:.14em;color:#ffc824}
+h1{font:800 clamp(24px,4vw,44px) Lexend;line-height:1.1}
+.sub{font:700 clamp(15px,2vw,22px) Andika;color:#9fb0d6}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.sel button{font:600 14px Lexend;border:2px solid #34466e;background:#1d2b4b;color:#cfd8ee;border-radius:999px;padding:8px 14px;cursor:pointer}
+.sel button.on{background:#ffc824;border-color:#ffc824;color:#152038}
+.part{margin:6px 0 12px;font:600 18px Lexend;color:#ffc824}
+.part small{font:400 14px 'Noto Sans KR';color:#9fb0d6;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.tile{position:relative;border:0;border-radius:22px;background:#2f6bff;color:#fff;cursor:pointer;padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 #1d47b3;transition:transform .08s}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 #1d47b3}
+.tile .n{font:800 46px Lexend;line-height:1}
+.tile .s{font:700 20px Andika;min-height:26px;visibility:hidden}
+.show .tile .s{visibility:visible}
+.tile.playing{background:#ffc824;color:#152038;box-shadow:0 6px 0 #c79500}
+.tile.done{background:#3a4a6e;box-shadow:0 6px 0 #26334f}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+.bar button{font:600 15px 'Noto Sans KR';border:2px solid #34466e;background:#1d2b4b;color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+.note{color:#9fb0d6;font-size:14px;margin-top:16px;line-height:1.6}
+.foot{margin-top:26px;font:600 11px Lexend;letter-spacing:.1em;color:#5d6d92}
+</style></head><body>
+<div class="top"><div><div class="brand">SAY &amp; SHINE PHONICS · LISTENING</div><h1 id="ttl">시험 듣기</h1><div class="sub" id="sub"></div></div></div>
+<div class="sel" id="sel"></div>
+<div id="list"></div>
+<div class="bar"><button id="tog">👀 정답 보기</button><button id="rst">↺ 처음부터</button></div>
+<p class="note">번호를 누르면 원어민 음성이 두 번 나와요. 학생들이 시험지에서 같은 번호를 찾아 ○ 해요.</p>
+<div class="foot">SAY &amp; SHINE PHONICS · 제작: 스텔라원장</div>
+<script>
+const AUD='../../vocab_media/audio/';
+const P={A:['Listen and circle.','소리를 듣고 글자에 ○'],B:['Listen and circle.','단어를 듣고 그림에 ○']};
+let T=[],cur=null,player=null;
+const q=new URLSearchParams(location.search);
+function name(t){return `${t.book} · ${t.kind==='star'?'Star Test':'Unit '+t.id.split('_u')[1]}`}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+async function playTwice(file,el){
+  document.querySelectorAll('.tile.playing').forEach(x=>x.classList.remove('playing'));
+  const token={};player=token;el.classList.add('playing');
+  for(let i=0;i<2;i++){
+    if(player!==token)return;
+    await new Promise(res=>{const a=new Audio(AUD+file);a.onended=res;a.onerror=res;a.play().catch(res)});
+    if(i===0)await sleep(1200);
+  }
+  if(player===token){el.classList.remove('playing');el.classList.add('done')}
+}
+function render(){
+  const t=T.find(x=>x.id===cur)||T[0];cur=t.id;
+  document.getElementById('ttl').textContent=t.title;
+  document.getElementById('sub').textContent=`${t.book} · ${t.sub}`;
+  document.querySelectorAll('.sel button').forEach(b=>b.classList.toggle('on',b.dataset.id===cur));
+  const L=document.getElementById('list');L.innerHTML='';
+  ['A','B'].forEach(p=>{
+    const items=t.items.filter(i=>i.part===p);if(!items.length)return;
+    L.insertAdjacentHTML('beforeend',`<div class="part">${p} · ${P[p][0]}<small>${P[p][1]}</small></div>`);
+    const g=document.createElement('div');g.className='grid';
+    items.forEach(i=>{const b=document.createElement('button');b.className='tile';
+      b.innerHTML=`<span class="n">${i.no}</span><span class="s">${i.say.replace(' 소리','')}</span>`;
+      b.onclick=()=>playTwice(i.audio,b);g.appendChild(b)});
+    L.appendChild(g);
+  });
+  history.replaceState(null,'','?t='+cur);
+}
+document.getElementById('tog').onclick=()=>document.body.classList.toggle('show');
+document.getElementById('rst').onclick=()=>{player=null;document.querySelectorAll('.tile').forEach(x=>x.classList.remove('done','playing'))};
+fetch('tests.json?v=1').then(r=>r.json()).then(d=>{T=d;cur=q.get('t')||d[0].id;
+  const S=document.getElementById('sel');
+  d.forEach(t=>{const b=document.createElement('button');b.textContent=name(t);b.dataset.id=t.id;b.onclick=()=>{cur=t.id;player=null;render()};S.appendChild(b)});
+  render();});
+</script></body></html>
