@@ -79,6 +79,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
 <script src="academies.js?v=3"></script>
 <script src="kit_resolve.js?v=1"></script>
 <script src="monthly_report.js?v=2"></script>
+<script src="demo_students.js?v=1"></script>
 <script>
 (function () {
 'use strict';
@@ -135,7 +136,12 @@ function clsSet(m, cid) {
   return c;
 }
 function nextCourse(lv) { var i = COURSES.map(function (x) { return x[0]; }).indexOf(lv), nx = COURSES[Math.min(i + 1, COURSES.length - 1)]; return nx[1] + ': ' + nx[2]; }
-function stuSet(m, sid) { var b = monthBox(m); return b.stu[sid] || (b.stu[sid] = { ls: '', bs: '', ob: [0, 0, 0], cm: '', sent: 0 }); }
+var DEMO_T = null;   /* 체험: 선생님 입력 예시 */
+function stuSet(m, sid) {
+  var b = monthBox(m); if (b.stu[sid]) return b.stu[sid];
+  var t = DEMO_T && DEMO_T[String(sid).replace(/^n_/, '')];
+  return (b.stu[sid] = { ls: t ? t.ls : '', bs: '', ob: t ? t.ob.slice() : [0, 0, 0], cm: t ? t.cm : '', sent: 0 });
+}
 
 /* ---------- 단어앱 기록 ---------- */
 var M = null;         // {classes, students, progress, assessments, words}
@@ -411,6 +417,14 @@ function renderEmpty(err) {
 }
 function pull(manual) {
   var local = fromLocal();
+  if (ACAD && !API && window.DEMO_PULL) {   /* 체험 링크: 샘플 학생 4명 */
+    var dm = DEMO_PULL(LEVELS[0]); DEMO_T = dm.teacher;
+    M = fromPull(dm, null);
+    EXAMS = dm.exams.map(function (x) { return Object.assign({ rid: '' }, x); });
+    if (!SAVE.ac) SAVE.ac = '체험 학원';
+    SRC = '체험용 샘플 학생 기록이에요. 실제 학원에서는 단어앱 기록이 학원 시트에서 자동으로 들어와요.';
+    return Promise.resolve(render());
+  }
   if (!API || !tkey()) {
     M = local; SRC = local ? '이 기기에 저장된 단어앱 기록으로 만들었어요.' : '';
     return Promise.resolve(render());
