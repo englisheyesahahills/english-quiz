@@ -87,12 +87,8 @@ function daysAgo(s) { if (!s) return null; return Math.round((Date.parse(today()
 /* ---------- 메뉴 ---------- */
 var MENU = [
   ['수업 · 숙제', [
-    ['📚', '#DDF0FF', '단어앱', '아이들 학습 · 선생님 화면(평가·채점·결과 보내기)', 'phonics_vocab.html', 1],
+    ['📚', '#DDF0FF', '단어앱', '아이들 학습 · Daily Mission · 단어 놀이', 'phonics_vocab.html', 1],
     ['🎬', '#FDE7EF', '흘려듣기 영상', '하루 한 편 · 수업 시작 1분 · 집에서 듣기', 'phonics_listen.html', 1]
-  ]],
-  ['평가 · 학부모 리포트', [
-    ['📝', '#FFF1C2', '교재 시험 (OMR)', 'UNIT 시험 · 교재 한 권 종합 시험 · 종이 답 입력', 'sayshine_test.html', 0],
-    ['📅', '#E5F7EC', '월간 학습 리포트', '기록 자동 + 관찰 ★ → 학부모님께 매달 보내기', 'monthly_report.html', 0]
   ]],
   ['관리 · 도움말', [
     ['🗂️', '#EEF2FA', '학생 명단 시트', '학생 추가 · 반 이동 · PIN · 숨기기', '#sheet', 0],
@@ -109,6 +105,29 @@ function menuHTML() {
   }).join('');
 }
 
+/* ---------- 평가 ---------- */
+function evalHTML() {
+  var h = '<h2>📝 평가<small>단어 평가 · 교재 시험 · 결과 보내기</small></h2>';
+  if (DATA) {
+    var pend = DATA.filter(function (x) { return x.pending; }), took = DATA.filter(function (x) { return x.mTests.length; });
+    var all = [].concat.apply([], DATA.map(function (x) { return x.mTests; }));
+    var avg = all.length ? Math.round(all.reduce(function (a, b) { return a + b; }, 0) / all.length) : null;
+    h += '<div class="card" style="margin-bottom:10px"><div class="kpis"><div class="kpi"><small>채점 대기</small><b>' + pend.length + '</b></div><div class="kpi"><small>이번 달 단어 평가</small><b>' + took.length + '<span style="font-size:13px;color:var(--mute)">/' + DATA.length + '명</span></b></div><div class="kpi"><small>이번 달 평균</small><b>' + (avg == null ? '-' : avg) + '</b></div><div class="kpi"><small>아직 안 본 학생</small><b>' + (DATA.length - took.length) + '</b></div></div>' +
+      (pend.length ? '<div class="msg"><span class="tag t-warn">채점 대기</span> ' + esc(pend.map(function (x) { return x.name; }).join(', ')) + ' → 아래 「단어 평가 채점」에서 말하기 문항을 채점해 확정하세요.</div>' : '<div class="msg">채점 대기 중인 단어 평가가 없어요.</div>') + '</div>';
+  }
+  var T = [
+    ['📚', '#DDF0FF', '단어 평가 채점 · 결과 보내기', '단어앱 → 선생님 → 평가 관리 · 말하기 채점 · 확정 → 📤 학부모 결과', 'phonics_vocab.html'],
+    ['🧒', '#FFF1C2', '교재 시험 보기 (태블릿·폰)', 'UNIT 시험 · 교재 한 권 종합 시험 · 학생이 이름·PIN으로 응시', 'sayshine_test.html'],
+    ['✍️', '#FDE7EF', '종이 시험 틀린 번호 입력', '태블릿이 없을 때 · 반 명단에 틀린 번호만 적으면 자동 채점', 'sayshine_test.html', 'mode=teacher'],
+    ['📤', '#E3F6EA', '시험 결과 보내기', '선생님 화면 → 시험 고르기 → 결과 링크 전체 복사 (틀린 문제 ○／·해설)', 'sayshine_test.html', 'mode=teacher'],
+    ['📅', '#E5F7EC', '월간 학습 리포트', '단어 평가·교재 시험 자동 + 관찰 ★ → 학부모님께 매달 보내기', 'monthly_report.html']
+  ];
+  return h + '<div class="grid">' + T.map(function (m) {
+    var href = url(m[4]) + (m[5] ? '&' + m[5] : '');
+    return '<a class="tile" href="' + esc(href) + '" target="_blank" rel="noopener"><span class="ic" style="background:' + m[1] + '">' + m[0] + '</span><span><b>' + esc(m[2]) + '</b><small>' + esc(m[3]) + '</small></span></a>';
+  }).join('') + '</div>';
+}
+
 /* ---------- 학생 현황 ---------- */
 function summarize(u) {
   var p = (u.data && u.data.progress) || {}, as = (u.data && u.data.assessments) || [];
@@ -121,7 +140,8 @@ function summarize(u) {
     mission: uniq(p.missionDays).filter(function (d) { return d.slice(0, 7) === m; }).length,
     learned: Object.keys(p.words || {}).filter(function (k) { return p.words[k] && p.words[k].learned; }).length,
     score: last ? score(last).s : null, scoreDate: last ? last.date : '',
-    pending: done.filter(function (a) { return a.status === 'submitted'; }).length };
+    pending: done.filter(function (a) { return a.status === 'submitted'; }).length,
+    mTests: done.filter(function (a) { return String(a.date || '').slice(0, 7) === m && a.status === 'confirmed'; }).map(function (a) { return score(a).s; }) };
 }
 function statusHTML() {
   if (!A.api) return '<div class="card"><b>체험용 링크예요.</b><div class="msg">실제 학원 링크에서는 여기에 반별 학생 현황(최근 학습, 이번 달 학습 일수, 최근 평가, 채점 대기)이 나와요.</div></div>';
@@ -180,7 +200,7 @@ function todoHTML() {
 
 function render() {
   document.getElementById('acName').textContent = (A.name && A.name !== '체험용' ? A.name + ' ' : '') + '원장님 관리';
-  main.innerHTML = '<h2>학생 현황<small>단어앱 기록 · 이번 달</small></h2>' + statusHTML() + menuHTML() + todoHTML() +
+  main.innerHTML = '<h2>학생 현황<small>단어앱 기록 · 이번 달</small></h2>' + statusHTML() + evalHTML() + menuHTML() + todoHTML() +
     '<div class="msg" style="text-align:center;margin-top:18px">이 페이지를 휴대폰 홈 화면 · PC 즐겨찾기에 추가해 두면 편해요.' + (A.end ? ' · 이용 기간 ~ ' + esc(A.end) : '') + '</div>';
   main.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); copy(b.getAttribute('data-cp')); }; });
   var cm = document.getElementById('cpMsg'); if (cm) cm.onclick = function () { copy(main.querySelector('pre').textContent); };
