@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 도입 학원 현판·스티커</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700;800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<!-- SAY & SHINE 도입 학원 현판·출입문 스티커 (인쇄용) · 제작: 스텔라원장
+     주소 뒤에 ?a=학원이름&y=2027 을 붙이면 그 학원 이름이 들어간 현판이 열립니다.
+     인쇄 전용: ?print=plaque (300×200mm) · ?print=sticker (지름 150mm) -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44;font-size:15px;line-height:1.7}
+.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:26px 18px 22px}
+.hero img{width:64px;height:64px;border-radius:50%;background:#fff;padding:4px}
+.logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,7vw,40px);letter-spacing:1px;margin:6px 0 0}
+.logo span{color:#F5C542}.hero p{margin:4px 0 0;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:12px 14px 50px}
+.card{background:#fff;border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 3px 0 #e2d9c8}
+h2{font-size:18px;margin:0 0 8px;color:#16285A}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{font-size:13px;font-weight:700;color:#5a6378;display:flex;flex-direction:column;gap:4px}
+input{font:600 16px "Noto Sans KR",sans-serif;padding:9px 12px;border:2px solid #dfe5f1;border-radius:12px;min-width:220px}
+input.y{min-width:0;width:100px}
+.btn{display:inline-flex;border:0;border-radius:999px;padding:10px 16px;font:700 14.5px "Noto Sans KR",sans-serif;background:#16285A;color:#fff;text-decoration:none;cursor:pointer}
+.btn.gold{background:#F5C542;color:#16285A}
+.art{background:#eef2f9;border-radius:14px;padding:16px;text-align:center}
+.art svg{width:100%;height:auto;max-width:640px;filter:drop-shadow(0 6px 10px rgba(22,40,90,.25))}
+.art.st svg{max-width:360px}
+.spec{font-size:13px;color:#6b7590;margin-top:8px}
+.ok,.no{border-radius:14px;padding:12px 14px;font-size:14px}
+.ok{background:#E3F6EA}.no{background:#FDECEC}
+.ok>b,.no>b{display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.copy{background:#FFF6DC;border:1px dashed #F5C542;border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.copy button{flex:none;border:0;border-radius:999px;background:#16285A;color:#fff;font:700 12.5px "Noto Sans KR",sans-serif;padding:6px 12px;cursor:pointer}
+footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
+/* 인쇄 */
+#printArea{display:none}
+@media print{
+ body{background:#fff}.screen{display:none!important}
+ #printArea{display:block}
+ #printArea svg{display:block;width:100%;height:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pg{break-after:page;overflow:hidden}.pg:last-child{break-after:auto}
+}
+</style><style id="pageCss">@page{size:300mm 200mm;margin:0}</style></head><body>
+
+<div class="screen">
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>도입 학원 현판 · 출입문 스티커</p></div>
+<main>
+
+<div class="card"><h2>① 학원 이름 넣기</h2>
+<div class="row">
+<label>학원 이름 (간판 이름 그대로)<input id="aName" placeholder="예: 하늘영어학원" maxlength="24"></label>
+<label>도입 연도<input id="aYear" class="y" inputmode="numeric" maxlength="4"></label>
+<button class="btn gold" onclick="copyLink()">🔗 이 학원 현판 링크 복사</button>
+</div>
+<div class="spec">비워 두면 학원 이름 없이 만들어져요. 현판과 스티커는 도입 학원에 <b>무료</b>로 드립니다 (현판 값·인증 비용을 따로 받지 않아요).</div>
+</div>
+
+<div class="card"><h2>② 현판 (실내 벽·안내데스크용)</h2>
+<div class="art" id="plaqueBox"></div>
+<div class="spec">크기 <b>300 × 200 mm</b> · 추천 재질: 아크릴 5T UV 인쇄 또는 포맥스 · 인쇄소에 아래 PDF 저장 파일을 그대로 보내면 돼요.</div>
+<div style="margin-top:10px"><button class="btn" onclick="doPrint('plaque')">🖨️ 현판 인쇄 · PDF 저장</button></div>
+</div>
+
+<div class="card"><h2>③ 출입문 스티커</h2>
+<div class="art st" id="stickerBox"></div>
+<div class="spec">지름 <b>150 mm</b> 원형 · 추천 재질: 유리문용 투명 PVC 또는 유포지 스티커 (원형 칼선) · 간판이 아니라 <b>출입문 안쪽·옆</b>에 붙여요.</div>
+<div style="margin-top:10px"><button class="btn" onclick="doPrint('sticker')">🖨️ 스티커 인쇄 · PDF 저장</button></div>
+</div>
+
+<div class="card"><h2>④ 사용 규칙 (원장님께 함께 보내 주세요)</h2>
+<div class="two">
+<div class="ok"><b>✅ 이렇게 써요</b><ul>
+<li>간판·상호는 <b>학원 자기 이름 그대로</b></li>
+<li>받은 현판·스티커를 <b>모양 그대로</b> 실내·출입문에 붙이기</li>
+<li>홍보물에는 아래 <b>정해진 문구</b>로만 표시</li>
+<li>이용이 끝나면 현판·스티커를 떼고 홍보물 문구도 지우기</li></ul></div>
+<div class="no"><b>🚫 이렇게 쓰지 않아요</b><ul>
+<li>"SAY &amp; SHINE 학원", "세이앤샤인 ○○점"처럼 <b>학원 이름·지점명</b>으로 쓰기</li>
+<li>현판을 크게 키워 <b>외부 간판</b>처럼 쓰기</li>
+<li>색·글자·루미 그림을 바꾸거나 새로 그리기</li>
+<li>"본사·지사·가맹점·공식 지점"처럼 <b>소속 관계</b>로 보이는 표현</li></ul></div>
+</div>
+<h2 style="margin-top:14px;font-size:16px">홍보 문구 (복사해서 쓰세요)</h2>
+<div id="phrases"></div>
+<div class="spec">자세한 내용은 <a href="sayshine_terms.html#a8">이용약관 제8조</a>에 있어요.</div>
+</div>
+
+<footer>SAY &amp; SHINE · Every sound becomes a sentence. · 제작: 스텔라원장</footer>
+</main>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+var NAVY='#16285A',GOLD='#F5C542',BLUE='#2F5BB7';
+var LUMI='vocab_media/img/lumi.png';
+var qs=new URLSearchParams(location.search);
+var nameEl=document.getElementById('aName'),yearEl=document.getElementById('aYear');
+nameEl.value=qs.get('a')||'';
+yearEl.value=qs.get('y')||String(new Date().getFullYear()+(new Date().getMonth()>=10?1:0));
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var UID=0;
+function plaque(name,year){
+ var u='p'+(++UID);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">'+
+ '<defs><linearGradient id="'+u+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+NAVY+'"/><stop offset="1" stop-color="#1d3a85"/></linearGradient>'+
+ '<clipPath id="'+u+'c"><circle cx="72" cy="100" r="50"/></clipPath></defs>'+
+ '<rect width="300" height="200" rx="6" fill="url(#'+u+'g)"/>'+
+ '<rect x="8" y="8" width="284" height="184" rx="3" fill="none" stroke="'+GOLD+'" stroke-width=".9"/>'+
+ '<rect x="11" y="11" width="278" height="178" rx="2" fill="none" stroke="'+GOLD+'" stroke-width=".35" opacity=".7"/>'+
+ star(28,26,3.2)+star(272,174,3.2)+star(262,30,2)+
+ '<circle cx="72" cy="100" r="53" fill="'+GOLD+'"/><circle cx="72" cy="100" r="50" fill="#fff"/>'+
+ '<image href="'+LUMI+'" x="22" y="52" width="100" height="100" clip-path="url(#'+u+'c)"/>'+
+ '<g text-anchor="middle">'+
+ '<text data-fit="140" x="208" y="45" font-family="Lexend" font-weight="600" font-size="7" letter-spacing="2.6" fill="'+GOLD+'">PHONICS PROGRAM</text>'+
+ '<text data-fit="142" x="208" y="74" font-family="Lexend" font-weight="800" font-size="23" fill="#fff">SAY <tspan fill="'+GOLD+'">&amp;</tspan> SHINE</text>'+
+ '<text data-fit="142" x="208" y="98" font-family="Noto Sans KR" font-weight="900" font-size="13" fill="#fff">파닉스 프로그램 도입 학원</text>'+
+ '<line x1="152" x2="264" y1="110" y2="110" stroke="'+GOLD+'" stroke-width=".7"/>'+
+ (name?'<text data-fit="140" x="208" y="132" font-family="Noto Sans KR" font-weight="900" font-size="14" fill="'+GOLD+'">'+esc(name)+'</text>':
+        '<text x="208" y="132" font-family="Noto Sans KR" font-weight="700" font-size="9" fill="#fff" opacity=".55">○○ 학원</text>')+
+ '<text x="208" y="152" font-family="Lexend" font-weight="600" font-size="6.2" fill="#fff" opacity=".8">Every sound becomes a sentence.</text>'+
+ (year?'<text x="208" y="168" font-family="Lexend" font-weight="700" font-size="6" letter-spacing="1.5" fill="'+GOLD+'">SINCE '+esc(year)+'</text>':'')+
+ '</g></svg>';
+}
+function sticker(name){
+ var u='s'+(++UID);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150">'+
+ '<defs><path id="'+u+'r" d="M75,75 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/>'+
+ '<clipPath id="'+u+'c"><circle cx="75" cy="58" r="27"/></clipPath></defs>'+
+ '<circle cx="75" cy="75" r="74.5" fill="'+NAVY+'"/>'+
+ '<circle cx="75" cy="75" r="71" fill="none" stroke="'+GOLD+'" stroke-width=".6"/>'+
+ '<text font-family="Lexend" font-weight="700" font-size="7.2" fill="'+GOLD+'" letter-spacing="1"><textPath href="#'+u+'r" startOffset="0" textLength="384" lengthAdjust="spacing">SAY &amp; SHINE ★ PHONICS PROGRAM ★ EVERY SOUND BECOMES A SENTENCE ★</textPath></text>'+
+ '<circle cx="75" cy="75" r="54" fill="#fff"/>'+
+ '<circle cx="75" cy="75" r="51.5" fill="none" stroke="'+BLUE+'" stroke-width=".5" stroke-dasharray="1.2 1.6"/>'+
+ '<image href="'+LUMI+'" x="44" y="27" width="62" height="62" clip-path="url(#'+u+'c)"/>'+
+ '<g text-anchor="middle">'+
+ '<text data-fit="86" x="75" y="98" font-family="Lexend" font-weight="800" font-size="12" fill="'+NAVY+'">SAY <tspan fill="'+BLUE+'">&amp;</tspan> SHINE</text>'+
+ '<text data-fit="84" x="75" y="108.5" font-family="Noto Sans KR" font-weight="900" font-size="6.6" fill="'+NAVY+'">파닉스 프로그램 도입 학원</text>'+
+ (name?'<text data-fit="70" x="75" y="118.5" font-family="Noto Sans KR" font-weight="700" font-size="5.6" fill="'+BLUE+'">'+esc(name)+'</text>':'')+
+ '</g></svg>';
+}
+function star(x,y,r){
+ var p=[];for(var i=0;i<10;i++){var a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p.push((x+rr*Math.cos(a)).toFixed(2)+','+(y+rr*Math.sin(a)).toFixed(2))}
+ return '<polygon points="'+p.join(' ')+'" fill="'+GOLD+'"/>';
+}
+// 글자가 길면 정해진 폭 안으로 줄임
+function fit(root){
+ root.querySelectorAll('text[data-fit]').forEach(function(t){
+  t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');
+  var max=+t.getAttribute('data-fit'),w=t.getComputedTextLength();
+  if(w>max){t.setAttribute('textLength',max);t.setAttribute('lengthAdjust','spacingAndGlyphs')}
+ });
+}
+var PHRASES=[
+ '{A}{은} SAY & SHINE 파닉스 프로그램으로 수업합니다.',
+ '{A} · SAY & SHINE 파닉스 프로그램 도입 학원',
+ '{A}에서는 SAY & SHINE 단어앱과 흘려듣기 영상으로 집에서도 소리를 익혀요.'
+];
+function render(){
+ var n=nameEl.value.trim(),y=yearEl.value.trim();
+ document.getElementById('plaqueBox').innerHTML=plaque(n,y);
+ document.getElementById('stickerBox').innerHTML=sticker(n);
+ var A=n||'○○학원';
+ var last=A.charCodeAt(A.length-1),jong=(last>=0xAC00&&last<=0xD7A3)?(last-0xAC00)%28:0,EUN=jong?'은':'는';
+ document.getElementById('phrases').innerHTML=PHRASES.map(function(p,i){
+  return '<div class="copy"><span id="ph'+i+'">'+esc(p.replace('{A}',A).replace('{은}',EUN))+'</span><button onclick="cp(\'ph'+i+'\',this)">복사</button></div>'}).join('');
+ fit(document.getElementById('plaqueBox'));fit(document.getElementById('stickerBox'));
+}
+function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).textContent).then(function(){b.textContent='복사됨 ✓';setTimeout(function(){b.textContent='복사'},1500)})}
+function copyLink(){
+ var u=location.origin+location.pathname+'?a='+encodeURIComponent(nameEl.value.trim())+'&y='+encodeURIComponent(yearEl.value.trim());
+ navigator.clipboard.writeText(u).then(function(){alert('링크를 복사했어요.\n'+u)});
+}
+function preparePrint(kind){
+ var n=nameEl.value.trim(),y=yearEl.value.trim(),pa=document.getElementById('printArea');
+ var w=kind==='sticker'?150:300,h=kind==='sticker'?150:200;
+ document.getElementById('pageCss').textContent='@page{size:'+w+'mm '+h+'mm;margin:0}';
+ pa.innerHTML='<div class="pg" style="width:'+w+'mm;height:'+h+'mm">'+(kind==='sticker'?sticker(n):plaque(n,y))+'</div>';
+ fit(pa);
+}
+function doPrint(kind){
+ // 화면 밖 영역은 글자 폭을 잴 수 없어 잠깐 보이게 한 뒤 맞춤
+ var pa=document.getElementById('printArea');pa.style.cssText='display:block;position:absolute;left:-9999px;top:0';
+ preparePrint(kind);pa.style.cssText='';
+ setTimeout(function(){print()},50);
+}
+nameEl.oninput=render;yearEl.oninput=render;
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(render);render();
+if(qs.get('print')){ // 인쇄소용 PDF 만들 때
+ document.body.classList.add('only');
+ var st=document.createElement('style');st.textContent='.screen{display:none!important}#printArea{display:block!important}#printArea svg{display:block;width:100%;height:100%}body{background:#fff}';
+ document.head.appendChild(st);
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){preparePrint(qs.get('print'))});
+}
+</script></body></html>
