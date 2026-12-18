@@ -30,6 +30,9 @@ h2 small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
 .tile small{display:block;font-size:12.5px;color:var(--mute);line-height:1.45}
 .tile .cp{margin-top:6px;font:700 12px "Noto Sans KR",sans-serif;border:1.5px solid #DCE2F0;background:#fff;border-radius:999px;padding:3px 10px;color:var(--navy);cursor:pointer}
 .tile.off{opacity:.55}
+.eg{border-left:4px solid #FFC83D;padding:2px 0 2px 12px;margin-top:18px}
+.egh{display:flex;align-items:baseline;gap:8px}.egh b{font-family:Lexend,"Noto Sans KR",sans-serif;font-size:16px;color:var(--navy)}.egh span{font-size:12.5px;font-weight:700;color:var(--navy);background:#FFC83D;border-radius:999px;padding:1px 9px}
+.egd{font-size:12.5px;color:var(--mute);margin:3px 0 8px}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 .kpi{background:#F7F4EC;border-radius:12px;padding:8px 10px}
@@ -117,17 +120,25 @@ function evalHTML() {
     h += '<div class="card" style="margin-bottom:10px"><div class="kpis"><div class="kpi"><small>채점 대기</small><b>' + pend.length + '</b></div><div class="kpi"><small>이번 달 단어 평가</small><b>' + took.length + '<span style="font-size:13px;color:var(--mute)">/' + DATA.length + '명</span></b></div><div class="kpi"><small>이번 달 평균</small><b>' + (avg == null ? '-' : avg) + '</b></div><div class="kpi"><small>아직 안 본 학생</small><b>' + (DATA.length - took.length) + '</b></div></div>' +
       (pend.length ? '<div class="msg"><span class="tag t-warn">채점 대기</span> ' + esc(pend.map(function (x) { return x.name; }).join(', ')) + ' → 아래 「단어 평가 채점」에서 말하기 문항을 채점해 확정하세요.</div>' : '<div class="msg">채점 대기 중인 단어 평가가 없어요.</div>') + '</div>';
   }
-  var T = [
-    ['📚', '#DDF0FF', '단어 평가 채점 · 결과 보내기', '단어앱 → 선생님 → 평가 관리 · 말하기 채점 · 확정 → 📤 학부모 결과', 'phonics_vocab.html'],
-    ['🧒', '#FFF1C2', '교재 시험 보기 (태블릿·폰)', 'UNIT 시험 · 교재 한 권 종합 시험 · 학생이 이름·PIN으로 응시', 'sayshine_test.html'],
-    ['✍️', '#FDE7EF', '종이 시험 틀린 번호 입력', '태블릿이 없을 때 · 반 명단에 틀린 번호만 적으면 자동 채점', 'sayshine_test.html', 'mode=teacher&tab=quick'],
-    ['📤', '#E3F6EA', '시험 결과 보내기', '선생님 화면 → 시험 고르기 → 결과 링크 전체 복사 (틀린 문제 ○／·해설)', 'sayshine_test.html', 'mode=teacher&tab=send'],
-    ['📅', '#E5F7EC', '월간 학습 리포트', '단어 평가·교재 시험 자동 + 관찰 ★ → 학부모님께 매달 보내기', 'monthly_report.html']
+  var G = [
+    ['📚 단어앱 시험', '단어 평가', '아이들이 단어앱에서 평가를 보면 → 말하기 채점 · 확정 → 학부모님께 결과', [
+      ['📚', '#DDF0FF', '단어 평가 채점 · 결과 보내기', '단어앱 → 선생님 → 평가 관리 · 말하기 채점 · 확정 → 📤 학부모 결과', 'phonics_vocab.html']
+    ]],
+    ['📝 UNIT TEST', '교재 시험', 'UNIT이 끝날 때 · 교재 한 권이 끝날 때 · 자동 채점', [
+      ['🧒', '#FFF1C2', '① 태블릿·폰으로 시험 보기', '학생이 이름·PIN으로 응시 · UNIT 시험 · 한 권 종합 시험', 'sayshine_test.html'],
+      ['✍️', '#FDE7EF', '① 종이 시험이면 틀린 번호 입력', '태블릿이 없을 때 · 시험지 인쇄 → 반 명단에 틀린 번호만', 'sayshine_test.html', 'mode=teacher&tab=quick'],
+      ['📤', '#E3F6EA', '② 시험 결과 보내기', '시험 고르기 → 결과 링크 전체 복사 (틀린 문제 ○／·해설)', 'sayshine_test.html', 'mode=teacher&tab=send']
+    ]],
+    ['📅 MONTHLY', '월간 학습 리포트', '매달 말 ~ 다음 달 초 · 단어 평가·UNIT TEST 점수가 자동으로 들어가요', [
+      ['📅', '#E5F7EC', '월간 학습 리포트 보내기', '자동 점수 + 관찰 ★ · 한 줄 평 → 학부모님께 링크로', 'monthly_report.html']
+    ]]
   ];
-  return h + '<div class="grid">' + T.map(function (m) {
-    var href = url(m[4]) + (m[5] ? '&' + m[5] : '');
-    return '<a class="tile" href="' + esc(href) + '" target="_blank" rel="noopener"><span class="ic" style="background:' + m[1] + '">' + m[0] + '</span><span><b>' + esc(m[2]) + '</b><small>' + esc(m[3]) + '</small></span></a>';
-  }).join('') + '</div>';
+  return h + G.map(function (g) {
+    return '<div class="eg"><div class="egh"><b>' + g[0] + '</b><span>' + esc(g[1]) + '</span></div><div class="egd">' + esc(g[2]) + '</div><div class="grid">' + g[3].map(function (m) {
+      var href = url(m[4]) + (m[5] ? '&' + m[5] : '');
+      return '<a class="tile" href="' + esc(href) + '" target="_blank" rel="noopener"><span class="ic" style="background:' + m[1] + '">' + m[0] + '</span><span><b>' + esc(m[2]) + '</b><small>' + esc(m[3]) + '</small></span></a>';
+    }).join('') + '</div></div>';
+  }).join('');
 }
 
 /* ---------- 학생 현황 ---------- */
@@ -214,7 +225,7 @@ function todoHTML() {
   var items = [
     '학생이 새로 오면 시트 「학생」 탭에 이름 · 반 · PIN을 한 줄 추가' + sheetBtn(),
     '매주: 단어앱 평가 채점 → 📤 결과 보내기',
-    '단원 · 교재 한 권이 끝나면: 교재 시험 보기 → 결과 링크 보내기',
+    '단원 · 교재 한 권이 끝나면: UNIT TEST 보기 → 결과 링크 보내기',
     (d >= 25 || d <= 7 ? '<b>지금 할 때예요 👉</b> ' : '') + '매달 말 ~ 다음 달 초: 월간 학습 리포트 보내기'
   ];
   var msg = '[SAY & SHINE 집에서 하는 파닉스]\n\n📚 단어앱 (하루 10분 Daily Mission)\n' + url('phonics_vocab.html') + '\n\n🎬 흘려듣기 영상 (하루 한 편)\n' + url('phonics_listen.html') + '\n\n들어가는 법: I\'m a student → 반 → 이름 → PIN(학원에서 알려 드린 4자리)';
