@@ -10,7 +10,7 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 K='window.__KIT'
 # 0) 학원 코드 → 설정
-boot='''<script src="academies.js?v=3"></script><script src="kit_resolve.js?v=1"></script>
+boot='''<script src="academies.js?v=3"></script><script src="kit_resolve.js?v=2"></script>
 <script>/* 판매 학원용 설정 · 제작: 스텔라원장 */
 document.addEventListener('DOMContentLoaded',function(){kitResolve(function(c,why){
 if(!c){document.body.innerHTML=kitStopPage(why);return;}

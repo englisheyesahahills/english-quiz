@@ -68,6 +68,6 @@ https://englisheyesahahills.github.io/english-quiz/sayshine_start.html
 </main><div id="toast"></div><script>
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요')},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('복사했어요')})}
-function cpCode(b){b.textContent='불러오는 중…';fetch('sales_kit/vocablab_sheet_code.txt?v=1').then(function(r){return r.text()}).then(function(t){cp(t);b.textContent='✅ 코드 복사됨'}).catch(function(){b.textContent='📋 코드 복사';toast('다시 눌러 주세요')})}
+function cpCode(b){b.textContent='불러오는 중…';fetch('sales_kit/vocablab_sheet_code.txt?v=2').then(function(r){return r.text()}).then(function(t){cp(t);b.textContent='✅ 코드 복사됨'}).catch(function(){b.textContent='📋 코드 복사';toast('다시 눌러 주세요')})}
 function cpEl(id){cp(document.getElementById(id).innerText)}
 </script></body></html>

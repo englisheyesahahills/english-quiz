@@ -16,7 +16,7 @@ window.kitResolve = function (cb) {
     if (!d || !d.ok) return fin(cached, cached ? null : 'net');
     if (!d.found) { try { localStorage.removeItem(ck); } catch (e) {} return fin(null, 'nocode'); }
     if (d.status !== 'ok') { try { localStorage.removeItem(ck); } catch (e) {} return fin(null, d.status); }
-    var c = { code: k, name: d.name, levels: d.levels, api: d.api, sheet: d.sheet };
+    var c = { code: k, name: d.name, levels: d.levels, api: d.api, sheet: d.sheet, start: d.start || '', end: d.end || '', grade: d.grade || '' };
     try { localStorage.setItem(ck, JSON.stringify(c)); } catch (e) {}
     fin(c);
   }).catch(function () { clearTimeout(t); fin(cached, cached ? null : 'net'); });
