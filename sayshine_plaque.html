@@ -43,7 +43,7 @@ footer{text-align:center;font-size:12px;color:#8a92a6;padding:10px 0 30px}
 </style><style id="pageCss">@page{size:300mm 200mm;margin:0}</style></head><body>
 
 <div class="screen">
-<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>도입 학원 현판 · 출입문 스티커</p></div>
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>말하는 파닉스 도입 학원 · 현판 · 출입문 스티커</p></div>
 <main>
 
 <div class="card"><h2>① 학원 이름 넣기</h2>
@@ -113,14 +113,15 @@ function plaque(name,year){
  '<circle cx="72" cy="100" r="53" fill="'+GOLD+'"/><circle cx="72" cy="100" r="50" fill="#fff"/>'+
  '<image href="'+LUMI+'" x="22" y="52" width="100" height="100" clip-path="url(#'+u+'c)"/>'+
  '<g text-anchor="middle">'+
- '<text data-fit="140" x="208" y="45" font-family="Lexend" font-weight="600" font-size="7" letter-spacing="2.6" fill="'+GOLD+'">PHONICS PROGRAM</text>'+
+ '<text data-fit="140" x="208" y="45" font-family="Lexend" font-weight="600" font-size="7" letter-spacing="2.2" fill="'+GOLD+'">SPEAKING PHONICS</text>'+
  '<text data-fit="142" x="208" y="74" font-family="Lexend" font-weight="800" font-size="23" fill="#fff">SAY <tspan fill="'+GOLD+'">&amp;</tspan> SHINE</text>'+
- '<text data-fit="142" x="208" y="98" font-family="Noto Sans KR" font-weight="900" font-size="13" fill="#fff">파닉스 프로그램 도입 학원</text>'+
+ '<text data-fit="142" x="208" y="98" font-family="Noto Sans KR" font-weight="900" font-size="13" fill="#fff">말하는 파닉스 도입 학원</text>'+
  '<line x1="152" x2="264" y1="110" y2="110" stroke="'+GOLD+'" stroke-width=".7"/>'+
  (name?'<text data-fit="140" x="208" y="132" font-family="Noto Sans KR" font-weight="900" font-size="14" fill="'+GOLD+'">'+esc(name)+'</text>':
         '<text x="208" y="132" font-family="Noto Sans KR" font-weight="700" font-size="9" fill="#fff" opacity=".55">○○ 학원</text>')+
- '<text x="208" y="152" font-family="Lexend" font-weight="600" font-size="6.2" fill="#fff" opacity=".8">Every sound becomes a sentence.</text>'+
- (year?'<text x="208" y="168" font-family="Lexend" font-weight="700" font-size="6" letter-spacing="1.5" fill="'+GOLD+'">SINCE '+esc(year)+'</text>':'')+
+ '<text x="208" y="149" font-family="Lexend" font-weight="600" font-size="6.2" fill="#fff" opacity=".85">Every sound becomes a sentence.</text>'+
+ '<text x="208" y="160" font-family="Noto Sans KR" font-weight="700" font-size="6" fill="#fff" opacity=".85">배운 소리를 바로 문장으로 말해요</text>'+
+ (year?'<text x="208" y="174" font-family="Lexend" font-weight="700" font-size="5.6" letter-spacing="1.5" fill="'+GOLD+'">SINCE '+esc(year)+'</text>':'')+
  '</g></svg>';
 }
 function sticker(name){
@@ -130,13 +131,13 @@ function sticker(name){
  '<clipPath id="'+u+'c"><circle cx="75" cy="58" r="27"/></clipPath></defs>'+
  '<circle cx="75" cy="75" r="74.5" fill="'+NAVY+'"/>'+
  '<circle cx="75" cy="75" r="71" fill="none" stroke="'+GOLD+'" stroke-width=".6"/>'+
- '<text font-family="Lexend" font-weight="700" font-size="7.2" fill="'+GOLD+'" letter-spacing="1"><textPath href="#'+u+'r" startOffset="0" textLength="384" lengthAdjust="spacing">SAY &amp; SHINE ★ PHONICS PROGRAM ★ EVERY SOUND BECOMES A SENTENCE ★</textPath></text>'+
+ '<text font-family="Lexend" font-weight="700" font-size="7.2" fill="'+GOLD+'" letter-spacing="1"><textPath href="#'+u+'r" startOffset="0" textLength="384" lengthAdjust="spacing">SAY &amp; SHINE ★ SPEAKING PHONICS ★ EVERY SOUND BECOMES A SENTENCE ★</textPath></text>'+
  '<circle cx="75" cy="75" r="54" fill="#fff"/>'+
  '<circle cx="75" cy="75" r="51.5" fill="none" stroke="'+BLUE+'" stroke-width=".5" stroke-dasharray="1.2 1.6"/>'+
  '<image href="'+LUMI+'" x="44" y="27" width="62" height="62" clip-path="url(#'+u+'c)"/>'+
  '<g text-anchor="middle">'+
  '<text data-fit="86" x="75" y="98" font-family="Lexend" font-weight="800" font-size="12" fill="'+NAVY+'">SAY <tspan fill="'+BLUE+'">&amp;</tspan> SHINE</text>'+
- '<text data-fit="84" x="75" y="108.5" font-family="Noto Sans KR" font-weight="900" font-size="6.6" fill="'+NAVY+'">파닉스 프로그램 도입 학원</text>'+
+ '<text data-fit="84" x="75" y="108.5" font-family="Noto Sans KR" font-weight="900" font-size="6.6" fill="'+NAVY+'">말하는 파닉스 도입 학원</text>'+
  (name?'<text data-fit="70" x="75" y="118.5" font-family="Noto Sans KR" font-weight="700" font-size="5.6" fill="'+BLUE+'">'+esc(name)+'</text>':'')+
  '</g></svg>';
 }
@@ -153,9 +154,11 @@ function fit(root){
  });
 }
 var PHRASES=[
- '{A}{은} SAY & SHINE 파닉스 프로그램으로 수업합니다.',
- '{A} · SAY & SHINE 파닉스 프로그램 도입 학원',
- '{A}에서는 SAY & SHINE 단어앱과 흘려듣기 영상으로 집에서도 소리를 익혀요.'
+ '{A}{은} SAY & SHINE 말하는 파닉스 프로그램으로 수업합니다.',
+ '{A} · SAY & SHINE 말하는 파닉스 도입 학원',
+ '읽기에서 멈추지 않아요. {A}에서는 배운 소리를 바로 문장으로 말해요.',
+ '소리 하나가 문장이 될 때까지, {A}{은} 매 수업 아이가 직접 말하게 합니다.',
+ '{A}에서는 SAY & SHINE 단어앱·흘려듣기 영상으로 집에서도 듣고 따라 말해요.'
 ];
 function render(){
  var n=nameEl.value.trim(),y=yearEl.value.trim();
