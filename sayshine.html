@@ -129,15 +129,18 @@ var ITEMS = [
    { ic:'📝', bg:'#eee', t:'워크시트', who:'soon', d:'UNIT별 활동지 PDF' },
    { ic:'🃏', bg:'#eee', t:'단어카드 · 플래시카드', who:'soon', d:'그림 + 단어 · 인쇄해서 바로 수업에' }
   ]},
-  { h:'평가 (PHONICS 1A·1B)', two:true, items:[
-   { ic:'🧪', bg:'#DDF0FF', t:'UNIT 테스트 · 종합 테스트', who:'sale', d:'1A·1B 각각 UNIT 1~4 + 책 한 권 종합 · 그림·원어민 음원 · 자동 채점 (라이팅 시리즈는 준비 중)', go:'omr' },
-   { ic:'📅', bg:'#E3F6EA', t:'월간 학습 리포트', who:'demo', d:'단어 평가·교재 시험 자동 + 관찰 ★ · 학부모 링크로 매달 보내기', links:[['1A','monthly_report.html?k=demo1a'],['1B','monthly_report.html?k=demo1b']] }
+  { h:'📚 단어앱 시험 · 단어 평가', two:true, items:[
+   { ic:'📚', bg:'#DDF0FF', t:'단어 평가 채점 · 결과 보내기', who:'demo', d:'단어앱에서 평가 → 선생님이 말하기 채점 · 확정 → 학부모님께 결과', links:[['1A','phonics_vocab.html?k=demo1a'],['1B','phonics_vocab.html?k=demo1b']] }
   ]},
-  { h:'평가 체험 · 순서대로 눌러 보세요 (UNIT 1)', two:true, items:[
+  { h:'📝 UNIT TEST · 교재 시험 (UNIT 1~4 + 책 한 권 종합)', two:true, items:[
+   { ic:'🧪', bg:'#DDF0FF', t:'UNIT 테스트 · 종합 테스트', who:'sale', d:'1A·1B 각각 UNIT 1~4 + 책 한 권 종합 · 그림·원어민 음원 · 자동 채점 (라이팅 시리즈는 준비 중)', go:'omr' },
    { ic:'📝', bg:'#FFF1C2', t:'① 태블릿·폰으로 시험 보기', who:'demo', d:'학생이 이름 고르고 응시 · 체험 PIN 4444', links:[['1A','sayshine_test.html?k=demo1a'],['1B','sayshine_test.html?k=demo1b']] },
    { ic:'🖨', bg:'#FDE7EF', t:'② 종이 시험지 인쇄', who:'demo', d:'태블릿이 부족할 때 · 듣기 대본 포함', links:[['1A','sayshine_test.html?k=demo1a&print=PH1A-U1'],['1B','sayshine_test.html?k=demo1b&print=PH1B-U1']] },
    { ic:'✍️', bg:'#FDE7EF', t:'③ 종이 시험 틀린 번호 입력', who:'demo', d:'반 명단에 틀린 번호만 적으면 자동 채점 · 결과지 완성', links:[['1A','sayshine_test.html?k=demo1a&mode=teacher&tab=quick'],['1B','sayshine_test.html?k=demo1b&mode=teacher&tab=quick']] },
    { ic:'📤', bg:'#E3F6EA', t:'④ 시험 결과 보내기', who:'demo', d:'학부모님께 시험지 화면 그대로 · 맞은 문항·틀린 문항·해설', links:[['1A','sayshine_test.html?k=demo1a&mode=teacher&tab=send'],['1B','sayshine_test.html?k=demo1b&mode=teacher&tab=send']] }
+  ]},
+  { h:'📅 MONTHLY · 월간 학습 리포트', two:true, items:[
+   { ic:'📅', bg:'#E3F6EA', t:'월간 학습 리포트', who:'demo', d:'단어 평가·UNIT TEST 점수 자동 + 관찰 ★ · 학부모님께 매달 링크로', links:[['1A','monthly_report.html?k=demo1a'],['1B','monthly_report.html?k=demo1b']] }
   ]}
  ], after:'omrBox' },
  { id:'buy', sec:'구매 안내', lead:'세트는 레벨별로 구매하실 수 있어요. 구매 후에는 시작 페이지 순서대로 처음 한 번만 설치하시면 돼요.', groups:[
