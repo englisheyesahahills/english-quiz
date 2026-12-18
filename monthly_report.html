@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <!-- SAY & SHINE 월간 학습 리포트 (선생님용) · 제작: 스텔라원장
      단어앱 선생님 화면을 쓰는 기기에서 여세요. 학습 기록은 학원 구글 시트(「단어앱 학생기록」)에서 불러오고,
-     선생님 입력(관찰 ★·한 줄 평)은 이 기기에만 저장됩니다. 판매 학원: monthly_report.html?k=학원코드 -->
+     선생님 입력(관찰 ★·한 줄 평)은 이 기기 + 학원 시트 「월간리포트」 탭(monthlyGet/monthlySave)에 저장됩니다. 판매 학원: monthly_report.html?k=학원코드 -->
 <style>
-:root{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--ink:#263553;--mute:#6B7590;--cream:#FFF8EA;--line:#E7DCC4}
+:root{--navy:#1E2A5A;--gold:#FFC83D;--blue:#1E2A5A;--ink:#263553;--mute:#6B7590;--cream:#FFF8E7;--line:#E7DCC4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;font-size:15px}
 header{background:var(--navy);color:#fff;padding:16px 18px 14px;border-bottom:5px solid var(--gold)}
@@ -77,7 +77,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
 <div class="foot" id="foot" hidden><button class="main" id="allBtn">📋 이 반 전체 링크 복사</button><button id="helpBtn">❔ 사용 방법</button></div>
 <div id="toast"></div>
 <script src="academies.js?v=3"></script>
-<script src="kit_resolve.js?v=1"></script>
+<script src="kit_resolve.js?v=2"></script>
 <script src="monthly_report.js?v=2"></script>
 <script src="demo_students.js?v=1"></script>
 <script>
@@ -120,7 +120,44 @@ function thisMonth() { var d = new Date(); if (d.getDate() <= 7) d.setDate(0); r
 var SAVE = {};
 function saveKey() { return PREFIX + 'monthly_v1'; }
 function loadSave() { try { SAVE = JSON.parse(ls(saveKey()) || '{}') || {}; } catch (e) { SAVE = {}; } SAVE.months = SAVE.months || {}; }
-function persist() { ls(saveKey(), JSON.stringify(SAVE)); }
+function persist() { ls(saveKey(), JSON.stringify(SAVE)); syncLater(); }
+
+/* ---------- 학원 시트에도 저장 (다른 기기에서 이어서 작성) ----------
+   바뀐 반 설정·학생 칸만 보내고, 불러올 때는 시트 값을 우선합니다. 예전 학원 시트 코드면 이 기기에만 저장. */
+var SYNC = { on: false, base: {}, t: 0, busy: false, ac: null };
+function jsn(o) { return JSON.stringify(o == null ? null : o); }
+function baseOf(months) { var b = {}; Object.keys(months || {}).forEach(function (m) { var x = months[m] || {}; b[m] = { cls: {}, stu: {} }; ['cls', 'stu'].forEach(function (g) { Object.keys(x[g] || {}).forEach(function (k) { b[m][g][k] = jsn(x[g][k]); }); }); }); return b; }
+function syncLater() { if (!SYNC.on) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(syncNow, 1500); }
+function syncNow() {
+  if (!SYNC.on || SYNC.busy) return;
+  var jobs = [];
+  Object.keys(SAVE.months || {}).forEach(function (m) {
+    var b = SAVE.months[m], bs = SYNC.base[m] || { cls: {}, stu: {} }, out = { cls: {}, stu: {} }, n = 0;
+    ['cls', 'stu'].forEach(function (g) { Object.keys(b[g] || {}).forEach(function (k) { if (jsn(b[g][k]) !== bs[g][k]) { out[g][k] = b[g][k]; n++; } }); });
+    if (n) jobs.push({ month: m, cls: out.cls, stu: out.stu });
+  });
+  if ((SAVE.ac || '') !== (SYNC.ac || '')) jobs.push({ month: '_meta', ac: SAVE.ac || '' });
+  if (!jobs.length) return;
+  SYNC.busy = true;
+  jobs.reduce(function (p, j) {
+    return p.then(function () { return post(API, Object.assign({ action: 'monthlySave', key: tkey() }, j)); }).then(function () {
+      if (j.month === '_meta') { SYNC.ac = j.ac; return; }
+      var bs = SYNC.base[j.month] || (SYNC.base[j.month] = { cls: {}, stu: {} });
+      ['cls', 'stu'].forEach(function (g) { Object.keys(j[g]).forEach(function (k) { bs[g][k] = jsn(j[g][k]); }); });
+    });
+  }, Promise.resolve()).then(function () { SYNC.busy = false; }, function () { SYNC.busy = false; clearTimeout(SYNC.t); SYNC.t = setTimeout(syncNow, 15000); });
+}
+function syncLoad() {
+  SYNC.on = false;
+  if (!API || !tkey()) return Promise.resolve();
+  return post(API, { action: 'monthlyGet', key: tkey() }).then(function (d) {
+    var sv = d.months || {};
+    Object.keys(sv).forEach(function (m) { var b = monthBox(m); ['cls', 'stu'].forEach(function (g) { Object.keys(sv[m][g] || {}).forEach(function (k) { b[g][k] = sv[m][g][k]; }); }); });
+    if (d.ac) SAVE.ac = d.ac;
+    SYNC.base = baseOf(sv); SYNC.ac = d.ac || ''; SYNC.on = true;
+    ls(saveKey(), JSON.stringify(SAVE)); syncNow();
+  }).catch(function () { SYNC.on = false; });
+}
 function monthBox(m) { var b = SAVE.months[m] || (SAVE.months[m] = { cls: {}, stu: {} }); b.cls = b.cls || {}; b.stu = b.stu || {}; return b; }
 function clsSet(m, cid) {
   var b = monthBox(m), c = b.cls[cid];
@@ -432,7 +469,7 @@ function pull(manual) {
   var pb = document.getElementById('pull'); if (pb) { pb.disabled = true; pb.textContent = '불러오는 중…'; }
   return post(API, { action: 'teacherPull', key: tkey() }).then(function (d) {
     M = fromPull(d, local);
-    return loadExams().then(function () {
+    return Promise.all([loadExams(), syncLoad()]).then(function () {
       var t = new Date();
       SRC = '학원 시트에서 ' + t.getHours() + ':' + String(t.getMinutes()).padStart(2, '0') + '에 불러왔어요.' + (EXAMS.length ? ' (시험 결과 ' + EXAMS.length + '건 포함)' : '');
       render(); if (manual) toast('최신 기록을 불러왔어요.');
@@ -455,7 +492,7 @@ document.getElementById('helpBtn').onclick = function () {
     '<li>흘려듣기는 집에서 본 날을 학부모님께 확인해 숫자로 적어 주세요. (비우면 리포트에 안 나와요)</li>' +
     '<li>교재 한 권이 끝난 달에는 <b>종합 시험</b> 이름을 적고 점수를 넣으세요. SAY &amp; SHINE 테스트로 본 시험은 자동으로 들어가요.</li>' +
     '<li><b>📤 학부모에게 보내기</b> → 카톡으로 한 분씩 보내 주세요. 링크를 받은 사람은 누구나 볼 수 있으니 단톡방에는 올리지 마세요.</li>' +
-    '</ol><p class="msg">선생님이 적은 ★과 한 줄 평은 이 기기에만 저장돼요. 같은 기기·같은 브라우저에서 이어서 작성해 주세요.</p></div></div>';
+    '</ol><p class="msg">선생님이 적은 ★과 한 줄 평은 학원 시트 「월간리포트」 탭에 저장돼서 다른 기기에서도 이어서 쓸 수 있어요. (학원 시트 코드가 예전 것이면 이 기기에만 저장돼요.)</p></div></div>';
   document.body.appendChild(bg);
   bg.querySelector('.x').onclick = function () { bg.remove(); }; bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
 };

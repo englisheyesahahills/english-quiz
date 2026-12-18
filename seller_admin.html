@@ -5,20 +5,20 @@
 <!-- 판매 학원 등록·중지·연장 · 제작: 스텔라원장 -->
 <script src="academies.js?v=3"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#263553;font-size:15px}
-header{background:#2F7BD0;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#FFF8E7;color:#263553;font-size:15px}
+header{background:#1E2A5A;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
 header img{width:36px;height:36px;border-radius:50%;background:#fff}header b{font-size:17px}header small{display:block;opacity:.85;font-size:12px}
 header button{margin-left:auto}
 main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
 .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 0 #e2d9c8}
 h2{font-size:16px;margin:4px 0 10px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#4a5570}
-input[type=text],input[type=password],input[type=date],input[type=url],textarea{width:100%;border:1.5px solid #d5dbe7;border-radius:10px;padding:10px;font:inherit;background:#fff}
+input[type=text],input[type=password],input[type=date],input[type=url],input[type=number],select,textarea{width:100%;border:1.5px solid #d5dbe7;border-radius:10px;padding:10px;font:inherit;background:#fff}
 textarea{min-height:60px}
 .chk{display:flex;gap:10px;flex-wrap:wrap}.chk label{display:flex;align-items:center;gap:6px;border:1.5px solid #d5dbe7;border-radius:999px;padding:8px 14px;margin:0;font-size:15px;cursor:pointer}
 .chk input{width:18px;height:18px}
 button{border:0;border-radius:999px;padding:10px 16px;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;background:#eef2f9;color:#263553}
-button.pri{background:#2F7BD0;color:#fff}button.warn{background:#fde2e2;color:#a33}button.sm{padding:7px 12px;font-size:13px}
+button.pri{background:#1E2A5A;color:#fff}button.warn{background:#fde2e2;color:#a33}button.sm{padding:7px 12px;font-size:13px}
 header button{background:rgba(255,255,255,.2);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ac{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -32,8 +32,8 @@ header button{background:rgba(255,255,255,.2);color:#fff}
 #toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(20,25,40,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px;font:13px/1.6 "Noto Sans KR",sans-serif;margin:8px 0 0}
-.stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#2F7BD0}
+pre{white-space:pre-wrap;background:#FFF8E7;border-radius:10px;padding:10px;font:13px/1.6 "Noto Sans KR",sans-serif;margin:8px 0 0}
+.stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#1E2A5A}
 </style></head><body>
 <header><img src="vocab_media/img/lumi.png" alt=""><div><b>판매자 관리</b><small>SAY &amp; SHINE · PHONICS 단어앱 + 흘려듣기 영상</small></div><button class="sm" id="out" style="display:none">잠금</button></header>
 <main id="m"></main>
@@ -52,6 +52,14 @@ function link(f,code){return new URL(f+'?k='+code,location.href).href}
 function plus1y(d){var x=d?new Date(d):new Date();x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)}
 function lvText(a){return (a.levels||[]).join(' + ')}
 var ST={ok:['사용 중','b-ok'],expired:['기간 만료','b-expired'],off:['중지','b-off']};
+var GRADES=['LEVEL 1 CONTENT','LEVEL 2 SPEAKING','LEVEL 3 SIGNATURE'],PAYS=['미정','입금 완료','미입금'];
+function won(n){return n===''||n==null?'':Number(n).toLocaleString('ko-KR')+'원'}
+function usageLine(a){
+  if(!a.api)return '';
+  if(a.students===''||a.students==null)return '<div class="meta">👧 학생 수: '+(a.checked?esc(a.checked):'아직 확인 전')+' <span class="muted">(학원 시트를 새 코드로 다시 배포해야 들어와요)</span></div>';
+  var over=a.seats!==''&&a.seats!=null&&a.students>a.seats;
+  return '<div class="meta">👧 학생 <b>'+a.students+'명</b>'+(a.seats!==''&&a.seats!=null?' / 계약 '+a.seats+'명':'')+' · 이번 달 학습 '+a.active+'명 · 마지막 학습 '+esc(a.last||'-')+' <span class="muted">('+esc(a.checked)+' 확인)</span></div>'+(over?'<div class="warnline">계약 학생 수보다 등록 학생이 많아요.</div>':'');
+}
 
 function login(){
   document.getElementById('out').style.display='none';
@@ -68,17 +76,21 @@ function load(){return call('list').then(function(d){list=d.list;today=d.today;h
 function home(){
   document.getElementById('out').style.display='';
   var c={ok:0,expired:0,off:0};list.forEach(function(a){c[a.status]++});
+  var on=list.filter(function(a){return a.status==='ok'}),stu=on.reduce(function(t,a){return t+(Number(a.students)||0)},0),fee=on.reduce(function(t,a){return t+(Number(a.fee)||0)},0),unpaid=on.filter(function(a){return a.pay==='미입금'});
   var soon=list.filter(function(a){return a.status==='ok'&&a.end&&(new Date(a.end)-new Date(today))/864e5<=30});
   var shown=list.filter(function(a){return filter==='all'||a.status===filter}).sort(function(a,b){return (b.created||'').localeCompare(a.created||'')});
   M.innerHTML='<div class="stat"><div><b>'+c.ok+'</b>사용 중</div><div><b>'+c.expired+'</b>기간 만료</div><div><b>'+c.off+'</b>중지</div></div>'+
+   '<div class="stat"><div><b>'+stu+'</b>학생 (사용 중 학원)</div><div><b>'+(fee?won(fee):'-')+'</b>월 이용료 합계</div><div><b>'+unpaid.length+'</b>미입금</div></div>'+
+   (unpaid.length?'<div class="warnline">💳 미입금: '+unpaid.map(function(a){return esc(a.name)}).join(', ')+'</div>':'')+
    (soon.length?'<div class="warnline">⏰ 30일 안에 끝나는 학원: '+soon.map(function(a){return esc(a.name)+' ('+a.end+')'}).join(', ')+'</div>':'')+
-   '<div class="row"><button class="pri" id="add">＋ 새 학원 등록</button><button id="rf">새로고침</button></div>'+
+   '<div class="row"><button class="pri" id="add">＋ 새 학원 등록</button><button id="rf">새로고침</button><button id="us">👧 학생 수 지금 확인</button></div>'+
    '<div class="tabs">'+[['ok','사용 중'],['expired','만료'],['off','중지'],['all','전체']].map(function(t){return '<button class="sm'+(filter===t[0]?' on':'')+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
-   (shown.length?shown.map(function(a){var s=ST[a.status];return '<div class="card"><div class="ac"><div><div class="nm">'+esc(a.name)+'</div><div class="meta">PHONICS '+esc(lvText(a))+' · 코드 '+esc(a.code)+'<br>'+(a.start||'')+' ~ '+(a.end||'기한 없음')+(a.phone?' · '+esc(a.phone):'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span></div>'+
+   (shown.length?shown.map(function(a){var s=ST[a.status];return '<div class="card"><div class="ac"><div><div class="nm">'+esc(a.name)+'</div><div class="meta">'+(a.grade?'<b>'+esc(a.grade)+'</b> · ':'')+'PHONICS '+esc(lvText(a))+' · 코드 '+esc(a.code)+'<br>'+(a.start||'')+' ~ '+(a.end||'기한 없음')+(a.owner?' · '+esc(a.owner)+' 원장님':'')+(a.phone?' · '+esc(a.phone):'')+(a.fee!==''&&a.fee!=null?'<br>💳 월 '+won(a.fee)+(a.pay?' · '+esc(a.pay):''):'')+'</div>'+usageLine(a)+'</div><span class="badge '+s[1]+'">'+s[0]+'</span></div>'+
      (a.api?'':'<div class="warnline">학원 구글 시트 웹앱 주소가 아직 없어요 → 학생 기록이 기기에만 저장돼요. 받으면 「수정」에서 넣어 주세요.</div>')+
      '<div class="row"><button class="sm" data-k="'+a.code+'" data-a="links">🔗 링크·안내문</button><button class="sm" data-k="'+a.code+'" data-a="edit">✏️ 수정</button>'+(a.status!=='off'?'<button class="sm" data-k="'+a.code+'" data-a="ext">＋1년 연장</button>':'')+'</div></div>'}).join(''):'<div class="card muted">아직 없어요.</div>')+
    '<div class="card"><h2>📦 구매 원장님께 처음 보낼 것</h2><div class="muted">아래 안내문만 보내면 돼요. 시작 페이지에 코드 복사·설치 방법이 다 있어요.</div><pre id="first">'+esc(firstMsg())+'</pre><div class="row"><button class="sm" id="cf">안내문 복사</button></div></div>';
   document.getElementById('add').onclick=function(){form(null)};document.getElementById('rf').onclick=function(){load().then(function(){toast('새로고침했어요')})};
+  document.getElementById('us').onclick=function(){var b=this;b.disabled=true;b.textContent='학원마다 확인 중…';call('usage').then(function(d){list=d.list;today=d.today;home();toast('학생 수를 확인했어요')}).catch(function(e){b.disabled=false;b.textContent='👧 학생 수 지금 확인';toast(e.message)})};
   document.getElementById('cf').onclick=function(){copy(firstMsg())};
   M.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filter=b.dataset.f;home()}});
   M.querySelectorAll('[data-a]').forEach(function(b){var a=list.find(function(x){return x.code===b.dataset.k});b.onclick=function(){
@@ -101,7 +113,10 @@ function form(a){var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:t
   '<label>학원 구글 시트 웹앱 주소 (…/exec) <span class="muted">· 나중에 넣어도 돼요</span></label><input type="url" id="f_api" value="'+esc(a.api)+'">'+
   '<label>학원 구글 시트 주소 <span class="muted">· 선택</span></label><input type="url" id="f_sheet" value="'+esc(a.sheet)+'">'+
   '<div class="row" style="margin-top:0"><div style="flex:1"><label>시작일</label><input type="date" id="f_start" value="'+esc(a.start)+'"></div><div style="flex:1"><label>만료일 <span class="muted">· 비우면 기한 없음</span></label><input type="date" id="f_end" value="'+esc(a.end)+'"></div></div>'+
-  '<label>연락처 <span class="muted">· 선택</span></label><input type="text" id="f_phone" value="'+esc(a.phone)+'">'+
+  '<label>등급</label><select id="f_grade"><option value="">정하지 않음</option>'+GRADES.map(function(g){return '<option'+(a.grade===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'+
+  '<div class="row" style="margin-top:0"><div style="flex:1"><label>원장님 성함 <span class="muted">· 선택</span></label><input type="text" id="f_owner" value="'+esc(a.owner)+'"></div><div style="flex:1"><label>연락처 <span class="muted">· 선택</span></label><input type="text" id="f_phone" value="'+esc(a.phone)+'"></div></div>'+
+  '<label>학원 주소 <span class="muted">· 선택</span></label><input type="text" id="f_addr" value="'+esc(a.addr)+'">'+
+  '<div class="row" style="margin-top:0"><div style="flex:1"><label>계약 학생 수</label><input type="number" min="0" id="f_seats" value="'+esc(a.seats)+'"></div><div style="flex:1"><label>월 이용료(원)</label><input type="number" min="0" step="1000" id="f_fee" value="'+esc(a.fee)+'"></div><div style="flex:1"><label>결제 상태</label><select id="f_pay">'+PAYS.map(function(g){return '<option'+((a.pay||'미정')===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select></div></div>'+
   '<label>메모 <span class="muted">· 선택 (결제·가격 등)</span></label><textarea id="f_memo">'+esc(a.memo)+'</textarea>'+
   (n?'':'<div class="chk" style="margin-top:12px"><label><input type="checkbox" id="f_on"'+(a.on?' checked':'')+'> 사용 (끄면 이 학원 링크가 바로 막혀요)</label></div>')+
   '<div class="row"><button class="pri" id="sv">'+(n?'등록하고 링크 만들기':'저장')+'</button><button id="x">취소</button></div>');
@@ -110,7 +125,7 @@ function form(a){var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:t
     var lv=[].slice.call(document.querySelectorAll('.chk input[value]:checked')).map(function(x){return x.value});
     if(!g('f_name'))return toast('학원명을 입력해 주세요');if(!lv.length)return toast('레벨을 골라 주세요');
     var api=g('f_api');if(api&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(api))return toast('웹앱 주소는 …/exec 로 끝나야 해요');
-    var it={name:g('f_name'),levels:lv,api:api,sheet:g('f_sheet'),start:g('f_start'),end:g('f_end'),phone:g('f_phone'),memo:g('f_memo')};
+    var it={name:g('f_name'),levels:lv,api:api,sheet:g('f_sheet'),start:g('f_start'),end:g('f_end'),phone:g('f_phone'),memo:g('f_memo'),grade:g('f_grade'),owner:g('f_owner'),addr:g('f_addr'),seats:g('f_seats'),fee:g('f_fee'),pay:g('f_pay')};
     if(!n){it.code=a.code;it.on=document.getElementById('f_on').checked}
     this.disabled=true;this.textContent='저장 중…';var b=this;
     call(n?'add':'update',{item:it}).then(function(d){close_();return load().then(function(){if(n)links(list.find(function(x){return x.code===d.item.code})||d.item);toast(n?'등록했어요':'저장했어요')})}).catch(function(e){b.disabled=false;b.textContent='다시 시도';toast(e.message)})}}
