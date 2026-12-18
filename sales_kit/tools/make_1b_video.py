@@ -26,7 +26,7 @@ def dur(t): return len(load(afile(t)))/SR
 import wave
 DING='/home/claude/vid1b/ding.wav'
 if not os.path.exists(DING):
-    t=np.arange(int(0.35*SR))/SR; x=(0.18*np.sin(2*np.pi*1318.5*t)+0.1*np.sin(2*np.pi*1975.5*t))*np.exp(-t*9)
+    t=np.arange(int(0.35*SR))/SR; x=(0.09*np.sin(2*np.pi*1318.5*t)+0.04*np.sin(2*np.pi*1975.5*t))*np.exp(-t*12)
     with wave.open(DING,'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes())
 def env(t):
     a=load(afile(t)); hop=int(SR*0.01); n=len(a)//hop
@@ -65,6 +65,11 @@ def rich(d,cx,y,text,key,f,col=NAVY,kcol=RED,anchor_center=True):
         core=re.sub(r'[^a-z]','',t.lower()); isk=any(core.startswith(k) for k in key)
         d.text((x,y),t,font=f,fill=kcol if isk else col); x+=w+sp
     return tw
+def mic(d,cx,cy,r=34):
+    d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=YEL,outline='white',width=4)
+    d.rounded_rectangle([cx-9,cy-20,cx+9,cy+6],radius=9,fill=NAVY)
+    d.arc([cx-16,cy-12,cx+16,cy+14],start=20,end=160,fill=NAVY,width=4)
+    d.line([cx,cy+14,cx,cy+22],fill=NAVY,width=4); d.line([cx-8,cy+22,cx+8,cy+22],fill=NAVY,width=4)
 def keys_for(words): return [w.lower() for w in words]
 def new(): return BG.copy().convert('RGBA')
 OUT='/home/claude/vid1b/build'
@@ -102,11 +107,11 @@ def build(u):
                 f=L8(62); tw=d.textlength(ex,font=f)
                 d.rounded_rectangle([960-tw/2-50,900,960+tw/2+50,1030],radius=30,fill=(255,255,255,245))
                 rich(d,960,925,ex,key,f); p=save(im,'e'); add(p,speech_end(ex)+0.1,[(0,afile(ex))])
-                f=L8(30); t='Say it!'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-30,830,960+tw/2+30,880],radius=25,fill=YEL); d.text((960-tw/2,834),t,font=f,fill=NAVY)
+                d.rounded_rectangle([960-tw/2-50,900,960+tw/2+50,1030],radius=30,outline=YEL,width=7); mic(d,960+tw/2+50,965)
             else:
                 im=new(); d=ImageDraw.Draw(im); header(d,chip); circle(im,w,960,380,150)
                 rich(d,960,600,ex,key,L8(58)); p=save(im,'e'); add(p,speech_end(ex)+0.1,[(0,afile(ex))])
-                f=L8(30); t='Say it!'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-30,705,960+tw/2+30,755],radius=25,fill=YEL); d.text((960-tw/2,709),t,font=f,fill=NAVY)
+                mic(d,960,740)
             p=save(im,'e2'); add(p,max(2.4,speech_end(ex)+1.3),[(0,DING)])
     # story title
     im=new(); d=ImageDraw.Draw(im); header(d,f"1B Unit {u} · Story Time")
