@@ -6,20 +6,20 @@
      who: sale=판매 중 · free=무료 · demo=체험 · buy=원장님께 보내기 · soon=준비 중 · me=판매자용
      판매자 전용(SELLER)은 sayshine.html?seller 로 열 때만 보입니다. 비밀 값(판매자 키·강사 키)은 넣지 않습니다. -->
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#1f2a44}
-.hero{background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;text-align:center;padding:34px 18px 30px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#FFF8E7;color:#1f2a44}
+.hero{background:#1E2A5A;color:#fff;text-align:center;padding:34px 18px 30px}
 .hero img{width:84px;height:84px;border-radius:50%;background:#fff;padding:4px}
 .logo{font-family:Lexend,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(34px,9vw,52px);letter-spacing:1px;margin:8px 0 0}
-.logo span{color:#F5C542}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+.logo span{color:#FFC83D}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
 .hero .sub{font-size:13.5px;opacity:.8;margin-top:8px}
-nav{position:sticky;top:0;z-index:5;background:#16285A;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:5;background:#1E2A5A;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
-nav a:hover{background:#F5C542;color:#16285A}
+nav a:hover{background:#FFC83D;color:#1E2A5A}
 main{max-width:900px;margin:0 auto;padding:10px 14px 50px}
 section{scroll-margin-top:56px}
-h2{font-size:19px;color:#16285A;margin:30px 4px 4px;display:flex;align-items:center;gap:8px}
-h2 .n{background:#16285A;color:#F5C542;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+h2{font-size:19px;color:#1E2A5A;margin:30px 4px 4px;display:flex;align-items:center;gap:8px}
+h2 .n{background:#1E2A5A;color:#FFC83D;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
 .lead{font-size:13.5px;color:#6b7590;margin:0 4px 12px;line-height:1.6}
 h3{font-size:14px;color:#5a6378;margin:16px 4px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -29,7 +29,7 @@ a.card:hover{transform:translateY(-2px)}
 .ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
 .t{font-weight:800;font-size:16px}.d{font-size:13.5px;color:#6b7590;margin-top:3px;line-height:1.55}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
-.sale{background:#2F5BB7;color:#fff}.demo{background:#DDF0FF;color:#16285A}.buy{background:#F5C542;color:#16285A}.soon{background:#eee;color:#888}.me{background:#16285A;color:#F5C542}.free{background:#E3F6EA;color:#1d7a43}
+.sale{background:#1E2A5A;color:#fff}.demo{background:#DDF0FF;color:#1E2A5A}.buy{background:#FFC83D;color:#1E2A5A}.soon{background:#eee;color:#888}.me{background:#1E2A5A;color:#FFC83D}.free{background:#E3F6EA;color:#1d7a43}
 /* 파닉스 로드맵 */
 .road{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 #e2d9c8}
 .road .rt{font-weight:800;font-size:16px;margin-bottom:10px}
@@ -37,23 +37,23 @@ a.card:hover{transform:translateY(-2px)}
 .st{border-radius:14px;padding:10px 8px;text-align:center;background:#f3f1ec;color:#8a92a6;border:2px dashed #ddd6c8}
 .st b{display:block;font-family:Lexend,sans-serif;font-size:18px;color:#5a6378}
 .st span{display:block;font-size:12px;margin-top:2px;line-height:1.4}
-.st.on{background:#16285A;color:#fff;border:2px solid #16285A}.st.on b{color:#F5C542}
-.st.next{background:#FFF6DC;border:2px solid #F5C542;color:#16285A}.st.next b{color:#16285A}
+.st.on{background:#1E2A5A;color:#fff;border:2px solid #1E2A5A}.st.on b{color:#FFC83D}
+.st.next{background:#FFF6DC;border:2px solid #FFC83D;color:#1E2A5A}.st.next b{color:#1E2A5A}
 .legend{font-size:12px;color:#6b7590;margin-top:10px}
 /* 평가 시스템 안내 박스 */
 .box{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 #e2d9c8;margin-top:12px;font-size:14.5px;line-height:1.7}
 .box .bt{font-weight:800;font-size:16px;margin-bottom:6px}
 .box ol,.box ul{margin:4px 0;padding-left:20px}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;font-size:13px}
-.flow span{background:#E5ECFA;color:#16285A;border-radius:999px;padding:4px 10px;font-weight:700}
-.flow i{font-style:normal;color:#F5C542;font-weight:800}
+.flow span{background:#E5ECFA;color:#1E2A5A;border-radius:999px;padding:4px 10px;font-weight:700}
+.flow i{font-style:normal;color:#FFC83D;font-weight:800}
 /* FAQ */
 details{background:#fff;border-radius:14px;margin:8px 0;box-shadow:0 2px 0 #e2d9c8}
 summary{cursor:pointer;font-weight:700;padding:13px 16px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary:before{content:"Q. ";color:#2F5BB7;font-weight:800}
+summary:before{content:"Q. ";color:#1E2A5A;font-weight:800}
 details p{margin:0;padding:0 16px 14px;font-size:14px;color:#4a5370;line-height:1.7}
-#seller{display:none;margin-top:36px;border-top:3px dashed #16285A;padding-top:6px}
+#seller{display:none;margin-top:36px;border-top:3px dashed #1E2A5A;padding-top:6px}
 body.seller #seller{display:block}
 footer{text-align:center;font-size:12px;color:#8a92a6;padding:24px 0}
 </style></head><body>

@@ -70,7 +70,7 @@
 
   /* ---------- 리포트 화면 (학부모 페이지·선생님 미리보기 공용) ---------- */
   MR.CSS = '' +
-    '.mr{--navy:#16285A;--gold:#F5C542;--blue:#2F5BB7;--ink:#263553;--mute:#6B7590;--cream:#FFF8EA;--line:#E7DCC4;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;background:var(--cream)}' +
+    '.mr{--navy:#1E2A5A;--gold:#FFC83D;--blue:#1E2A5A;--ink:#263553;--mute:#6B7590;--cream:#FFF8E7;--line:#E7DCC4;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;background:var(--cream)}' +
     '.mr *{box-sizing:border-box}' +
     '.mr-hd{background:var(--navy);color:#fff;padding:22px 20px 20px;border-bottom:6px solid var(--gold);position:relative;overflow:hidden}' +
     '.mr-hd .ac{color:var(--gold);font-weight:700;font-size:14px}' +
@@ -90,7 +90,7 @@
     '.mr-row{margin:9px 0}.mr-row .top{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.mr-row .top span{color:var(--mute);font-weight:400;font-size:13px}' +
     '.mr-tests{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.mr-tests div{background:#EEF2FA;border-radius:10px;padding:6px 10px;font-size:13px;text-align:center}.mr-tests b{display:block;font-size:18px;color:var(--navy)}' +
     '.mr-chips{display:flex;flex-wrap:wrap;gap:6px}.mr-chip{background:#FFF1C7;border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px}' +
-    '.mr-book{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#16285A,#2F5BB7);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}' +
+    '.mr-book{display:flex;align-items:center;gap:14px;background:#1E2A5A;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}' +
     '.mr-book .sc{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 6px var(--gold)}' +
     '.mr-book .sc b{font-size:24px;line-height:1}.mr-book .sc span{font-size:11px;color:var(--mute)}' +
     '.mr-book .tt{font-weight:800;font-size:16px}.mr-book .sub{font-size:13px;color:#C9D3EE}' +
