@@ -20,6 +20,8 @@
  * [시험 결과] SAY & SHINE 테스트(sayshine_test.html)를 보면 「시험결과」 탭이 자동으로 생기고
  *   한 줄씩 쌓입니다. 학부모 결과지 링크는 선생님 화면 → 결과 보내기에서 복사하세요.
  *
+ * [월간 리포트] 선생님이 적은 관찰 ★·한 줄 평은 숨긴 「월간리포트」 탭에 저장돼요(어느 기기에서나 이어서 작성).
+ *
  * [판매처 확인] 판매처는 매일 학생 수 · 이번 달 학습한 학생 수 · 마지막 학습일만 확인합니다(?action=stats).
  *   학생 이름·PIN·학습 기록은 보내지 않아요.
  *
@@ -112,6 +114,8 @@ function doPost(e) {
       case 'rotateTeacherKey': owner_(b); return { teacherKey: rotateTeacherKey_() };
       case 'examSave':    return examSave_(b);
       case 'examList':    teacher_(b); return { list: examList_(b.exam) };
+      case 'monthlyGet':  teacher_(b); return monthlyGet_();
+      case 'monthlySave': teacher_(b); return monthlySave_(b);
       default: throw new Error('알 수 없는 요청: ' + b.action);
     }
   }));
@@ -371,3 +375,45 @@ function examList_(exam) {
 
 /** 편집기에서 ▶ 실행해서 명단이 잘 읽히는지 확인하세요 */
 function testRoster() { Logger.log(JSON.stringify(roster_(), null, 1)); }
+
+// ---------------- 월간 리포트 (선생님 관찰 ★ · 한 줄 평) ----------------
+// 한 줄 = 한 달. 반 설정(cls)·학생 입력(stu)을 칸 단위로 합쳐 저장합니다(다른 선생님이 쓴 반은 그대로).
+const SH_MONTH = '월간리포트';
+function monthSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(SH_MONTH);
+  if (!sh) {
+    sh = ss.insertSheet(SH_MONTH);
+    sh.getRange(1, 1, 1, 2 + DATA_CELLS).setValues([['월', '저장 시각'].concat(Array.from({ length: DATA_CELLS }, (_, i) => '데이터' + (i + 1)))]).setFontWeight('bold');
+    sh.setFrozenRows(1); sh.hideSheet();
+  }
+  return sh;
+}
+function monthRows_() {
+  const sh = monthSheet_(), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 2 + DATA_CELLS).getValues().map((r, i) => ({ row: i + 2, m: String(r[0]).trim(), data: unpack_(r.slice(2).join('')) || {} }));
+}
+function monthlyGet_() {
+  const out = { months: {}, ac: '' };
+  monthRows_().forEach(x => { if (x.m === '_meta') out.ac = x.data.ac || ''; else if (x.m) out.months[x.m] = { cls: x.data.cls || {}, stu: x.data.stu || {} }; });
+  return out;
+}
+function monthlySave_(b) {
+  const m = String(b.month || '').trim();
+  if (!/^(\d{4}-\d{2}|_meta)$/.test(m)) throw new Error('월 형식이 올바르지 않습니다.');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = monthSheet_(), x = monthRows_().find(y => y.m === m);
+    let d = x ? x.data : {};
+    if (m === '_meta') d = { ac: String(b.ac || '').slice(0, 60) };
+    else {
+      d.cls = d.cls || {}; d.stu = d.stu || {};
+      Object.keys(b.cls || {}).forEach(k => { d.cls[k] = b.cls[k]; });
+      Object.keys(b.stu || {}).forEach(k => { d.stu[k] = b.stu[k]; });
+    }
+    const row = ["'" + m, new Date()].concat(pack_(d));   // ' = 날짜로 바뀌지 않게 글자로
+    if (x) sh.getRange(x.row, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+    return { saved: true };
+  } finally { lock.releaseLock(); }
+}
