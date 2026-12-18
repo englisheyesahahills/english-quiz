@@ -26,6 +26,8 @@ h3{font-size:14px;color:#5a6378;margin:16px 4px 8px}
 .card{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 3px 0 #e2d9c8;transition:transform .12s}
 a.card:hover{transform:translateY(-2px)}
 .card.off{opacity:.62}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}@media(max-width:400px){.grid.two{grid-template-columns:1fr}}
+.lk{display:flex;gap:6px;margin-top:9px}.lk a{font-family:Lexend,sans-serif;font-weight:800;font-size:13px;text-decoration:none;color:#1E2A5A;background:#FFF1C2;border:2px solid #FFC83D;border-radius:999px;padding:3px 14px}.lk a:hover{background:#FFC83D}
 .ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
 .t{font-weight:800;font-size:16px}.d{font-size:13.5px;color:#6b7590;margin-top:3px;line-height:1.55}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
@@ -122,14 +124,15 @@ var ITEMS = [
    { ic:'📝', bg:'#eee', t:'워크시트', who:'soon', d:'UNIT별 활동지 PDF' },
    { ic:'🃏', bg:'#eee', t:'단어카드 · 플래시카드', who:'soon', d:'그림 + 단어 · 인쇄해서 바로 수업에' }
   ]},
-  { h:'평가 (PHONICS 1A·1B 사용 중)', items:[
+  { h:'평가 (PHONICS 1A·1B)', two:true, items:[
    { ic:'🧪', bg:'#DDF0FF', t:'UNIT 테스트 · 종합 테스트', who:'sale', d:'1A·1B 각각 UNIT 1~4 + 책 한 권 종합 · 그림·원어민 음원 · 자동 채점 (라이팅 시리즈는 준비 중)', go:'omr' },
-   { ic:'📝', bg:'#FFF1C2', t:'테스트 체험 1A UNIT 1', who:'demo', d:'태블릿·폰으로 학생 응시 · 체험 PIN 4444', href:'sayshine_test.html?k=demo1a' },
-   { ic:'📝', bg:'#FFF1C2', t:'테스트 체험 1B UNIT 1', who:'demo', d:'1B Shine Check · 체험 PIN 4444', href:'sayshine_test.html?k=demo1b' },
-   { ic:'🖨', bg:'#FDE7EF', t:'종이 시험지 인쇄 1A UNIT 1', who:'demo', d:'태블릿이 부족할 때 · 듣기 대본 포함', href:'sayshine_test.html?k=demo1a&print=PH1A-U1' },
-   { ic:'✍️', bg:'#FDE7EF', t:'종이 시험 틀린 번호 입력', who:'demo', d:'반 명단에 틀린 번호만 적으면 자동 채점 · 결과지 완성', href:'sayshine_test.html?k=demo1a&mode=teacher&tab=quick' },
-   { ic:'📤', bg:'#E3F6EA', t:'시험 결과 보내기', who:'demo', d:'학부모님께 시험지 화면 그대로 · 맞은 문항·틀린 문항·해설', href:'sayshine_test.html?k=demo1a&mode=teacher&tab=send' },
-   { ic:'📅', bg:'#E3F6EA', t:'월간 학습 리포트', who:'demo', d:'단어 평가·교재 시험 자동 + 관찰 ★ · 학부모 링크로 매달 보내기', href:'monthly_report.html?k=demo1a' }
+   { ic:'📅', bg:'#E3F6EA', t:'월간 학습 리포트', who:'demo', d:'단어 평가·교재 시험 자동 + 관찰 ★ · 학부모 링크로 매달 보내기', links:[['1A','monthly_report.html?k=demo1a'],['1B','monthly_report.html?k=demo1b']] }
+  ]},
+  { h:'평가 체험 · 순서대로 눌러 보세요 (UNIT 1)', two:true, items:[
+   { ic:'📝', bg:'#FFF1C2', t:'① 태블릿·폰으로 시험 보기', who:'demo', d:'학생이 이름 고르고 응시 · 체험 PIN 4444', links:[['1A','sayshine_test.html?k=demo1a'],['1B','sayshine_test.html?k=demo1b']] },
+   { ic:'🖨', bg:'#FDE7EF', t:'② 종이 시험지 인쇄', who:'demo', d:'태블릿이 부족할 때 · 듣기 대본 포함', links:[['1A','sayshine_test.html?k=demo1a&print=PH1A-U1'],['1B','sayshine_test.html?k=demo1b&print=PH1B-U1']] },
+   { ic:'✍️', bg:'#FDE7EF', t:'③ 종이 시험 틀린 번호 입력', who:'demo', d:'반 명단에 틀린 번호만 적으면 자동 채점 · 결과지 완성', links:[['1A','sayshine_test.html?k=demo1a&mode=teacher&tab=quick'],['1B','sayshine_test.html?k=demo1b&mode=teacher&tab=quick']] },
+   { ic:'📤', bg:'#E3F6EA', t:'④ 시험 결과 보내기', who:'demo', d:'학부모님께 시험지 화면 그대로 · 맞은 문항·틀린 문항·해설', links:[['1A','sayshine_test.html?k=demo1a&mode=teacher&tab=send'],['1B','sayshine_test.html?k=demo1b&mode=teacher&tab=send']] }
   ]}
  ], after:'omrBox' },
  { id:'buy', sec:'구매 안내', lead:'세트는 레벨별로 구매하실 수 있어요. 구매 후에는 시작 페이지 순서대로 처음 한 번만 설치하시면 돼요.', groups:[
@@ -168,6 +171,7 @@ var FAQ = [
 function card(x){
  var tg={sale:'판매 중',demo:'체험',buy:'원장님께 보내기',soon:'준비 중',me:'판매자용',free:'무료'}[x.who];
  var inner='<div class="ic" style="background:'+x.bg+'">'+x.ic+'</div><div><div class="t">'+x.t+(tg?'<span class="tag '+x.who+'">'+tg+'</span>':'')+'</div><div class="d">'+x.d+'</div></div>';
+ if(x.links) return '<div class="card">'+inner.replace(/<\/div><\/div>$/,'</div><div class="lk">'+x.links.map(function(l){return '<a href="'+l[1]+'" target="_blank">'+l[0]+'</a>'}).join('')+'</div></div>')+'</div>';
  if(x.href) return '<a class="card" href="'+x.href+'" target="_blank">'+inner+'</a>';
  if(x.go) return '<a class="card'+(x.who==='soon'?' off':'')+'" href="#'+x.go+'">'+inner+'</a>';
  return '<div class="card'+(x.who==='soon'?' off':'')+'">'+inner+'</div>';
@@ -193,7 +197,7 @@ if(seller) document.body.className='seller';
 document.getElementById('nav').innerHTML=ITEMS.map(function(s){return '<a href="#'+s.id+'">'+s.sec+'</a>'}).join('')+(seller?'<a href="#seller">판매자 전용</a>':'');
 document.getElementById('m').innerHTML=ITEMS.map(function(s,i){
  return '<section id="'+s.id+'"><h2><span class="n">'+(i+1)+'</span>'+s.sec+'</h2><p class="lead">'+s.lead+'</p>'+
-  s.groups.map(function(g){return (g.h?'<h3>'+g.h+'</h3>':'')+(g.roadmap?roadmap():'<div class="grid">'+g.items.map(card).join('')+'</div>')}).join('')+
+  s.groups.map(function(g){return (g.h?'<h3>'+g.h+'</h3>':'')+(g.roadmap?roadmap():'<div class="grid'+(g.two?' two':'')+'">'+g.items.map(card).join('')+'</div>')}).join('')+
   (s.after?BOX[s.after]:'')+'</section>';
 }).join('')+
  '<section id="seller"><h2><span class="n">🔒</span>판매자 전용</h2><p class="lead">이 칸은 sayshine.html?seller 주소로 열 때만 보여요. 원장님들께는 ?seller 없는 주소를 보내 주세요.</p><div class="grid">'+SELLER.map(card).join('')+'</div></section>';
