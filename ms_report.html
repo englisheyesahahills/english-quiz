@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STELLA 중등 수업 리포트</title>
+<style>
+:root{--nv:#14213E;--nv2:#2f5d9a;--bg:#f4f6fa;--ln:#dfe4ee;--mu:#6b7385;--ok:#2e8b57;--no:#c0392b;--gd:#c9a227}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:#1f2633}
+header{background:var(--nv);color:#fff;padding:16px 18px}header b{font-size:18px}header span{opacity:.75;font-size:13px;margin-left:6px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;margin:0 0 14px}
+h1{font-size:22px;margin:4px 0 4px;color:var(--nv)}h2{font-size:17px;margin:0 0 10px;color:var(--nv)}
+.muted{color:var(--mu);font-size:13px}
+input{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--ln);border-radius:12px;margin:0 0 10px}
+.btn{background:var(--nv);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:800;cursor:pointer}
+.btn.gh{background:#fff;color:var(--nv);border:1.5px solid var(--nv)}.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.err{color:var(--no);font-size:14px;min-height:1.2em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--bg);border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:22px;white-space:nowrap;color:var(--nv)}.st span{font-size:12px;color:var(--mu)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 0;border-bottom:1px solid var(--ln);overflow-x:auto}
+.bar{flex:0 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:22px;background:var(--nv2);border-radius:6px 6px 0 0}.bar small{font-size:10px;color:var(--mu);margin-top:3px;white-space:nowrap}.bar em{font-size:10px;font-style:normal;color:var(--nv);font-weight:800}
+.wk{border:1.5px solid var(--ln);border-radius:14px;padding:14px;margin:0 0 12px;background:#fff}
+.wk h3{margin:0 0 6px;font-size:16px;color:var(--nv)}
+.chips span{display:inline-block;background:#eef2fa;color:var(--nv);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.cm{background:#f2f6fd;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:8px}
+ul.pt{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+.ls{border-top:1px dashed var(--ln);padding:10px 0}
+.ls .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.ox{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ox i{width:26px;height:26px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ln);color:var(--mu)}
+.ox i.o{border-color:var(--ok);color:var(--ok)}.ox i.x{border-color:var(--no);color:var(--no);background:#fff5f4}.ox i.w{border-style:dashed}
+.det{font-size:13px;color:#3a4458;margin-top:6px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu);font-size:12px}
+tr.cl{cursor:pointer}tr.cl:hover{background:#f2f6fd}
+.tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.tabs button{border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;color:var(--nv)}.tabs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.ft{text-align:center;color:var(--mu);font-size:12px;padding:18px}
+@media print{header,.np{display:none!important}body{background:#fff}.card,.wk{break-inside:avoid;border-color:#ccc}}
+</style></head><body>
+<header><b>STELLA 중등 수업 리포트</b><span>잉글리시아이 스텔라</span></header>
+<div class="wrap" id="app"></div>
+<div class="ft">제작: 스텔라원장 · 잉글리시아이 스텔라</div>
+<script src="ms_report_config.js"></script>
+<script>
+const META={"m3g": {"lab": "중3 문법", "u": [{"t": "접속사 whether / if", "ic": "❓", "b": [["m", "'~인지' 불확실한 내용 → if / whether", "빈칸에 알맞은 것은?", "④ if"], ["m", "주어 자리에는 if를 쓸 수 없다 → Whether", "밑줄 친 whether를 if로 바꿔 쓸 수 없는 것은?", "⑤ Whether he will come is not certain."], ["m", "if + 주어 + 동사. does가 사라지고 likes(3인칭 단수)", "다음 문장을 간접의문문으로 바르게 바꾼 것은?", "① if Mina likes K-pop"], ["m", "③은 '만약 ~라면'(조건), 나머지는 '~인지'(명사절)", "밑줄 친 if의 쓰임이 나머지와 다른 것은?", "③ If you are tired, you can go home."], ["m", "주어 자리 → If ✕, Whether ○", "어법상 어색한 것은?", "② If she is honest is the question."], ["w", "if/whether + 주어(the museum) + 동사(is)", "두 문장을 if 또는 whether를 이용해 한 문장으로 쓰시오.", "I don't know if the museum is open today."], ["w", "명사절 안에서는 미래 will 사용 가능", "우리말에 맞게 배열하시오.", "I wonder whether he will remember my birthday."], ["w", "주어 자리 → Whether", "틀린 단어 하나를 찾아 바르게 고쳐 쓰시오. (고친 단어만)", "Whether"]]}, {"t": "to부정사의 형용사적 용법", "ic": "🎯", "b": [["m", "와 ③은 명사(books, time)를 꾸미는 형용사적 용법", "밑줄 친 to부정사의 용법이 와 같은 것은?", "③ She has no time to read books."], ["m", "-thing + 형용사 + to부정사", "빈칸에 알맞은 것은?", "⑤ cold to drink"], ["m", "live in a house → a house to live in", "빈칸에 알맞은 전치사는?", "① in"], ["m", "sit on a chair → a chair to sit on", "어법상 어색한 것은?", "② Give me a chair to sit."], ["m", "talk to a friend → a friend to talk to", "우리말을 영어로 바르게 옮긴 것은?", "③ I need a friend to talk to."], ["w", "something + 형용사 + to부정사", "우리말에 맞게 배열하시오.", "I have something important to tell you."], ["w", "write on paper → paper to write on", "틀린 부분을 고쳐 문장 전체를 다시 쓰시오.", "She has no paper to write on."], ["w", "명사 + to부정사", "괄호 안의 단어를 이용해 빈칸을 채우시오.", "homework to do"]]}, {"t": "사역동사 + 목적어 + 동사원형", "ic": "👉", "b": [["m", "make + 목적어 + 동사원형", "빈칸에 알맞은 것은?", "④ learn"], ["m", "allow + 목적어 + to부정사", "빈칸에 들어갈 수 없는 것은?", "⑤ allowed"], ["m", "get + 목적어 + to부정사 → to clean", "어법상 어색한 것은?", "① She got me clean the table."], ["m", "머리가 '잘리는' 것 → 과거분사 cut", "빈칸에 알맞은 것은?", "② cut"], ["m", "허락 → let + 목적어 + 동사원형", "우리말을 영어로 바르게 옮긴 것은?", "③ Dad doesn't let me watch TV late at nigh"], ["w", "make + 목적어 + 동사원형", "괄호 안의 동사를 알맞은 형태로 쓰시오.", "run"], ["w", "let + 목적어 + 동사원형", "우리말에 맞게 배열하시오.", "He let me use his laptop."], ["w", "가방이 '운반되는' 것 → 과거분사", "틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)", "carried"]]}, {"t": "so that (목적)", "ic": "🎯", "b": [["m", "so that + 주어 + could", "빈칸에 알맞은 것은?", "② that"], ["m", "so that S can V = in order to V", "다음 문장과 의미가 같은 것은?", "③ I ran in order to catch the train."], ["m", "②는 so ~ that(결과), 나머지는 so that(목적)", "밑줄 친 that의 쓰임이 다른 하나는?", "② He was so hungry that he ate everything."], ["m", "앞 문장이 과거(took) → could", "빈칸에 알맞은 것은?", "⑤ could"], ["m", "부정: in order not to / so as not to", "빈칸에 알맞은 것은?", "④ in order not to"], ["w", "so that + 주어 + can", "so that을 이용해 두 문장을 연결하시오.", "I exercise every day so that I can stay healthy."], ["w", "in order to + 동사원형", "in order to를 이용해 빈칸을 채우시오.", "in order to get"], ["w", "so that + 주어 + won't", "배열하시오.", "so that you won't catch a cold"]]}, {"t": "관계대명사의 계속적 용법", "ic": "🔗", "b": [["m", "사물 선행사 + 계속적 용법 → , which", "빈칸에 알맞은 것은?", "② which"], ["m", "that은 계속적 용법 ✕ → which", "어법상 어색한 것은?", "① She has a cat, that sleeps all day."], ["m", "전화했는데 받지 않았다 → but he", "밑줄 친 부분과 바꿔 쓸 수 있는 것은?", "③ but he"], ["m", "계속적 용법 → 아들은 딱 두 명, 둘 다 조종사", "다음 문장의 의미로 알맞은 것은?", "④ 그녀는 아들이 두 명이고, 둘 다 조종사이다."], ["m", ", which는 앞 문장 전체를 받을 수 있다", "밑줄 친 which가 가리키는 것은?", "⑤ 그가 한 마디도 하지 않은 것"], ["w", "사람 → , who", "관계대명사의 계속적 용법을 이용해 한 문장으로 쓰시오.", "This is Mr. Kim, who teaches us math."], ["w", "사물 → , which", "빈칸에 알맞은 관계대명사를 쓰시오.", "which"], ["w", ", which = and it", "빈칸에 알맞은 접속사 + 대명사를 쓰시오.", "and it"]]}, {"t": "It ~ that 강조구문", "ic": "🔦", "b": [["m", "It was + 강조 부사구 + that + 나머지", "밑줄 친 부분을 강조한 문장으로 알맞은 것은?", "⑤ It was at the library that I met Sujin."], ["m", "와 ②는 강조구문 / ① 가주어 ③ 날씨 ④ 가주어 ⑤ 대명사", "밑줄 친 It의 쓰임이 와 같은 것은?", "② It was in 2020 that we moved here."], ["m", "강조구문 It was ~ that (장소면 where도 가능)", "빈칸에 알맞은 것은?", "① that"], ["m", "It was / that을 빼면 Tom broke the vase. (완전)", "다음 중 강조구문인 것은?", "② It was Tom that broke the vase."], ["m", "동사(studied)는 It ~ that으로 강조 ✕", "어법상 어색한 것은?", "③ It was studied that he hard for the test"], ["w", "과거 → It was ~ that", "밑줄 친 부분을 강조하는 문장으로 쓰시오. (It ~ that)", "It was my sister that made this cookie."], ["w", "목적어(rest) 강조", "우리말에 맞게 배열하시오.", "It is rest that I want most."], ["w", "시간 강조 → that / when", "빈칸에 알맞은 단어를 쓰시오.", "that"]]}, {"t": "현재완료 진행형", "ic": "⏳", "b": [["m", "since + 과거 시점 → 현재완료 진행형", "빈칸에 알맞은 것은?", "① has been raining"], ["m", "기간 → for", "빈칸에 알맞은 것은?", "② for"], ["m", "know는 진행형 ✕ → have known", "어법상 어색한 것은?", "③ We have been knowing each other for ten "], ["m", "How long + have you been -ing?", "우리말을 영어로 바르게 옮긴 것은?", "⑤ How long have you been playing the piano"], ["m", "과거 시작 + 지금도 진행 → have been -ing + for 기간", "두 문장을 한 문장으로 바르게 나타낸 것은?", "④ I have been cleaning for two hours."], ["w", "3인칭 단수 → has been crying", "괄호 안의 동사를 현재완료 진행형으로 쓰시오.", "has been crying"], ["w", "has been -ing + for 기간", "for를 이용해 두 문장을 한 문장으로 쓰시오.", "Tom has been reading a book for an hour."], ["w", "have been + -ing", "틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)", "waiting"]]}, {"t": "의문사 + to부정사", "ic": "🧭", "b": [["m", "what to do: 무엇을 할지", "빈칸에 알맞은 것은?", "⑤ what"], ["m", "의문사 + 주어 + should + 동사원형", "다음 문장과 의미가 같은 것은?", "④ Please tell me where I should park my ca"], ["m", "why to ✕", "어법상 어색한 것은?", "② I don't know why to go there."], ["m", "how to + 동사원형 = ~하는 방법", "우리말을 영어로 바르게 옮긴 것은?", "① He showed me how to use the computer."], ["m", "둘 중 선택 → which / 가는 방법 → how", "빈칸에 들어갈 말이 바르게 짝지어진 것은?", "③ which – how"], ["w", "what to + 동사원형", "우리말에 맞게 의문사 + to부정사로 빈칸을 채우시오.", "what to say"], ["w", "where + 주어 + should = where to", "두 문장의 의미가 같도록 빈칸을 채우시오.", "where to go"], ["w", "tell + 사람 + when to", "우리말에 맞게 배열하시오.", "Tell me when to leave."]]}, {"t": "현재분사", "ic": "🏃", "b": [["m", "자고 있는 → sleeping (단독 → 명사 앞)", "빈칸에 알맞은 것은?", "② sleeping"], ["m", "쓰고 있는 → wearing (구 → 명사 뒤)", "빈칸에 알맞은 것은?", "① wearing"], ["m", "②는 용도를 나타내는 동명사(수영을 위한 수영장)", "밑줄 친 부분의 쓰임이 나머지와 다른 것은?", "② a swimming pool"], ["m", "사람이 지루함을 느낌 → bored", "어법상 어색한 것은?", "③ I was boring during the class."], ["m", "서 있는(능동) standing / 깨진(수동) broken", "빈칸에 들어갈 말이 바르게 짝지어진 것은?", "④ standing – broken"], ["w", "이야기하고 있는 → 현재분사", "괄호 안의 동사를 알맞은 형태로 쓰시오.", "talking"], ["w", "명사 + 분사구", "우리말에 맞게 배열하시오.", "The man sitting on the bench is my teacher."], ["w", "which is 생략 → 분사", "관계대명사와 be동사를 생략해 문장을 다시 쓰시오.", "The dog barking loudly is mine."]]}, {"t": "as + 형용사/부사 원급 + as", "ic": "⚖️", "b": [["m", "as + 원급(형용사) + as", "빈칸에 알맞은 것은?", "② heavy"], ["m", "speaks(일반동사) 수식 → 부사", "빈칸에 알맞은 것은?", "① fluently"], ["m", "진호는 민수만큼 나이가 많지 않다 → 민수가 더 많다", "다음 문장과 의미가 같은 것은?", "③ Minsu is older than Jinho."], ["m", "배수사 + as + 원급 + as", "우리말을 영어로 바르게 옮긴 것은?", "④ This room is twice as big as that one."], ["m", "sings 수식 → beautifully", "어법상 어색한 것은?", "⑤ She sings as beautiful as a bird."], ["w", "as + 원급 + as", "괄호 안의 말을 이용해 영작하시오.", "I am as tall as my sister."], ["w", "as ~ as possible = as ~ as 주어 can", "두 문장의 의미가 같도록 빈칸을 채우시오.", "you can"], ["w", "as ~ as 사이는 원급", "틀린 단어 하나를 고쳐 쓰시오. (고친 단어만)", "heavy"]]}]}, "m2y": {"lab": "중2 윤정미 문법", "u": [{"t": "to부정사의 형용사적 용법 / make+목적어+형용사", "ic": "🎯", "b": [["m", "의미상 빈칸 앞의 명사인 books를 꾸며줄 말이 들어가야 하므로 to부정사의 형용사적 용법을 써서 수식하며 ‘비행기에서 읽을", "다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?", "② to read"], ["m", "to부정사의 수식을 받는 명사가 전치사의 목적일 경우 「명사+to부정사+전치사」의 어순으로 쓰며, 내용상 ‘책을 살 돈이 필요", "다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?", "① to buy a book with"], ["m", "something과 같이 –thing으로 끝나는 대명사는 형용사가 뒤에서 수식한다. 또한 to부정사의 수식도 받고 있으므로 ‘", "다음 우리말을 바르게 영작한 것은?", "④ I want something cold to drink."], ["m", "to부정사의 부사적 용법(목적)나머지는 to부정사의 형용사적 용법", "Which has a different usage from the others?", "④ She turned on the computer to check her "], ["w", "play with a friend → a friend to play with", "우리말에 맞게 배열하시오.", "I need a friend to play with."], ["m", "exciting → excited", "다음 빈칸에 어법상 들어갈 수 없는 것은?", "⑤ exciting"], ["m", "‘make+간접목적어+직접목적어’의 4형식 문장에서는 ‘~에게 ,,,을 만들어주다’의 의미를 나타낸다.‘make+목적어+목적보", "다음 문장의 빈칸에 들어갈 수 없는 말은?", "② happily"], ["m", "자신감 있는⑤ (마음이) 불안한, 우려되는", "다음 대화의 빈칸 ⓐ, ⓑ에 공통으로 들어갈 말로 어색한 것은?", "② confident"], ["m", "③의 make는 ‘~에게 ...을 만들어주다’의 뜻인 수여동사로 쓰인 make이고 나머지는 ‘~를 ...하게 만들다/~로 만들", "다음 중 문장구조가 나머지와 다른 것은?", "③ My mom made me the teddy bear."], ["w", "make + 목적어 + 형용사", "괄호 안의 단어를 이용해 영작하시오.", "The news made me sad."]]}, {"t": "간접의문문 / want+목적어+to부정사", "ic": "❓", "b": [["m", "의문문이 문장 안에 삽입될 때 ‘의문사+주어+동사’의 어순으로 이 된다.", "다음 빈칸에 들어갈 말로 가장 적절한 것은?", "③ who"], ["m", "「의문사+주어+동사」어순의 간접의문문으로 된 문장이 정답이다.", "다음 빈칸에 들어갈 말로 가장 적절한 것은?", "① who sent the box"], ["m", "Can you tell me 다음에 「의문사+주어+동사」 어순으로 where does he live를 간접의문문으로 만든 문장", "다음 두 문장을 한 문장으로 만들 때 가장 적절한 것은?", "② Can you tell me where he lives?"], ["m", "how I was old → how old I was", "다음 중 어법상 어색한 문장은?", "④ She asked me how I was old."], ["w", "의문사 + 주어 + 동사(lives)", "두 문장을 한 문장으로 쓰시오.", "I wonder where she lives."], ["m", "tell은 목적격보어로 to부정사를 갖는 동사로 ‘tell+목적어+to부정사’로 쓰이며 ‘~에게 …하라고 말하다’라는 의미이다", "다음 빈칸에 들어갈 말로 알맞은 것은?", "④ to wait"], ["m", "make는 「make+목적어+목적격보어(동사원형)」의 형태를 취하면 ‘~가 ...하게 하다(만들다)’라는 의미를 갖는다. 나머", "다음 빈칸에 들어갈 말로 알맞지 않은 것은?", "④ made"], ["m", "「want+목적어+목적격보어(to+동사원형)」", "다음 우리말을 바르게 영작한 것은?", "② Do you want them to help you?"], ["m", "① helping → help② driving → to drive③ to not → not to⑤ looking → to lo", "다음 중 어법상 옳은 문장은?", "④ My dad told me to turn on the TV."], ["w", "want + 목적어 + to부정사", "괄호 안의 동사를 알맞은 형태로 쓰시오.", "to clean"]]}, {"t": "수동태 / have to", "ic": "🔄", "b": [["m", "수동태(be+p.p.)의 형태로 주어가 동작의 영향을 받거나 당할 때 쓰며 치즈가 쥐에게 먹힌 것이므로 빈칸에는 수동태 형태인", "다음 우리말과 일치하도록 할 때, 빈칸에 들어갈 말로 가장 적절한 것은?", "④ was eaten"], ["m", "수동태의 어순은 「주어+be동사+과거분사+by+행위자(목적격)」이다.", "다음 문장을 수동태로 전환할 때, 빈칸에 들어갈 말로 바르게 연결된 것은?", "④ was written - him"], ["m", "be covered with ~로 덮여있다be satisfied with ~에 만족하다", "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?", "① with"], ["m", "② → The boy will be invited to her birthday party.③ → I am interested ", "다음 능동태 문장을 수동태로 전환했을 때 가장 적절한 것은?", "① Everyone in this city knows him.→ He is "], ["w", "be + p.p. + by 행위자", "수동태 문장으로 바꾸시오.", "The window was broken by Tom."], ["m", "must는 ‘~해야 한다’라는 의무를 나타내는 조동사로 have to와 바꾸어 쓸 수 있다. 이때 have to는 주어의 인칭", "다음 두 문장의 의미가 같도록 빈칸에 들어갈 알맞은 말은?", "① has to"], ["m", "[don’t have to+동사원형]은 ‘~할 필요가 없다’의 의미이다.", "다음 우리말에 맞도록 빈칸에 알맞은 말은?", "④ don’t have to"], ["m", "have to를 이용한 의문문에 대한 대답은 보통 ‘Yes, 주어+have[has] to.’ 또는 ‘No, 주어+don’t[d", "다음 대화의 빈칸에 들어갈 말로 가장 알맞은 것은?", "⑤ No, you don't have to."], ["m", "① have →has ② don‘t →doesn‘t ③ has → have ⑤ have → had", "다음 중 어법상 올바른 문장은?", "④ Do you have to go to the library?"], ["w", "must = have to (3인칭 단수 → has to)", "두 문장의 의미가 같도록 빈칸을 채우시오. (2단어)", "has to"]]}, {"t": "주격 관계대명사 / 접속사 if", "ic": "🔗", "b": [["m", "the store 사물이 선행사이므로 which가 적절하다.", "다음 빈칸에 들어갈 말로 알맞은 것은?", "② which"], ["m", "ⓐ 선행사가 사람이므로 주격 관계대명사 who 또는 that를 쓴다.ⓑ 선행사가 사물이므로 주격 관계대명사 which 또는 t", "다음 중 빈칸에 들어갈 말이 차례대로 짝지어진 것은?", "② who - which"], ["m", "정답 번호를 확인하고 문장 구조를 다시 살펴보세요.", "다음 두 문장을 한 문장으로 쓸 때, 알맞은 것을 고르면?", "② The man who gave this letter to me has j"], ["m", "정답 번호를 확인하고 문장 구조를 다시 살펴보세요.", "다음 중 어법상 올바른 문장은?", "⑤ Mozart was a man who travelled a lot whe"], ["w", "사람 선행사 + who + 동사", "관계대명사를 이용해 두 문장을 한 문장으로 쓰시오.", "I have a friend who lives in Seoul."], ["m", "접속사 if는 ‘만약 ~라면’의 뜻으로 실제로 일어날 가능성을 나타낸다.② 그래서 ③ ~까지 ④ 무엇(것)⑤ 비록 ~일지라도", "다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?", "① If"], ["m", "[If+주어+현재시제 ~, 주어+will+동사원형 ~.]‘만약 ~라면, ~할 것이다’", "다음 우리말과 일치하도록 어법에 맞게 영작한 것은?", "③ If it does not rain tomorrow, we will go"], ["m", "① you will be → you are② If it will be → If it is④ you missed → you wi", "다음 중 어법상 옳은 문장은?", "③ If it snows tomorrow. I will stay at hom"], ["m", "If I will do not let → If I do not let‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사", "다음 중 어법상 어색한 문장은?", "② If I will do not let her go, I will be h"], ["w", "if절은 미래라도 현재시제", "괄호 안의 동사를 알맞은 형태로 쓰시오.", "rains"]]}, {"t": "목적격 관계대명사 / used to", "ic": "🕰️", "b": [["m", "정답 번호를 확인하고 문장 구조를 다시 살펴보세요.", "다음 빈칸에 들어갈 알맞은 것은?", "③ which"], ["m", "정답 번호를 확인하고 문장 구조를 다시 살펴보세요.", "다음 우리말을 영어로 바르게 옮긴 것은?", "② The boy whom Danny met at the bus stop i"], ["m", "사물인 선행사 the book은 관계대명사 which [that]가 수식할 수 있다.", "다음 중 어법상 어색한 문장은?", "① This is the book who I borrowed last wee"], ["m", "① I like her a lot → I like a lot② a guy who job → a guy whose job④ I ", "다음 중 어법상 옳은 문장은?", "③ The dress I saw at the shop was beautifu"], ["w", "목적격 관계대명사 뒤 목적어(it) 삭제", "관계대명사를 이용해 두 문장을 한 문장으로 쓰시오.", "This is the book which I bought yesterday."], ["m", "지금은 더 이상 하지 않는 과거의 습관에 대한 문장이므로 「used to+동사원형」인 used to go가 알맞다.", "다음 빈칸에 들어갈 말로 알맞은 것은?", "② used to go"], ["m", "‘(과거에는) ~가 있었다’라는 뜻의 「There used to be ~.」 구문이므로 ‘There used to be a b", "다음 우리말과 같은 뜻이 되도록 괄호 안에 주어진 단어를 배열할 때 네 번째로 올 단어는?", "② be"], ["m", "지금은 하지 않는다는 답변이 이어지고 있으므로 과거의 규칙적인 습관을 나타내는 「used to+동사원형」을 사용한 ④가 알맞다", "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?", "④ I used to attend classes every Tuesday"], ["m", "being → be", "다음 중 어법상 어색한 것은?", "⑤ My grandmother used to being fluent in J"], ["w", "used to + 동사원형", "우리말에 맞게 빈칸을 채우시오. (3단어)", "used to play"]]}]}};
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=new URLSearchParams(location.search),API=()=>window.MS_REPORT_API||"",KEY="ms_report_v1";
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+function jsonp(params){return new Promise((res,rej)=>{const cb="msr"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script");
+ const t=setTimeout(()=>{rej(new Error("timeout"));cl()},20000);function cl(){clearTimeout(t);delete window[cb];sc.remove()}
+ window[cb]=d=>{res(d);cl()};sc.onerror=()=>{rej(new Error("net"));cl()};
+ sc.src=API()+"?"+new URLSearchParams(Object.assign({},params,{callback:cb})).toString();document.body.appendChild(sc)})}
+
+/* ── 데이터 가공 ── */
+const pct=(a,b)=>b?Math.round(a/b*100):null;
+const kst=iso=>{const d=new Date(iso);return new Date(d.getTime()+9*3600e3)};
+function monday(ds){const d=new Date(ds+"T00:00:00Z"),w=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-w);return d.toISOString().slice(0,10)}
+const md=ds=>{const [y,m,d]=ds.split("-");return +m+"/"+(+d)};
+function prep(rows){ // 같은 날·같은 단원은 첫 제출로 집계, 재제출 횟수 표시
+ const g={};rows.slice().sort((a,b)=>a.ts<b.ts?-1:1).forEach(r=>{const k=r.name+"|"+r.date+"|"+r.app+"|"+r.unit;if(!g[k]){g[k]=Object.assign({},r,{re:0})}else g[k].re++});
+ return Object.values(g).sort((a,b)=>a.ts<b.ts?1:-1)}
+function unitOf(r){const m=META[r.app];return m&&m.u[r.unit-1]}
+function wrongMC(r){const u=unitOf(r);return (r.ans||[]).filter(a=>a[1]==="m"&&!a[3]).map(a=>({n:a[0],it:u&&u.b[a[0]-1]}))}
+const SELF={"😀":3,"🙂":2,"😥":1};const selfE=s=>(String(s||"").match(/😀|🙂|😥/)||[""])[0];
+function comment(name,ws){const r=ws.rate,n=ws.n;let a;
+ if(r==null)a=`${name} 학생이 이번 주 수업에 성실하게 참여했어요.`;
+ else if(r>=90)a=`${name} 학생이 이번 주 배운 개념을 정확하게 이해하고 문제에 잘 적용했어요. 꾸준히 집중하는 모습이 아주 훌륭해요.`;
+ else if(r>=75)a=`${name} 학생이 이번 주 핵심 개념을 잘 이해하고 있어요. 아래 개념을 한 번 더 확인하면 더욱 단단해질 거예요.`;
+ else if(r>=55)a=`${name} 학생이 새로운 개념을 차근차근 익혀 가고 있어요. 수업에서 함께 짚은 개념을 복습하면 빠르게 성장할 거예요.`;
+ else a=`${name} 학생이 어려운 개념에도 끝까지 도전했어요. 수업 시간에 다시 짚어 주며 자신감을 키워 가고 있어요.`;
+ if(n>=3)a+=` 이번 주 ${n}번의 수업 체크에 모두 참여했어요.`;return a}
+function weeks(R){const W={};R.forEach(r=>{const k=monday(r.date);(W[k]=W[k]||[]).push(r)});
+ return Object.keys(W).sort().reverse().map(k=>{const L=W[k],mo=L.reduce((s,r)=>s+(+r.mcOk||0),0),mt=L.reduce((s,r)=>s+(+r.mcTot||0),0);
+  const e=new Date(k+"T00:00:00Z");e.setUTCDate(e.getUTCDate()+6);
+  const units=[...new Set(L.map(r=>{const u=unitOf(r);return (META[r.app]?META[r.app].lab:"")+" U"+r.unit+(u?" "+u.t:"")}))];
+  const good=L.filter(r=>r.mcTot&&r.mcOk===r.mcTot).map(r=>{const u=unitOf(r);return u?u.t:"U"+r.unit});
+  const rc={};L.forEach(r=>{const c=wrongMC(r).length;if(c){const t=(unitOf(r)||{}).t||("U"+r.unit);rc[t]=(rc[t]||0)+c}});
+  const rev=Object.entries(rc).map(([t,c])=>t+" (객관식 "+c+"문항 다시 보기)");
+  const sf={};L.forEach(r=>{const s=selfE(r.self);if(s)sf[s]=(sf[s]||0)+1});
+  return {k,end:e.toISOString().slice(0,10),L,n:L.length,rate:pct(mo,mt),mo,mt,units,good:[...new Set(good)],rev,sf}})}
+
+/* ── 화면 ── */
+function loginView(msg){app.innerHTML=`<div class="card"><h1>우리 아이 수업 리포트</h1><p class="muted">중등부 문법 수업 시간마다 푼 <b>수업 체크(OMR)</b> 결과와 주간 분석을 볼 수 있어요.</p>
+ <input id="nm" placeholder="학생 이름 (예: 홍길동)" autocomplete="off"><input id="cd" type="tel" inputmode="numeric" maxlength="4" placeholder="학부모님 휴대폰 뒷번호 4자리">
+ <button class="btn" id="go" style="width:100%">리포트 보기</button><div class="err" id="er">${esc(msg||"")}</div>
+ <p class="muted">한 번 확인하면 이 휴대폰에서는 다음부터 바로 보여요.</p></div>
+ <p class="np" style="text-align:center"><a href="?t=1" class="muted">선생님 보기</a></p>`;
+ const go=async()=>{const name=$("#nm").value.trim(),code=$("#cd").value.replace(/\D/g,"");if(!name||code.length!==4){$("#er").textContent="이름과 뒷번호 4자리를 입력해 주세요.";return}
+  if(!API()){$("#er").textContent="리포트 서버 준비 중이에요. 학원에 문의해 주세요.";return}
+  const b=$("#go");b.disabled=true;b.textContent="확인 중…";
+  try{const d=await jsonp({action:"login",name,code});if(!d.ok)throw new Error(d.msg||"확인되지 않아요");LS.set(KEY,JSON.stringify({token:d.token,name:d.name}));load()}
+  catch(e){b.disabled=false;b.textContent="리포트 보기";$("#er").textContent=/net|timeout/.test(e.message)?"연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.":e.message}};
+ $("#go").onclick=go;$("#cd").onkeydown=e=>{if(e.key==="Enter")go()}}
+async function load(){let s=null;try{s=JSON.parse(LS.get(KEY)||"null")}catch(e){}if(!s)return loginView();
+ app.innerHTML=`<div class="card muted">불러오는 중…</div>`;
+ try{const d=await jsonp({action:"report",token:s.token});if(!d.ok){if(d.relogin)LS.set(KEY,null);return loginView(d.msg)}studentView(d.name,d.rows,false,()=>{LS.set(KEY,null);loginView()})}
+ catch(e){app.innerHTML=`<div class="card">연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.<br><br><button class="btn gh sm" onclick="load()">다시 시도</button></div>`}}
+
+function studentView(name,rows,teacher,back){const R=prep(rows),W=weeks(R);
+ const mo=R.reduce((s,r)=>s+(+r.mcOk||0),0),mt=R.reduce((s,r)=>s+(+r.mcTot||0),0);
+ const R4=R.filter(r=>r.date>=new Date(Date.now()-28*864e5).toISOString().slice(0,10)),r4=pct(R4.reduce((s,r)=>s+(+r.mcOk||0),0),R4.reduce((s,r)=>s+(+r.mcTot||0),0));
+ const sf={};R.forEach(r=>{const e=selfE(r.self);if(e)sf[e]=(sf[e]||0)+1});
+ const tr=R.slice(0,14).reverse();
+ app.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><span class="muted">${teacher?"선생님 보기":"수업 리포트"}</span><h1>${esc(name)} 학생</h1></div>
+ <div class="np"><button class="btn gh sm" id="pr">🖨 인쇄</button> <button class="btn gh sm" id="bk">${teacher?"← 목록":"로그아웃"}</button></div></div>
+ ${R.length?`<div class="stats"><div class="st"><b>${R.length}</b><span>수업 체크 횟수</span></div><div class="st"><b>${r4==null?"-":r4+"%"}</b><span>최근 4주 객관식 정답률</span></div><div class="st"><b>${["😀","🙂","😥"].filter(e=>sf[e]).map(e=>`<span style="font-size:15px">${e}${sf[e]}</span>`).join(" ")||"-"}</b><span>스스로 체크한 이해도</span></div></div>
+ <h2 style="margin-top:16px">수업별 객관식 정답률</h2><div class="bars">${tr.map(r=>{const p=pct(r.mcOk,r.mcTot);return `<div class="bar"><em>${p==null?"":p}</em><i style="height:${p==null?2:Math.max(4,p)}%"></i><small>${md(r.date)}</small></div>`}).join("")}</div>`
+ :`<p class="muted">아직 수업 체크 기록이 없어요. 수업 시간에 OMR을 제출하면 여기에 쌓여요.</p>`}</div>
+ ${W.length?`<h2 style="margin:18px 4px 10px">📅 주간 리포트</h2>`+W.map(w=>`<div class="wk"><h3>${md(w.k)} ~ ${md(w.end)} 주간 리포트</h3>
+  <div class="muted">수업 체크 ${w.n}회 · 객관식 정답률 <b style="color:var(--nv)">${w.rate==null?"-":w.rate+"%"}</b> (${w.mo}/${w.mt}) · 이해도 ${Object.entries(w.sf).map(([e,c])=>e+c).join(" ")||"-"}</div>
+  <div class="chips" style="margin-top:6px">${w.units.map(u=>`<span>${esc(u)}</span>`).join("")}</div>
+  ${w.good.length?`<div style="margin-top:8px;font-size:14px">👍 <b>객관식 모두 정답</b>: ${w.good.map(esc).join(", ")}</div>`:""}
+  ${w.rev.length?`<div style="margin-top:6px;font-size:14px">📌 <b>한 번 더 볼 개념</b></div><ul class="pt">${w.rev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  <div class="cm">${esc(comment(name,w))}</div></div>`).join(""):""}
+ ${R.length?`<div class="card"><h2>📝 수업별 기록</h2>${R.map(r=>{const u=unitOf(r),wm=wrongMC(r);
+  return `<div class="ls"><div class="h"><b>${md(r.date)} · ${esc(META[r.app]?META[r.app].lab:"")} U${r.unit} ${esc(u?u.t:r.title)}</b><span>${selfE(r.self)||""}</span></div>
+  <div class="muted">객관식 ${r.mcOk}/${r.mcTot}${r.saTot?` · 서술형 ${teacher?r.saOk+"/"+r.saTot:r.saTot+"문항 연습"}`:""}${r.re?` · 다시 제출 ${r.re}회`:""}</div>
+  <div class="ox">${(r.ans||[]).map(a=>a[1]==="m"?`<i class="${a[3]?"o":"x"}">${a[0]}</i>`:`<i class="w ${teacher?(a[3]?"o":"x"):""}" title="서술형">${a[0]}</i>`).join("")}</div>
+  ${teacher&&wm.length?`<div class="det">${wm.map(w=>`${w.n}번 — ${esc(w.it?w.it[1]:"")}`).join("<br>")}</div>`:""}
+  ${teacher?`<details class="det"><summary>답안 자세히</summary>${(r.ans||[]).map(a=>{const it=u&&u.b[a[0]-1];return `${a[0]}번 ${a[3]?"⭕":"❌"} 학생: ${esc(a[1]==="m"?(a[2]?"①②③④⑤"[a[2]-1]:"무응답"):(a[2]||"무응답"))} · 정답: ${esc(it?it[3]:"")}`}).join("<br>")}</details>`:""}</div>`}).join("")}</div>`:""}`;
+ $("#bk").onclick=back;$("#pr").onclick=()=>print();scrollTo(0,0)}
+
+/* ── 선생님 보기 ── */
+let TD=null;
+function teacherLogin(msg){app.innerHTML=`<div class="card"><h1>선생님 보기</h1><p class="muted">모든 학생의 수업 체크 결과·주간 분석</p><input id="pin" type="password" inputmode="numeric" placeholder="선생님 비밀번호"><button class="btn" id="go" style="width:100%">들어가기</button><div class="err" id="er">${esc(msg||"")}</div></div>`;
+ const go=async()=>{const pin=$("#pin").value.trim();if(!pin)return;if(!API()){$("#er").textContent="ms_report_config.js 에 API 주소가 아직 없어요.";return}
+  try{const d=await jsonp({action:"all",pin});if(!d.ok)return teacherLogin(d.msg);try{sessionStorage.setItem("ms_pin",pin)}catch(e){}TD=d;teacherView()}catch(e){$("#er").textContent="연결 오류 — 잠시 후 다시"}};
+ $("#go").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()}}
+let tv="st",twk=null;
+function teacherView(){const R=prep(TD.rows),by={};R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));
+ const wks=[...new Set(R.map(r=>monday(r.date)))].sort().reverse();if(!twk||!wks.includes(twk))twk=wks[0]||null;
+ const RW=R.filter(r=>monday(r.date)===twk);
+ const head=`<div class="card"><h1>중등 수업 체크 · 선생님 보기</h1><div class="tabs np"><button data-v="st" class="${tv==="st"?"on":""}">학생별</button><button data-v="cc" class="${tv==="cc"?"on":""}">개념별 오답 TOP</button><button data-v="dy" class="${tv==="dy"?"on":""}">날짜별</button></div>
+ <div class="muted">주간 선택 <select id="wk">${wks.map(w=>`<option value="${w}" ${w===twk?"selected":""}>${md(w)} 주</option>`).join("")}</select> · 전체 기록 ${R.length}건 · <button class="btn gh sm np" id="rf">새로고침</button></div></div>`;
+ let body="";
+ if(tv==="st"){const names=Object.keys(by).sort();
+  body=`<div class="card"><h2>학생별 (${md(twk||"2026-01-01")} 주)</h2><table><tr><th>이름</th><th>이번 주</th><th>객관식</th><th>이해도</th><th>전체</th></tr>${names.map(n=>{const w=by[n].filter(r=>monday(r.date)===twk),mo=w.reduce((s,r)=>s+(+r.mcOk||0),0),mt=w.reduce((s,r)=>s+(+r.mcTot||0),0);
+   return `<tr class="cl" data-n="${esc(n)}"><td><b>${esc(n)}</b></td><td>${w.length}회</td><td>${mt?pct(mo,mt)+"%":"-"}</td><td>${w.map(r=>selfE(r.self)).join("")}</td><td>${by[n].length}회</td></tr>`}).join("")}</table>
+  ${TD.students?`<p class="muted">이번 주 기록 없는 학생: ${TD.students.map(s=>s.name).filter(n=>!RW.some(r=>r.name===n)).join(", ")||"없음"}</p>`:""}</div>`}
+ else if(tv==="cc"){const C={};RW.forEach(r=>(r.ans||[]).forEach(a=>{const u=unitOf(r),it=u&&u.b[a[0]-1];const k=r.app+"|"+r.unit+"|"+a[0];C[k]=C[k]||{u:(META[r.app]||{}).lab+" U"+r.unit+" "+(u?u.t:""),n:a[0],it,ok:0,t:0,who:[]};C[k].t++;if(a[3])C[k].ok++;else C[k].who.push(r.name)}));
+  const L=Object.values(C).filter(c=>c.t>c.ok).sort((a,b)=>(a.ok/a.t)-(b.ok/b.t)).slice(0,20);
+  body=`<div class="card"><h2>개념별 오답 TOP (${md(twk||"2026-01-01")} 주)</h2>${L.length?`<table><tr><th>문항</th><th>정답률</th><th>틀린 학생</th></tr>${L.map(c=>`<tr><td><b>${esc(c.u)} · ${c.n}번</b><div class="muted">${esc(c.it?c.it[1]:"")}</div></td><td>${pct(c.ok,c.t)}%</td><td>${c.who.map(esc).join(", ")}</td></tr>`).join("")}</table>`:`<p class="muted">이번 주 틀린 문항이 없어요.</p>`}</div>`}
+ else{const D={};RW.forEach(r=>(D[r.date]=D[r.date]||[]).push(r));
+  body=Object.keys(D).sort().reverse().map(d=>`<div class="card"><h2>${md(d)}</h2><table><tr><th>이름</th><th>단원</th><th>객관식</th><th>서술형</th><th>이해도</th></tr>${D[d].map(r=>`<tr class="cl" data-n="${esc(r.name)}"><td>${esc(r.name)}</td><td>${esc((META[r.app]||{}).lab||"")} U${r.unit}</td><td>${r.mcOk}/${r.mcTot}</td><td>${r.saTot?r.saOk+"/"+r.saTot:"-"}</td><td>${selfE(r.self)}</td></tr>`).join("")}</table></div>`).join("")||`<div class="card muted">기록 없음</div>`}
+ app.innerHTML=head+body;
+ app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{tv=b.dataset.v;teacherView()});
+ $("#wk").onchange=e=>{twk=e.target.value;teacherView()};
+ $("#rf").onclick=async()=>{let pin="";try{pin=sessionStorage.getItem("ms_pin")||""}catch(e){}const d=await jsonp({action:"all",pin});if(d.ok){TD=d;teacherView()}};
+ app.querySelectorAll("tr.cl").forEach(t=>t.onclick=()=>studentView(t.dataset.n,TD.rows.filter(r=>r.name===t.dataset.n),true,teacherView))}
+
+/* ── 미리보기용 예시 데이터 (?demo=1) ── */
+function demo(){const rows=[],ds=["2026-12-08","2026-12-10","2026-12-15","2026-12-17","2026-12-22"],names=["김스텔라","이하늘","박지민"];
+ names.forEach((n,ni)=>ds.forEach((d,i)=>{const app=i%2?"m2y":"m3g",unit=i%2?1+((i>>1)%5):1+i,u=META[app].u[unit-1];
+  const ans=u.b.map((q,k)=>[k+1,q[0],q[0]==="m"?1:"answer",(k*7+ni*3+i)%5?1:0]),mi=ans.filter(a=>a[1]==="m"),si=ans.filter(a=>a[1]!=="m");
+  rows.push({ts:d+"T07:"+(10+ni)+":00Z",date:d,name:n,app,unit,title:u.t,score:ans.filter(a=>a[3]).length,total:ans.length,mcOk:mi.filter(a=>a[3]).length,mcTot:mi.length,saOk:si.filter(a=>a[3]).length,saTot:si.length,self:["😀 완벽 이해","🙂 조금 헷갈림","😀 완벽 이해","😥 어려워요"][(i+ni)%4],attempt:"첫 제출",min:6,ans})}));
+ return rows}
+
+if(P.get("demo")){const rows=demo();P.get("t")?(TD={rows,students:[{name:"김스텔라"},{name:"이하늘"},{name:"박지민"},{name:"최바다"}]},teacherView()):studentView("김스텔라",rows.filter(r=>r.name==="김스텔라"),false,()=>loginView())}
+else if(P.get("t"))teacherLogin();else load();
+</script></body></html>
