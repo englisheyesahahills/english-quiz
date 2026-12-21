@@ -3,9 +3,10 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 exec(open('/home/claude/vid1a/stories1a.py').read())
 import json as _j
 _Q=_j.load(open('/tmp/qv1a_w.json'))
-W=[[x['word'],0,0,0,0,[e for e in x['examples'] if e!='It is raining. Take an umbrella.']] for x in _Q]
+_A=set(os.listdir('/home/claude/english-quiz/vocab_media/audio')); _sl=lambda t: re.sub(r'[^a-z0-9]+','_',t.lower()).strip('_')[:80]
+W=[[x['word'],0,0,0,0,[e for e in x['examples'] if _sl(e)+'.mp3' in _A]] for x in _Q]
 OVR={x['word']:[x['explore'][1]] for x in _Q}; ART={}
-VM={'U11':["Today's words are uncle, umbrella, vest and web!"],'U12':["Today's words are X-ray, yo-yo, yacht and zebra!"]}
+VM={v['id']:[f"Today's words are {', '.join(v['words'][:3])} and {v['words'][3]}!"] for v in S1A.values()}
 AUDS=['/home/claude/english-quiz/vocab_media/audio/','/home/claude/qv2a/out/','/home/claude/vid2a/split/']
 IMGS=['/home/claude/english-quiz/vocab_media/img/','/home/claude/qv2a/img/']
 def imgp(w):
@@ -96,8 +97,14 @@ def build(u):
     for i,w in enumerate(words):
         sp_=230 if nw<=4 else 200; cx=W_//2+(i-(nw-1)/2)*sp_; circle(im,w,int(cx),720,85); f=L8(30); d.text((cx-d.textlength(w,font=f)/2,830),w,font=f,fill=NAVY)
     t1="Hello, friends! It's Lumi!"; t2=VM[sid][0]; t3="Let's listen and say!"
-    a=[(0.6,afile(t1)),(0.6+dur(t1)+0.5,afile(t2)),(0.6+dur(t1)+0.5+dur(t2)+0.6,afile(t3))]
-    add(save(im,'t'),0.6+dur(t1)+0.5+dur(t2)+0.6+dur(t3)+1.0,a)
+    try: afile(t2)
+    except SystemExit: t2=None
+    if t2:
+        a=[(0.6,afile(t1)),(0.6+dur(t1)+0.5,afile(t2)),(0.6+dur(t1)+0.5+dur(t2)+0.6,afile(t3))]
+        add(save(im,'t'),0.6+dur(t1)+0.5+dur(t2)+0.6+dur(t3)+1.0,a)
+    else:
+        a=[(0.6,afile(t1)),(0.6+dur(t1)+0.6,afile(t3))]
+        add(save(im,'t'),0.6+dur(t1)+0.6+dur(t3)+1.0,a)
     # words
     for w in words:
         e=Wd[w]; ovr=OVR.get(w); art=ART.get(w,'an' if w[0] in 'aeiou' else 'a')
@@ -107,7 +114,7 @@ def build(u):
         p1=save(im,'w'); add(p1,0.4+dur(w)+1.0,[(0.4,afile(w))])
         rich(d,960+d.textlength(w,font=L8(150))/2,585,this,key,L8(38)); p2=save(im,'w2')
         add(p2,dur(this)+1.1,[(0,afile(this))])
-        exi=f"/home/claude/vid1a/img/ex1a_{re.sub(r'[^a-z]','',w.lower())}.png"
+        exi=f"/home/claude/{'vid1a' if u>10 else 'ex1a'}/img/ex1a_{re.sub(r'[^a-z]','',w.lower())}.png"
         for ex in e[5]:
             if os.path.exists(exi):
                 im=Image.open(exi).convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA')
@@ -129,7 +136,7 @@ def build(u):
     for i,w in enumerate(words): circle(im,w,int(W_//2+(i-(nw-1)/2)*170),660,62)
     add(save(im,'st'),0.5+dur('Story time!')+1.2,[(0.5,afile('Story time!'))])
     def scene(k):
-        sc=Image.open(f'/home/claude/vid1a/img/story_u{u}_{k+1}.png').convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA'); return sc
+        sc=Image.open(f"/home/claude/vid1a/{'img' if u>10 else 'full'}/story_u{u}_{k+1}.png").convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA'); return sc
     def subbox(img,lines_draw,h):
         d=ImageDraw.Draw(img); d.rounded_rectangle([200,1030-h,1720,1030],radius=26,fill=(255,255,255,245))
         return d
