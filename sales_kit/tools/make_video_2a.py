@@ -124,7 +124,7 @@ def build(u):
     f=L8(28); t='Story Time'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-24,330,960+tw/2+24,376],radius=23,fill=YEL); d.text((960-tw/2,334),t,font=f,fill=NAVY)
     f=L8(96); t=s['title']; d.text(((W_-d.textlength(t,font=f))/2,410),t,font=f,fill=NAVY)
     for i,w in enumerate(words): circle(im,w,int(W_//2+(i-(nw-1)/2)*170),660,62)
-    add(save(im,'st'),0.5+dur('Story time!')+1.2,[(0.5,afile('Story time!'))])
+    add(save(im,'st'),0.5+dur('Story time!')+1.2,[(0.5,afile('Story time!'))]); _S0=len(st)-1
     def scene(k):
         sc=Image.open(f'/home/claude/vid2a/img/story2a_{sid.lower()}_{k+1}.png').convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA'); return sc
     def subbox(img,lines_draw,h):
@@ -158,6 +158,7 @@ def build(u):
             dd=max(0.08,bounds[i+1]-bounds[i])
             add(save(im,'k'),dd,[(0.4,afile(txt))] if i==0 else [])
         im=scene(k); d=ImageDraw.Draw(im); header(d,f"{tag} · Story"); kara(im,txt,None,L8(44)); add(save(im,'k2'),1.2)
+    _S1=len(st)
     # questions
     im=new(); d=ImageDraw.Draw(im); header(d,f"{tag} · Questions")
     f=L8(28); t='Questions'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-24,330,960+tw/2+24,376],radius=23,fill=YEL); d.text((960-tw/2,334),t,font=f,fill=NAVY)
@@ -189,8 +190,10 @@ def build(u):
     g="Great job! See you next time!"; add(save(im,'g'),0.5+dur(g)+2.0,[(0.5,afile(g))])
     # assemble: frame-quantize
     lst=[];audio=[];T=0.0;tf=0
-    for p,dd,aud in st:
+    for _i,(p,dd,aud) in enumerate(st):
         n=max(1,round(dd*FPS)); start=tf/FPS
+        if _i==_S0: _t0=start
+        if _i==_S1: _t1=start
         for off,ap in aud: audio.append((start+off,ap))
         lst.append(f"file '{os.path.basename(p)}'\nduration {n/FPS:.5f}"); tf+=n
     total=tf/FPS; lst.append(f"file '{os.path.basename(st[-1][0])}'")
@@ -199,10 +202,15 @@ def build(u):
     for t0,ap in audio:
         a=load(ap); i=int(t0*SR); buf[i:i+len(a)]+=a[:len(buf)-i]
     buf=buf[:int(total*SR)]; pk=np.abs(buf).max(); 
+    exec(open('/home/claude/bgm/bgm_mix.py').read(),globals()); buf=mixbgm(buf,_t0,_t1); pk=np.abs(buf).max()
     if pk>0.98: buf*=0.98/pk
     buf.astype(np.float32).tofile(f'{OUT}/u{u:02d}.f32')
     name=f"/home/claude/vid2a/out_video/qv2a_{sid.lower()}_{re.sub(r'[^a-z0-9]+','_',s['title'].lower()).strip('_')}.mp4"
     os.makedirs('/home/claude/vid2a/out_video',exist_ok=True)
+    if os.environ.get('AONLY') and os.path.exists(name):
+        r=subprocess.run(['ffmpeg','-v','error','-y','-i',name,'-f','f32le','-ar',str(SR),'-ac','1','-i',f'{OUT}/u{u:02d}.f32','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-ac','2','-af','loudnorm=I=-16:TP=-1.5','-shortest',name+'.tmp.mp4'])
+        if r.returncode==0: os.rename(name+'.tmp.mp4',name)
+        print(u,'AONLY',name); return
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{OUT}/u{u:02d}.txt','-f','f32le','-ar',str(SR),'-ac','1','-i',f'{OUT}/u{u:02d}.f32',
         '-vf','fps=30,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','20','-tune','stillimage','-c:a','aac','-b:a','160k','-ac','2','-af','loudnorm=I=-16:TP=-1.5','-shortest',name+'.tmp.mp4'])
     if r.returncode==0: os.rename(name+'.tmp.mp4',name)
