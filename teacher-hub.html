@@ -80,6 +80,7 @@ section h2 .bar{width:6px;height:18px;border-radius:3px;background:var(--burgund
 .fold[open]>summary .arr{transform:rotate(180deg)}
 .fold[open]>summary{border-bottom:1px solid var(--line);background:var(--chip)}
 .fold>.grid{padding:14px}
+.fbody{padding:4px 14px 14px}
 .empty{color:var(--mute);text-align:center;padding:30px 0;margin:0}
 /* edit */
 .edit .card{border-style:dashed}
@@ -109,6 +110,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:0 30px}
 .bk .tag{position:absolute;top:8px;right:8px}
 .bkh{margin:6px 2px 10px;font-size:17px}
 .bkh .cnt{font-weight:400;color:var(--mute);font-size:13px}
+.subh{margin:14px 4px 8px;font-size:14px;color:#14213E;display:flex;align-items:center;gap:6px;border-bottom:1px solid #e4e0d6;padding-bottom:4px}.subh span{font-size:11px;color:#8a8577;font-weight:600}
 </style>
 
 <header>
@@ -550,13 +552,33 @@ function render(){
     return (loose.length?`<div class="grid">${loose.map(cardHTML).join('')}</div>`:'') + order.map(g=>{ const L=by[g], m=g.match(/^(\S+)\s+(.*)$/)||[0,'📁',g];
       const nn = L.filter(l=>isNew(l.added)).length, who=[...new Set(L.map(l=>l.who))].join('·');
       return `<details class="fold" data-g="${esc(g)}"${openG.has(g)?' open':''}><summary><span class="ico">${esc(m[1])}</span><span style="min-width:0"><b>${esc(m[2])}</b><span class="fm">${L.length}개 · ${esc(who)}${nn?` · <span class="tag new">NEW ${nn}</span>`:''}<br>${L.map(l=>esc(l.title.replace(/^(중[12] )?(동아 )?/,''))).slice(0,4).join(' / ')}${L.length>4?' …':''}</span></span><span class="arr">▾</span></summary><div class="grid">${L.map(cardHTML).join('')}</div></details>`; }).join(''); };
+  const superOf = l => { const x=[l.grp,l.title].join(' ');
+    if(/^ms-report/.test(l.id)) return '📊 수업 리포트 (학부모·선생님)';
+    if(/1~5과|Grammar Build Up 원본/.test(x)) return '🧩 1~5과 문법';
+    if(/중3 상반기 문법|중3 문법/.test(x)) return '🧩 중3 상반기 문법';
+    if(/모의고사/.test(x)) return '📝 모의고사 · OMR';
+    if(/7·8과|7과|8과|L7|L8|학습지 뿌시기|영영풀이/.test(x)) return '📚 7·8과 시험 대비';
+    if(/숙제|루틴/.test(x)) return '✅ 숙제 · 수업 루틴';
+    if(/문법 심화/.test(x)) return '🧠 문법 심화';
+    return l.grp || '🗂️ 기타'; };
+  const SUPER_ORDER=['📚 7·8과 시험 대비','🧩 1~5과 문법','🧩 중3 상반기 문법','📝 모의고사 · OMR','📊 수업 리포트 (학부모·선생님)','✅ 숙제 · 수업 루틴','🧠 문법 심화'];
+  const subRank = g => { const R=[/학습지 뿌시기/,/통합 학습|수업 PPT|줌/,/본문/,/문법/,/서술형/,/어휘|대화문|영영/,/암기/,/요약|정리/]; const i=R.findIndex(r=>r.test(g||'')); return i<0?99:i; };
+  const superHTML = ls => { if(term || editing || viewMode==='date') return secHTML(ls);
+    const by={}; ls.forEach(l=>{ const k=superOf(l); (by[k]=by[k]||[]).push(l); });
+    const keys=Object.keys(by).sort((a,b)=>{ const ia=SUPER_ORDER.indexOf(a), ib=SUPER_ORDER.indexOf(b); return (ia<0?50:ia)-(ib<0?50:ib); });
+    return keys.map(k=>{ const L=by[k], m=k.match(/^(\S+)\s+(.*)$/)||[0,'📁',k], subs=[], sb={};
+      L.forEach(l=>{ const g=l.grp||''; if(!sb[g]){ sb[g]=[]; subs.push(g); } sb[g].push(l); });
+      subs.sort((a,b)=>subRank(a)-subRank(b));
+      const nn=L.filter(l=>isNew(l.added)).length, gk='s:'+(book||'')+':'+k;
+      const inner = subs.length>1 ? subs.map(g=>`<h4 class="subh">${esc(g||'기타')} <span>${sb[g].length}</span></h4><div class="grid">${sb[g].map(cardHTML).join('')}</div>`).join('') : `<div class="grid">${L.map(cardHTML).join('')}</div>`;
+      return `<details class="fold" data-g="${esc(gk)}"${openG.has(gk)?' open':''}><summary><span class="ico">${esc(m[1])}</span><span style="min-width:0"><b>${esc(m[2])}</b><span class="fm">${L.length}개${nn?` · <span class="tag new">NEW ${nn}</span>`:''}<br>${subs.length>1?subs.map(g=>esc((g||'기타').replace(/^\S+\s+/,''))).join(' · '):L.slice(0,4).map(l=>esc(l.title)).join(' / ')+(L.length>4?' …':'')}</span></span></summary><div class="fbody">${inner}</div></details>`; }).join(''); };
   const bookHTML = ls => { if(term || editing) return secHTML(ls);
     const by={}; BOOKS.forEach(b=>by[b.k]=[]); ls.forEach(l=>by[bookOf(l)].push(l));
     if(!book || !by[book]) book = (BOOKS.find(b=>by[b.k].length)||BOOKS[0]).k;
     const cur = by[book];
     return `<div class="books">${BOOKS.map(b=>{ const n=by[b.k].length, nn=by[b.k].filter(l=>isNew(l.added)).length;
       return `<button class="bk${b.k===book?' on':''}${n?'':' empty'}" data-book="${esc(b.k)}"><span class="bi">${b.icon}</span><b>${esc(b.k)}</b><small>${n}개${b.sub?' · '+esc(b.sub):''}</small>${nn?`<span class="tag new">NEW ${nn}</span>`:''}</button>`; }).join('')}</div>
-      <h3 class="bkh">${esc(book)} <span class="cnt">${cur.length}개</span></h3>`+(cur.length?secHTML(cur):`<p class="empty">아직 자료가 없어요. 자료가 생기면 여기에 모여요.</p>`); };
+      <h3 class="bkh">${esc(book)} <span class="cnt">${cur.length}개</span></h3>`+(cur.length?superHTML(cur):`<p class="empty">아직 자료가 없어요. 자료가 생기면 여기에 모여요.</p>`); };
   html += shown.length ? shown.map(([name,ls])=>`<section><h2><span class="bar"></span>${esc(name)}<span class="cnt">${ls.length}개</span>${!term&&!editing&&ls.length>6?`<span class="vtog"><button class="${viewMode==='grp'?'on':''}" data-view="grp">📁 묶음별</button><button class="${viewMode==='date'?'on':''}" data-view="date">📅 날짜별</button></span>`:''}</h2>${name==='중등부'?bookHTML(ls):secHTML(ls)}</section>`).join('')
                        : `<p class="empty">‘${esc(q)}’에 맞는 링크가 없어요.</p>`;
   $('list').innerHTML = html;
