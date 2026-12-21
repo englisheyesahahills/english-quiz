@@ -120,6 +120,10 @@ input[type=text]{font:inherit;border:2px solid var(--ln);border-radius:12px;padd
 .omr-fb{font-size:.82em;padding:2px 4px 10px 58px;color:#3a4458;border-bottom:1px dashed var(--ln)}
 .omr-self{display:flex;gap:8px;flex-wrap:wrap}.omr-self button{flex:1;min-width:90px;border:2px solid var(--ln);background:#fff;border-radius:12px;padding:10px 6px;font-weight:800;color:var(--nv)}
 .omr-self button.sel{border-color:var(--nv);background:#eef2fa}
+#odock{position:fixed;right:16px;bottom:16px;z-index:40;background:#fff;border:3px solid var(--nv);border-radius:16px;padding:10px 12px 8px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:center;cursor:pointer}
+#odock .t{font-weight:900;color:var(--nv);font-size:15px;margin-bottom:6px}#odock .s{font-size:12px;color:var(--mu);margin-top:4px}
+#odock .x{position:absolute;top:-12px;right:-12px;width:28px;height:28px;border-radius:50%;background:var(--nv);color:#fff;font-size:14px;line-height:28px;padding:0}
+#odock.min{padding:8px 14px}#odock.min .qq,#odock.min .s{display:none}
 .omrpop{position:fixed;inset:0;background:rgba(20,28,48,.55);z-index:50;display:flex;align-items:center;justify-content:center}
 .omrpop .card{max-width:560px;text-align:center}
 .omrpop #oqr{display:flex;justify-content:center;margin:12px 0}
@@ -684,7 +688,7 @@ function pick(){const d=document.createElement("div");d.className="pick";
  <div class="row" style="justify-content:center">인원 <input type="text" id="pc" value="${cls}" style="width:80px;text-align:center"> 명 <button class="btn b2" id="pg">다시 뽑기</button> <button class="btn gh" id="px">닫기</button></div>`;
  document.body.appendChild(d);const go=()=>{cls=Math.max(1,parseInt($("#pc").value)||12);LS.set("m3g_cls",cls);let k=0;const t=setInterval(()=>{$("#pn").textContent=1+Math.floor(Math.random()*cls);if(++k>14)clearInterval(t)},70)};
  $("#pg").onclick=go;$("#px").onclick=()=>d.remove();go()}
-function home(){hdrBoard();history.replaceState(null,"",BASE);
+function home(){hdrBoard();omrDock(false);history.replaceState(null,"",BASE);
  app.innerHTML=`<span class="eye">중3 상반기 문법 · 10단원</span><h1>개념 설명 + 나와서 풀기</h1>
  <p class="muted">단원을 고르면 <b>개념 슬라이드</b> → <b>나와서 풀기</b>(객관식·서술형) → <b>🏫 숙제 함께 풀기</b>(칠판에서 함께 풀고 해설 보기) → <b>숙제 링크</b> 순서로 진행해요. 🔥 표시는 고등 응용 문제예요.</p>
  <div class="grid">${U.map((u,i)=>`<div class="uc"><span class="no">UNIT ${String(i+1).padStart(2,"0")}</span><h3>${u.ic} ${esc(u.t)}</h3><p>${esc(u.sum)}</p>
@@ -699,7 +703,7 @@ function render(){const u=U[cu];
  <span style="flex:1"></span><button data-p="-1">◀ 이전 단원</button><button data-p="1">다음 단원 ▶</button></div><div id="pane"></div>`;
  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const n=cu+ +b.dataset.p;if(n>=0&&n<U.length)unit(n,tab)});
- ({c:slides,q:quiz,h:hwLink,w:hwBoard})[tab]()}
+ ({c:slides,q:quiz,h:hwLink,w:hwBoard})[tab]();omrDock(tab==="q"||tab==="w")}
 function slides(){const S=U[cu].s,s=S[si];
  $("#pane").innerHTML=`<div class="slide"><h2>${s[0]}</h2>${s[1]}</div>
  <div class="nav"><button class="btn gh arw" id="pv" ${si?"":"disabled"}>◀</button><div class="dots">${S.map((_,k)=>`<i class="${k===si?"on":""}" data-k="${k}"></i>`).join("")}</div>
@@ -845,6 +849,13 @@ function save(sc,tot,wrong,full){const L=U[H.u].h;if(USR&&USR.t){setTimeout(()=>
   minutes:Math.max(1,Math.round((Date.now()-H.t0)/60000)),timestamp:new Date().toISOString()};
  try{fetch(SAVE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),mode:"no-cors"}).then(()=>{const m=$("#svmsg");if(m)m.textContent="✅ 선생님께 결과가 전송됐어요"}).catch(()=>{const m=$("#svmsg");if(m)m.textContent="⚠️ 전송 실패 (인터넷 확인 후 다시 제출)"})}catch(e){}}
 
+let odMin=false;
+function omrDock(show){const old=document.getElementById("odock");if(old)old.remove();if(!show||HW)return;
+ const d=document.createElement("div");d.id="odock";if(odMin)d.className="min";
+ d.innerHTML=`<button class="x" title="작게/크게">${odMin?"＋":"－"}</button><div class="t">📱 UNIT ${cu+1} 수업 OMR</div><div class="qq"></div><div class="s">카메라로 찍고 답 입력 · 누르면 크게</div>`;
+ document.body.appendChild(d);
+ d.querySelector(".x").onclick=e=>{e.stopPropagation();odMin=!odMin;omrDock(true)};d.onclick=()=>omrPop(cu);
+ if(!odMin)try{new QRCode(d.querySelector(".qq"),{text:omrURL(cu+1),width:150,height:150})}catch(e){d.querySelector(".qq").textContent="QR 불러오는 중…"}}
 /* ════════ 수업 OMR (학생 휴대폰: 칠판 '나와서 풀기' 수업 문제 답 입력) ════════ */
 const omrURL=u=>BASE+"?mode=omr&u="+u;
 function omrPop(i){const url=omrURL(i+1),d=document.createElement("div");d.className="omrpop";
