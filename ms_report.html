@@ -168,15 +168,15 @@ function studentView(name,rows,teacher,back,recs){recs=(recs||[]).slice().sort((
 
 /* ── 선생님 보기 ── */
 let TD=null;
-function teacherLogin(msg){app.innerHTML=`<div class="card"><h1>선생님 보기</h1><p class="muted">모든 학생의 수업 체크 결과·주간 분석</p><input id="pin" type="password" inputmode="numeric" placeholder="선생님 비밀번호"><button class="btn" id="go" style="width:100%">들어가기</button><div class="err" id="er">${esc(msg||"")}</div></div>`;
+function teacherLogin(msg){app.innerHTML=`<div class="card"><h1>선생님 보기</h1><p class="muted">모든 학생의 수업 체크 결과·주간 분석 · 한 번 입력하면 이 기기에서는 다음부터 바로 열려요</p><input id="pin" type="password" inputmode="numeric" placeholder="선생님 비밀번호"><button class="btn" id="go" style="width:100%">들어가기</button><div class="err" id="er">${esc(msg||"")}</div></div>`;
  const go=async()=>{const pin=$("#pin").value.trim();if(!pin)return;if(!API()){$("#er").textContent="ms_report_config.js 에 API 주소가 아직 없어요.";return}
-  try{const d=await jsonp({action:"all",pin});if(!d.ok)return teacherLogin(d.msg);try{sessionStorage.setItem("ms_pin",pin)}catch(e){}TD=d;teacherView()}catch(e){$("#er").textContent="연결 오류 — 잠시 후 다시"}};
+  try{const d=await jsonp({action:"all",pin});if(!d.ok)return teacherLogin(d.msg);LS.set("ms_pin",pin);TD=d;teacherView()}catch(e){$("#er").textContent="연결 오류 — 잠시 후 다시"}};
  $("#go").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()}}
 let tv="st",twk=null;
 function teacherView(){const R=prep(TD.rows),by={},RCA=TD.recs||[];R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));RCA.forEach(r=>{by[r.name]=by[r.name]||[]});
  const wks=[...new Set(R.map(r=>monday(r.date)).concat(RCA.map(r=>monday(r.date))))].sort().reverse();if(!twk||!wks.includes(twk))twk=wks[0]||null;
  const RW=R.filter(r=>monday(r.date)===twk);
- const head=`<div class="card"><h1>중등 수업 체크 · 선생님 보기</h1><div class="tabs np"><button data-v="st" class="${tv==="st"?"on":""}">학생별</button><button data-v="cc" class="${tv==="cc"?"on":""}">개념별 오답 TOP</button><button data-v="dy" class="${tv==="dy"?"on":""}">날짜별</button><button data-v="rc" class="${tv==="rc"?"on":""}">시험·숙제 기록</button></div>
+ const head=`<div class="card"><h1>중등 수업 체크 · 선생님 보기</h1><div class="np" style="float:right"><button class="btn gh sm" id="tlo">이 기기 로그아웃</button></div><div class="tabs np"><button data-v="st" class="${tv==="st"?"on":""}">학생별</button><button data-v="cc" class="${tv==="cc"?"on":""}">개념별 오답 TOP</button><button data-v="dy" class="${tv==="dy"?"on":""}">날짜별</button><button data-v="rc" class="${tv==="rc"?"on":""}">시험·숙제 기록</button></div>
  <div class="muted">주간 선택 <select id="wk">${wks.map(w=>`<option value="${w}" ${w===twk?"selected":""}>${md(w)} 주</option>`).join("")}</select> · 전체 기록 ${R.length}건 · <button class="btn gh sm np" id="rf">새로고침</button></div></div>`;
  let body="";
  if(tv==="st"){const names=Object.keys(by).sort();
@@ -192,8 +192,9 @@ function teacherView(){const R=prep(TD.rows),by={},RCA=TD.recs||[];R.forEach(r=>
   body=Object.keys(D).sort().reverse().map(d=>`<div class="card"><h2>${md(d)}</h2><table><tr><th>이름</th><th>단원</th><th>객관식</th><th>서술형</th><th>이해도</th></tr>${D[d].map(r=>`<tr class="cl" data-n="${esc(r.name)}"><td>${esc(r.name)}</td><td>${esc((META[r.app]||{}).lab||"")} U${r.unit}</td><td>${r.mcOk}/${r.mcTot}</td><td>${r.saTot?r.saOk+"/"+r.saTot:"-"}</td><td>${selfE(r.self)}</td></tr>`).join("")}</table></div>`).join("")||`<div class="card muted">기록 없음</div>`}
  app.innerHTML=head+body;
  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{tv=b.dataset.v;teacherView()});
+ $("#tlo").onclick=()=>{LS.set("ms_pin",null);teacherLogin()};
  $("#wk").onchange=e=>{twk=e.target.value;teacherView()};
- $("#rf").onclick=async()=>{let pin="";try{pin=sessionStorage.getItem("ms_pin")||""}catch(e){}const d=await jsonp({action:"all",pin});if(d.ok){TD=d;teacherView()}};
+ $("#rf").onclick=async()=>{let pin=LS.get("ms_pin")||"";const d=await jsonp({action:"all",pin});if(d.ok){TD=d;teacherView()}};
  app.querySelectorAll("tr.cl").forEach(t=>t.onclick=()=>studentView(t.dataset.n,TD.rows.filter(r=>r.name===t.dataset.n),true,teacherView,RCA.filter(r=>r.name===t.dataset.n)))}
 
 /* ── 미리보기용 예시 데이터 (?demo=1) ── */
@@ -205,5 +206,5 @@ function demo(){const rows=[],ds=["2026-12-08","2026-12-10","2026-12-15","2026-1
 
 function demoRecs(){return [{ts:"2026-12-21T09:00:00Z",date:"2026-12-21",name:"김스텔라",page:"mock_omr.html",cat:"모의고사",title:"중2 동아(윤정미) 8과 실전 모의고사 (심화)",attempt:"첫 응시",score:17,total:20,wrong:"3번, 11번, 14번",detail:"[MOCK] 객관식 17/20 · 서술형 선생님 채점 대기"},{ts:"2026-12-16T09:00:00Z",date:"2026-12-16",name:"김스텔라",page:"m3_grammar.html",cat:"중3 문법",title:"중3 문법 U3 사역동사",attempt:"첫 응시",score:13,total:15,wrong:"4번, 12번"},{ts:"2026-12-15T09:00:00Z",date:"2026-12-15",name:"이하늘",page:"m8_memtest.html",cat:"8과 암기테스트",title:"8과 본문 암기 테스트",attempt:"첫 응시",score:9,total:10,wrong:"2번"}]}
 if(P.get("demo")){const rows=demo(),rc=demoRecs();P.get("t")?(TD={rows,recs:rc,students:[{name:"김스텔라"},{name:"이하늘"},{name:"박지민"},{name:"최바다"}]},teacherView()):studentView("김스텔라",rows.filter(r=>r.name==="김스텔라"),false,()=>loginView(),rc.filter(r=>r.name==="김스텔라"))}
-else if(P.get("t"))teacherLogin();else load();
+else if(P.get("t")){const pin=LS.get("ms_pin");if(pin){app.innerHTML=`<div class="card muted">불러오는 중…</div>`;jsonp({action:"all",pin}).then(d=>{if(d.ok){TD=d;teacherView()}else{LS.set("ms_pin",null);teacherLogin(d.msg)}}).catch(()=>teacherLogin("연결 오류 — 잠시 후 다시"))}else teacherLogin()}else load();
 </script></body></html>
