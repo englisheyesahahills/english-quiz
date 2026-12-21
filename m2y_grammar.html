@@ -133,7 +133,8 @@ input[type=text]{font:inherit;border:2px solid var(--ln);border-radius:12px;padd
 <main id="app"></main>
 <div class="ft">제작: 스텔라원장 · 잉글리시아이 스텔라</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="ms_report_config.js"></script>
+<script src="ms_report_config.js?v=20261221"></script>
+<script>window.MS_REPORT_API=window.MS_REPORT_API||"https://script.google.com/macros/s/AKfycbwJZ6f0nYuvOn5oApAfoOH_yhMoginksJwEvENU1afEhDeSyE6jE1J8NGNX6FDeC1U4/exec";</script>
 <script>
 /* 중2 동아(윤정미) 1~5과 개념 슬라이드 + 서술형 (제작: 스텔라원장) */
 const META=[
@@ -425,7 +426,7 @@ async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextE
 const PK=()=>"m2y_p_"+(USR?USR.key:"x");
 const prog=()=>{try{return JSON.parse(LS.get(PK())||"{}")}catch(e){return {}}};
 function hdrHW(){$("#hx").innerHTML=USR?`<span style="font-size:.85em;opacity:.85">${esc(USR.name)}</span> <button class="hb" id="lo">로그아웃</button>`:"";const l=$("#lo");if(l)l.onclick=()=>{USR=null;LS.set("m2y_user","null");login()}}
-function login(msg){hdrHW();
+function login(msg){if(OMR)return omrLogin(msg);hdrHW();
  app.innerHTML=`<span class="eye">중2 윤정미 문법 숙제</span><h1>로그인</h1><p class="muted">STELLA 중등 학습관리에서 쓰는 <b>내 로그인 코드</b>를 입력하세요.</p>
  <div class="card" style="max-width:420px"><input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="로그인 코드" style="font-size:20px;text-align:center;letter-spacing:2px">
  <div style="height:10px"></div><button class="btn" id="go" style="width:100%">입장하기</button><div id="er" style="color:var(--no);font-size:14px;margin-top:8px;text-align:center">${msg?esc(msg):""}</div></div>
@@ -494,6 +495,22 @@ function omrDock(show){const old=document.getElementById("odock");if(old)old.rem
  document.body.appendChild(d);
  d.querySelector(".x").onclick=e=>{e.stopPropagation();odMin=!odMin;omrDock(true)};d.onclick=()=>omrPop(cu);
  if(!odMin)try{new QRCode(d.querySelector(".qq"),{text:omrURL(cu+1),width:150,height:150})}catch(e){d.querySelector(".qq").textContent="QR 불러오는 중…"}}
+function msJsonp(p){return new Promise((res,rej)=>{const cb="msl"+Date.now(),sc=document.createElement("script"),t=setTimeout(()=>{rej(new Error("timeout"));cl()},20000);
+ function cl(){clearTimeout(t);delete window[cb];sc.remove()}window[cb]=d=>{res(d);cl()};sc.onerror=()=>{rej(new Error("net"));cl()};
+ sc.src=window.MS_REPORT_API+"?"+new URLSearchParams(Object.assign({},p,{callback:cb}));document.body.appendChild(sc)})}
+function omrLogin(msg){hdrHW();
+ app.innerHTML=`<span class="eye">수업 OMR</span><h1>로그인</h1><p class="muted"><b>내 이름</b>과 <b>부모님 휴대폰 뒷번호 4자리</b>를 입력하세요.</p>
+ <div class="card" style="max-width:420px"><input type="text" id="onm" maxlength="10" autocomplete="off" placeholder="내 이름" style="font-size:20px;text-align:center">
+ <div style="height:8px"></div><input type="tel" id="ocd" inputmode="numeric" maxlength="4" placeholder="부모님 번호 뒤 4자리" style="font-size:20px;text-align:center;letter-spacing:4px">
+ <div style="height:10px"></div><button class="btn" id="ogo" style="width:100%">입장하기</button><div id="oer" style="color:var(--no);font-size:14px;margin-top:8px;text-align:center">${msg?esc(msg):""}</div></div>
+ <p class="muted" style="font-size:.85em">한 번 들어가면 이 휴대폰에서는 다음부터 바로 시작돼요.</p>`;
+ const go=async()=>{const name=$("#onm").value.trim(),code=$("#ocd").value.replace(/\D/g,"");if(!name||code.length!==4){$("#oer").textContent="이름과 뒷번호 4자리를 입력하세요.";return}
+  if(!window.MS_REPORT_API){$("#oer").textContent="서버 준비 중이에요. 선생님께 말해 주세요.";return}
+  const b=$("#ogo");b.disabled=true;b.textContent="확인 중…";
+  try{const d=await msJsonp({action:"login",name,code});if(!d.ok)throw new Error(d.msg||"확인되지 않아요");
+   USR={name:d.name,key:await sha("ms:"+d.name)};LS.set("m2y_user",JSON.stringify(USR));const u=+P.get("u");u>=1&&u<=U.length?omrUnit(u-1):omrHome()}
+  catch(e){b.disabled=false;b.textContent="입장하기";$("#oer").textContent=/net|timeout/.test(e.message)?"연결이 원활하지 않아요. 잠시 후 다시 해 보세요.":e.message}};
+ $("#ogo").onclick=go;$("#ocd").onkeydown=e=>{if(e.key==="Enter")go()}}
 /* ════════ 수업 OMR (학생 휴대폰: 칠판 '나와서 풀기' 수업 문제 답 입력) ════════ */
 const omrURL=u=>BASE+"?mode=omr&u="+u;
 function omrPop(i){const url=omrURL(i+1),d=document.createElement("div");d.className="omrpop";
