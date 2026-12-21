@@ -1,6 +1,6 @@
 import numpy as np, wave
 _w=wave.open('/home/claude/bgm/story_bgm.wav'); BGM=np.frombuffer(_w.readframes(_w.getnframes()),'<i2').astype(np.float32)/32767
-def mixbgm(buf,t0,t1,SR=48000,gain=0.085,fade=1.2):
+def mixbgm(buf,t0,t1,SR=48000,gain=0.0,fade=1.2):
     i0=int(t0*SR); i1=min(len(buf),int(t1*SR)); L=i1-i0
     if L<=0: return buf
     reps=int(np.ceil(L/len(BGM))); m=np.tile(BGM,reps)[:L]*gain

@@ -5,19 +5,17 @@ os.makedirs('raw',exist_ok=True)
 import cv2
 def clean(p):
     a=cv2.imread(p); a=cv2.resize(a,(1920,1080))
-    m=np.zeros(a.shape[:2],np.uint8); m[30:98,1540:1860]=255
+    m=np.zeros(a.shape[:2],np.uint8); m[24:106,1530:1870]=255
     a=cv2.inpaint(a,m,7,cv2.INPAINT_TELEA)
-    if FULL:
-        y0=800; col=a[600:y0].reshape(-1,3).astype(np.float32).mean(0)
-        col=col*0.45+np.array([250,250,250])*0.55
-        fill=np.broadcast_to(col,(1080,1920,3)).astype(np.float32)
-        al=np.clip((np.arange(1080)-700)/(y0-700),0,1)[:,None,None]
-        a=(a*(1-al)+fill*al).astype(np.uint8)
-        return Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB))
-    y0=760; row=cv2.GaussianBlur(a[y0-6:y0+6],(1,1),0).mean(0,keepdims=True)
-    row=cv2.blur(row.astype(np.float32),(301,1))
-    a[y0:]=np.repeat(row,1080-y0,0).astype(np.uint8)
-    return Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB))
+    hsv=cv2.cvtColor(a,cv2.COLOR_BGR2HSV); g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY).astype(np.float32); gr=np.abs(cv2.Sobel(g,cv2.CV_32F,1,0,ksize=3))+np.abs(cv2.Sobel(g,cv2.CV_32F,0,1,ksize=3)); wm=(hsv[...,1]<70)&(hsv[...,2]>215)&(gr<12)
+    fr=wm[:,500:1400].mean(1); ys=[y for y in range(420,1000) if fr[y:y+10].min()>0.75]
+    cut=min(ys[0]-30 if ys else 788,788)
+    col=a[max(0,cut-140):cut].reshape(-1,3).astype(np.float32).mean(0)
+    col=col*0.5+np.array([250,250,250])*0.5
+    fill=np.broadcast_to(col,(1080,1920,3)).astype(np.float32)
+    al=np.clip((np.arange(1080)-(cut-110))/110,0,1)[:,None,None]
+    a=(a*(1-al)+fill*al).astype(np.uint8)
+    return Image.fromarray(cv2.cvtColor(a,cv2.COLOR_BGR2RGB)),cut
 N=json.load(open('nc.json'))
 AUD='/home/claude/english-quiz/vocab_media/audio/'
 slug=lambda t: re.sub(r'[^a-z0-9]+','_',t.lower()).strip('_')[:80]
@@ -48,6 +46,6 @@ for u in (list(map(int,sys.argv[1:])) or range(1,11)):
     for k,l in enumerate(L):
         t=T0+(cum+d[k]*0.5)/tot*(T1-T0); cum+=d[k]
         subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.2f}','-i',V,'-frames:v','1','/tmp/fr.png'])
-        Image.open('/tmp/fr.png').save(f'raw/u{u}_{k+1}.png'); im=clean('/tmp/fr.png')
+        Image.open('/tmp/fr.png').save(f'raw/u{u}_{k+1}.png'); im,_=clean('/tmp/fr.png')
         im.save(f'full/story_u{u}_{k+1}.png')
     print(u,'runs',runs[:3],'story',T0,T1,'audio',round(tot,1))
