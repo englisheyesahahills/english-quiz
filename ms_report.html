@@ -61,15 +61,19 @@ function prep(rows){ // 같은 날·같은 단원은 첫 제출로 집계, 재�
  return Object.values(g).sort((a,b)=>a.ts<b.ts?1:-1)}
 function unitOf(r){const m=META[r.app];return m&&m.u[r.unit-1]}
 function wrongMC(r){const u=unitOf(r);return (r.ans||[]).filter(a=>a[1]==="m"&&!a[3]).map(a=>({n:a[0],it:u&&u.b[a[0]-1]}))}
+const isTrain=r=>/훈련/.test(String(r.cat||"")+String(r.attempt||""));
+const isMock=r=>/mock_omr|mock_retry/.test(r.page||"")||/모의고사/.test(r.cat||"");
+const isSA=r=>/서술형/.test(r.cat||"");
+function recScore(r,teacher){if(r.score===""||r.score==null)return "-";if(isSA(r)&&!teacher)return "선생님 확인";return (isMock(r)?"객관식 ":"")+r.score+"/"+r.total+(r.total?" ("+pct(+r.score,+r.total)+"%)":"")}
 const SELF={"😀":3,"🙂":2,"😥":1};const selfE=s=>(String(s||"").match(/😀|🙂|😥/)||[""])[0];
-function comment(name,ws){const r=ws.rate,n=ws.n;let a;
+function comment(name,ws){const r=ws.rate!=null?ws.rate:ws.rrate,n=ws.n;let a;
  if(r==null)a=`${name} 학생이 이번 주 수업에 성실하게 참여했어요.`;
  else if(r>=90)a=`${name} 학생이 이번 주 배운 개념을 정확하게 이해하고 문제에 잘 적용했어요. 꾸준히 집중하는 모습이 아주 훌륭해요.`;
  else if(r>=75)a=`${name} 학생이 이번 주 핵심 개념을 잘 이해하고 있어요. 아래 개념을 한 번 더 확인하면 더욱 단단해질 거예요.`;
  else if(r>=55)a=`${name} 학생이 새로운 개념을 차근차근 익혀 가고 있어요. 수업에서 함께 짚은 개념을 복습하면 빠르게 성장할 거예요.`;
  else a=`${name} 학생이 어려운 개념에도 끝까지 도전했어요. 수업 시간에 다시 짚어 주며 자신감을 키워 가고 있어요.`;
- if(n>=3)a+=` 이번 주 ${n}번의 수업 체크에 모두 참여했어요.`;return a}
-function weeks(R){const W={};R.forEach(r=>{const k=monday(r.date);(W[k]=W[k]||[]).push(r)});
+ if(n>=3)a+=` 이번 주 ${n}번의 수업 체크에 모두 참여했어요.`;if(ws.rn)a+=` 웹 학습·테스트도 ${ws.rn}건 꾸준히 해냈어요.`;return a}
+function weeks(R,RC){RC=RC||[];const W={};R.forEach(r=>{const k=monday(r.date);(W[k]=W[k]||[]).push(r)});RC.forEach(r=>{const k=monday(r.date);W[k]=W[k]||[]});
  return Object.keys(W).sort().reverse().map(k=>{const L=W[k],mo=L.reduce((s,r)=>s+(+r.mcOk||0),0),mt=L.reduce((s,r)=>s+(+r.mcTot||0),0);
   const e=new Date(k+"T00:00:00Z");e.setUTCDate(e.getUTCDate()+6);
   const units=[...new Set(L.map(r=>{const u=unitOf(r);return (META[r.app]?META[r.app].lab:"")+" U"+r.unit+(u?" "+u.t:"")}))];
@@ -77,10 +81,11 @@ function weeks(R){const W={};R.forEach(r=>{const k=monday(r.date);(W[k]=W[k]||[]
   const rc={};L.forEach(r=>{const c=wrongMC(r).length;if(c){const t=(unitOf(r)||{}).t||("U"+r.unit);rc[t]=(rc[t]||0)+c}});
   const rev=Object.entries(rc).map(([t,c])=>t+" (객관식 "+c+"문항 다시 보기)");
   const sf={};L.forEach(r=>{const s=selfE(r.self);if(s)sf[s]=(sf[s]||0)+1});
-  return {k,end:e.toISOString().slice(0,10),L,n:L.length,rate:pct(mo,mt),mo,mt,units,good:[...new Set(good)],rev,sf}})}
+  const RW=RC.filter(r=>monday(r.date)===k&&!isTrain(r)),rs=RW.filter(r=>!isSA(r)&&+r.total>0),ro=rs.reduce((a,r)=>a+(+r.score||0),0),rt=rs.reduce((a,r)=>a+(+r.total||0),0);
+  return {k,end:e.toISOString().slice(0,10),L,n:L.length,rn:RW.length,rrate:pct(ro,rt),rate:pct(mo,mt),mo,mt,units,good:[...new Set(good)],rev,sf}})}
 
 /* ── 화면 ── */
-function loginView(msg){app.innerHTML=`<div class="card"><h1>우리 아이 수업 리포트</h1><p class="muted">중등부 문법 수업 시간마다 푼 <b>수업 체크(OMR)</b> 결과와 주간 분석을 볼 수 있어요.</p>
+function loginView(msg){app.innerHTML=`<div class="card"><h1>우리 아이 수업 리포트</h1><p class="muted">수업 시간마다 푼 <b>수업 체크(OMR)</b>, 모의고사·숙제·웹 테스트 결과와 주간 분석을 볼 수 있어요.</p>
  <input id="nm" placeholder="학생 이름 (예: 홍길동)" autocomplete="off"><input id="cd" type="tel" inputmode="numeric" maxlength="4" placeholder="학부모님 휴대폰 뒷번호 4자리">
  <button class="btn" id="go" style="width:100%">리포트 보기</button><div class="err" id="er">${esc(msg||"")}</div>
  <p class="muted">한 번 확인하면 이 휴대폰에서는 다음부터 바로 보여요.</p></div>
@@ -93,10 +98,10 @@ function loginView(msg){app.innerHTML=`<div class="card"><h1>우리 아이 수�
  $("#go").onclick=go;$("#cd").onkeydown=e=>{if(e.key==="Enter")go()}}
 async function load(){let s=null;try{s=JSON.parse(LS.get(KEY)||"null")}catch(e){}if(!s)return loginView();
  app.innerHTML=`<div class="card muted">불러오는 중…</div>`;
- try{const d=await jsonp({action:"report",token:s.token});if(!d.ok){if(d.relogin)LS.set(KEY,null);return loginView(d.msg)}studentView(d.name,d.rows,false,()=>{LS.set(KEY,null);loginView()})}
+ try{const d=await jsonp({action:"report",token:s.token});if(!d.ok){if(d.relogin)LS.set(KEY,null);return loginView(d.msg)}studentView(d.name,d.rows,false,()=>{LS.set(KEY,null);loginView()},d.recs)}
  catch(e){app.innerHTML=`<div class="card">연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.<br><br><button class="btn gh sm" onclick="load()">다시 시도</button></div>`}}
 
-function studentView(name,rows,teacher,back){const R=prep(rows),W=weeks(R);
+function studentView(name,rows,teacher,back,recs){recs=(recs||[]).slice().sort((a,b)=>a.ts<b.ts?1:-1);const RC=teacher?recs:recs.filter(r=>!isTrain(r));const R=prep(rows),W=weeks(R,RC);
  const mo=R.reduce((s,r)=>s+(+r.mcOk||0),0),mt=R.reduce((s,r)=>s+(+r.mcTot||0),0);
  const R4=R.filter(r=>r.date>=new Date(Date.now()-28*864e5).toISOString().slice(0,10)),r4=pct(R4.reduce((s,r)=>s+(+r.mcOk||0),0),R4.reduce((s,r)=>s+(+r.mcTot||0),0));
  const sf={};R.forEach(r=>{const e=selfE(r.self);if(e)sf[e]=(sf[e]||0)+1});
@@ -105,9 +110,9 @@ function studentView(name,rows,teacher,back){const R=prep(rows),W=weeks(R);
  <div class="np"><button class="btn gh sm" id="pr">🖨 인쇄</button> <button class="btn gh sm" id="bk">${teacher?"← 목록":"로그아웃"}</button></div></div>
  ${R.length?`<div class="stats"><div class="st"><b>${R.length}</b><span>수업 체크 횟수</span></div><div class="st"><b>${r4==null?"-":r4+"%"}</b><span>최근 4주 객관식 정답률</span></div><div class="st"><b>${["😀","🙂","😥"].filter(e=>sf[e]).map(e=>`<span style="font-size:15px">${e}${sf[e]}</span>`).join(" ")||"-"}</b><span>스스로 체크한 이해도</span></div></div>
  <h2 style="margin-top:16px">수업별 객관식 정답률</h2><div class="bars">${tr.map(r=>{const p=pct(r.mcOk,r.mcTot);return `<div class="bar"><em>${p==null?"":p}</em><i style="height:${p==null?2:Math.max(4,p)}%"></i><small>${md(r.date)}</small></div>`}).join("")}</div>`
- :`<p class="muted">아직 수업 체크 기록이 없어요. 수업 시간에 OMR을 제출하면 여기에 쌓여요.</p>`}</div>
+ :`<p class="muted">아직 수업 체크 기록이 없어요. 수업 시간에 OMR을 제출하면 여기에 쌓여요.</p>`}${RC.length?`<p class="muted" style="margin-top:10px">📚 시험·숙제·웹 테스트 기록 <b>${RC.length}건</b> (아래에서 확인)</p>`:""}</div>
  ${W.length?`<h2 style="margin:18px 4px 10px">📅 주간 리포트</h2>`+W.map(w=>`<div class="wk"><h3>${md(w.k)} ~ ${md(w.end)} 주간 리포트</h3>
-  <div class="muted">수업 체크 ${w.n}회 · 객관식 정답률 <b style="color:var(--nv)">${w.rate==null?"-":w.rate+"%"}</b> (${w.mo}/${w.mt}) · 이해도 ${Object.entries(w.sf).map(([e,c])=>e+c).join(" ")||"-"}</div>
+  <div class="muted">${w.n?`수업 체크 ${w.n}회 · 객관식 정답률 <b style="color:var(--nv)">${w.rate==null?"-":w.rate+"%"}</b> (${w.mo}/${w.mt}) · 이해도 ${Object.entries(w.sf).map(([e,c])=>e+c).join(" ")||"-"}`:"수업 체크 기록 없음"}${w.rn?`<br>📚 시험·숙제·웹 테스트 ${w.rn}건${w.rrate!=null?` · 평균 정답률 <b style="color:var(--nv)">${w.rrate}%</b>`:""}`:""}</div>
   <div class="chips" style="margin-top:6px">${w.units.map(u=>`<span>${esc(u)}</span>`).join("")}</div>
   ${w.good.length?`<div style="margin-top:8px;font-size:14px">👍 <b>객관식 모두 정답</b>: ${w.good.map(esc).join(", ")}</div>`:""}
   ${w.rev.length?`<div style="margin-top:6px;font-size:14px">📌 <b>한 번 더 볼 개념</b></div><ul class="pt">${w.rev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
@@ -117,7 +122,10 @@ function studentView(name,rows,teacher,back){const R=prep(rows),W=weeks(R);
   <div class="muted">객관식 ${r.mcOk}/${r.mcTot}${r.saTot?` · 서술형 ${teacher?r.saOk+"/"+r.saTot:r.saTot+"문항 연습"}`:""}${r.re?` · 다시 제출 ${r.re}회`:""}</div>
   <div class="ox">${(r.ans||[]).map(a=>a[1]==="m"?`<i class="${a[3]?"o":"x"}">${a[0]}</i>`:`<i class="w ${teacher?(a[3]?"o":"x"):""}" title="서술형">${a[0]}</i>`).join("")}</div>
   ${teacher&&wm.length?`<div class="det">${wm.map(w=>`${w.n}번 — ${esc(w.it?w.it[1]:"")}`).join("<br>")}</div>`:""}
-  ${teacher?`<details class="det"><summary>답안 자세히</summary>${(r.ans||[]).map(a=>{const it=u&&u.b[a[0]-1];return `${a[0]}번 ${a[3]?"⭕":"❌"} 학생: ${esc(a[1]==="m"?(a[2]?"①②③④⑤"[a[2]-1]:"무응답"):(a[2]||"무응답"))} · 정답: ${esc(it?it[3]:"")}`}).join("<br>")}</details>`:""}</div>`}).join("")}</div>`:""}`;
+  ${teacher?`<details class="det"><summary>답안 자세히</summary>${(r.ans||[]).map(a=>{const it=u&&u.b[a[0]-1];return `${a[0]}번 ${a[3]?"⭕":"❌"} 학생: ${esc(a[1]==="m"?(a[2]?"①②③④⑤"[a[2]-1]:"무응답"):(a[2]||"무응답"))} · 정답: ${esc(it?it[3]:"")}`}).join("<br>")}</details>`:""}</div>`}).join("")}</div>`:""}
+ ${RC.length?`<div class="card"><h2>📚 시험·숙제·웹 테스트 기록</h2>${RC.map(r=>`<div class="ls"><div class="h"><b>${md(r.date)} · ${esc(r.title||r.unit||r.cat)}</b><span style="white-space:nowrap;font-weight:800;color:var(--nv)">${esc(recScore(r,teacher))}</span></div>
+  <div class="muted">${esc([r.cat,r.attempt].filter(Boolean).join(" · "))}${r.wrong&&r.wrong!=="없음"&&!(isSA(r)&&!teacher)?` · 틀린 번호: ${esc(r.wrong)}`:(r.wrong==="없음"?" · 모두 정답 🎉":"")}</div>
+  ${teacher&&r.detail?`<details class="det"><summary>오답 상세</summary>${esc(r.detail)}</details>`:""}</div>`).join("")}</div>`:""}`;
  $("#bk").onclick=back;$("#pr").onclick=()=>print();scrollTo(0,0)}
 
 /* ── 선생님 보기 ── */
@@ -127,26 +135,28 @@ function teacherLogin(msg){app.innerHTML=`<div class="card"><h1>선생님 보기
   try{const d=await jsonp({action:"all",pin});if(!d.ok)return teacherLogin(d.msg);try{sessionStorage.setItem("ms_pin",pin)}catch(e){}TD=d;teacherView()}catch(e){$("#er").textContent="연결 오류 — 잠시 후 다시"}};
  $("#go").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()}}
 let tv="st",twk=null;
-function teacherView(){const R=prep(TD.rows),by={};R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));
- const wks=[...new Set(R.map(r=>monday(r.date)))].sort().reverse();if(!twk||!wks.includes(twk))twk=wks[0]||null;
+function teacherView(){const R=prep(TD.rows),by={},RCA=TD.recs||[];R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));RCA.forEach(r=>{by[r.name]=by[r.name]||[]});
+ const wks=[...new Set(R.map(r=>monday(r.date)).concat(RCA.map(r=>monday(r.date))))].sort().reverse();if(!twk||!wks.includes(twk))twk=wks[0]||null;
  const RW=R.filter(r=>monday(r.date)===twk);
- const head=`<div class="card"><h1>중등 수업 체크 · 선생님 보기</h1><div class="tabs np"><button data-v="st" class="${tv==="st"?"on":""}">학생별</button><button data-v="cc" class="${tv==="cc"?"on":""}">개념별 오답 TOP</button><button data-v="dy" class="${tv==="dy"?"on":""}">날짜별</button></div>
+ const head=`<div class="card"><h1>중등 수업 체크 · 선생님 보기</h1><div class="tabs np"><button data-v="st" class="${tv==="st"?"on":""}">학생별</button><button data-v="cc" class="${tv==="cc"?"on":""}">개념별 오답 TOP</button><button data-v="dy" class="${tv==="dy"?"on":""}">날짜별</button><button data-v="rc" class="${tv==="rc"?"on":""}">시험·숙제 기록</button></div>
  <div class="muted">주간 선택 <select id="wk">${wks.map(w=>`<option value="${w}" ${w===twk?"selected":""}>${md(w)} 주</option>`).join("")}</select> · 전체 기록 ${R.length}건 · <button class="btn gh sm np" id="rf">새로고침</button></div></div>`;
  let body="";
  if(tv==="st"){const names=Object.keys(by).sort();
-  body=`<div class="card"><h2>학생별 (${md(twk||"2026-01-01")} 주)</h2><table><tr><th>이름</th><th>이번 주</th><th>객관식</th><th>이해도</th><th>전체</th></tr>${names.map(n=>{const w=by[n].filter(r=>monday(r.date)===twk),mo=w.reduce((s,r)=>s+(+r.mcOk||0),0),mt=w.reduce((s,r)=>s+(+r.mcTot||0),0);
-   return `<tr class="cl" data-n="${esc(n)}"><td><b>${esc(n)}</b></td><td>${w.length}회</td><td>${mt?pct(mo,mt)+"%":"-"}</td><td>${w.map(r=>selfE(r.self)).join("")}</td><td>${by[n].length}회</td></tr>`}).join("")}</table>
+  body=`<div class="card"><h2>학생별 (${md(twk||"2026-01-01")} 주)</h2><table><tr><th>이름</th><th>수업 체크</th><th>객관식</th><th>이해도</th><th>시험·숙제</th><th>전체</th></tr>${names.map(n=>{const w=by[n].filter(r=>monday(r.date)===twk),mo=w.reduce((s,r)=>s+(+r.mcOk||0),0),mt=w.reduce((s,r)=>s+(+r.mcTot||0),0);
+   return `<tr class="cl" data-n="${esc(n)}"><td><b>${esc(n)}</b></td><td>${w.length}회</td><td>${mt?pct(mo,mt)+"%":"-"}</td><td>${w.map(r=>selfE(r.self)).join("")}</td><td>${RCA.filter(r=>r.name===n&&monday(r.date)===twk&&!isTrain(r)).length}건</td><td>${by[n].length}회</td></tr>`}).join("")}</table>
   ${TD.students?`<p class="muted">이번 주 기록 없는 학생: ${TD.students.map(s=>s.name).filter(n=>!RW.some(r=>r.name===n)).join(", ")||"없음"}</p>`:""}</div>`}
  else if(tv==="cc"){const C={};RW.forEach(r=>(r.ans||[]).forEach(a=>{const u=unitOf(r),it=u&&u.b[a[0]-1];const k=r.app+"|"+r.unit+"|"+a[0];C[k]=C[k]||{u:(META[r.app]||{}).lab+" U"+r.unit+" "+(u?u.t:""),n:a[0],it,ok:0,t:0,who:[]};C[k].t++;if(a[3])C[k].ok++;else C[k].who.push(r.name)}));
   const L=Object.values(C).filter(c=>c.t>c.ok).sort((a,b)=>(a.ok/a.t)-(b.ok/b.t)).slice(0,20);
   body=`<div class="card"><h2>개념별 오답 TOP (${md(twk||"2026-01-01")} 주)</h2>${L.length?`<table><tr><th>문항</th><th>정답률</th><th>틀린 학생</th></tr>${L.map(c=>`<tr><td><b>${esc(c.u)} · ${c.n}번</b><div class="muted">${esc(c.it?c.it[1]:"")}</div></td><td>${pct(c.ok,c.t)}%</td><td>${c.who.map(esc).join(", ")}</td></tr>`).join("")}</table>`:`<p class="muted">이번 주 틀린 문항이 없어요.</p>`}</div>`}
+ else if(tv==="rc"){const L=RCA.filter(r=>monday(r.date)===twk).sort((a,b)=>a.ts<b.ts?1:-1);
+  body=`<div class="card"><h2>시험·숙제·웹 테스트 (${md(twk||"2026-01-01")} 주) · ${L.length}건</h2>${L.length?`<table><tr><th>날짜</th><th>이름</th><th>자료</th><th>점수</th><th>틀린 번호</th></tr>${L.map(r=>`<tr class="cl" data-n="${esc(r.name)}"><td>${md(r.date)}</td><td>${esc(r.name)}</td><td>${esc(r.title||r.cat)}<div class="muted">${esc(r.cat||"")}</div></td><td>${esc(recScore(r,true))}</td><td class="muted">${esc(r.wrong||"")}</td></tr>`).join("")}</table>`:`<p class="muted">이번 주 기록이 없어요.</p>`}</div>`}
  else{const D={};RW.forEach(r=>(D[r.date]=D[r.date]||[]).push(r));
   body=Object.keys(D).sort().reverse().map(d=>`<div class="card"><h2>${md(d)}</h2><table><tr><th>이름</th><th>단원</th><th>객관식</th><th>서술형</th><th>이해도</th></tr>${D[d].map(r=>`<tr class="cl" data-n="${esc(r.name)}"><td>${esc(r.name)}</td><td>${esc((META[r.app]||{}).lab||"")} U${r.unit}</td><td>${r.mcOk}/${r.mcTot}</td><td>${r.saTot?r.saOk+"/"+r.saTot:"-"}</td><td>${selfE(r.self)}</td></tr>`).join("")}</table></div>`).join("")||`<div class="card muted">기록 없음</div>`}
  app.innerHTML=head+body;
  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{tv=b.dataset.v;teacherView()});
  $("#wk").onchange=e=>{twk=e.target.value;teacherView()};
  $("#rf").onclick=async()=>{let pin="";try{pin=sessionStorage.getItem("ms_pin")||""}catch(e){}const d=await jsonp({action:"all",pin});if(d.ok){TD=d;teacherView()}};
- app.querySelectorAll("tr.cl").forEach(t=>t.onclick=()=>studentView(t.dataset.n,TD.rows.filter(r=>r.name===t.dataset.n),true,teacherView))}
+ app.querySelectorAll("tr.cl").forEach(t=>t.onclick=()=>studentView(t.dataset.n,TD.rows.filter(r=>r.name===t.dataset.n),true,teacherView,RCA.filter(r=>r.name===t.dataset.n)))}
 
 /* ── 미리보기용 예시 데이터 (?demo=1) ── */
 function demo(){const rows=[],ds=["2026-12-08","2026-12-10","2026-12-15","2026-12-17","2026-12-22"],names=["김스텔라","이하늘","박지민"];
@@ -155,6 +165,7 @@ function demo(){const rows=[],ds=["2026-12-08","2026-12-10","2026-12-15","2026-1
   rows.push({ts:d+"T07:"+(10+ni)+":00Z",date:d,name:n,app,unit,title:u.t,score:ans.filter(a=>a[3]).length,total:ans.length,mcOk:mi.filter(a=>a[3]).length,mcTot:mi.length,saOk:si.filter(a=>a[3]).length,saTot:si.length,self:["😀 완벽 이해","🙂 조금 헷갈림","😀 완벽 이해","😥 어려워요"][(i+ni)%4],attempt:"첫 제출",min:6,ans})}));
  return rows}
 
-if(P.get("demo")){const rows=demo();P.get("t")?(TD={rows,students:[{name:"김스텔라"},{name:"이하늘"},{name:"박지민"},{name:"최바다"}]},teacherView()):studentView("김스텔라",rows.filter(r=>r.name==="김스텔라"),false,()=>loginView())}
+function demoRecs(){return [{ts:"2026-12-21T09:00:00Z",date:"2026-12-21",name:"김스텔라",page:"mock_omr.html",cat:"모의고사",title:"중2 동아(윤정미) 8과 실전 모의고사 (심화)",attempt:"첫 응시",score:17,total:20,wrong:"3번, 11번, 14번",detail:"[MOCK] 객관식 17/20 · 서술형 선생님 채점 대기"},{ts:"2026-12-16T09:00:00Z",date:"2026-12-16",name:"김스텔라",page:"m3_grammar.html",cat:"중3 문법",title:"중3 문법 U3 사역동사",attempt:"첫 응시",score:13,total:15,wrong:"4번, 12번"},{ts:"2026-12-15T09:00:00Z",date:"2026-12-15",name:"이하늘",page:"m8_memtest.html",cat:"8과 암기테스트",title:"8과 본문 암기 테스트",attempt:"첫 응시",score:9,total:10,wrong:"2번"}]}
+if(P.get("demo")){const rows=demo(),rc=demoRecs();P.get("t")?(TD={rows,recs:rc,students:[{name:"김스텔라"},{name:"이하늘"},{name:"박지민"},{name:"최바다"}]},teacherView()):studentView("김스텔라",rows.filter(r=>r.name==="김스텔라"),false,()=>loginView(),rc.filter(r=>r.name==="김스텔라"))}
 else if(P.get("t"))teacherLogin();else load();
 </script></body></html>

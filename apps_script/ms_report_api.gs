@@ -14,12 +14,13 @@
  */
 var STUDENT_DS = '303f4df0-1d56-802c-b2d9-000b3b3f9211';   // 노션 학생DB
 var GRADES = ['중1', '중2', '중3', '고1'];
-var SH_OMR = '수업OMR', SH_ST = '학생', SH_ST2 = '학생_수동';
+var SH_OMR = '수업OMR', SH_ST = '학생', SH_ST2 = '학생_수동', SH_REC = '기록';
+var REC_HEAD = ['제출시각', '날짜', '이름', '앱', '분류', '교재/단원', 'DAY', '제목', '응시', '점수', '문항수', '틀린번호', '오답상세', '소요분'];
 var OMR_HEAD = ['제출시각', '날짜', '이름', '앱', '단원', '단원명', '점수', '문항수', '객관식맞음', '객관식수', '서술형맞음', '서술형수', '이해도', '응시', '소요분', '답안JSON'];
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
-  [[SH_OMR, OMR_HEAD], [SH_ST, ['이름', '학부모번호뒤4', '학년', '동기화시각']], [SH_ST2, ['이름', '학부모번호뒤4', '학년', '(노션에 없거나 번호가 다른 학생을 직접 적어요)']]].forEach(function (a) {
+  [[SH_OMR, OMR_HEAD], [SH_REC, REC_HEAD], [SH_ST, ['이름', '학부모번호뒤4', '학년', '동기화시각']], [SH_ST2, ['이름', '학부모번호뒤4', '학년', '(노션에 없거나 번호가 다른 학생을 직접 적어요)']]].forEach(function (a) {
     var s = ss.getSheetByName(a[0]) || ss.insertSheet(a[0]);
     if (s.getLastRow() === 0) { s.appendRow(a[1]); s.setFrozenRows(1); }
   });
@@ -62,6 +63,7 @@ function syncStudents() {
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return txt('bad'); }
+  if (d.kind === 'rec' && d.name) return saveRec(d);
   if (d.kind !== 'omr' || !/^(m3g|m2y)$/.test(d.app) || !d.name) return txt('bad');
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -72,6 +74,29 @@ function doPost(e) {
       clip(d.self, 20), clip(d.attempt, 20), +d.minutes || 0, clip(JSON.stringify(d.answers || []), 4000)]);
   } finally { lock.releaseLock(); }
   return txt('ok');
+}
+
+/* ── 다른 중등 앱(모의고사 OMR·숙제·학습지·미니테스트 등) 기록 저장 ── */
+function saveRec(d) {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(SH_REC);
+  if (!sh) { sh = ss.insertSheet(SH_REC); sh.appendRow(REC_HEAD); sh.setFrozenRows(1); }
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ts = d.timestamp ? new Date(d.timestamp) : new Date(); if (isNaN(ts)) ts = new Date();
+    sh.appendRow([ts, Utilities.formatDate(ts, 'Asia/Seoul', 'yyyy-MM-dd'), clip(d.name, 20), clip(d.page, 60), clip(d.cat, 40), clip(d.unit, 60), d.day == null ? '' : d.day,
+      clip(d.title, 120), clip(d.attempt, 30), d.score == null ? '' : +d.score, d.total == null ? '' : +d.total, clip(d.wrongNums, 300), clip(d.wrongDetail, 1500), +d.minutes || 0]);
+  } finally { lock.releaseLock(); }
+  return txt('ok');
+}
+function recs(filterName, withDetail) {
+  var s = SpreadsheetApp.getActive().getSheetByName(SH_REC); if (!s || s.getLastRow() < 2) return [];
+  return s.getRange(2, 1, s.getLastRow() - 1, REC_HEAD.length).getValues()
+    .filter(function (r) { return !filterName || norm(r[2]) === filterName; })
+    .map(function (r) {
+      var o = { ts: new Date(r[0]).toISOString(), date: ymd(r[1], r[0]), name: r[2], page: r[3], cat: r[4], unit: r[5], day: r[6], title: r[7], attempt: r[8], score: r[9], total: r[10], wrong: r[11], min: r[13] };
+      if (withDetail) o.detail = r[12];
+      return o;
+    });
 }
 
 /* ── 학부모·원장 조회 (JSONP) ── */
@@ -89,6 +114,7 @@ function doGet(e) {
 }
 
 function norm(n) { return String(n || '').replace(/\s+/g, ''); }
+function ymd(v, ts) { var d = v instanceof Date ? v : (ts instanceof Date ? ts : null); if (d && !/^\d{4}-\d{2}-\d{2}/.test(String(v))) return Utilities.formatDate(d, 'Asia/Seoul', 'yyyy-MM-dd'); return String(v).slice(0, 10); }
 function clip(v, n) { return String(v == null ? '' : v).slice(0, n); }
 function txt(s) { return ContentService.createTextOutput(s); }
 function students() {
@@ -121,7 +147,7 @@ function rows(filterName) {
     .filter(function (r) { return !filterName || norm(r[2]) === filterName; })
     .map(function (r) {
       var a = []; try { a = JSON.parse(r[15] || '[]'); } catch (x) { }
-      return { ts: new Date(r[0]).toISOString(), date: String(r[1]).slice(0, 10), name: r[2], app: r[3], unit: r[4], title: r[5], score: r[6], total: r[7], mcOk: r[8], mcTot: r[9], saOk: r[10], saTot: r[11], self: r[12], attempt: r[13], min: r[14], ans: a };
+      return { ts: new Date(r[0]).toISOString(), date: ymd(r[1], r[0]), name: r[2], app: r[3], unit: r[4], title: r[5], score: r[6], total: r[7], mcOk: r[8], mcTot: r[9], saOk: r[10], saTot: r[11], self: r[12], attempt: r[13], min: r[14], ans: a };
     });
 }
 function report(token) {
@@ -129,10 +155,10 @@ function report(token) {
   var base = Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString('UTF-8');
   if (sign(base) !== p[1] || +base.split('|')[1] < Date.now()) return { ok: false, relogin: true, msg: '다시 로그인해 주세요.' };
   var name = base.split('|')[0];
-  return { ok: true, name: name, rows: rows(norm(name)) };
+  return { ok: true, name: name, rows: rows(norm(name)), recs: recs(norm(name), false) };
 }
 function all(pin) {
   var P = PropertiesService.getScriptProperties().getProperty('TEACHER_PIN');
   if (!P || String(pin) !== String(P)) return { ok: false, msg: '선생님 비밀번호가 맞지 않아요.' };
-  return { ok: true, rows: rows(null), students: students().map(function (s) { return { name: s.name, grade: s.grade }; }) };
+  return { ok: true, rows: rows(null), recs: recs(null, true), students: students().map(function (s) { return { name: s.name, grade: s.grade }; }) };
 }
