@@ -103,31 +103,30 @@ section.on{display:block}
 <div class="foot">Made by 스텔라원장 · 잉글리시아이스텔라 영어전문 사하힐스점</div>
 
 <script>
-let rate=0.9, voice=null, busy=false;
-function pickVoice(){
-  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
-  const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Ava","Allison"];
-  for(const p of pref){const f=vs.find(v=>v.name.includes(p));if(f)return f}
-  return vs[0]||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang))||null;
-}
-speechSynthesis.onvoiceschanged=()=>{voice=pickVoice()};
-voice=pickVoice();
+const MAP={"Hello! What would you like?": "hello_what_would_you_like", "Can I have some juice, please?": "can_i_have_some_juice_please", "Can I have some water, please?": "can_i_have_some_water_please", "Can I have some bread, please?": "can_i_have_some_bread_please", "Here you are!": "here_you_are", "Thank you!": "thank_you", "Hi! I'm Minji.": "hi_i_m_minji", "Nice to meet you!": "nice_to_meet_you", "What's your name?": "what_s_your_name", "My name is Anna.": "my_name_is_anna", "Where are you from?": "where_are_you_from", "I'm from the Philippines.": "i_m_from_the_philippines", "Do you like Korea?": "do_you_like_korea", "Yes, I love it!": "yes_i_love_it", "What's your favorite Korean food?": "what_s_your_favorite_korean_food", "I like tteokbokki.": "i_like_tteokbokki", "What's your hobby?": "what_s_your_hobby", "I like dancing.": "i_like_dancing", "Have you been to Haeundae?": "have_you_been_to_haeundae", "Not yet!": "not_yet", "You should go!": "you_should_go", "Thank you! Bye!": "thank_you_bye", "See you again!": "see_you_again"};
+let slow=false, cur=null, curBtn=null;
+const player=new Audio(); player.preload='auto';
+function clean(t){return t.replace(/\s+/g,' ').trim()}
+function stopAll(){player.pause();if(curBtn)curBtn.classList.remove('now');curBtn=null;try{speechSynthesis.cancel()}catch(e){}}
+function ttsFallback(text){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=slow?0.65:0.9;u.onend=u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}
 function say(text,btn){
+  text=clean(text);
   return new Promise(res=>{
-    const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' ').trim());
-    u.lang="en-US";u.rate=rate;if(voice)u.voice=voice;
-    document.querySelectorAll('.play.now').forEach(b=>b.classList.remove('now'));
-    if(btn)btn.classList.add('now');
-    u.onend=u.onerror=()=>{if(btn)btn.classList.remove('now');res()};
-    speechSynthesis.speak(u);
+    if(curBtn)curBtn.classList.remove('now');
+    curBtn=btn||null; if(btn)btn.classList.add('now');
+    const done=()=>{if(btn)btn.classList.remove('now');player.onended=player.onerror=null;res()};
+    const slug=MAP[text];
+    if(!slug){ttsFallback(text).then(done);return}
+    player.src='cafeday_audio/'+slug+(slow?'_slow':'')+'.mp3';
+    player.onended=done;
+    player.onerror=()=>{ttsFallback(text).then(done)};
+    const pr=player.play(); if(pr&&pr.catch)pr.catch(()=>{ttsFallback(text).then(done)});
   });
 }
-document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
-  speechSynthesis.cancel();say(b.parentElement.querySelector('.en').textContent,b);
-});
-document.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>{speechSynthesis.cancel();say(b.dataset.say)});
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{stopAll();say(b.parentElement.querySelector('.en').textContent,b)});
+document.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>{stopAll();say(b.dataset.say)});
 document.querySelectorAll('.all').forEach(b=>b.onclick=async()=>{
-  speechSynthesis.cancel();
+  stopAll();
   for(const p of b.parentElement.querySelectorAll('.play')){
     await say(p.parentElement.querySelector('.en').textContent,p);
     await new Promise(r=>setTimeout(r,700));
@@ -136,11 +135,11 @@ document.querySelectorAll('.all').forEach(b=>b.onclick=async()=>{
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button,section').forEach(e=>e.classList.remove('on'));
   b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
-  history.replaceState(null,'','#'+b.dataset.t);speechSynthesis.cancel();
+  history.replaceState(null,'','#'+b.dataset.t);stopAll();
 });
 document.querySelectorAll('.speed button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.speed button').forEach(e=>e.classList.remove('on'));
-  b.classList.add('on');rate=+b.dataset.r;
+  b.classList.add('on');slow=b.dataset.r!=='0.9';
 });
 if(location.hash==='#meet')document.querySelector('[data-t=meet]').click();
 </script>
