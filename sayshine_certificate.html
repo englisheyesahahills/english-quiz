@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 수료증 만들기</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<!-- SAY & SHINE · 제작: 스텔라원장 · 유학생 강사양성 수료증 (판매자용). 입력한 이름은 이 기기 브라우저에만 저장됩니다. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",sans-serif;background:#FFF8E7;color:#1E2A5A}
+.hero{background:#1E2A5A;color:#fff;text-align:center;padding:22px 16px 18px}
+.hero img{width:64px;height:64px;border-radius:50%;background:#fff;padding:4px}
+.logo{font-family:Lexend,sans-serif;font-weight:800;font-size:34px;letter-spacing:1px;margin-top:4px}
+.logo span{color:#FFC83D}.hero p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:1120px;margin:0 auto;padding:14px}
+.panel{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 #e2d9c8;margin-bottom:14px}
+.panel h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:700;gap:4px}
+input,select{font:15px "Noto Sans KR",sans-serif;padding:8px 10px;border:1.5px solid #d9d2c2;border-radius:10px;background:#fff;color:#1E2A5A}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:700 15px "Noto Sans KR",sans-serif;background:#1E2A5A;color:#fff;cursor:pointer}
+.btn.y{background:#FFC83D;color:#1E2A5A}.btn.lt{background:#eef0f6;color:#1E2A5A}.btn.c{background:#FF7A59}
+.note{background:#FFF1C2;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:10px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}th,td{border:1px solid #e3dccd;padding:6px 8px;text-align:left}th{background:#FFF8E7}
+td button{border:0;background:#eef0f6;border-radius:8px;padding:4px 8px;cursor:pointer;font-size:12px}
+#preview{display:flex;flex-direction:column;align-items:center;gap:18px}
+.scale{width:100%;overflow:auto}
+/* ===== 수료증 (A4 가로 297×210mm) ===== */
+.cert{width:297mm;height:210mm;background:#FFF8E7;position:relative;overflow:hidden;margin:0 auto;box-shadow:0 6px 18px rgba(30,42,90,.18);font-family:"Noto Sans KR",sans-serif;color:#1E2A5A}
+.cert .b1{position:absolute;inset:8mm;border:3.2mm solid #1E2A5A;border-radius:4mm}
+.cert .b2{position:absolute;inset:13.5mm;border:.8mm solid #FFC83D;border-radius:2.5mm}
+.cert .dot{position:absolute;width:52mm;height:52mm;border-radius:50%;background:#FFC83D;opacity:.22}
+.cert .dot.a{left:-14mm;top:-14mm}.cert .dot.b{right:-16mm;bottom:-16mm;background:#FF7A59;opacity:.18}
+.cert .in{position:absolute;inset:20mm 26mm 25mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert .top{display:flex;align-items:center;gap:4mm}
+.cert .top img{width:17mm;height:17mm;border-radius:50%;background:#fff;padding:.8mm;border:.6mm solid #FFC83D}
+.cert .brand{font-family:Lexend,sans-serif;font-weight:800;font-size:9mm;letter-spacing:.6mm}
+.cert .brand span{color:#FF7A59}
+.cert .tag{font-family:Lexend,sans-serif;font-size:3.4mm;letter-spacing:.5mm;opacity:.75;margin-top:1mm}
+.cert h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:17mm;letter-spacing:6mm;margin:5mm 0 0;padding-left:6mm}
+.cert.en h1{font-family:Lexend,sans-serif;font-weight:800;font-size:12.5mm;letter-spacing:1mm;padding-left:0}
+.cert .no{position:absolute;top:19mm;right:27mm;font-size:3.6mm;opacity:.8}
+.cert .name{font-family:"Noto Serif KR",serif;font-weight:900;font-size:12mm;margin:7mm 0 0;border-bottom:.7mm solid #FFC83D;padding:0 10mm 1.5mm;min-width:120mm}
+.cert.en .name{font-family:Lexend,sans-serif;font-weight:600}
+.cert .sub{font-size:4.2mm;margin-top:2.2mm;opacity:.85}
+.cert .body{font-size:5.4mm;line-height:1.75;margin-top:8mm;max-width:215mm}
+.cert .body b{color:#1E2A5A;background:linear-gradient(transparent 62%,#FFE39A 62%)}
+.cert .stages{display:flex;gap:2.2mm;margin-top:5mm;flex-wrap:wrap;justify-content:center}
+.cert .stages span{font-size:3.3mm;font-weight:700;background:#fff;border:.45mm solid #1E2A5A;border-radius:99mm;padding:1mm 3mm}
+.cert.en .stages span{font-size:3mm;padding:1mm 2.4mm}
+.cert .stages span:before{content:"✓ ";color:#FF7A59}
+.cert .foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+.cert .date{font-size:5mm;text-align:left}
+.cert .sign{position:relative;text-align:right;font-size:5.2mm;font-weight:700;padding-right:18mm}
+.cert .sign .who{font-size:6.2mm;font-weight:900}
+.cert .seal{position:absolute;right:0;top:-3mm;width:22mm;height:22mm;border-radius:50%;border:.9mm solid #FF7A59;color:#FF7A59;display:flex;align-items:center;justify-content:center;font:800 3.4mm/1.15 Lexend,sans-serif;text-align:center;transform:rotate(-12deg);opacity:.85;background:rgba(255,248,231,.4)}
+.cert .seal img{width:100%;height:100%;object-fit:contain}
+.cert .seal.img{border:0;transform:none;opacity:1;background:none}
+.cert .foot{position:relative}
+.cert .fine{position:absolute;left:0;right:0;bottom:-7.5mm;font-size:2.8mm;opacity:.6}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .hero,.panel,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  #preview{gap:0}
+  .scale{overflow:visible}
+  .cert{box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cert:last-child{page-break-after:auto;break-after:auto}
+}
+</style></head><body>
+<div class="hero"><img src="vocab_media/img/lumi.png" alt=""><div class="logo">SAY <span>&amp;</span> SHINE</div><p>강사양성 수료증 만들기 · 판매자용</p></div>
+<main>
+<div class="panel">
+ <h2>1. 수료생 정보</h2>
+ <div class="grid">
+  <label>이름 (한글 수료증)<input id="nameKo" placeholder="예: 응우옌 티 마이"></label>
+  <label>이름 (영어 수료증)<input id="nameEn" placeholder="예: Nguyen Thi Mai"></label>
+  <label>국적<input id="nation" placeholder="예: 베트남 / Vietnam"></label>
+  <label>과정<select id="course">
+    <option value="1A1B">파닉스 지도 과정 (PHONICS 1A·1B)</option>
+    <option value="1A">파닉스 지도 과정 (PHONICS 1A)</option>
+    <option value="1B">파닉스 지도 과정 (PHONICS 1B)</option>
+  </select></label>
+  <label>과정 시작일<input id="start" type="date"></label>
+  <label>수료일<input id="end" type="date"></label>
+  <label>수료 번호<input id="no" placeholder="SS-2027-001"></label>
+  <label>발급인 (서명 이름)<input id="issuer" value="스텔라원장"></label>
+  <label>발급인 (영어 수료증)<input id="issuerEn" placeholder="비우면 위 이름을 씀"></label>
+  <label>직인·서명 이미지 (선택)<input id="sealImg" type="file" accept="image/*"></label>
+  <label>만들 수료증<select id="mode">
+    <option value="both">한글 + 영어 (2장)</option>
+    <option value="ko">한글만</option>
+    <option value="en">영어만</option>
+  </select></label>
+ </div>
+ <div class="btns">
+  <button class="btn y" onclick="window.print()">🖨️ 인쇄 · PDF로 저장</button>
+  <button class="btn" onclick="saveRow()">📋 수료 명단에 저장</button>
+  <button class="btn lt" onclick="nextNo()">다음 수료 번호</button>
+ </div>
+ <div class="note">인쇄 창에서 <b>용지 A4 · 가로 · 여백 없음 · 배경 그래픽 켜기</b>를 고르세요. PDF로 저장하려면 대상을 'PDF로 저장'으로 바꾸면 됩니다.<br>
+ 수료증에는 '수료'라는 말만 씁니다. '자격증·인증·급수'는 민간자격 등록 없이 쓸 수 없어요. 수료증은 취업이나 비자를 보장하지 않습니다.</div>
+</div>
+
+<div class="panel">
+ <h2>2. 수료 명단 <span style="font-weight:400;font-size:13px">(이 기기 브라우저에만 저장돼요)</span></h2>
+ <table><thead><tr><th>수료 번호</th><th>이름</th><th>국적</th><th>과정</th><th>수료일</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="btns"><button class="btn lt" onclick="csv()">⬇️ 명단 CSV 내려받기</button></div>
+</div>
+
+<div id="preview"></div>
+</main>
+<script>
+var STAGES_KO=['오리엔테이션','기초 이론','발음·교실 영어','수업 참관','모의 수업','수료 평가'];
+var STAGES_EN=['Orientation','Foundations','Pronunciation & Class English','Class Observation','Mock Lessons','Final Review'];
+var COURSE={'1A1B':'PHONICS 1A·1B','1A':'PHONICS 1A','1B':'PHONICS 1B'};
+var $=function(id){return document.getElementById(id)};
+var sealURL='';
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function koDate(d){if(!d)return '20　　년　　월　　일';var p=d.split('-');return p[0]+'년 '+(+p[1])+'월 '+(+p[2])+'일'}
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function enDate(d){if(!d)return '________';var p=d.split('-');return MON[+p[1]-1]+' '+(+p[2])+', '+p[0]}
+function seal(){return sealURL?'<div class="seal img"><img src="'+sealURL+'" alt=""></div>':'<div class="seal">SAY<br>&amp;<br>SHINE</div>'}
+function frame(cls,inner,no){
+ return '<div class="scale"><div class="cert '+cls+'"><div class="dot a"></div><div class="dot b"></div><div class="b1"></div><div class="b2"></div>'+
+ (no?'<div class="no">'+esc(no)+'</div>':'')+
+ '<div class="in"><div class="top"><img src="vocab_media/img/lumi.png" alt=""><div><div class="brand">SAY <span>&amp;</span> SHINE</div><div class="tag">Every sound becomes a sentence.</div></div></div>'+inner+'</div></div></div>'}
+function ko(v){
+ var period=(v.start||v.end)?'과정 기간 '+koDate(v.start)+' ~ '+koDate(v.end):'';
+ return frame('ko',
+ '<h1>수료증</h1>'+
+ '<div class="name">'+(esc(v.nameKo)||'&nbsp;')+'</div>'+
+ '<div class="sub">'+(v.nation?'국적 '+esc(v.nation):'')+(v.nation&&period?' · ':'')+period+'</div>'+
+ '<div class="body">위 사람은 <b>SAY &amp; SHINE 파닉스 지도 과정 ('+COURSE[v.course]+')</b>의<br>여섯 단계를 모두 성실히 마쳤기에 이 수료증을 드립니다.</div>'+
+ '<div class="stages">'+STAGES_KO.map(function(s,i){return '<span>'+(i+1)+'. '+s+'</span>'}).join('')+'</div>'+
+ '<div class="foot"><div class="date">'+koDate(v.end)+'</div><div class="sign">SAY &amp; SHINE<br><span class="who">'+esc(v.issuer)+'</span>'+seal()+'</div>'+
+ '<div class="fine">이 수료증은 교육 과정을 마쳤음을 확인하며, 자격이나 취업·체류를 보장하지 않습니다.</div></div>', v.no)}
+function en(v){
+ var period=(v.start||v.end)?'Course period: '+enDate(v.start)+' – '+enDate(v.end):'';
+ var nat=v.nation?(v.nation.split('/').pop().trim()):'';
+ return frame('en',
+ '<h1>Certificate of Completion</h1>'+
+ '<div class="name">'+(esc(v.nameEn)||'&nbsp;')+'</div>'+
+ '<div class="sub">'+(nat?'Nationality: '+esc(nat):'')+(nat&&period?' · ':'')+period+'</div>'+
+ '<div class="body">This certificate is presented in recognition of completing all six stages of the<br><b>SAY &amp; SHINE Phonics Instruction Course ('+COURSE[v.course]+')</b>.</div>'+
+ '<div class="stages">'+STAGES_EN.map(function(s,i){return '<span>'+(i+1)+'. '+s+'</span>'}).join('')+'</div>'+
+ '<div class="foot"><div class="date">'+enDate(v.end)+'</div><div class="sign">SAY &amp; SHINE<br><span class="who">'+esc(v.issuerEn||v.issuer)+'</span>'+seal()+'</div>'+
+ '<div class="fine">This certificate confirms completion of a training course. It is not a qualification and does not guarantee employment or visa status.</div></div>', v.no)}
+function val(){var o={};['nameKo','nameEn','nation','course','start','end','no','issuer','issuerEn','mode'].forEach(function(k){o[k]=$(k).value.trim()});return o}
+function render(){var v=val();var h='';if(v.mode!=='en')h+=ko(v);if(v.mode!=='ko')h+=en(v);$('preview').innerHTML=h;fit();
+ localStorage.setItem('ss_cert_form',JSON.stringify({issuer:v.issuer,issuerEn:v.issuerEn,course:v.course,mode:v.mode,start:v.start}))}
+function fit(){var w=Math.min(document.querySelector('main').clientWidth-4,1123);var s=w/1123;
+ document.querySelectorAll('#preview .scale').forEach(function(el){var c=el.firstChild;if(s<1){c.style.transform='scale('+s+')';c.style.transformOrigin='top left';el.style.height=(794*s)+'px';el.style.width=(1123*s)+'px'}else{c.style.transform='';el.style.height='';el.style.width=''}})}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('#preview .cert').forEach(function(c){c.style.transform=''});document.querySelectorAll('#preview .scale').forEach(function(el){el.style.height='';el.style.width=''})});
+window.addEventListener('afterprint',fit);window.addEventListener('resize',fit);
+function list(){try{return JSON.parse(localStorage.getItem('ss_cert_list')||'[]')}catch(e){return[]}}
+function draw(){$('rows').innerHTML=list().map(function(r,i){return '<tr><td>'+esc(r.no)+'</td><td>'+esc(r.nameKo)+(r.nameEn?' / '+esc(r.nameEn):'')+'</td><td>'+esc(r.nation)+'</td><td>'+COURSE[r.course]+'</td><td>'+esc(r.end)+'</td><td><button onclick="load('+i+')">불러오기</button> <button onclick="del('+i+')">삭제</button></td></tr>'}).join('')||'<tr><td colspan="6" style="color:#8a92a6">아직 저장한 수료생이 없어요.</td></tr>'}
+function saveRow(){var v=val();if(!v.nameKo&&!v.nameEn){alert('이름을 적어 주세요.');return}var L=list();var i=L.findIndex(function(r){return v.no&&r.no===v.no});var r={no:v.no,nameKo:v.nameKo,nameEn:v.nameEn,nation:v.nation,course:v.course,start:v.start,end:v.end};if(i>=0)L[i]=r;else L.push(r);localStorage.setItem('ss_cert_list',JSON.stringify(L));draw()}
+function load(i){var r=list()[i];['no','nameKo','nameEn','nation','course','start','end'].forEach(function(k){$(k).value=r[k]||''});render();scrollTo(0,0)}
+function del(i){if(!confirm('명단에서 지울까요?'))return;var L=list();L.splice(i,1);localStorage.setItem('ss_cert_list',JSON.stringify(L));draw()}
+function nextNo(){var y=($('end').value||new Date().toISOString()).slice(0,4);var n=list().filter(function(r){return (r.no||'').indexOf('SS-'+y+'-')===0}).length+1;$('no').value='SS-'+y+'-'+String(n).padStart(3,'0');$('nameKo').value='';$('nameEn').value='';$('nation').value='';render()}
+function csv(){var L=list();var rows=[['수료 번호','이름(한글)','이름(영어)','국적','과정','시작일','수료일']].concat(L.map(function(r){return[r.no,r.nameKo,r.nameEn,r.nation,COURSE[r.course],r.start,r.end]}));
+ var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='sayshine_수료명단.csv';a.click()}
+$('sealImg').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){sealURL=r.result;render()};r.readAsDataURL(f)});
+document.querySelectorAll('.panel input,.panel select').forEach(function(el){el.addEventListener('input',render)});
+(function(){try{var s=JSON.parse(localStorage.getItem('ss_cert_form')||'{}');['issuer','issuerEn','course','mode','start'].forEach(function(k){if(s[k])$(k).value=s[k]})}catch(e){}
+ if(!$('end').value)$('end').value=new Date().toISOString().slice(0,10);if(!$('no').value)nextNo();render();draw()})();
+</script>
+</body></html>
