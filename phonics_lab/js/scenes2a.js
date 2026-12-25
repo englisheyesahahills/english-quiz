@@ -1,4 +1,4 @@
-/* SAY & SHINE PHONICS — LEVEL 2A scenes (short a · e · i word families)
+/* SAY & SHINE PHONICS — LEVEL 2A·2B scenes (short vowel word families)
    Loaded after scenes.js; only used when ?book=2a. 제작: 스텔라원장 */
 (function () {
   const SPL = window.SPL, html = SPL.html, I = SPL.Icon, Btn = SPL.Btn, Card = SPL.Card, Act = SPL.Act, S = SPL.S;
@@ -8,7 +8,7 @@
   const rimeOf = id => { const k = SPL.letterOfWord(id); const L = SPL.D.letters[k]; return L && L.rime ? L.rime : null; };
   const onsetOf = (id, r) => id.slice(0, id.length - r.length);
   const famKo = ls => ls.letters.map(k => `${Lt(k).upper} /${Lt(k).ipa}/: ${Lt(k).tipKo}`);
-  const VOW = { a: 'æ', e: 'ɛ', i: 'ɪ' };
+  const VOW = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
   const Rime = ({ r, big }) => html`<span class=${'rime' + (big ? ' big' : '')}><b class="v">${r[0]}</b>${r.slice(1)}</span>`;
   const allFamilies = () => Object.keys(SPL.D.letters).filter(k => SPL.D.letters[k].rime);
 
@@ -127,9 +127,9 @@
     return html`<${Sorter} ls=${Object.assign({}, ls, { words: ls.words.filter(id => groups.includes(rimeOf(id))) })} gid="familySort" groups=${groups} groupOf=${rimeOf} label=${g => '-' + g} />`;
   };
   S.vowelSort = ({ ls }) => {
-    const vOf = id => { const r = rimeOf(id); return r ? r[0] : null; };
+    const vOf = id => { const vm = SPL.D.vowels || {}; if (vm[id]) return vm[id]; const r = rimeOf(id); return r ? r[0] : null; };
     const words = Array.from(new Set(ls.words.concat(SPL.prevWords(ls)))).filter(vOf);
-    const groups = ['a', 'e', 'i'].filter(v => words.some(id => vOf(id) === v));
+    const groups = ['a', 'e', 'i', 'o', 'u'].filter(v => words.some(id => vOf(id) === v));
     return html`<${Sorter} ls=${Object.assign({}, ls, { words })} gid="vowelSort" groups=${groups} groupOf=${vOf} label=${v => `short ${v} /${VOW[v]}/`} />`;
   };
 
