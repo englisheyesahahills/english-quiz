@@ -49,12 +49,13 @@ h2{font-size:clamp(21px,4.6vw,27px);color:#1E2A5A;margin:4px 0 8px;line-height:1
 .st b{display:block;font-family:Lexend,sans-serif;font-size:19px;color:#5a6378}
 .st.on{background:#1E2A5A;color:#fff;border:2px solid #1E2A5A}.st.on b{color:#FFC83D}
 .st.next{background:#FFF6DC;border:2px solid #FFC83D;color:#1E2A5A}.st.next b{color:#1E2A5A}
-.price{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.price{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .pc{background:#fff;border-radius:20px;padding:20px;box-shadow:0 3px 0 #e2d9c8;border-top:6px solid #1E2A5A}
 .pc.soon{border-top-color:#ccc;opacity:.75}
 .pc h3{margin:0;font-family:Lexend,sans-serif;font-size:20px;color:#1E2A5A}.pc .sub{color:#5a6378;font-size:14px}
 .pc .amt{font-size:24px;font-weight:800;color:#1E2A5A;margin:10px 0 6px}
 .pc ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}.pc li{margin:3px 0}
+.covers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}@media(max-width:640px){.covers{grid-template-columns:repeat(3,1fr)}}.covers figure{margin:0;text-align:center;font-size:13px;color:#5a6378;font-weight:700}.covers img{width:100%;border-radius:12px;display:block;box-shadow:0 3px 8px rgba(30,42,90,.15);margin-bottom:5px}
 .note{font-size:13.5px;color:#6b7590;margin-top:10px}
 .try{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .try .card{display:flex;gap:12px;align-items:flex-start;padding:15px}
@@ -124,16 +125,17 @@ footer .logo{font-family:Lexend,sans-serif;font-weight:800;color:#fff;font-size:
  <div class="eyebrow">WHAT'S INSIDE</div>
  <h2>레벨 세트 하나에 이만큼 들어 있어요</h2>
  <div class="grid">
-  <div class="card"><div class="ic" style="background:#FFF1C2">📘</div><b class="t">교재</b><p>레벨별 학생용 교재 · 소리 → 단어 → 문장 순서로 구성</p></div>
+  <div class="card"><div class="ic" style="background:#FFF1C2">📘</div><b class="t">교재</b><p>레벨마다 LISTEN &amp; SPEAK(말하기) · READ &amp; WRITE(읽기·쓰기) 2권 · 소리 → 단어 → 문장 순서</p></div>
   <div class="card"><div class="ic" style="background:#DDF0FF">📚</div><b class="t">단어앱</b><p>그림 듣고 고르기 · 철자 맞히기 · 말하기 · 게임 8가지 · 단어 평가</p></div>
-  <div class="card"><div class="ic" style="background:#FDE7EF">🎬</div><b class="t">흘려듣기 영상</b><p>UNIT마다 루미가 나오는 이야기 영상 · 1A 10편 · 1B 12편</p></div>
-  <div class="card"><div class="ic" style="background:#E3F6EA">🧪</div><b class="t">UNIT TEST · 종합 테스트</b><p>그림·원어민 음원 · OMR 웹 자동 채점 · 종이 시험지 인쇄</p></div>
+  <div class="card"><div class="ic" style="background:#FDE7EF">🎬</div><b class="t">흘려듣기 영상</b><p>루미가 나오는 이야기 영상 · 1A 12편 · 1B 12편 · 2A 9편</p></div>
+  <div class="card"><div class="ic" style="background:#E3F6EA">🧪</div><b class="t">UNIT TEST · 종합 테스트</b><p>그림·원어민 음원 · OMR 웹 자동 채점 · 종이 시험지 인쇄 · 1A·1B (2A 준비 중)</p></div>
   <div class="card"><div class="ic" style="background:#E5ECFA">🗂️</div><b class="t">원장님 관리 페이지</b><p>학생 현황 · 앱·시험·리포트 바로가기 · 단톡 안내문을 한곳에서</p></div>
   <div class="card"><div class="ic" style="background:#FFF1C2">📅</div><b class="t">월간 학습 리포트</b><p>점수 자동 반영 + 관찰 ★ · 학부모님께 매달 링크로</p></div>
  </div>
  <h3 style="color:#1E2A5A;margin:26px 0 10px">🔤 PHONICS 1A → 4B 로드맵</h3>
  <div class="road" id="road"></div>
- <p class="note">LISTEN &amp; SPEAK(스피킹)와 READ &amp; WRITE(라이팅) 시리즈도 준비하고 있어요.</p>
+ <div class="covers" id="covers"></div>
+ <p class="note">2B는 다음에 나오고, 3A~4B는 준비하고 있어요.</p>
 </section>
 
 <section id="price">
@@ -146,14 +148,14 @@ footer .logo{font-family:Lexend,sans-serif;font-weight:800;color:#fff;font-size:
 <section id="try">
  <div class="eyebrow">FREE DEMO</div>
  <h2>구매 전에 모든 화면을 눌러 보세요</h2>
- <p class="lead">레벨 버튼(1A · 1B)을 누르면 체험 화면이 열려요. 체험 학생 PIN은 <span class="pin">4444</span> 예요. 체험 기록은 그 기기에만 남아요.</p>
+ <p class="lead">레벨 버튼(1A · 1B · 2A)을 누르면 체험 화면이 열려요. 체험 학생 PIN은 <span class="pin">4444</span> 예요. 체험 기록은 그 기기에만 남아요.</p>
  <div class="try">
-  <div class="card"><div class="ic" style="background:#FFF1C2">🗂️</div><div><b class="t">원장님 관리 페이지</b><p>학생 현황 · 바로가기 · 단톡 안내문</p><div class="lk"><a href="sayshine_admin.html?k=demo1a" target="_blank">1A</a><a href="sayshine_admin.html?k=demo1b" target="_blank">1B</a></div></div></div>
-  <div class="card"><div class="ic" style="background:#DDF0FF">📚</div><div><b class="t">단어앱</b><p>듣기 · 고르기 · 철자 · 게임</p><div class="lk"><a href="phonics_vocab.html?k=demo1a" target="_blank">1A</a><a href="phonics_vocab.html?k=demo1b" target="_blank">1B</a></div></div></div>
-  <div class="card"><div class="ic" style="background:#FDE7EF">🎬</div><div><b class="t">흘려듣기 영상</b><p>하루 한 편 · 이야기 영상</p><div class="lk"><a href="phonics_listen.html?k=demo1a" target="_blank">1A</a><a href="phonics_listen.html?k=demo1b" target="_blank">1B</a></div></div></div>
+  <div class="card"><div class="ic" style="background:#FFF1C2">🗂️</div><div><b class="t">원장님 관리 페이지</b><p>학생 현황 · 바로가기 · 단톡 안내문</p><div class="lk"><a href="sayshine_admin.html?k=demo1a" target="_blank">1A</a><a href="sayshine_admin.html?k=demo1b" target="_blank">1B</a><a href="sayshine_admin.html?k=demo2a" target="_blank">2A</a></div></div></div>
+  <div class="card"><div class="ic" style="background:#DDF0FF">📚</div><div><b class="t">단어앱</b><p>듣기 · 고르기 · 철자 · 게임</p><div class="lk"><a href="phonics_vocab.html?k=demo1a" target="_blank">1A</a><a href="phonics_vocab.html?k=demo1b" target="_blank">1B</a><a href="phonics_vocab.html?k=demo2a" target="_blank">2A</a></div></div></div>
+  <div class="card"><div class="ic" style="background:#FDE7EF">🎬</div><div><b class="t">흘려듣기 영상</b><p>하루 한 편 · 이야기 영상</p><div class="lk"><a href="phonics_listen.html?k=demo1a" target="_blank">1A</a><a href="phonics_listen.html?k=demo1b" target="_blank">1B</a><a href="phonics_listen.html?k=demo2a" target="_blank">2A</a></div></div></div>
   <div class="card"><div class="ic" style="background:#E3F6EA">🧪</div><div><b class="t">테스트 (자동 채점)</b><p>학생 응시 화면</p><div class="lk"><a href="sayshine_test.html?k=demo1a" target="_blank">1A</a><a href="sayshine_test.html?k=demo1b" target="_blank">1B</a></div></div></div>
   <div class="card"><div class="ic" style="background:#FDE7EF">🖨️</div><div><b class="t">종이 시험지 · 틀린 번호 입력</b><p>태블릿이 부족할 때</p><div class="lk"><a href="sayshine_test.html?k=demo1a&amp;print=PH1A-U1" target="_blank">시험지</a><a href="sayshine_test.html?k=demo1a&amp;mode=teacher&amp;tab=quick" target="_blank">번호 입력</a></div></div></div>
-  <div class="card"><div class="ic" style="background:#E5ECFA">📅</div><div><b class="t">월간 학습 리포트</b><p>학부모님이 받는 화면</p><div class="lk"><a href="monthly_report.html?k=demo1a" target="_blank">1A</a><a href="monthly_report.html?k=demo1b" target="_blank">1B</a></div></div></div>
+  <div class="card"><div class="ic" style="background:#E5ECFA">📅</div><div><b class="t">월간 학습 리포트</b><p>학부모님이 받는 화면</p><div class="lk"><a href="monthly_report.html?k=demo1a" target="_blank">1A</a><a href="monthly_report.html?k=demo1b" target="_blank">1B</a><a href="monthly_report.html?k=demo2a" target="_blank">2A</a></div></div></div>
  </div>
 </section>
 
@@ -204,21 +206,23 @@ var SHOP = {
  이용기간:'',          // 예: '1년'
  환불일수:'',          // 디지털 콘텐츠: 링크 받은 뒤 며칠 안, 사용 기록 없을 때
  세트:[
-  { lv:'PHONICS 1A', d:'자음 ① · 10 UNIT', 가격:'', 교재:'', items:['교재 1권(학생 1명당)','단어앱 1A','흘려듣기 영상 10편','UNIT TEST 4회 + 종합 테스트','월간 리포트 · 관리 페이지'] },
-  { lv:'PHONICS 1B', d:'자음 ② · 12 UNIT', 가격:'', 교재:'', items:['교재 1권(학생 1명당)','단어앱 1B','흘려듣기 영상 12편','UNIT TEST 4회 + 종합 테스트','월간 리포트 · 관리 페이지'] },
-  { lv:'PHONICS 2A', d:'단모음 a · e · i', soon:true, items:['다음 출시 예정'] }
+  { lv:'PHONICS 1A', d:'알파벳 A~Z 소리 · UNIT 4', 가격:'', 교재:'', items:['교재 LISTEN & SPEAK · READ & WRITE (학생 1명당)','단어앱 1A','흘려듣기 영상 12편','UNIT TEST 4회 + 종합 테스트','월간 리포트 · 관리 페이지'] },
+  { lv:'PHONICS 1B', d:'자음 B~Z 소리 · UNIT 4', 가격:'', 교재:'', items:['교재 LISTEN & SPEAK · READ & WRITE (학생 1명당)','단어앱 1B','흘려듣기 영상 12편','UNIT TEST 4회 + 종합 테스트','월간 리포트 · 관리 페이지'] },
+  { lv:'PHONICS 2A', d:'단모음 a · e · i · UNIT 4', 가격:'', 교재:'', items:['교재 LISTEN & SPEAK · READ & WRITE (학생 1명당)','단어앱 2A','흘려듣기 영상 9편','UNIT TEST (준비 중)','월간 리포트 · 관리 페이지'] },
+  { lv:'PHONICS 2B', d:'단모음 o · u + 종합', soon:true, items:['다음 출시 예정'] }
  ]
 };
 /* =================================================================== */
 function B(v){return v?String(v).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]}):'<span class="blank">[ ]</span>'}
 
-var PH=[['1A','on','자음 ①'],['1B','on','자음 ②'],['2A','next','단모음 a·e·i'],['2B','','단모음 o·u + 종합'],['3A','','장모음'],['3B','','블렌드·다이그래프'],['4A','','모음 팀'],['4B','','R통제 모음']];
+var PH=[['1A','on','자음 ①'],['1B','on','자음 ②'],['2A','on','단모음 a·e·i'],['2B','next','단모음 o·u + 종합'],['3A','','장모음'],['3B','','블렌드·다이그래프'],['4A','','모음 팀'],['4B','','R통제 모음']];
 document.getElementById('road').innerHTML=PH.map(function(p){return '<div class="st '+p[1]+'"><b>'+p[0]+'</b>'+p[2]+'<br>'+(p[1]==='on'?'판매 중':p[1]==='next'?'다음 출시':'준비 중')+'</div>'}).join('');
 
+document.getElementById('covers').innerHTML=['1A','1B','2A'].map(function(k){var l=k.toLowerCase();return '<figure><img src="sayshine_covers/'+l+'_listen_speak.jpg" alt="">'+k+' LISTEN &amp; SPEAK</figure><figure><img src="sayshine_covers/'+l+'_read_write.jpg" alt="">'+k+' READ &amp; WRITE</figure>'}).join('');
 document.getElementById('pricebox').innerHTML=SHOP.세트.map(function(s){
  if(s.soon) return '<div class="pc soon"><h3>'+s.lv+'</h3><div class="sub">'+s.d+'</div><div class="amt" style="font-size:18px;color:#8a92a6">준비 중</div><ul>'+s.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div>';
  return '<div class="pc"><h3>'+s.lv+'</h3><div class="sub">'+s.d+'</div><div class="amt">'+B(s.가격)+' 원 <span style="font-size:14px;font-weight:700;color:#5a6378">/ '+B(SHOP.이용기간)+'</span></div>'+
-  '<div style="font-size:14px;color:#5a6378">교재 추가 1권 '+B(s.교재)+' 원</div><ul>'+s.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div>';
+  '<div style="font-size:14px;color:#5a6378">교재 추가 1세트 '+B(s.교재)+' 원</div><ul>'+s.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div>';
 }).join('');
 
 var FAQ=[
@@ -235,7 +239,7 @@ document.getElementById('faqbox').innerHTML=FAQ.map(function(f){return '<details
 document.getElementById('refundbox').innerHTML=
  '<h3>📘 교재 (실물)</h3><ul><li>받으신 날부터 7일 안에 교환·반품을 신청하실 수 있어요.</li><li>포장을 뜯었거나 쓴 흔적이 있으면 교환·반품이 어려워요. 단, 파손·인쇄 불량은 바꿔 드려요.</li><li>단순 변심 반품 배송비는 구매자 부담, 불량은 판매자 부담이에요.</li></ul>'+
  '<h3 style="margin-top:12px">📱 디지털 콘텐츠 (단어앱·영상·평가)</h3><ul><li>학원 전용 링크를 받기 전에는 전액 환불돼요.</li><li>링크를 받은 뒤에는 '+B(SHOP.환불일수)+'일 안에, 학생 사용 기록이 없을 때 환불을 요청하실 수 있어요.</li><li>무료 체험을 제공하므로, 사용을 시작한 뒤에는 환불이 제한될 수 있어요.</li></ul>'+
- '<p class="note" style="margin-bottom:0">자세한 내용은 <a href="sayshine_terms.html" target="_blank">이용약관</a> 제10조를 따라요.</p>';
+ '<p class="note" style="margin-bottom:0">자세한 내용은 <a href="sayshine_terms.html#a12" target="_blank">이용약관</a> 제12조를 따라요.</p>';
 
 document.getElementById('biz').innerHTML=[
  ['상호',SHOP.상호],['대표자',SHOP.대표자],['사업자등록번호',SHOP.사업자등록번호],['통신판매업 신고번호',SHOP.통신판매업신고번호],
