@@ -8,6 +8,8 @@
 
   /* 단어 평가 5영역 (단어앱과 같은 이름) */
   MR.SEC = ['듣고 이해하기', '스스로 말하기', '의미 이해하기', '문장 활용하기', '소리와 문자 연결'];
+  /* 2026-12-26부터 말하기 없는 평가 (리포트 데이터 sn=1). 예전 링크는 예전 이름으로 보여요 */
+  MR.SEC2 = ['듣고 이해하기', '그림에 맞는 단어 고르기', '의미 이해하기', '문장 듣고 이해하기', '소리와 문자 연결'];
   /* 수업 관찰 3가지 */
   MR.OBS = [
     ['소리 구별', '비슷한 소리를 듣고 구별해요'],
@@ -152,7 +154,7 @@
       if (o.vp != null) { var dlt = last - o.vp; h += '<div class="mr-muted">지난달 마지막 평가 ' + o.vp + '점 → 이번 달 ' + last + '점 (' + (dlt >= 0 ? '+' : '') + dlt + ')</div>'; }
       if (o.sec && o.sec.length) {
         h += '<div style="margin-top:8px">';
-        o.sec.forEach(function (p, i) { if (p == null) return; h += '<div class="mr-row"><div class="top">' + esc(MR.SEC[i]) + ' <span>' + p + '%</span></div>' + bar(p, tone(p)) + '</div>'; });
+        o.sec.forEach(function (p, i) { if (p == null) return; h += '<div class="mr-row"><div class="top">' + esc((o.sn ? MR.SEC2 : MR.SEC)[i]) + ' <span>' + p + '%</span></div>' + bar(p, tone(p)) + '</div>'; });
         h += '</div>';
       }
       if (o.ww && o.ww.length) {
