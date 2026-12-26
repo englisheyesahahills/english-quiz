@@ -8,5 +8,6 @@ window.SELLER_API = "https://script.google.com/macros/s/AKfycbwJ3B3nV8iEfaqkYsVy
 window.ACADEMIES = {
   "demo1a": { name: "체험용", levels: ["1A"], api: "", sheet: "#" },
   "demo1b": { name: "체험용", levels: ["1B"], api: "", sheet: "#" },
-  "demo2a": { name: "체험용", levels: ["2A"], api: "", sheet: "#" }
+  "demo2a": { name: "체험용", levels: ["2A"], api: "", sheet: "#" },
+  "demo2b": { name: "체험용", levels: ["2B"], api: "", sheet: "#" }
 };

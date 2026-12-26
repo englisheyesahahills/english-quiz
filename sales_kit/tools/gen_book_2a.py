@@ -308,11 +308,11 @@ HOWTO = {
 
 def build_book(kind):
     B = Book2(kind); toc = []; B.pages.append('__COVER__')
-    B.page('', 'How to Use This Book', '교재 사용법', f"<div class='howto'>{HOWTO[kind]}<p>📖 각 차시는 항상 오른쪽 쪽에서 시작해요.</p></div>", "아이와 함께 오늘 배울 쪽을 펼치고 차시 이름을 찾아 보세요.", f'{LEVEL} · {TOZ}')
+    B.page('', 'How to Use This Book', '교재 사용법', f"<div class='howto'>{HOWTO[kind]}{'<p>📖 각 차시는 항상 오른쪽 쪽에서 시작해요.</p>' if kind == 'sb' else ''}</div>", "아이와 함께 오늘 배울 쪽을 펼치고 차시 이름을 찾아 보세요.", f'{LEVEL} · {TOZ}')
     prev = f'{LEVEL} · {TOZ}'
     for ls in D['lessons']:
         name = 'Wrap-up · Short a · e · i' if ls['id'] == 'WRAP' else (f"U{ls['unit']} L{ls['lesson']} · {ls['title']}" if ls['type'] == 'lesson' else f"U{ls['unit']} Review · {ls['title']}")
-        if len(B.pages) % 2 == 1: gen2.filler(B, prev)
+        if kind == 'sb' and len(B.pages) % 2 == 1: gen2.filler(B, prev)
         toc.append((name, len(B.pages) + 1))
         if ls['type'] == 'review': (wb_review if kind == 'wb' else sb_review)(B, ls)
         elif ls.get('pairs'): (wb_pairs if kind == 'wb' else sb_pairs)(B, ls)

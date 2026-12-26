@@ -133,6 +133,9 @@ input[type=text]{font:inherit;border:2px solid var(--ln);border-radius:12px;padd
 <main id="app"></main>
 <div class="ft">제작: 스텔라원장 · 잉글리시아이 스텔라</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="ms_report_config.js?v=20261221"></script>
+<script src="ms_report_hook.js?v=20261221"></script>
+<script>window.MS_REPORT_API=window.MS_REPORT_API||"https://script.google.com/macros/s/AKfycbwJZ6f0nYuvOn5oApAfoOH_yhMoginksJwEvENU1afEhDeSyE6jE1J8NGNX6FDeC1U4/exec";</script>
 <script>
 const U=[];
 /* ── UNIT 1 whether / if ── */
@@ -784,7 +787,7 @@ async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextE
 const PK=()=>"m3g_p_"+(USR?USR.key:"x");
 const prog=()=>{try{return JSON.parse(LS.get(PK())||"{}")}catch(e){return {}}};
 function hdrHW(){$("#hx").innerHTML=USR?`<span style="font-size:.85em;opacity:.85">${esc(USR.name)}</span> <button class="hb" id="lo">로그아웃</button>`:"";const l=$("#lo");if(l)l.onclick=()=>{USR=null;LS.set("m3g_user","null");login()}}
-function login(msg){hdrHW();
+function login(msg){if(OMR)return omrLogin(msg);hdrHW();
  app.innerHTML=`<span class="eye">중3 문법 숙제</span><h1>로그인</h1><p class="muted">STELLA 중등 학습관리에서 쓰는 <b>내 로그인 코드</b>를 입력하세요.</p>
  <div class="card" style="max-width:420px"><input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="로그인 코드" style="font-size:20px;text-align:center;letter-spacing:2px">
  <div style="height:10px"></div><button class="btn" id="go" style="width:100%">입장하기</button><div id="er" style="color:var(--no);font-size:14px;margin-top:8px;text-align:center">${msg?esc(msg):""}</div></div>
@@ -856,6 +859,22 @@ function omrDock(show){const old=document.getElementById("odock");if(old)old.rem
  document.body.appendChild(d);
  d.querySelector(".x").onclick=e=>{e.stopPropagation();odMin=!odMin;omrDock(true)};d.onclick=()=>omrPop(cu);
  if(!odMin)try{new QRCode(d.querySelector(".qq"),{text:omrURL(cu+1),width:150,height:150})}catch(e){d.querySelector(".qq").textContent="QR 불러오는 중…"}}
+function msJsonp(p){return new Promise((res,rej)=>{const cb="msl"+Date.now(),sc=document.createElement("script"),t=setTimeout(()=>{rej(new Error("timeout"));cl()},20000);
+ function cl(){clearTimeout(t);delete window[cb];sc.remove()}window[cb]=d=>{res(d);cl()};sc.onerror=()=>{rej(new Error("net"));cl()};
+ sc.src=window.MS_REPORT_API+"?"+new URLSearchParams(Object.assign({},p,{callback:cb}));document.body.appendChild(sc)})}
+function omrLogin(msg){hdrHW();
+ app.innerHTML=`<span class="eye">수업 OMR</span><h1>로그인</h1><p class="muted"><b>내 이름</b>과 <b>부모님 휴대폰 뒷번호 4자리</b>를 입력하세요.</p>
+ <div class="card" style="max-width:420px"><input type="text" id="onm" maxlength="10" autocomplete="off" placeholder="내 이름" style="font-size:20px;text-align:center">
+ <div style="height:8px"></div><input type="tel" id="ocd" inputmode="numeric" maxlength="4" placeholder="부모님 번호 뒤 4자리" style="font-size:20px;text-align:center;letter-spacing:4px">
+ <div style="height:10px"></div><button class="btn" id="ogo" style="width:100%">입장하기</button><div id="oer" style="color:var(--no);font-size:14px;margin-top:8px;text-align:center">${msg?esc(msg):""}</div></div>
+ <p class="muted" style="font-size:.85em">한 번 들어가면 이 휴대폰에서는 다음부터 바로 시작돼요.</p>`;
+ const go=async()=>{const name=$("#onm").value.trim(),code=$("#ocd").value.replace(/\D/g,"");if(!name||code.length!==4){$("#oer").textContent="이름과 뒷번호 4자리를 입력하세요.";return}
+  if(!window.MS_REPORT_API){$("#oer").textContent="서버 준비 중이에요. 선생님께 말해 주세요.";return}
+  const b=$("#ogo");b.disabled=true;b.textContent="확인 중…";
+  try{const d=await msJsonp({action:"login",name,code});if(!d.ok)throw new Error(d.msg||"확인되지 않아요");
+   USR={name:d.name,key:await sha("ms:"+d.name)};LS.set("m3g_user",JSON.stringify(USR));const u=+P.get("u");u>=1&&u<=U.length?omrUnit(u-1):omrHome()}
+  catch(e){b.disabled=false;b.textContent="입장하기";$("#oer").textContent=/net|timeout/.test(e.message)?"연결이 원활하지 않아요. 잠시 후 다시 해 보세요.":e.message}};
+ $("#ogo").onclick=go;$("#ocd").onkeydown=e=>{if(e.key==="Enter")go()}}
 /* ════════ 수업 OMR (학생 휴대폰: 칠판 '나와서 풀기' 수업 문제 답 입력) ════════ */
 const omrURL=u=>BASE+"?mode=omr&u="+u;
 function omrPop(i){const url=omrURL(i+1),d=document.createElement("div");d.className="omrpop";
@@ -900,6 +919,11 @@ function omrResult(){const L=U[O.u].b,wrong=[];
  $("#osb").innerHTML=`<div class="res">${sc} / ${L.length}</div><p style="text-align:center;margin:4px 0 10px">${wrong.length?`틀린 문제: ${wrong.map(k=>k+1+"번").join(", ")} — 칠판 해설을 들으며 고쳐요 ✏️`:"🎉 모두 맞았어요!"}</p><p id="osv" class="muted" style="text-align:center">결과 보내는 중…</p><div class="row" style="justify-content:center"><button class="btn gh" id="ore">처음부터 다시</button></div>`;
  $("#ore").onclick=()=>{O={u:O.u,ans:{},self:null,done:false,t0:Date.now(),tries:O.tries};omrRender();scrollTo(0,0)};
  omrSave(sc,L.length,wrong)}
+function msSend(p){const K="ms_omr_q";let q=[];try{q=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}if(p)q.push(p);q=q.slice(-60);
+ const api=window.MS_REPORT_API;try{localStorage.setItem(K,JSON.stringify(q))}catch(e){}if(!api||!q.length)return;
+ const send=q.slice();try{localStorage.setItem(K,"[]")}catch(e){}
+ send.forEach(x=>{fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(x),mode:"no-cors"}).catch(()=>{try{const r=JSON.parse(localStorage.getItem(K)||"[]");r.push(x);localStorage.setItem(K,JSON.stringify(r))}catch(e){}})})}
+setTimeout(()=>msSend(null),1500);
 function omrSave(sc,tot,wrong){const L=U[O.u].b,msg=t=>{const m=$("#osv");if(m)m.textContent=t};
  if(USR&&USR.t){msg("👩‍🏫 원장 확인용 로그인 — 결과는 저장하지 않아요");return}
  const d=new Date(),ds=`${d.getMonth()+1}/${d.getDate()}`;
@@ -908,6 +932,9 @@ function omrSave(sc,tot,wrong){const L=U[O.u].b,msg=t=>{const m=$("#osv");if(m)m
   wrongNums:wrong.length?wrong.map(k=>k+1+"번").join(", "):"없음",
   wrongDetail:wrong.map(k=>{const q=L[k],v=O.ans[k],mc=q[0]==="m";return `${k+1}번(${mc?"객":"서"}) 학생:${mc?(v!=null?C[v]:"무응답"):(v||"무응답")} 정답:${mc?C[q[3]]:q[2][0]} [${String(mc?q[4]:q[3]).slice(0,40)}]`}).join(" / ").slice(0,1900),
   minutes:Math.max(1,Math.round((Date.now()-O.t0)/60000)),timestamp:d.toISOString()};
+ const ans=L.map((q,k)=>{const mc=q[0]==="m",v=O.ans[k];return [k+1,mc?"m":"w",mc?(v!=null?v+1:0):String(v||"").slice(0,120),wrong.includes(k)?0:1]});
+ const mcI=L.map((q,k)=>k).filter(k=>L[k][0]==="m"),saI=L.map((q,k)=>k).filter(k=>L[k][0]!=="m");
+ msSend({kind:"omr",app:"m3g",name:body.name,unit:O.u+1,unitTitle:U[O.u].t,score:sc,total:tot,mcOk:mcI.filter(k=>!wrong.includes(k)).length,mcTot:mcI.length,saOk:saI.filter(k=>!wrong.includes(k)).length,saTot:saI.length,self:O.self||"",attempt:O.tries>1?"재제출 "+O.tries+"회":"첫 제출",minutes:body.minutes,timestamp:body.timestamp,answers:ans});
  try{fetch(SAVE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),mode:"no-cors"}).then(()=>msg("✅ 선생님께 결과가 전송됐어요")).catch(()=>msg("⚠️ 전송 실패 — 인터넷 확인 후 '처음부터 다시'로 다시 제출"))}catch(e){msg("⚠️ 전송 실패")}}
 
 /* 시작 */

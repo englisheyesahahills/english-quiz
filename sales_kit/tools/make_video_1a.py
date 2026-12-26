@@ -3,9 +3,10 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 exec(open('/home/claude/vid1a/stories1a.py').read())
 import json as _j
 _Q=_j.load(open('/tmp/qv1a_w.json'))
-W=[[x['word'],0,0,0,0,[e for e in x['examples'] if e!='It is raining. Take an umbrella.']] for x in _Q]
+_A=set(os.listdir('/home/claude/english-quiz/vocab_media/audio')); _sl=lambda t: re.sub(r'[^a-z0-9]+','_',t.lower()).strip('_')[:80]
+W=[[x['word'],0,0,0,0,[e for e in x['examples'] if _sl(e)+'.mp3' in _A]] for x in _Q]
 OVR={x['word']:[x['explore'][1]] for x in _Q}; ART={}
-VM={'U11':["Today's words are uncle, umbrella, vest and web!"],'U12':["Today's words are X-ray, yo-yo, yacht and zebra!"]}
+VM={v['id']:[f"Today's words are {', '.join(v['words'][:3])} and {v['words'][3]}!"] for v in S1A.values()}
 AUDS=['/home/claude/english-quiz/vocab_media/audio/','/home/claude/qv2a/out/','/home/claude/vid2a/split/']
 IMGS=['/home/claude/english-quiz/vocab_media/img/','/home/claude/qv2a/img/']
 def imgp(w):
@@ -18,6 +19,7 @@ KR='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 def L8(s): return ImageFont.truetype(LX8,s)
 def L6(s): return ImageFont.truetype(LX6,s)
 NAVY=(30,42,74); RED=(226,72,60); BLUE=(59,111,208); GREY=(170,176,190); YEL=(255,214,79)
+FULLF=()
 W_,H_=1920,1080; FPS=30; SR=48000
 slug=lambda t: re.sub(r'[^a-z0-9]+','_',t.lower()).strip('_')[:80]
 def afile(t):
@@ -96,8 +98,14 @@ def build(u):
     for i,w in enumerate(words):
         sp_=230 if nw<=4 else 200; cx=W_//2+(i-(nw-1)/2)*sp_; circle(im,w,int(cx),720,85); f=L8(30); d.text((cx-d.textlength(w,font=f)/2,830),w,font=f,fill=NAVY)
     t1="Hello, friends! It's Lumi!"; t2=VM[sid][0]; t3="Let's listen and say!"
-    a=[(0.6,afile(t1)),(0.6+dur(t1)+0.5,afile(t2)),(0.6+dur(t1)+0.5+dur(t2)+0.6,afile(t3))]
-    add(save(im,'t'),0.6+dur(t1)+0.5+dur(t2)+0.6+dur(t3)+1.0,a)
+    try: afile(t2)
+    except SystemExit: t2=None
+    if t2:
+        a=[(0.6,afile(t1)),(0.6+dur(t1)+0.5,afile(t2)),(0.6+dur(t1)+0.5+dur(t2)+0.6,afile(t3))]
+        add(save(im,'t'),0.6+dur(t1)+0.5+dur(t2)+0.6+dur(t3)+1.0,a)
+    else:
+        a=[(0.6,afile(t1)),(0.6+dur(t1)+0.6,afile(t3))]
+        add(save(im,'t'),0.6+dur(t1)+0.6+dur(t3)+1.0,a)
     # words
     for w in words:
         e=Wd[w]; ovr=OVR.get(w); art=ART.get(w,'an' if w[0] in 'aeiou' else 'a')
@@ -107,7 +115,7 @@ def build(u):
         p1=save(im,'w'); add(p1,0.4+dur(w)+1.0,[(0.4,afile(w))])
         rich(d,960+d.textlength(w,font=L8(150))/2,585,this,key,L8(38)); p2=save(im,'w2')
         add(p2,dur(this)+1.1,[(0,afile(this))])
-        exi=f"/home/claude/vid1a/img/ex1a_{re.sub(r'[^a-z]','',w.lower())}.png"
+        exi=f"/home/claude/{'vid1a' if u>10 else 'ex1a'}/img/ex1a_{re.sub(r'[^a-z]','',w.lower())}.png"
         for ex in e[5]:
             if os.path.exists(exi):
                 im=Image.open(exi).convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA')
@@ -127,9 +135,9 @@ def build(u):
     f=L8(28); t='Story Time'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-24,330,960+tw/2+24,376],radius=23,fill=YEL); d.text((960-tw/2,334),t,font=f,fill=NAVY)
     f=L8(96); t=s['title']; d.text(((W_-d.textlength(t,font=f))/2,410),t,font=f,fill=NAVY)
     for i,w in enumerate(words): circle(im,w,int(W_//2+(i-(nw-1)/2)*170),660,62)
-    add(save(im,'st'),0.5+dur('Story time!')+1.2,[(0.5,afile('Story time!'))])
+    add(save(im,'st'),0.5+dur('Story time!')+1.2,[(0.5,afile('Story time!'))]); _S0=len(st)-1
     def scene(k):
-        sc=Image.open(f'/home/claude/vid1a/img/story_u{u}_{k+1}.png').convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA'); return sc
+        sc=Image.open(f"/home/claude/vid1a/{'img' if u>10 else 'full'}/story_u{u}_{k+1}.png").convert('RGB').resize((W_,H_),Image.LANCZOS).convert('RGBA'); return sc
     def subbox(img,lines_draw,h):
         d=ImageDraw.Draw(img); d.rounded_rectangle([200,1030-h,1720,1030],radius=26,fill=(255,255,255,245))
         return d
@@ -142,8 +150,9 @@ def build(u):
             if cur+w>1380 and lines[-1]: lines.append([]); cur=0
             lines[-1].append(i); cur+=w+sp
         lh=f.size+18; h=len(lines)*lh+44
-        d.rounded_rectangle([960-740,1040-h,960+740,1040],radius=26,fill=(255,255,255,245))
-        y=1040-h+20
+        top=min(1040-h,806) if u in FULLF else 1040-h
+        d.rounded_rectangle([960-740,top,960+740,1040],radius=26,fill=(255,255,255,245))
+        y=top+(1040-top-(h-44))/2
         for ln in lines:
             tw=sum(d.textlength(toks[i],font=f) for i in ln)+sp*(len(ln)-1); x=960-tw/2
             for i in ln:
@@ -161,6 +170,7 @@ def build(u):
             dd=max(0.08,bounds[i+1]-bounds[i])
             add(save(im,'k'),dd,[(0.4,afile(txt))] if i==0 else [])
         im=scene(k); d=ImageDraw.Draw(im); header(d,f"{tag} · Story"); kara(im,txt,None,L8(44)); add(save(im,'k2'),1.2)
+    _S1=len(st)
     # questions
     im=new(); d=ImageDraw.Draw(im); header(d,f"{tag} · Questions")
     f=L8(28); t='Questions'; tw=d.textlength(t,font=f); d.rounded_rectangle([960-tw/2-24,330,960+tw/2+24,376],radius=23,fill=YEL); d.text((960-tw/2,334),t,font=f,fill=NAVY)
@@ -175,7 +185,8 @@ def build(u):
             fq=L8(34); fa=L8(46)
             disp=ans.replace(blank,'_____') if not filled else ans
             w1=d.textlength('Q. '+q,font=fq); w2=d.textlength(disp,font=fa); bw=max(w1,w2)+90
-            d.rounded_rectangle([960-bw/2,850,960+bw/2,1040],radius=26,fill=(255,255,255,245))
+            if u in FULLF: bw=max(bw,1260)
+            d.rounded_rectangle([960-bw/2,806 if u in FULLF else 850,960+bw/2,1040],radius=26,fill=(255,255,255,245))
             d.text((960-bw/2+45,872),'Q. '+q,font=fq,fill=BLUE)
             x=960-bw/2+45; y=935
             if filled:
@@ -192,8 +203,10 @@ def build(u):
     g="Great job! See you next time!"; add(save(im,'g'),0.5+dur(g)+2.0,[(0.5,afile(g))])
     # assemble: frame-quantize
     lst=[];audio=[];T=0.0;tf=0
-    for p,dd,aud in st:
+    for _i,(p,dd,aud) in enumerate(st):
         n=max(1,round(dd*FPS)); start=tf/FPS
+        if _i==_S0: _t0=start
+        if _i==_S1: _t1=start
         for off,ap in aud: audio.append((start+off,ap))
         lst.append(f"file '{os.path.basename(p)}'\nduration {n/FPS:.5f}"); tf+=n
     total=tf/FPS; lst.append(f"file '{os.path.basename(st[-1][0])}'")
@@ -202,10 +215,15 @@ def build(u):
     for t0,ap in audio:
         a=load(ap); i=int(t0*SR); buf[i:i+len(a)]+=a[:len(buf)-i]
     buf=buf[:int(total*SR)]; pk=np.abs(buf).max(); 
+    exec(open('/home/claude/bgm/bgm_mix.py').read(),globals()); buf=mixbgm(buf,_t0,_t1); pk=np.abs(buf).max()
     if pk>0.98: buf*=0.98/pk
     buf.astype(np.float32).tofile(f'{OUT}/u{u:02d}.f32')
     name=f"/home/claude/vid1a/out_video/qv1a_unit{u:02d}_{re.sub(r'[^a-z0-9]+','_',s['title'].lower()).strip('_')}.mp4"
     os.makedirs('/home/claude/vid1a/out_video',exist_ok=True)
+    if os.environ.get('AONLY') and os.path.exists(name):
+        r=subprocess.run(['ffmpeg','-v','error','-y','-i',name,'-f','f32le','-ar',str(SR),'-ac','1','-i',f'{OUT}/u{u:02d}.f32','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-ac','2','-af','loudnorm=I=-16:TP=-1.5','-shortest',name+'.tmp.mp4'])
+        if r.returncode==0: os.rename(name+'.tmp.mp4',name)
+        print(u,'AONLY',name); return
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{OUT}/u{u:02d}.txt','-f','f32le','-ar',str(SR),'-ac','1','-i',f'{OUT}/u{u:02d}.f32',
         '-vf','fps=30,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','20','-tune','stillimage','-c:a','aac','-b:a','160k','-ac','2','-af','loudnorm=I=-16:TP=-1.5','-shortest',name+'.tmp.mp4'])
     if r.returncode==0: os.rename(name+'.tmp.mp4',name)
