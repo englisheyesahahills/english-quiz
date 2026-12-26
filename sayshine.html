@@ -50,8 +50,6 @@ a.card:hover{transform:translateY(-2px)}
 .bk .cvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bk .cvs a,.bk .cvs div{display:block;text-decoration:none;color:#5a6378;font-size:12px;font-weight:700;text-align:center;line-height:1.5}
 .bk .cvs img{display:block;width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:8px;box-shadow:0 3px 10px rgba(30,42,90,.25);margin-bottom:6px}
-.bk .cvs .ph{aspect-ratio:210/130;border-radius:8px;border:2px dashed #cfc7b6;background:#f6f3ec;margin-bottom:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a6378;font-size:12px}
-.bk .cvs .ph b{font-family:Lexend,sans-serif;font-size:30px;color:#1E2A5A;line-height:1.2}
 .bk .bh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:800;font-size:16px;color:#1E2A5A}
 .bk .bh b{font-family:Lexend,sans-serif;background:#1E2A5A;color:#FFC83D;border-radius:10px;padding:3px 10px;font-size:15px}
 .bk ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:#4a5370;line-height:1.75}
@@ -91,7 +89,7 @@ var PHONICS = [
 ];
 
 /* 교재 표지·커리큘럼 소개. 표지 이미지: sayshine_covers/레벨_listen_speak.jpg · 레벨_read_write.jpg
-   새 표지가 생기면 이미지를 넣고 그 레벨에 pg:[LISTEN & SPEAK 쪽수, READ & WRITE 쪽수]와 u(유닛 목록)를 적으면 표지가 보입니다. */
+   표지는 모든 레벨에 보입니다. 교재가 나오면 그 레벨에 pg:[LISTEN & SPEAK 쪽수, READ & WRITE 쪽수]와 u(유닛 목록)를 적으세요. pg가 없으면 쪽수 자리에 '준비 중'이 보입니다. */
 var BOOKS = [
  { lv:'1A', t:'알파벳 A~Z 소리', pg:[128,84], u:['Aa ~ Ff','Gg ~ Ll','Mm ~ Rr','Ss ~ Zz'] },
  { lv:'1B', t:'자음 B~Z 소리', pg:[142,94], u:['Bb ~ Hh','Jj ~ Nn','Pp ~ Tt','Vv ~ Zz'] },
@@ -228,9 +226,8 @@ function books(){
  return '<div class="books">'+BOOKS.map(function(b){
   return '<div class="bk"><div class="bh"><b>'+b.lv+'</b>'+T(b.t)+'</div><div class="cvs">'+V.map(function(v,i){
    var n=v[1].replace('&','&amp;');
-   if(!b.pg) return '<div><span class="ph"><b>'+b.lv+'</b>'+(en?'Coming soon':'준비 중')+'</span>'+n+'</div>';
    var f='sayshine_covers/'+b.lv.toLowerCase()+'_'+v[0]+'.jpg';
-   return '<a href="'+f+'" target="_blank"><img loading="lazy" src="'+f+'" alt="PHONICS '+b.lv+' '+n+(en?' cover':' 표지')+'">'+n+'<br>'+b.pg[i]+(en?' pages':'쪽')+'</a>';
+   return '<a href="'+f+'" target="_blank"><img loading="lazy" src="'+f+'" alt="PHONICS '+b.lv+' '+n+(en?' cover':' 표지')+'">'+n+'<br>'+(b.pg?b.pg[i]+(en?' pages':'쪽'):(en?'Coming soon':'준비 중'))+'</a>';
   }).join('')+'</div>'+(b.u?'<ul>'+b.u.map(function(u,i){return '<li><b>UNIT '+(i+1)+'</b>'+u+'</li>'}).join('')+'</ul>':'')+'</div>';
  }).join('')+'</div>';
 }
