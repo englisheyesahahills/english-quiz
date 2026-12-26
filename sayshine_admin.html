@@ -124,11 +124,11 @@ function evalHTML() {
     var all = [].concat.apply([], DATA.map(function (x) { return x.mTests; }));
     var avg = all.length ? Math.round(all.reduce(function (a, b) { return a + b; }, 0) / all.length) : null;
     h += '<div class="card" style="margin-bottom:10px"><div class="kpis"><div class="kpi"><small>채점 대기</small><b>' + pend.length + '</b></div><div class="kpi"><small>이번 달 단어 평가</small><b>' + took.length + '<span style="font-size:13px;color:var(--mute)">/' + DATA.length + '명</span></b></div><div class="kpi"><small>이번 달 평균</small><b>' + (avg == null ? '-' : avg) + '</b></div><div class="kpi"><small>아직 안 본 학생</small><b>' + (DATA.length - took.length) + '</b></div></div>' +
-      (pend.length ? '<div class="msg"><span class="tag t-warn">채점 대기</span> ' + esc(pend.map(function (x) { return x.name; }).join(', ')) + ' → 아래 「단어 평가 채점」에서 말하기 문항을 채점해 확정하세요.</div>' : '<div class="msg">채점 대기 중인 단어 평가가 없어요.</div>') + '</div>';
+      (pend.length ? '<div class="msg"><span class="tag t-warn">채점 대기</span> ' + esc(pend.map(function (x) { return x.name; }).join(', ')) + ' → 아래 「단어 평가 채점」에서 예전 말하기 문항을 채점해 확정하세요.</div>' : '<div class="msg">채점 대기 중인 단어 평가가 없어요.</div>') + '</div>';
   }
   var G = [
-    ['📚 단어앱 시험', '단어 평가', '아이들이 단어앱에서 평가를 보면 → 말하기 채점 · 확정 → 학부모님께 결과', [
-      ['📚', '#DDF0FF', '단어 평가 채점 · 결과 보내기', '단어앱 → 선생님 → 평가 관리 · 말하기 채점 · 확정 → 📤 학부모 결과', 'phonics_vocab.html']
+    ['📚 단어앱 시험', '단어 평가', '아이들이 단어앱에서 평가를 보면 → 자동 채점 → 학부모님께 결과', [
+      ['📚', '#DDF0FF', '단어 평가 채점 · 결과 보내기', '단어앱 → 선생님 → 평가 관리 → 📤 학부모 결과 · 🔗 링크 복사', 'phonics_vocab.html']
     ]],
     ['📝 UNIT TEST', '교재 시험', 'UNIT이 끝날 때 · 교재 한 권이 끝날 때 · 자동 채점', [
       ['🧒', '#FFF1C2', '① 태블릿·폰으로 시험 보기', '학생이 이름·PIN으로 응시 · UNIT 시험 · 한 권 종합 시험', 'sayshine_test.html'],

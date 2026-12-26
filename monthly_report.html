@@ -78,7 +78,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
 <div id="toast"></div>
 <script src="academies.js?v=3"></script>
 <script src="kit_resolve.js?v=2"></script>
-<script src="monthly_report.js?v=2"></script>
+<script src="monthly_report.js?v=3"></script>
 <script src="demo_students.js?v=1"></script>
 <script>
 (function () {
@@ -253,9 +253,11 @@ function build(stu, m) {
   o.vt = mon.map(function (a) { return [a.date, asScore(a).score]; });
   o.vp = before.length ? asScore(before[before.length - 1]).score : null;
   if (mon.length) {
+    /* 새 평가(눌러서 풀기)가 있는 달은 2·4영역을 새 문제로만 계산 (예전 말하기 점수와 섞지 않음) */
+    if (mon.some(function (a) { return (a.items || []).some(function (it) { return it.section === 2 && it.auto; }); })) o.sn = 1;
     o.sec = [1, 2, 3, 4, 5].map(function (sec) {
       var sc = 0, mx = 0;
-      mon.forEach(function (a) { (a.items || []).forEach(function (it) { if (it.section === sec) { mx += Number(it.max) || 0; sc += Number(it.score) || 0; } }); });
+      mon.forEach(function (a) { (a.items || []).forEach(function (it) { if (it.section === sec && (it.auto || !o.sn || (sec !== 2 && sec !== 4))) { mx += Number(it.max) || 0; sc += Number(it.score) || 0; } }); });
       return mx ? Math.round(sc / mx * 100) : null;
     });
     var cnt = {};
