@@ -294,18 +294,34 @@ function tOmr(id, keep) {
 function tSend() {
   var tb = document.getElementById('tb');
   tb.innerHTML = '<p class="sub">불러오는 중…</p>';
-  var p = SS.isDemo(A) ? Promise.resolve(demoList().filter(function (r) { return r.exam === ST.exam; }))
+  var p = SS.isDemo(A) ? demoWithSamples(ST.exam)
     : SS.post(A.api, { action: 'examList', key: tkey(), exam: ST.exam }).then(function (d) { return d.list || []; });
   p.then(function (list) {
     list = list.filter(function (r) { return r.cls === ST.cls; });
     ST.list = list;
     if (!list.length) { tb.innerHTML = '<div class="note">아직 이 반에 제출된 결과가 없어요.</div>'; return; }
     tb.innerHTML = '<div class="card rlist">' + list.map(function (r, i) {
-      return '<div class="row"><b>' + esc(r.name) + '</b><span class="sc">' + r.score + ' / ' + r.total + '</span><span class="dt">' + SS.fmtDate(r.at) + (r.mode === 'teacher' ? ' · 종이' : '') + '</span>' +
+      return '<div class="row"><b>' + esc(r.name) + '</b><span class="sc">' + r.score + ' / ' + r.total + '</span><span class="dt">' + SS.fmtDate(r.at) + (r.mode === 'teacher' ? ' · 종이' : '') + (r.sample ? ' · 샘플' : '') + '</span>' +
         '<button class="btn sm" onclick="copyOne(' + i + ')">링크 복사</button><a class="btn sm" style="text-decoration:none" target="_blank" href="' + esc(SS.resultUrl(CODE, r)) + '">보기</a></div>'; }).join('') +
       '</div><button class="btn gold" style="width:100%" onclick="copyAll()">📋 전체 링크 복사 (카톡·문자에 붙여넣기)</button>' +
       '<div class="note">학원에서 쓰는 알림 앱이나 홈페이지가 있으면 거기에 붙여 넣어도 돼요.</div>';
   }).catch(function (e) { tb.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
+}
+/* 체험: 아직 직접 저장한 결과가 없는 학생은 샘플 결과를 보여 줌 (이 기기에만, 판매 학원에는 없음) */
+var SAMPLE_WRONG = { d1: [], d2: [3, 7, 12], d3: [4, 16], d4: [2, 9, 13, 18] };
+function demoWithSamples(examId) {
+  var mine = demoList().filter(function (r) { return r.exam === examId; });
+  return Promise.all([SS.exam(examId), SS.demoKey(examId)]).then(function (v) {
+    var ex = v[0], key = v[1].key, n = ex.questions.length, out = mine.slice();
+    DEMO_ROSTER.forEach(function (stu, si) {
+      if (mine.some(function (r) { return r.name === stu.name; })) return;
+      var wr = SAMPLE_WRONG[stu.id].filter(function (x) { return x <= n; });
+      var ans = ex.questions.map(function (q, i) { var k = Number(key[i]); return wr.indexOf(q.no) >= 0 ? (k % q.choices.length) + 1 : k; });
+      var rec = { exam: examId, title: ex.title + ' · ' + ex.sub, name: stu.name, cls: stu.cls, ans: ans, at: Date.now() - (si + 1) * 3600e3, mode: si % 2 ? 'teacher' : 'student', sample: 1 };
+      out.push(Object.assign(rec, SS.grade(ex, ans, key)));
+    });
+    return out;
+  });
 }
 function msgFor(r) { return '[' + A.name + '] ' + r.name + ' · ' + r.title + '\n점수 ' + r.score + '/' + r.total + ' · 틀린 문제와 해설 보기 👉 ' + SS.resultUrl(CODE, r); }
 function copyOne(i) { SS.copy(msgFor(ST.list[i])).then(function () { toast('복사했어요'); }); }
