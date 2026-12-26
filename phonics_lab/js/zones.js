@@ -40,7 +40,7 @@
           ${ls.page && html`<span class="chip" style="font-size:15px;vertical-align:middle">Book p.${ls.page}</span>`} <span class="chip" style="font-size:15px;vertical-align:middle">${ctx.settings.minutes || ls.minutes} min</span></h2>
         <div><h3>Letters & sounds</h3><div class="chips">${ls.letters.map(k => html`<span class="chip sound" style="font-size:17px">${/^2/.test(SPL.bookId) ? SPL.Lt(k).upper : k.toUpperCase() + k} ${SPL.ipa(k)}</span>`)}</div>
           <h3 style="margin-top:12px">Words</h3><div class="thumbs">${ls.words.map(id => html`<button class="thumb" onClick=${() => SPL.Audio.word(id)}><${SPL.Photo} id=${id} reveal=${true} /><span>${SPL.W(id).word}</span></button>`)}</div></div>
-        <div><h3>Phonics Song & talk</h3>
+        <div><h3>${D.scenes.singSay.title === 'Look & Say' ? 'Look & Say' : 'Phonics Song & talk'}</h3>
           ${ls.type === 'review' ? html`<p style="margin:0">Games with every letter from ${ls.title.replace('Review ', '')}: sorting, bubbles, bingo, hide & seek, unit check.</p>`
             : ls.letters.map(k => html`<p style="margin:0 0 6px"><b>${SPL.Lt(k).chant[2]}</b><br/><span style="color:var(--muted)">${SPL.Lt(k).qa[0][0]} — ${SPL.Lt(k).qa[0][1]}</span></p>`)}
           <h3 style="margin-top:10px">Sight words</h3><div class="chips">${Array.from(new Set(ls.letters.flatMap(k => SPL.Lt(k).sightWords || []))).map(s => html`<span class="chip">${s}</span>`)}</div></div>
