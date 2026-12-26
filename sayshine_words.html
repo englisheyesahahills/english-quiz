@@ -21,6 +21,7 @@ body{margin:0;background:#fbf5e6;font-family:Lexend,-apple-system,'Noto Sans KR'
 .all{display:block;width:100%;border:0;border-radius:12px;background:#ff6f59;color:#fff;font:800 17px Lexend,sans-serif;padding:12px;margin:10px 0;cursor:pointer}
 .ft{font-size:12px;color:#6b7390;text-align:center;margin-top:20px;line-height:1.6}
 .pk{display:flex;gap:10px;align-items:center;margin:6px 0}.pk img{width:64px;height:64px;object-fit:contain;flex:none;filter:blur(7px);transition:filter .3s}.pk.show img{filter:none}.pk>div{flex:1}.ln.q{background:#fff1cc}
+.spd{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:8px 10px;margin:8px 0}.spd span{font-weight:800;font-size:14px;margin-right:auto}.spd button{border:2px solid #e8dcc0;background:#fff;border-radius:10px;padding:6px 10px;font:800 15px Lexend,sans-serif;color:#16264a;cursor:pointer}.spd button.on{background:#16264a;color:#fff;border-color:#16264a}
 .err{padding:40px 16px;text-align:center}
 </style></head><body>
 <div class="top"><img src="vocab_media/img/lumi.png" alt=""><div><b>SAY &amp; SHINE PHONICS</b><h1 id="ttl">단어 소리 듣기</h1></div></div>
@@ -28,18 +29,18 @@ body{margin:0;background:#fbf5e6;font-family:Lexend,-apple-system,'Noto Sans KR'
 <script>
 const P=new URLSearchParams(location.search),BOOK=(P.get('book')||'1a').replace(/[^0-9a-z]/g,''),L=(P.get('l')||'').toLowerCase().replace(/[^0-9a-z]/g,''),S=(P.get('s')||'').toLowerCase().replace(/[^a-z]/g,'');
 const COL=['#ff6f59','#2f9be8','#20b486'];const A='vocab_media/audio/',I='vocab_media/img/';
-let au=new Audio(),q=[],cur=null;
+let au=new Audio(),q=[],cur=null,RATE=1;
 function play(list,el){au.pause();q=list.slice();if(cur)cur.classList.remove('on');next();
  function next(){const it=q.shift();if(!it){if(cur)cur.classList.remove('on');cur=null;return}
   if(cur)cur.classList.remove('on');cur=it.el;if(cur){cur.classList.add('on');cur.scrollIntoView({block:'center',behavior:'smooth'});const pk=cur.closest('.pk');if(pk&&cur.classList.contains('q'))setTimeout(()=>pk.classList.add('show'),1200)}
-  au=new Audio(A+it.a+'.mp3');au.onended=()=>setTimeout(next,350);au.onerror=next;au.play().catch(next)}}
+  au=new Audio(A+it.a+'.mp3');au.playbackRate=RATE;au.preservesPitch=true;au.onended=()=>setTimeout(next,350);au.onerror=next;au.play().catch(next)}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
  const app=document.getElementById('app');const keys=Object.keys(D);
  const d=D[L];
  if(!d){app.innerHTML='<div class="tip">차시를 골라 주세요.</div>'+keys.map(k=>`<a class="ln" style="text-decoration:none" href="?book=${BOOK}&l=${k}">Unit ${D[k].unit} · Lesson ${D[k].lesson} · ${esc(D[k].title)}</a>`).join('');return}
  document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Look & Say':S.length===1?S.toUpperCase()+S:d.title);
- let h='<div class="tip">👆 그림이나 문장을 누르면 루미가 읽어 줘요. 따라 말해 보세요!</div><button class="all" id="all">▶ 전체 듣기</button>';
+ let h='<div class="tip">👆 그림이나 문장을 누르면 루미가 읽어 줘요. 따라 말해 보세요!</div>'+(S==='song'?'<div class="spd"><span>🐢 속도</span>'+[0.6,0.8,1,1.2].map(r=>`<button data-r="${r}" class="${r===1?'on':''}">${r}x</button>`).join('')+'</div>':'')+'<button class="all" id="all">▶ 전체 듣기</button>';
  const showW=S!=='song',showC=S===''||S==='song';
  if((S===''||S==='words')&&d.peek){h+=`<div class="let"><div class="lh" style="background:#16264a"><span>👀 Peekaboo · Listen and guess!</span></div><div class="sec" style="padding-top:10px">${d.peek.map(p=>`<div class="pk"><img src="${I}${p.w}.png" alt=""><div><button class="ln" data-a="${p.ca}">${esc(p.c)}</button><button class="ln q" data-a="${p.qa}">${esc(p.q)}</button></div></div>`).join('')}</div></div>`}
  d.letters.forEach((x,i)=>{const c=COL[i%3];if(S.length===1&&x.k!==S)return;
@@ -52,6 +53,7 @@ fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
  app.innerHTML=h;
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{play([{a:b.dataset.a,el:b}]);const pk=b.closest('.pk');if(pk&&b.classList.contains('q'))setTimeout(()=>pk.classList.add('show'),1500)});
  app.querySelectorAll('.pk img').forEach(im=>im.onclick=()=>im.parentNode.classList.toggle('show'));
+ app.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{RATE=+b.dataset.r;au.playbackRate=RATE;app.querySelectorAll('.spd button').forEach(x=>x.classList.toggle('on',x===b))});
  document.getElementById('all').onclick=()=>play([...app.querySelectorAll('[data-a]')].map(b=>({a:b.dataset.a,el:b})));
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="err">페이지를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'});
 </script></body></html>
