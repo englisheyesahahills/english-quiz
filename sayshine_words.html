@@ -25,7 +25,7 @@ body{margin:0;background:#fbf5e6;font-family:Lexend,-apple-system,'Noto Sans KR'
 <div class="top"><img src="vocab_media/img/lumi.png" alt=""><div><b>SAY &amp; SHINE PHONICS</b><h1 id="ttl">단어 소리 듣기</h1></div></div>
 <div class="w" id="app"></div>
 <script>
-const P=new URLSearchParams(location.search),BOOK=(P.get('book')||'1a').replace(/[^0-9a-z]/g,''),L=(P.get('l')||'').toLowerCase().replace(/[^0-9a-z]/g,'');
+const P=new URLSearchParams(location.search),BOOK=(P.get('book')||'1a').replace(/[^0-9a-z]/g,''),L=(P.get('l')||'').toLowerCase().replace(/[^0-9a-z]/g,''),S=(P.get('s')||'').toLowerCase().replace(/[^a-z]/g,'');
 const COL=['#ff6f59','#2f9be8','#20b486'];const A='vocab_media/audio/',I='vocab_media/img/';
 let au=new Audio(),q=[],cur=null;
 function play(list,el){au.pause();q=list.slice();if(cur)cur.classList.remove('on');next();
@@ -37,17 +37,18 @@ fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
  const app=document.getElementById('app');const keys=Object.keys(D);
  const d=D[L];
  if(!d){app.innerHTML='<div class="tip">차시를 골라 주세요.</div>'+keys.map(k=>`<a class="ln" style="text-decoration:none" href="?book=${BOOK}&l=${k}">Unit ${D[k].unit} · Lesson ${D[k].lesson} · ${esc(D[k].title)}</a>`).join('');return}
- document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · ${d.title}`;
+ document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Song':S.length===1?S.toUpperCase()+S:d.title);
  let h='<div class="tip">👆 그림이나 문장을 누르면 루미가 읽어 줘요. 따라 말해 보세요!</div><button class="all" id="all">▶ 전체 듣기</button>';
- d.letters.forEach((x,i)=>{const c=COL[i%3];
+ const showW=S!=='song',showC=S===''||S==='song';
+ d.letters.forEach((x,i)=>{const c=COL[i%3];if(S.length===1&&x.k!==S)return;
   h+=`<div class="let"><div class="lh" style="background:${c}"><div class="big">${x.k.toUpperCase()}${x.k}</div><span>${esc(x.ipa||'')}</span></div>
-  <div class="g">${x.words.map(w=>`<button class="c" data-a="${w.a}"><img src="${I}${w.w}.png" alt=""><b>${esc(w.t)}</b></button>`).join('')}
+  ${showW?`<div class="g">${x.words.map(w=>`<button class="c" data-a="${w.a}"><img src="${I}${w.w}.png" alt=""><b>${esc(w.t)}</b></button>`).join('')}
   <button class="c bn" data-a="${x.bonus.a}"><img src="${I}${x.bonus.w}.png" alt=""><b>⭐ ${esc(x.bonus.t)}</b><small>Lumi's Bonus Word</small></button></div>
-  <div class="sec"><button class="ln" data-a="${x.bonus.sa}">${esc(x.bonus.s)}</button>
-  <h3>🎵 ${x.k.toUpperCase()}${x.k} Song · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}</div></div>`});
+  <div class="sec"><button class="ln" data-a="${x.bonus.sa}">${esc(x.bonus.s)}</button></div>`:''}
+  ${showC?`<div class="sec"><h3>🎵 ${x.k.toUpperCase()}${x.k} Song · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}</div>`:''}</div>`});
  h+=`<div class="ft">SAY &amp; SHINE PHONICS ${BOOK.toUpperCase()} · LISTEN &amp; SPEAK<br>흘려듣기 영상·단어 앱은 다니는 학원에서 안내받으세요.<br>펴낸곳 스텔라에듀랩</div>`;
  app.innerHTML=h;
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>play([{a:b.dataset.a,el:b}]));
- document.getElementById('all').onclick=()=>play([...app.querySelectorAll('.c[data-a]')].map(b=>({a:b.dataset.a,el:b})));
+ document.getElementById('all').onclick=()=>play([...app.querySelectorAll(S==='song'?'.ln[data-a]':'.c[data-a]')].map(b=>({a:b.dataset.a,el:b})));
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="err">페이지를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'});
 </script></body></html>
