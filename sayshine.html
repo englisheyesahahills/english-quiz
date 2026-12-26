@@ -37,7 +37,13 @@ a.card:hover{transform:translateY(-2px)}
 /* 파닉스 로드맵 */
 .road{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 0 #e2d9c8}
 .road .rt{font-weight:800;font-size:16px;margin-bottom:10px}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.st .set{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 2px;font-weight:800;font-size:18px}
+.st .set a{flex:1 1 0;min-width:0;max-width:110px;color:inherit;text-decoration:none;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
+.st .set img{display:block;width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;box-shadow:0 2px 8px rgba(30,42,90,.25);margin-bottom:5px}
+.st .set small{display:block;font-size:11px;font-weight:400}
+.st .two{display:inline-block;background:#fff;color:#1E2A5A;border:1.5px solid #FFC83D;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
 .st{border-radius:14px;padding:10px 8px;text-align:center;background:#f3f1ec;color:#8a92a6;border:2px dashed #ddd6c8}
 .st b{display:block;font-family:Lexend,sans-serif;font-size:18px;color:#5a6378}
 .st span{display:block;font-size:12px;margin-top:2px;line-height:1.4}
@@ -221,13 +227,20 @@ function card(x){
  if(x.go) return '<a class="card'+(x.who==='soon'?' off':'')+'" href="#'+x.go+'">'+inner+'</a>';
  return '<div class="card'+(x.who==='soon'?' off':'')+'">'+inner+'</div>';
 }
+/* 한 레벨 = 2권 세트. [표지 파일 이름, 책 이름, 쓰임, 쓰임(영어)] */
+var SET=[['listen_speak','LISTEN & SPEAK','수업용','For class'],['read_write','READ & WRITE','수업 + 가정 숙제','Class + homework']];
 function roadmap(){
+ var en=LANG==='en';
  return '<div class="road"><div class="rt">🔤 PHONICS 1A → 4B '+(LANG==='en'?'Roadmap':'로드맵')+'</div><div class="steps">'+PHONICS.map(function(p){
-  return '<div class="st '+p.s+'"><b>'+p.lv+'</b><span>'+T(p.d)+'</span><span>'+(LANG==='en'?(p.s==='on'?'On sale':p.s==='next'?'Next':'Coming soon'):(p.s==='on'?'판매 중':p.s==='next'?'다음 출시':'준비 중'))+'</span></div>'}).join('')+
-  '</div><div class="legend">'+(LANG==='en'?'Each book leads naturally to the next level. Every level comes as a set: book · vocabulary app · listening videos.':'한 권이 끝나면 다음 레벨로 자연스럽게 이어져요. 레벨마다 교재 · 단어앱 · 흘려듣기 영상이 한 세트예요.')+'</div></div>';
+  return '<div class="st '+p.s+'"><b>'+p.lv+'</b><span>'+T(p.d)+'</span><span>'+(LANG==='en'?(p.s==='on'?'On sale':p.s==='next'?'Next':'Coming soon'):(p.s==='on'?'판매 중':p.s==='next'?'다음 출시':'준비 중'))+'</span>'+
+   '<div class="set">'+SET.map(function(v){
+    var n=v[1].replace('&','&amp;'),f='sayshine_covers/'+p.lv.toLowerCase()+'_'+v[0]+'.jpg';
+    return '<a href="'+f+'" target="_blank"><img loading="lazy" src="'+f+'" alt="PHONICS '+p.lv+' '+n+(en?' cover':' 표지')+'">'+n+'<small>'+(en?v[3]:v[2])+'</small></a>';
+   }).join('+')+'</div><span class="two">'+(en?'2-book set':'2권 세트')+'</span></div>'}).join('')+
+  '</div><div class="legend">'+(LANG==='en'?'Each level leads naturally to the next. Each level is a 2-book set (LISTEN &amp; SPEAK + READ &amp; WRITE), used with the vocabulary app and listening videos.':'한 레벨이 끝나면 다음 레벨로 자연스럽게 이어져요. 레벨마다 교재는 LISTEN &amp; SPEAK와 READ &amp; WRITE 2권 세트이고, 단어앱 · 흘려듣기 영상과 함께 써요.')+'</div></div>';
 }
 function books(){
- var en=LANG==='en',V=[['listen_speak','LISTEN & SPEAK'],['read_write','READ & WRITE']];
+ var en=LANG==='en',V=SET;
  return '<div class="books">'+BOOKS.map(function(b){
   return '<div class="bk"><div class="bh"><b>'+b.lv+'</b>'+T(b.t)+'</div><div class="cvs">'+V.map(function(v,i){
    var n=v[1].replace('&','&amp;');
