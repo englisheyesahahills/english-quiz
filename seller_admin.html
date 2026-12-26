@@ -5,20 +5,20 @@
 <!-- 판매 학원 등록·중지·연장 · 제작: 스텔라원장 -->
 <script src="academies.js?v=3"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6EFE3;color:#263553;font-size:15px}
-header{background:#2F7BD0;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#FFF8E7;color:#263553;font-size:15px}
+header{background:#1E2A5A;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
 header img{width:36px;height:36px;border-radius:50%;background:#fff}header b{font-size:17px}header small{display:block;opacity:.85;font-size:12px}
-header button{margin-left:auto}
+header button{margin-left:auto}header button+button{margin-left:6px}header button{white-space:nowrap}
 main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
 .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 0 #e2d9c8}
 h2{font-size:16px;margin:4px 0 10px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#4a5570}
-input[type=text],input[type=password],input[type=date],input[type=url],textarea{width:100%;border:1.5px solid #d5dbe7;border-radius:10px;padding:10px;font:inherit;background:#fff}
+input[type=text],input[type=password],input[type=date],input[type=url],input[type=number],select,textarea{width:100%;border:1.5px solid #d5dbe7;border-radius:10px;padding:10px;font:inherit;background:#fff}
 textarea{min-height:60px}
 .chk{display:flex;gap:10px;flex-wrap:wrap}.chk label{display:flex;align-items:center;gap:6px;border:1.5px solid #d5dbe7;border-radius:999px;padding:8px 14px;margin:0;font-size:15px;cursor:pointer}
 .chk input{width:18px;height:18px}
 button{border:0;border-radius:999px;padding:10px 16px;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;background:#eef2f9;color:#263553}
-button.pri{background:#2F7BD0;color:#fff}button.warn{background:#fde2e2;color:#a33}button.sm{padding:7px 12px;font-size:13px}
+button.pri{background:#1E2A5A;color:#fff}button.warn{background:#fde2e2;color:#a33}button.sm{padding:7px 12px;font-size:13px}
 header button{background:rgba(255,255,255,.2);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ac{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -32,92 +32,125 @@ header button{background:rgba(255,255,255,.2);color:#fff}
 #toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(20,25,40,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-pre{white-space:pre-wrap;background:#F6EFE3;border-radius:10px;padding:10px;font:13px/1.6 "Noto Sans KR",sans-serif;margin:8px 0 0}
-.stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#2F7BD0}
+pre{white-space:pre-wrap;background:#FFF8E7;border-radius:10px;padding:10px;font:13px/1.6 "Noto Sans KR",sans-serif;margin:8px 0 0}
+.stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#1E2A5A}
 </style></head><body>
-<header><img src="vocab_media/img/lumi.png" alt=""><div><b>판매자 관리</b><small>SAY &amp; SHINE · PHONICS 단어앱 + 흘려듣기 영상</small></div><button class="sm" id="out" style="display:none">잠금</button></header>
+<header><img src="vocab_media/img/lumi.png" alt=""><div><b id="ht"></b><small id="hs"></small></div><button class="sm" id="lang"></button><button class="sm" id="out" style="display:none"></button></header>
 <main id="m"></main>
 <div class="modal" id="md"><div class="sheet" id="sh"></div></div>
 <div id="toast"></div>
 <script>
+/* 한/EN 전환: t('한국어','English'). 구매 원장님께 보내는 안내문(firstMsg·msg)은 받는 분이 한국 원장님이라 늘 한국어 */
+var LK='seller_admin_lang',LANG='ko';try{LANG=localStorage.getItem(LK)||'ko'}catch(e){}
+var qp=new URLSearchParams(location.search).get('lang');if(qp==='en'||qp==='ko')LANG=qp;
+function t(ko,en){return LANG==='en'?en:ko}
+var ERR={'판매자 키가 올바르지 않습니다.':'The seller key is incorrect.','학원명을 입력해 주세요.':'Please enter the academy name.','학원을 찾을 수 없습니다.':'Academy not found.','알 수 없는 요청':'Unknown request.','setup을 먼저 실행해 주세요.':'Please run setup in the seller sheet first.','서버 오류':'Server error'};
+function terr(m){return LANG==='en'?(ERR[m]||(/^Failed to fetch|NetworkError|Load failed/.test(m)?'Could not reach the web app. Check the address.':m)):m}
 var LS='seller_admin_v1',S={api:'',key:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(!S.api)S.api=(window.SELLER_API||'').trim();
-var list=[],today='',filter='ok',M=document.getElementById('m');
+var list=[],today='',filter='ok',M=document.getElementById('m'),view='login';
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
-function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요')},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('복사했어요')})}
-function call(action,extra){return fetch(S.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,key:S.key},extra||{})),redirect:'follow'}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw new Error(d.error||'서버 오류');return d})}
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+function copy(x){var ok=t('복사했어요','Copied');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){toast(ok)},function(){var a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(ok)})}
+function call(action,extra){return fetch(S.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,key:S.key},extra||{})),redirect:'follow'}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw new Error(d.error||'서버 오류');return d}).catch(function(e){throw new Error(terr(e.message))})}
 function link(f,code){return new URL(f+'?k='+code,location.href).href}
 function plus1y(d){var x=d?new Date(d):new Date();x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)}
 function lvText(a){return (a.levels||[]).join(' + ')}
-var ST={ok:['사용 중','b-ok'],expired:['기간 만료','b-expired'],off:['중지','b-off']};
+function ST(s){return {ok:[t('사용 중','Active'),'b-ok'],expired:[t('기간 만료','Expired'),'b-expired'],off:[t('중지','Paused'),'b-off']}[s]||[s,'b-off']}
+var GRADES=['LEVEL 1 CONTENT','LEVEL 2 SPEAKING','LEVEL 3 SIGNATURE'],PAYS=['미정','입금 완료','미입금'];
+function payText(p){return LANG==='en'?({'미정':'Not set','입금 완료':'Paid','미입금':'Unpaid'}[p]||p):p}
+function won(n){return n===''||n==null?'':(LANG==='en'?'₩'+Number(n).toLocaleString('en-US'):Number(n).toLocaleString('ko-KR')+'원')}
+function setChrome(){document.documentElement.lang=LANG;document.title=t('판매자 관리 · PHONICS 단어앱 + 흘려듣기','Seller Admin · PHONICS Word App + Listening');
+  document.getElementById('ht').textContent=t('판매자 관리','Seller Admin');document.getElementById('hs').textContent=t('SAY & SHINE · PHONICS 단어앱 + 흘려듣기 영상','SAY & SHINE · PHONICS Word App + Listening Videos');
+  document.getElementById('lang').textContent=LANG==='en'?'한국어':'EN';document.getElementById('out').textContent=t('잠금','Lock')}
+function usageLine(a){
+  if(!a.api)return '';
+  if(a.students===''||a.students==null)return '<div class="meta">👧 '+t('학생 수: ','Students: ')+(a.checked?esc(a.checked):t('아직 확인 전','not checked yet'))+' <span class="muted">'+t('(학원 시트를 새 코드로 다시 배포해야 들어와요)','(the academy sheet needs to be redeployed with the new code)')+'</span></div>';
+  var hasSeats=a.seats!==''&&a.seats!=null,over=hasSeats&&a.students>a.seats;
+  return '<div class="meta">👧 '+(LANG==='en'?'<b>'+a.students+' students</b>'+(hasSeats?' / '+a.seats+' contracted':'')+' · '+a.active+' studied this month · last study '+esc(a.last||'-')+' <span class="muted">(checked '+esc(a.checked)+')</span>'
+    :t('학생 ','')+'<b>'+a.students+'명</b>'+(hasSeats?' / 계약 '+a.seats+'명':'')+' · 이번 달 학습 '+a.active+'명 · 마지막 학습 '+esc(a.last||'-')+' <span class="muted">('+esc(a.checked)+' 확인)</span>')+'</div>'+
+    (over?'<div class="warnline">'+t('계약 학생 수보다 등록 학생이 많아요.','More students are registered than the contract allows.')+'</div>':'');
+}
 
 function login(){
-  document.getElementById('out').style.display='none';
-  M.innerHTML='<div class="card"><h2>🔐 판매자 로그인</h2>'+
-  '<label>판매자 시트 웹앱 주소 (…/exec)</label><input type="url" id="api" value="'+esc(S.api)+'" placeholder="https://script.google.com/macros/s/…/exec">'+
-  '<label>판매자 키 (판매자 시트 「안내」 탭)</label><input type="password" id="key" value="'+esc(S.key)+'">'+
-  '<div class="row"><button class="pri" id="go">들어가기</button></div><p class="muted">이 기기에만 저장돼요. 다른 사람 기기에서는 쓰지 마세요.</p></div>';
+  view='login';document.getElementById('out').style.display='none';
+  M.innerHTML='<div class="card"><h2>🔐 '+t('판매자 로그인','Seller sign-in')+'</h2>'+
+  '<label>'+t('판매자 시트 웹앱 주소 (…/exec)','Seller sheet web app URL (…/exec)')+'</label><input type="url" id="api" value="'+esc(S.api)+'" placeholder="https://script.google.com/macros/s/…/exec">'+
+  '<label>'+t('판매자 키 (판매자 시트 「안내」 탭)','Seller key (in the seller sheet, 「안내」 tab)')+'</label><input type="password" id="key" value="'+esc(S.key)+'">'+
+  '<div class="row"><button class="pri" id="go">'+t('들어가기','Sign in')+'</button></div><p class="muted">'+t('이 기기에만 저장돼요. 다른 사람 기기에서는 쓰지 마세요.','Saved on this device only. Do not use it on someone else\'s device.')+'</p></div>';
   document.getElementById('go').onclick=function(){S.api=document.getElementById('api').value.trim();S.key=document.getElementById('key').value.trim();
-    if(!S.api||!S.key)return toast('주소와 키를 모두 입력해 주세요');this.disabled=true;this.textContent='확인 중…';var b=this;
-    call('list').then(function(d){save();list=d.list;today=d.today;home()}).catch(function(e){b.disabled=false;b.textContent='들어가기';toast(e.message)})}
+    if(!S.api||!S.key)return toast(t('주소와 키를 모두 입력해 주세요','Please enter both the URL and the key'));this.disabled=true;this.textContent=t('확인 중…','Checking…');var b=this;
+    call('list').then(function(d){save();list=d.list;today=d.today;home()}).catch(function(e){b.disabled=false;b.textContent=t('들어가기','Sign in');toast(e.message)})}
 }
 function load(){return call('list').then(function(d){list=d.list;today=d.today;home()}).catch(function(e){toast(e.message);login()})}
 
 function home(){
-  document.getElementById('out').style.display='';
+  view='home';document.getElementById('out').style.display='';
   var c={ok:0,expired:0,off:0};list.forEach(function(a){c[a.status]++});
+  var on=list.filter(function(a){return a.status==='ok'}),stu=on.reduce(function(s,a){return s+(Number(a.students)||0)},0),fee=on.reduce(function(s,a){return s+(Number(a.fee)||0)},0),unpaid=on.filter(function(a){return a.pay==='미입금'});
   var soon=list.filter(function(a){return a.status==='ok'&&a.end&&(new Date(a.end)-new Date(today))/864e5<=30});
   var shown=list.filter(function(a){return filter==='all'||a.status===filter}).sort(function(a,b){return (b.created||'').localeCompare(a.created||'')});
-  M.innerHTML='<div class="stat"><div><b>'+c.ok+'</b>사용 중</div><div><b>'+c.expired+'</b>기간 만료</div><div><b>'+c.off+'</b>중지</div></div>'+
-   (soon.length?'<div class="warnline">⏰ 30일 안에 끝나는 학원: '+soon.map(function(a){return esc(a.name)+' ('+a.end+')'}).join(', ')+'</div>':'')+
-   '<div class="row"><button class="pri" id="add">＋ 새 학원 등록</button><button id="rf">새로고침</button></div>'+
-   '<div class="tabs">'+[['ok','사용 중'],['expired','만료'],['off','중지'],['all','전체']].map(function(t){return '<button class="sm'+(filter===t[0]?' on':'')+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
-   (shown.length?shown.map(function(a){var s=ST[a.status];return '<div class="card"><div class="ac"><div><div class="nm">'+esc(a.name)+'</div><div class="meta">PHONICS '+esc(lvText(a))+' · 코드 '+esc(a.code)+'<br>'+(a.start||'')+' ~ '+(a.end||'기한 없음')+(a.phone?' · '+esc(a.phone):'')+'</div></div><span class="badge '+s[1]+'">'+s[0]+'</span></div>'+
-     (a.api?'':'<div class="warnline">학원 구글 시트 웹앱 주소가 아직 없어요 → 학생 기록이 기기에만 저장돼요. 받으면 「수정」에서 넣어 주세요.</div>')+
-     '<div class="row"><button class="sm" data-k="'+a.code+'" data-a="links">🔗 링크·안내문</button><button class="sm" data-k="'+a.code+'" data-a="edit">✏️ 수정</button>'+(a.status!=='off'?'<button class="sm" data-k="'+a.code+'" data-a="ext">＋1년 연장</button>':'')+'</div></div>'}).join(''):'<div class="card muted">아직 없어요.</div>')+
-   '<div class="card"><h2>📦 구매 원장님께 처음 보낼 것</h2><div class="muted">아래 안내문만 보내면 돼요. 시작 페이지에 코드 복사·설치 방법이 다 있어요.</div><pre id="first">'+esc(firstMsg())+'</pre><div class="row"><button class="sm" id="cf">안내문 복사</button></div></div>';
-  document.getElementById('add').onclick=function(){form(null)};document.getElementById('rf').onclick=function(){load().then(function(){toast('새로고침했어요')})};
+  M.innerHTML='<div class="stat"><div><b>'+c.ok+'</b>'+t('사용 중','Active')+'</div><div><b>'+c.expired+'</b>'+t('기간 만료','Expired')+'</div><div><b>'+c.off+'</b>'+t('중지','Paused')+'</div></div>'+
+   '<div class="stat"><div><b>'+stu+'</b>'+t('학생 (사용 중 학원)','Students (active academies)')+'</div><div><b>'+(fee?won(fee):'-')+'</b>'+t('월 이용료 합계','Total monthly fees')+'</div><div><b>'+unpaid.length+'</b>'+t('미입금','Unpaid')+'</div></div>'+
+   (unpaid.length?'<div class="warnline">💳 '+t('미입금: ','Unpaid: ')+unpaid.map(function(a){return esc(a.name)}).join(', ')+'</div>':'')+
+   (soon.length?'<div class="warnline">⏰ '+t('30일 안에 끝나는 학원: ','Ending within 30 days: ')+soon.map(function(a){return esc(a.name)+' ('+a.end+')'}).join(', ')+'</div>':'')+
+   '<div class="row"><button class="pri" id="add">＋ '+t('새 학원 등록','Add academy')+'</button><button id="rf">'+t('새로고침','Refresh')+'</button><button id="us">👧 '+t('학생 수 지금 확인','Check student counts now')+'</button></div>'+
+   '<div class="tabs">'+[['ok',t('사용 중','Active')],['expired',t('만료','Expired')],['off',t('중지','Paused')],['all',t('전체','All')]].map(function(x){return '<button class="sm'+(filter===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+   (shown.length?shown.map(function(a){var s=ST(a.status);return '<div class="card"><div class="ac"><div><div class="nm">'+esc(a.name)+'</div><div class="meta">'+(a.grade?'<b>'+esc(a.grade)+'</b> · ':'')+'PHONICS '+esc(lvText(a))+' · '+t('코드 ','Code ')+esc(a.code)+'<br>'+(a.start||'')+' ~ '+(a.end||t('기한 없음','no end date'))+(a.owner?' · '+(LANG==='en'?'Director '+esc(a.owner):esc(a.owner)+' 원장님'):'')+(a.phone?' · '+esc(a.phone):'')+(a.fee!==''&&a.fee!=null?'<br>💳 '+t('월 ','')+won(a.fee)+t('',' / month')+(a.pay?' · '+esc(payText(a.pay)):''):'')+'</div>'+usageLine(a)+'</div><span class="badge '+s[1]+'">'+s[0]+'</span></div>'+
+     (a.api?'':'<div class="warnline">'+t('학원 구글 시트 웹앱 주소가 아직 없어요 → 학생 기록이 기기에만 저장돼요. 받으면 「수정」에서 넣어 주세요.','No academy Google Sheet web app URL yet, so student records are saved only on each device. When you receive it, add it under "Edit".')+'</div>')+
+     '<div class="row"><button class="sm" data-k="'+a.code+'" data-a="links">🔗 '+t('링크·안내문','Links & message')+'</button><button class="sm" data-k="'+a.code+'" data-a="edit">✏️ '+t('수정','Edit')+'</button>'+(a.status!=='off'?'<button class="sm" data-k="'+a.code+'" data-a="ext">＋'+t('1년 연장','Extend 1 year')+'</button>':'')+'</div></div>'}).join(''):'<div class="card muted">'+t('아직 없어요.','Nothing here yet.')+'</div>')+
+   '<div class="card"><h2>📦 '+t('구매 원장님께 처음 보낼 것','First message to a new buyer')+'</h2><div class="muted">'+t('아래 안내문만 보내면 돼요. 시작 페이지에 코드 복사·설치 방법이 다 있어요.','Just send the message below. The start page covers copying the code and installing everything.')+(LANG==='en'?'<br><b>The message stays in Korean</b> because it goes to Korean academy directors.':'')+'</div><pre id="first">'+esc(firstMsg())+'</pre><div class="row"><button class="sm" id="cf">'+t('안내문 복사','Copy message')+'</button></div></div>';
+  document.getElementById('add').onclick=function(){form(null)};document.getElementById('rf').onclick=function(){load().then(function(){toast(t('새로고침했어요','Refreshed'))})};
+  document.getElementById('us').onclick=function(){var b=this;b.disabled=true;b.textContent=t('학원마다 확인 중…','Checking each academy…');call('usage').then(function(d){list=d.list;today=d.today;home();toast(t('학생 수를 확인했어요','Student counts updated'))}).catch(function(e){b.disabled=false;b.textContent='👧 '+t('학생 수 지금 확인','Check student counts now');toast(e.message)})};
   document.getElementById('cf').onclick=function(){copy(firstMsg())};
   M.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filter=b.dataset.f;home()}});
   M.querySelectorAll('[data-a]').forEach(function(b){var a=list.find(function(x){return x.code===b.dataset.k});b.onclick=function(){
-    if(b.dataset.a==='links')links(a);else if(b.dataset.a==='edit')form(a);else if(confirm(a.name+' 이용 기간을 '+plus1y(a.end&&a.end>today?a.end:today)+'까지 늘릴까요?'))upd({code:a.code,end:plus1y(a.end&&a.end>today?a.end:today),on:true})}});
+    var ne=plus1y(a.end&&a.end>today?a.end:today);
+    if(b.dataset.a==='links')links(a);else if(b.dataset.a==='edit')form(a);else if(confirm(t(a.name+' 이용 기간을 '+ne+'까지 늘릴까요?','Extend '+a.name+' until '+ne+'?')))upd({code:a.code,end:ne,on:true})}});
 }
 function firstMsg(){return '원장님, SAY & SHINE PHONICS 단어앱 + 흘려듣기 영상을 구매해 주셔서 감사합니다.\n\n아래 시작 페이지의 순서대로 설치해 주세요. (PC에서 약 5분)\n'+new URL('sayshine_start.html',location.href).href+'\n\n설치가 끝나면 4번에 나오는 「웹 앱 주소」(…/exec로 끝나는 주소)를 보내 주세요.\n받는 대로 학원 전용 링크 2개를 보내 드릴게요.'}
 function msg(a){return '원장님, '+a.name+' SAY & SHINE 전용 링크입니다.\n\n🏠 원장님 관리 페이지 (즐겨찾기 해 두세요 · 앱·학생 현황·리포트·시험 한곳에)\n'+link('sayshine_admin.html',a.code)+'\n\n📚 단어앱 (PHONICS '+lvText(a)+')\n'+link('phonics_vocab.html',a.code)+'\n\n🎬 흘려듣기 영상\n'+link('phonics_listen.html',a.code)+'\n\n📅 월간 학습 리포트 (선생님용 · 학부모께 매달 보내기)\n'+link('monthly_report.html',a.code)+'\n\n'+(a.end?'이용 기간: '+(a.start||'')+' ~ '+a.end+'\n\n':'')+'학생 등록과 학부모 안내 방법은 시작 페이지 5~6번을 봐 주세요.\n궁금한 점은 언제든 연락 주세요!'}
-function links(a){open_('<h2>🔗 '+esc(a.name)+'</h2>'+
-  '<label>단어앱</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_vocab.html',a.code))+'"></div><div class="row"><button class="sm" id="c1">복사</button><a href="'+esc(link('phonics_vocab.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
-  '<label>흘려듣기 영상</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('phonics_listen.html',a.code))+'"></div><div class="row"><button class="sm" id="c2">복사</button><a href="'+esc(link('phonics_listen.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
-  '<label>원장님 관리 페이지</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('sayshine_admin.html',a.code))+'"></div><div class="row"><button class="sm" id="c5">복사</button><a href="'+esc(link('sayshine_admin.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
-  '<label>월간 학습 리포트 (선생님용)</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(link('monthly_report.html',a.code))+'"></div><div class="row"><button class="sm" id="c4">복사</button><a href="'+esc(link('monthly_report.html',a.code))+'" target="_blank"><button class="sm">열어 보기</button></a></div>'+
-  '<label>원장님께 보낼 안내문</label><pre>'+esc(msg(a))+'</pre><div class="row"><button class="pri" id="c3">안내문 복사</button><button id="x">닫기</button></div>');
+function links(a){view='links';var cur=a;var row=function(lb,f,id){var u=link(f,a.code);return '<label>'+lb+'</label><div class="row" style="margin-top:0"><input type="text" readonly value="'+esc(u)+'"></div><div class="row"><button class="sm" id="'+id+'">'+t('복사','Copy')+'</button><a href="'+esc(u)+'" target="_blank"><button class="sm">'+t('열어 보기','Open')+'</button></a></div>'};
+  open_('<h2>🔗 '+esc(a.name)+'</h2>'+
+  row(t('단어앱','Word app'),'phonics_vocab.html','c1')+row(t('흘려듣기 영상','Listening videos'),'phonics_listen.html','c2')+
+  row(t('원장님 관리 페이지','Director admin page'),'sayshine_admin.html','c5')+row(t('월간 학습 리포트 (선생님용)','Monthly learning report (staff)'),'monthly_report.html','c4')+
+  '<label>'+t('원장님께 보낼 안내문','Message to the director')+(LANG==='en'?' <span class="muted">· stays in Korean for the director</span>':'')+'</label><pre>'+esc(msg(a))+'</pre><div class="row"><button class="pri" id="c3">'+t('안내문 복사','Copy message')+'</button><button id="x">'+t('닫기','Close')+'</button></div>');
   document.getElementById('c1').onclick=function(){copy(link('phonics_vocab.html',a.code))};document.getElementById('c2').onclick=function(){copy(link('phonics_listen.html',a.code))};
-  document.getElementById('c3').onclick=function(){copy(msg(a))};document.getElementById('c5').onclick=function(){copy(link('sayshine_admin.html',a.code))};document.getElementById('c4').onclick=function(){copy(link('monthly_report.html',a.code))};document.getElementById('x').onclick=close_}
-function form(a){var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:true};
-  open_('<h2>'+(n?'＋ 새 학원 등록':'✏️ '+esc(a.name))+'</h2>'+
-  '<label>학원명</label><input type="text" id="f_name" value="'+esc(a.name)+'" placeholder="예: 해피영어학원">'+
-  '<label>구매 레벨</label><div class="chk">'+['1A','1B'].map(function(l){return '<label><input type="checkbox" value="'+l+'"'+((a.levels||[]).indexOf(l)>=0?' checked':'')+'> PHONICS '+l+'</label>'}).join('')+'</div>'+
-  '<label>학원 구글 시트 웹앱 주소 (…/exec) <span class="muted">· 나중에 넣어도 돼요</span></label><input type="url" id="f_api" value="'+esc(a.api)+'">'+
-  '<label>학원 구글 시트 주소 <span class="muted">· 선택</span></label><input type="url" id="f_sheet" value="'+esc(a.sheet)+'">'+
-  '<div class="row" style="margin-top:0"><div style="flex:1"><label>시작일</label><input type="date" id="f_start" value="'+esc(a.start)+'"></div><div style="flex:1"><label>만료일 <span class="muted">· 비우면 기한 없음</span></label><input type="date" id="f_end" value="'+esc(a.end)+'"></div></div>'+
-  '<label>연락처 <span class="muted">· 선택</span></label><input type="text" id="f_phone" value="'+esc(a.phone)+'">'+
-  '<label>메모 <span class="muted">· 선택 (결제·가격 등)</span></label><textarea id="f_memo">'+esc(a.memo)+'</textarea>'+
-  (n?'':'<div class="chk" style="margin-top:12px"><label><input type="checkbox" id="f_on"'+(a.on?' checked':'')+'> 사용 (끄면 이 학원 링크가 바로 막혀요)</label></div>')+
-  '<div class="row"><button class="pri" id="sv">'+(n?'등록하고 링크 만들기':'저장')+'</button><button id="x">취소</button></div>');
-  document.getElementById('x').onclick=close_;
+  document.getElementById('c3').onclick=function(){copy(msg(a))};document.getElementById('c5').onclick=function(){copy(link('sayshine_admin.html',a.code))};document.getElementById('c4').onclick=function(){copy(link('monthly_report.html',a.code))};document.getElementById('x').onclick=close_;
+  reopen=function(){links(cur)}}
+function form(a){view='form';var src=a;var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:true};var opt=function(x){return ' <span class="muted">· '+x+'</span>'};
+  open_('<h2>'+(n?'＋ '+t('새 학원 등록','Add academy'):'✏️ '+esc(a.name))+'</h2>'+
+  '<label>'+t('학원명','Academy name')+'</label><input type="text" id="f_name" value="'+esc(a.name)+'" placeholder="'+t('예: 해피영어학원','e.g. Happy English Academy')+'">'+
+  '<label>'+t('구매 레벨','Purchased levels')+'</label><div class="chk">'+['1A','1B','2A','2B'].map(function(l){return '<label><input type="checkbox" value="'+l+'"'+((a.levels||[]).indexOf(l)>=0?' checked':'')+'> PHONICS '+l+'</label>'}).join('')+'</div>'+
+  '<label>'+t('학원 구글 시트 웹앱 주소 (…/exec)','Academy Google Sheet web app URL (…/exec)')+opt(t('나중에 넣어도 돼요','can be added later'))+'</label><input type="url" id="f_api" value="'+esc(a.api)+'">'+
+  '<label>'+t('학원 구글 시트 주소','Academy Google Sheet URL')+opt(t('선택','optional'))+'</label><input type="url" id="f_sheet" value="'+esc(a.sheet)+'">'+
+  '<div class="row" style="margin-top:0"><div style="flex:1"><label>'+t('시작일','Start date')+'</label><input type="date" id="f_start" value="'+esc(a.start)+'"></div><div style="flex:1"><label>'+t('만료일','End date')+opt(t('비우면 기한 없음','blank = no end date'))+'</label><input type="date" id="f_end" value="'+esc(a.end)+'"></div></div>'+
+  '<label>'+t('등급','Grade')+'</label><select id="f_grade"><option value="">'+t('정하지 않음','Not set')+'</option>'+GRADES.map(function(g){return '<option'+(a.grade===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'+
+  '<div class="row" style="margin-top:0"><div style="flex:1"><label>'+t('원장님 성함','Director\'s name')+opt(t('선택','optional'))+'</label><input type="text" id="f_owner" value="'+esc(a.owner)+'"></div><div style="flex:1"><label>'+t('연락처','Phone')+opt(t('선택','optional'))+'</label><input type="text" id="f_phone" value="'+esc(a.phone)+'"></div></div>'+
+  '<label>'+t('학원 주소','Academy address')+opt(t('선택','optional'))+'</label><input type="text" id="f_addr" value="'+esc(a.addr)+'">'+
+  '<div class="row" style="margin-top:0"><div style="flex:1"><label>'+t('계약 학생 수','Contracted students')+'</label><input type="number" min="0" id="f_seats" value="'+esc(a.seats)+'"></div><div style="flex:1"><label>'+t('월 이용료(원)','Monthly fee (KRW)')+'</label><input type="number" min="0" step="1000" id="f_fee" value="'+esc(a.fee)+'"></div><div style="flex:1"><label>'+t('결제 상태','Payment')+'</label><select id="f_pay">'+PAYS.map(function(g){return '<option value="'+g+'"'+((a.pay||'미정')===g?' selected':'')+'>'+payText(g)+'</option>'}).join('')+'</select></div></div>'+
+  '<label>'+t('메모','Notes')+opt(t('선택 (결제·가격 등)','optional (payment, price, etc.)'))+'</label><textarea id="f_memo">'+esc(a.memo)+'</textarea>'+
+  (n?'':'<div class="chk" style="margin-top:12px"><label><input type="checkbox" id="f_on"'+(a.on?' checked':'')+'> '+t('사용 (끄면 이 학원 링크가 바로 막혀요)','Active (turning this off blocks this academy\'s links right away)')+'</label></div>')+
+  '<div class="row"><button class="pri" id="sv">'+(n?t('등록하고 링크 만들기','Add and create links'):t('저장','Save'))+'</button><button id="x">'+t('취소','Cancel')+'</button></div>');
+  document.getElementById('x').onclick=close_;reopen=function(){form(src)};
   document.getElementById('sv').onclick=function(){var g=function(i){return document.getElementById(i).value.trim()};
     var lv=[].slice.call(document.querySelectorAll('.chk input[value]:checked')).map(function(x){return x.value});
-    if(!g('f_name'))return toast('학원명을 입력해 주세요');if(!lv.length)return toast('레벨을 골라 주세요');
-    var api=g('f_api');if(api&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(api))return toast('웹앱 주소는 …/exec 로 끝나야 해요');
-    var it={name:g('f_name'),levels:lv,api:api,sheet:g('f_sheet'),start:g('f_start'),end:g('f_end'),phone:g('f_phone'),memo:g('f_memo')};
+    if(!g('f_name'))return toast(t('학원명을 입력해 주세요','Please enter the academy name'));if(!lv.length)return toast(t('레벨을 골라 주세요','Please choose a level'));
+    var api=g('f_api');if(api&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(api))return toast(t('웹앱 주소는 …/exec 로 끝나야 해요','The web app URL must end with …/exec'));
+    var it={name:g('f_name'),levels:lv,api:api,sheet:g('f_sheet'),start:g('f_start'),end:g('f_end'),phone:g('f_phone'),memo:g('f_memo'),grade:g('f_grade'),owner:g('f_owner'),addr:g('f_addr'),seats:g('f_seats'),fee:g('f_fee'),pay:g('f_pay')};
     if(!n){it.code=a.code;it.on=document.getElementById('f_on').checked}
-    this.disabled=true;this.textContent='저장 중…';var b=this;
-    call(n?'add':'update',{item:it}).then(function(d){close_();return load().then(function(){if(n)links(list.find(function(x){return x.code===d.item.code})||d.item);toast(n?'등록했어요':'저장했어요')})}).catch(function(e){b.disabled=false;b.textContent='다시 시도';toast(e.message)})}}
-function upd(it){call('update',{item:it}).then(function(){return load()}).then(function(){toast('연장했어요')}).catch(function(e){toast(e.message)})}
+    this.disabled=true;this.textContent=t('저장 중…','Saving…');var b=this;
+    call(n?'add':'update',{item:it}).then(function(d){close_();return load().then(function(){if(n)links(list.find(function(x){return x.code===d.item.code})||d.item);toast(n?t('등록했어요','Academy added'):t('저장했어요','Saved'))})}).catch(function(e){b.disabled=false;b.textContent=t('다시 시도','Try again');toast(e.message)})}}
+function upd(it){call('update',{item:it}).then(function(){return load()}).then(function(){toast(t('연장했어요','Extended'))}).catch(function(e){toast(e.message)})}
+var reopen=null;
 function open_(h){document.getElementById('sh').innerHTML=h;document.getElementById('md').classList.add('on')}
-function close_(){document.getElementById('md').classList.remove('on')}
+function close_(){document.getElementById('md').classList.remove('on');reopen=null}
 document.getElementById('md').onclick=function(e){if(e.target.id==='md')close_()};
 document.getElementById('out').onclick=function(){S.key='';save();login()};
-if(S.api&&S.key){M.innerHTML='<div class="card muted">불러오는 중…</div>';load()}else login();
+document.getElementById('lang').onclick=function(){LANG=LANG==='en'?'ko':'en';try{localStorage.setItem(LK,LANG)}catch(e){}setChrome();
+  if(view==='login'){var ap=document.getElementById('api'),ky=document.getElementById('key'),va=ap?ap.value:S.api,vk=ky?ky.value:S.key;login();document.getElementById('api').value=va;document.getElementById('key').value=vk}
+  else if(list.length||view!=='login'){if(M.querySelector('.stat'))home();if(reopen&&document.getElementById('md').classList.contains('on'))reopen()}};
+setChrome();
+if(S.api&&S.key){M.innerHTML='<div class="card muted">'+t('불러오는 중…','Loading…')+'</div>';load()}else login();
 </script></body></html>

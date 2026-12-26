@@ -27,7 +27,7 @@
         <div style="width:min(900px,100%)"><${SPL.Lumi} msg=${'Hello, everyone! I\'m Lumi. Are you ready for phonics?'} /></div>
         <div class="tools" style="justify-content:center">${SPL.D.classroom.hello.map(([t]) => html`<button class="btn" style="font-size:var(--fs-m)" onClick=${() => SPL.Audio.text(t)}><${I} n="speaker" />${t}</button>`)}</div></div>`}
       ${tab === 1 && html`<div style="display:grid;gap:18px;justify-items:center">
-        <div class="prompt">Today's mission: ${ls.type === 'review' ? 'Review!' : 'Two new letters!'}</div>
+        <div class="prompt">Today's mission: ${ls.type === 'review' ? 'Review!' : (/^2/.test(SPL.bookId) ? 'New word families!' : 'Two new letters!')}</div>
         <button class="mission" onClick=${() => setMission(!mission)} aria-label="reveal today's letters">
           ${mission ? ls.letters.map(k => html`<span>${k.toUpperCase()}${k}</span>`) : html`<span style="font-size:.5em">Tap to open!</span>`}</button>
         <div class="sub">${SPL.D.book} · ${ls.title}${ls.page ? ' · p.' + ls.page : ''}</div></div>`}
@@ -257,7 +257,7 @@
       if (run.current === id) { setHl(-1); setTurn(null); }
     };
     const talk = isRead ? [["What do you see?", ls.read[0]], ["Let's read together!", ls.read[ls.read.length - 1]], ["Read it again, louder!", ls.read[1] || ls.read[0]]] : L.qa.map(([q, a]) => [q, a]).concat([["Let's sing it again, louder!", L.chant[2]]]);
-    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => x.toUpperCase() + x + ' song').concat(ls.read ? ["Let's Read"] : [])} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
+    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => (/^2/.test(SPL.bookId) ? Lt(x).upper : x.toUpperCase() + x) + ' song').concat(ls.read ? ["Let's Read"] : [])} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
         tools=${html`<${Btn} cls="gold" icon="play" onClick=${() => playAll(false)}>Sing</${Btn}><${Btn} icon="repeat" onClick=${() => playAll(true)}>Echo</${Btn}><${Btn} cls="sm" icon="close" onClick=${() => { run.current++; SPL.Audio.stop(); setHl(-1); setTurn(null); }}>Stop</${Btn}>`}>
       <div class="story">
         <div style="height:100%;display:flex;align-items:center;justify-content:center;min-height:0"><div style="width:min(52vh,100%)"><${SPL.Photo} src=${pic} entry=${{ word: lines[2] || lines[0] }} reveal=${true} label=${isRead ? "Let's Read" : L.chant[2]} /></div></div>

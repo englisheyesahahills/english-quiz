@@ -12,13 +12,19 @@
  * 이후에는 판매자 관리 화면(seller_admin.html)에서 학원을 등록·중지·연장하면 됩니다.
  * 시트에서 직접 고쳐도 바로 반영돼요.
  *
+ * [학원별 학생 수] 매일 새벽 6시에 각 학원 시트에서 학생 수만 가져와 칸에 적습니다(이름·기록은 안 가져옴).
+ *   새 코드로 바꾼 뒤 setup을 한 번 다시 실행하면 칸 제목과 매일 자동 실행이 생겨요(외부 접속 권한 허용).
+ *   학원 시트도 새 코드(vocablab_sheet_code.txt)로 다시 배포해야 학생 수가 들어옵니다.
+ *
  * [시험(OMR) 채점] 「시험 정답」 탭: 시험ID · 레벨 · 정답·해설(JSON) 한 줄씩
  *   정답은 공개 페이지에 두지 않고 여기서만 채점합니다 (sayshine_test.html이 action=grade로 부름).
  *   새 시험을 만들면 Claude가 주는 한 줄을 이 탭에 붙여 넣으면 됩니다.
  *   코드를 고친 뒤에는 배포 관리 → ✏️ 수정 → 버전: 새 버전 으로 다시 배포해야 반영돼요(주소는 그대로).
  */
 
-const SH = '판매 학원', COLS = ['코드', '학원명', '레벨', '웹앱 주소', '시트 주소', '시작일', '만료일', '사용', '연락처', '메모', '등록일'];
+const SH = '판매 학원', COLS = ['코드', '학원명', '레벨', '웹앱 주소', '시트 주소', '시작일', '만료일', '사용', '연락처', '메모', '등록일',
+  '등급', '원장명', '주소', '계약 학생 수', '월 이용료', '결제 상태', '학생 수', '이번 달 학습 학생', '마지막 학습', '학생 수 확인일'];
+const GRADES = ['LEVEL 1 CONTENT', 'LEVEL 2 SPEAKING', 'LEVEL 3 SIGNATURE'], PAYS = ['미정', '입금 완료', '미입금'];
 const C = n => COLS.indexOf(n);
 
 // 시트에서 연 경우 그 시트를, 따로 만든 프로젝트면 「판매 학원 목록」 시트를 자동으로 만들어 씁니다
@@ -32,10 +38,17 @@ function ss_() {
 function setup() {
   const ss = ss_();
   const sh = ss.getSheetByName(SH) || ss.insertSheet(SH, 0);
+  if (sh.getMaxColumns() < COLS.length) sh.insertColumnsAfter(sh.getMaxColumns(), COLS.length - sh.getMaxColumns());
   sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold').setBackground('#DCE9F8');
   sh.setFrozenRows(1);
   sh.getRange('H2:H').insertCheckboxes();
   sh.getRange('F2:G').setNumberFormat('yyyy-mm-dd');
+  sh.getRange(2, C('계약 학생 수') + 1, sh.getMaxRows() - 1, 2).setNumberFormat('#,##0');
+  sh.getRange(1, C('등급') + 1, 1, 6).setBackground('#FFF1C2');
+  sh.getRange(1, C('학생 수') + 1, 1, 4).setBackground('#E3F6EA');
+  const dv = l => SpreadsheetApp.newDataValidation().requireValueInList(l, true).setAllowInvalid(true).build();
+  sh.getRange(2, C('등급') + 1, sh.getMaxRows() - 1, 1).setDataValidation(dv(GRADES));
+  sh.getRange(2, C('결제 상태') + 1, sh.getMaxRows() - 1, 1).setDataValidation(dv(PAYS));
   const props = PropertiesService.getScriptProperties();
   let key = props.getProperty('SELLER_KEY');
   if (!key) { key = 'seller-' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); props.setProperty('SELLER_KEY', key); }
@@ -44,6 +57,7 @@ function setup() {
   info.getRange(1, 1, 3, 2).setValues([['판매자 키', key], ['어디에 쓰나요?', '판매자 관리 화면에 처음 한 번 입력 (다른 사람에게 알려 주지 마세요)'], ['제작', '스텔라원장']]);
   info.getRange('A1:A3').setFontWeight('bold'); info.setColumnWidth(2, 520);
   examSheet_();
+  installDaily_();
   const d = ss.getSheetByName('시트1') || ss.getSheetByName('Sheet1'); if (d && ss.getSheets().length > 2) ss.deleteSheet(d);
   Logger.log('판매자 키: ' + key);
   Logger.log('판매 학원 목록 시트: ' + ss.getUrl());
@@ -51,7 +65,15 @@ function setup() {
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function safe_(fn) { try { const r = fn(); r.ok = true; return r; } catch (e) { return { ok: false, error: String(e && e.message || e) }; } }
-function sheet_() { const s = ss_().getSheetByName(SH); if (!s) throw new Error('setup을 먼저 실행해 주세요.'); return s; }
+function sheet_() {
+  const s = ss_().getSheetByName(SH); if (!s) throw new Error('setup을 먼저 실행해 주세요.');
+  // 새 칸이 생긴 뒤 setup을 다시 안 돌렸어도 칸 제목은 맞춰 둡니다
+  if (s.getMaxColumns() < COLS.length) s.insertColumnsAfter(s.getMaxColumns(), COLS.length - s.getMaxColumns());
+  const h = s.getRange(1, 1, 1, COLS.length).getValues()[0];
+  if (h[COLS.length - 1] !== COLS[COLS.length - 1]) s.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
+  return s;
+}
+function num_(v) { const n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return String(v == null ? '' : v).trim() === '' || isNaN(n) ? '' : n; }
 function ymd_(v) { if (!v) return ''; if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd'); return String(v).slice(0, 10); }
 function today_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'); }
 
@@ -67,6 +89,9 @@ function out_(x) {
     api: String(r[C('웹앱 주소')] || '').trim(), sheet: String(r[C('시트 주소')] || '').trim(),
     start: ymd_(r[C('시작일')]), end: ymd_(r[C('만료일')]), on: on,
     phone: String(r[C('연락처')] || ''), memo: String(r[C('메모')] || ''), created: ymd_(r[C('등록일')]),
+    grade: String(r[C('등급')] || ''), owner: String(r[C('원장명')] || ''), addr: String(r[C('주소')] || ''),
+    seats: num_(r[C('계약 학생 수')]), fee: num_(r[C('월 이용료')]), pay: String(r[C('결제 상태')] || ''),
+    students: num_(r[C('학생 수')]), active: num_(r[C('이번 달 학습 학생')]), last: ymd_(r[C('마지막 학습')]), checked: r[C('학생 수 확인일')] instanceof Date ? ymd_(r[C('학생 수 확인일')]) : String(r[C('학생 수 확인일')] || ''),
   };
 }
 function status_(a) {
@@ -83,7 +108,7 @@ function doGet(e) {
     if (!x) return { found: false };
     const a = out_(x), st = status_(a);
     if (st !== 'ok') return { found: true, status: st, name: a.name };
-    return { found: true, status: 'ok', name: a.name, levels: a.levels, api: a.api, sheet: a.sheet || '#' };
+    return { found: true, status: 'ok', name: a.name, levels: a.levels, api: a.api, sheet: a.sheet || '#', start: a.start, end: a.end, grade: a.grade };
   }));
   if (p.action === 'grade') return json_(safe_(() => grade_(p)));
   return json_({ ok: true, service: 'seller' });
@@ -132,6 +157,7 @@ function doPost(e) {
         case 'list': return { list: rows_().map(out_).map(a => (a.status = status_(a), a)), today: today_() };
         case 'add': return { item: add_(b.item || {}) };
         case 'update': return { item: update_(b.item || {}) };
+        case 'usage': refreshUsage_(); return { list: rows_().map(out_).map(a => (a.status = status_(a), a)), today: today_() };
         default: throw new Error('알 수 없는 요청');
       }
     } finally { lock.releaseLock(); }
@@ -154,6 +180,12 @@ function vals_(a, old) {
   if (a.on != null) v[C('사용')] = !!a.on;
   if (a.phone != null) v[C('연락처')] = String(a.phone);
   if (a.memo != null) v[C('메모')] = String(a.memo);
+  if (a.grade != null) v[C('등급')] = GRADES.indexOf(a.grade) >= 0 ? a.grade : '';
+  if (a.owner != null) v[C('원장명')] = String(a.owner).trim();
+  if (a.addr != null) v[C('주소')] = String(a.addr).trim();
+  if (a.seats != null) v[C('계약 학생 수')] = num_(a.seats);
+  if (a.fee != null) v[C('월 이용료')] = num_(a.fee);
+  if (a.pay != null) v[C('결제 상태')] = PAYS.indexOf(a.pay) >= 0 ? a.pay : '';
   return v;
 }
 function add_(a) {
@@ -171,4 +203,24 @@ function update_(a) {
   const v = vals_(a, x.r);
   sheet_().getRange(x.row, 1, 1, COLS.length).setValues([v]);
   return out_({ row: x.row, r: v });
+}
+
+// ---------------- 학원별 학생 수 (매일 자동) ----------------
+// 각 학원 시트 웹앱의 ?action=stats 에서 숫자 3개만 받아 옵니다 (학생 이름·기록은 받지 않음).
+function refreshUsage() { refreshUsage_(); }
+function refreshUsage_() {
+  const sh = sheet_(), list = rows_().filter(x => String(x.r[C('웹앱 주소')] || '').trim());
+  if (!list.length) return;
+  const reqs = list.map(x => ({ url: String(x.r[C('웹앱 주소')]).trim() + '?action=stats', muteHttpExceptions: true, followRedirects: true }));
+  const res = UrlFetchApp.fetchAll(reqs), t = today_();
+  res.forEach((r, i) => {
+    let d = null; try { d = JSON.parse(r.getContentText()); } catch (e) {}
+    const row = list[i].row;
+    if (!d || !d.ok || d.students == null) { sh.getRange(row, C('학생 수 확인일') + 1).setValue(t + ' 실패'); return; }
+    sh.getRange(row, C('학생 수') + 1, 1, 4).setValues([[Number(d.students) || 0, Number(d.active) || 0, d.last || '', t]]);
+  });
+}
+function installDaily_() {
+  if (ScriptApp.getProjectTriggers().some(g => g.getHandlerFunction() === 'refreshUsage')) return;
+  ScriptApp.newTrigger('refreshUsage').timeBased().everyDays(1).atHour(6).inTimezone('Asia/Seoul').create();
 }

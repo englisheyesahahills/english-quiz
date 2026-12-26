@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write It Out with Lumi · Level 8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1F2A44;--mut:#5B6478;--line:#D5DCE6;--teal:#0F766E;--tealbg:#E3F4F1;--org:#A84F12;--orgbg:#FDEEE2;--blue:#2563A8;--bluebg:#E6EFFA;--pur:#6B4FA0;--purbg:#EFEAF8;--cream:#FFFBF6}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EDF2;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.bar h1{font:600 18px Fredoka,sans-serif;margin:0 auto 0 0}
+.bar button{font:700 14px Nunito,sans-serif;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0 60px}
+.pg{width:794px;height:1123px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);padding:40px 48px 34px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.hd{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.hd img{width:40px;height:40px;object-fit:contain}
+.hd b{font:600 16px Fredoka,sans-serif;letter-spacing:.02em}.hd b i{font-style:normal;color:var(--teal)}
+.hd small{display:block;font-size:12px;color:var(--mut)}
+.hd .tag{margin-left:auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--tealbg);color:var(--teal)}
+.ban{display:flex;align-items:center;gap:12px}
+.ban .n{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font:600 20px Fredoka,sans-serif}
+.ban h2{margin:0;font:600 28px Fredoka,sans-serif}.ban p{margin:0;font-size:14px;color:var(--mut)}
+.step{font-size:15px;font-weight:800;color:var(--teal);margin-bottom:8px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.cream{background:var(--cream)}
+.model{font-size:21px;line-height:2.05;word-spacing:.12em}
+.ft{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.wl{border-bottom:1.5px dashed #B9C3D1;height:46px}
+.chip{display:inline-block;border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px;margin:3px 4px 3px 0;background:#fff}
+.cb{display:inline-block;width:18px;height:18px;border:1.5px solid #6B7A90;border-radius:5px;vertical-align:-3px;margin-right:8px;background:#fff}
+.blank{display:inline-block;min-width:120px;border-bottom:2px solid var(--ink);height:26px;vertical-align:-6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.k{display:inline-block;border-radius:6px;padding:0 6px}
+.k1{background:var(--bluebg);border-bottom:3px solid var(--blue)}
+.k2{background:var(--orgbg);border-bottom:3px solid #E8833A}
+.web{position:relative;height:430px}
+.web .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;border:3px solid var(--teal);background:var(--tealbg);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 24px Fredoka,sans-serif}
+.web .me img{width:70px;height:70px;object-fit:contain}
+.bub{position:absolute;width:215px;min-height:118px;border:2px solid var(--line);border-radius:22px;padding:10px 14px;background:#fff}
+.bub b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.bub .l{border-bottom:1.5px dashed #B9C3D1;height:30px}
+svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.starter{font-size:16px;font-weight:700;color:var(--teal);background:var(--tealbg);border-radius:8px;padding:2px 8px;display:inline-block}
+table.tg{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tg th,table.tg td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.tg th{background:#F3F6FA;font-weight:800}
+@media print{body{background:#fff}.bar{display:none}.wrap{padding:0;gap:0}.pg{box-shadow:none;break-after:page}@page{size:A4;margin:0}}
+.bar{flex-wrap:wrap}.ub{display:flex;flex-direction:column;align-items:center;line-height:1.1}.ub small{font-size:10px;color:#5B6478;font-weight:600}.ub.on{background:#0F766E;color:#fff;border-color:#0F766E}.ub.on small{color:#E3F4F1}.hide{display:none!important}@media print{.nokey .pg[data-key]{display:none!important}}</style></head><body>
+<div class="bar"><h1>Write It Out with Lumi · Level 8</h1><button type="button" class="ub on" data-p="all">전체<small>Project 1–6</small></button><button type="button" class="ub" data-p="1">P1<small>Gifts for My Family</small></button><button type="button" class="ub" data-p="2">P2<small>Me and My Brother</small></button><button type="button" class="ub" data-p="3">P3<small>Lost and Found</small></button><button type="button" class="ub" data-p="4">P4<small>Weekend Favors</small></button><button type="button" class="ub" data-p="5">P5<small>How to Plant a Seed</small></button><button type="button" class="ub" data-p="6">P6<small>Thank You, Coach!</small></button><label style="font-size:13px;font-weight:700"><input type="checkbox" id="nokey"> 강사용 빼고 인쇄</label><button type="button" onclick="print()">🖨 인쇄 / PDF</button></div>
+<div class="wrap">
+<section class="pg" data-p="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 1 · Gifts for My Family</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 1 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">Gifts for My Family</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">9 sentences about gifts</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">gave / made / bought + who + what</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:19px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Gifts for My Family <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+Last Christmas, my family shared gifts.<br>I <span class="k k1">gave</span> my mom a pretty mug.<br>My dad <span class="k k1">gave</span> me a new bike.<br>My sister <span class="k k2">made</span> me a funny card.<br>Grandma <span class="k k2">bought</span> us a big cake.<br>The next day, I <span class="k k2">showed</span> my friends my bike.<br>It was a wonderful Christmas!
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">gave</span> → blue &nbsp; <span class="k k2">made · bought · showed</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>gave: <span class="blank" style="min-width:60px"></span></span><span>made · bought · showed: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. What did Lumi give her mom? &nbsp;→ She gave her mom a pretty <span class="blank" style="min-width:110px"></span>.<br>2. What did her sister make? &nbsp;→ She made Lumi a funny <span class="blank" style="min-width:110px"></span>.<br>3. What did Grandma buy? &nbsp;→ She bought them a big <span class="blank" style="min-width:110px"></span>.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① Topic sentence: <b>when + what happened</b>. ② <b>gave / made / bought</b> + <b>who</b> + <b>what</b> (gave me a bike). ③ End with how the day was!</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P1 · p.1</span></div></section>
+<section class="pg" data-p="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 1 · Gifts for My Family</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:24px">GIFTS</span></div>
+<div class="bub" style="left:0;top:0"><b>When? What day?</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>I gave … a …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>… gave me a …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>… made / bought us …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>It was a … day!</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">Last Christmas,</span> … &nbsp; <span class="starter">I gave my</span> … &nbsp; <span class="starter">… made me</span> … &nbsp; <span class="starter">It was a</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">DAY</b><span class="chip">Christmas</span><span class="chip">my birthday</span><span class="chip">Parents' Day</span><span class="chip">Children's Day</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">GAVE / MADE</b><span class="chip">gave</span><span class="chip">made</span><span class="chip">bought</span><span class="chip">sent</span><span class="chip">showed</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">WHO</b><span class="chip">me</span><span class="chip">us</span><span class="chip">my mom</span><span class="chip">my dad</span><span class="chip">her</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">GIFTS</b><span class="chip">a mug</span><span class="chip">a card</span><span class="chip">a bike</span><span class="chip">a scarf</span><span class="chip">flowers</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P1 · p.2</span></div></section>
+<section class="pg" data-p="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 1 · Gifts for My Family</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>Last …, my family shared gifts.</div><div>I gave my … a …</div><div>My … gave me …</div><div>My … made me …</div><div>… bought us …</div><div>It was a … day!</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Gifts for My Family <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P1 · p.3</span></div></section>
+<section class="pg" data-p="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 1 · Gifts for My Family</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>gave / made / bought + <b>who</b> + <b>what</b> (gave me a bike)</div><div><span class="cb"></span>me / us / her (not I / we / she)</div><div><span class="cb"></span>buy → <b>bought</b> · make → <b>made</b></div><div><span class="cb"></span>Topic sentence first</div><div><span class="cb"></span>9 sentences</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Draw the gifts!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Draw the gifts!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Read it. Listeners ask "What did … give you?"<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P1 · p.4</span></div></section>
+<section class="pg" data-p="1" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 1 · Gifts for My Family</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 1–2). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>Hold up a small gift. "Who gave you a gift last time? What did they give you?"</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle gave / made · bought · showed.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>Draw arrows from giver to receiver in the bubbles.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Read it. Listeners ask "What did … give you?"</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· gave a bike me → gave <b>me a bike</b><br>· buyed → <b>bought</b><br>· She made I a card → made <b>me</b><br>· gived → <b>gave</b><br>· Grandma bought a cake us → bought <b>us a cake</b></div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>Last Parents' Day, my family shared gifts. I gave my dad a red tie. My brother gave my mom pink flowers. My mom made us a big dinner. My dad bought me a new book. I showed my grandma my drawing. It was a happy day!</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · gave 2 / made · bought · showed 3 &nbsp;·&nbsp; Step 3 · 1 mug 2 card 3 cake<br><b>Scoring (5 points)</b> &nbsp;① 9+ sentences ② verb + who + what ③ me / us / her ④ bought / made ⑤ topic sentence</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P1 · Guide</span></div></section>
+<section class="pg" data-p="2"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 2 · Me and My Brother</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 2 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">Me and My Brother</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">9 sentences comparing two people</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">as … as · not as … as · mine / his</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:19px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Me and My Brother <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+My brother and I are very different.<br>My brother is <span class="k k1">as tall as</span> my dad.<br>I am <span class="k k2">not as tall as</span> my brother.<br>But I am <span class="k k1">as fast as</span> a cheetah!<br>My brother is <span class="k k2">not as fast as</span> me.<br>My room is <span class="k k2">not as messy as</span> his room.<br>His shoes are bigger than mine.<br>We are different, but we are best friends!
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">as … as</span> → blue &nbsp; <span class="k k2">not as … as</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>as … as: <span class="blank" style="min-width:60px"></span></span><span>not as … as: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. Who is as tall as Lumi's dad? &nbsp;→ Her <span class="blank" style="min-width:110px"></span> is as tall as her dad.<br>2. Is the brother as fast as Lumi? &nbsp;→ No. He is not as <span class="blank" style="min-width:110px"></span> as Lumi.<br>3. Whose shoes are bigger? &nbsp;→ Her <span class="blank" style="min-width:110px"></span>'s shoes are bigger.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① Topic sentence: <b>… and I are very different.</b> ② Same → <b>as … as</b> · Less → <b>not as … as</b>. ③ End with what is the <b>same</b>!</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P2 · p.1</span></div></section>
+<section class="pg" data-p="2"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 2 · Me and My Brother</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:20px">COMPARE</span></div>
+<div class="bub" style="left:0;top:0"><b>Who do I compare?</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>as tall / fast as …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>not as … as …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>-er than (bigger)</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>The same: we are …</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">… and I are</span> … &nbsp; <span class="starter">… is as tall as</span> … &nbsp; <span class="starter">I am not as … as</span> … &nbsp; <span class="starter">We are</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">PEOPLE</b><span class="chip">my brother</span><span class="chip">my sister</span><span class="chip">my cousin</span><span class="chip">my best friend</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">AS … AS</b><span class="chip">as tall as</span><span class="chip">as fast as</span><span class="chip">as funny as</span><span class="chip">as strong as</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">NOT AS … AS</b><span class="chip">not as messy as</span><span class="chip">not as quiet as</span><span class="chip">not as old as</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">MINE / HIS</b><span class="chip">mine</span><span class="chip">his</span><span class="chip">hers</span><span class="chip">yours</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P2 · p.2</span></div></section>
+<section class="pg" data-p="2"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 2 · Me and My Brother</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>My … and I are very different.</div><div>My … is as … as …</div><div>I am not as … as …</div><div>But I am as … as …!</div><div>His / Her … is …er than mine.</div><div>We are different, but we are …!</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Me and My Brother <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P2 · p.3</span></div></section>
+<section class="pg" data-p="2"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 2 · Me and My Brother</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>as + describing word + as (as tall as — not as taller as)</div><div><span class="cb"></span>not as … as (not as … than)</div><div><span class="cb"></span>mine / his / hers at the end</div><div><span class="cb"></span>, but with a comma</div><div><span class="cb"></span>9 sentences</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Draw you and the other person!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Draw you and the other person!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Read it. Listeners guess who is taller, faster, and messier!<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P2 · p.4</span></div></section>
+<section class="pg" data-p="2" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 2 · Me and My Brother</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 3–5). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>Two students stand back to back. "Is Minjun as tall as Jiwoo?"</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle as … as / not as … as.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>A T-chart: me | other person, then one as … as for each row.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Read it. Listeners guess who is taller, faster, and messier!</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· as taller as → as <b>tall</b> as<br>· as tall than → as tall <b>as</b><br>· bigger than my → bigger than <b>mine</b><br>· his room is not as messy as my → as <b>mine</b><br>· He is not as fast as I → OK in books; say <b>me</b> in class</div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>My cousin and I are very different. My cousin is as tall as my mom. I am not as tall as her. But I am as strong as a bear! My cousin is not as funny as me. Her bag is heavier than mine. We are different, but we are good friends!</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · as … as 2 / not as … as 3 &nbsp;·&nbsp; Step 3 · 1 brother 2 fast 3 brother<br><b>Scoring (5 points)</b> &nbsp;① 9+ sentences ② as … as ③ not as … as ④ mine / his / hers ⑤ topic sentence</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P2 · Guide</span></div></section>
+<section class="pg" data-p="3"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 3 · Lost and Found</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 3 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">Lost and Found</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">9 sentences about lost things</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">mine · yours · his · hers · Can you …?</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:19px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Lost and Found <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+Our class has a lost and found box.<br>Today, I looked in the box.<br>A red pencil case was in it. It was <span class="k k1">mine</span>!<br>A blue umbrella was in it, too.<br>It was Toby's. It was <span class="k k1">his</span>.<br>A pink hairband was Mina's. It was <span class="k k1">hers</span>.<br>Can you check the box, too?<br>Maybe something is <span class="k k2">yours</span>!
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">mine · his · hers</span> → blue &nbsp; <span class="k k2">yours</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>mine · his · hers: <span class="blank" style="min-width:60px"></span></span><span>yours: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. Whose pencil case was it? &nbsp;→ It was <span class="blank" style="min-width:110px"></span> (Lumi's).<br>2. Whose umbrella was it? &nbsp;→ It was Toby's. It was <span class="blank" style="min-width:110px"></span>.<br>3. What was Mina's? &nbsp;→ A pink <span class="blank" style="min-width:110px"></span> was hers.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① Topic sentence: <b>Our class has a lost and found box.</b> ② my → <b>mine</b> · his → <b>his</b> · her → <b>hers</b> · your → <b>yours</b>. ③ End with a question for the reader!</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P3 · p.1</span></div></section>
+<section class="pg" data-p="3"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 3 · Lost and Found</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:24px">WHOSE?</span></div>
+<div class="bub" style="left:0;top:0"><b>Thing 1 · whose? (mine)</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>Thing 2 · whose? (his)</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>Thing 3 · whose? (hers)</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>Can you …?</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>Maybe … is yours!</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">Our class has</span> … &nbsp; <span class="starter">It was mine!</span> … &nbsp; <span class="starter">It was his.</span> … &nbsp; <span class="starter">Can you</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">THINGS</b><span class="chip">a pencil case</span><span class="chip">an umbrella</span><span class="chip">a hairband</span><span class="chip">a cap</span><span class="chip">a water bottle</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">WHOSE</b><span class="chip">mine</span><span class="chip">yours</span><span class="chip">his</span><span class="chip">hers</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">COLOR</b><span class="chip">red</span><span class="chip">blue</span><span class="chip">pink</span><span class="chip">green</span><span class="chip">black</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">ASK</b><span class="chip">Can you check …?</span><span class="chip">Can I borrow …?</span><span class="chip">Is this yours?</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P3 · p.2</span></div></section>
+<section class="pg" data-p="3"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 3 · Lost and Found</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>Our class has a lost and found box.</div><div>Today, I looked in the box.</div><div>A … was in it. It was mine!</div><div>It was …'s. It was his.</div><div>It was hers.</div><div>Can you …? Maybe something is yours!</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Lost and Found <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P3 · p.3</span></div></section>
+<section class="pg" data-p="3"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 3 · Lost and Found</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>mine / yours / his / hers at the end (not my / your / her)</div><div><span class="cb"></span>Capital letters for names (Toby's)</div><div><span class="cb"></span>A question with <b>?</b></div><div><span class="cb"></span>Topic sentence first</div><div><span class="cb"></span>9 sentences</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Draw the lost and found box!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Draw the lost and found box!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Hold up three things. Listeners say "It's mine!" "It's his!"<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P3 · p.4</span></div></section>
+<section class="pg" data-p="3" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 3 · Lost and Found</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 5–6). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>Collect 3 students' pencils. "Whose is this? Is it yours?"</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle mine · his · hers / yours.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>Draw 3 things in the box and write whose each one is.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Hold up three things. Listeners say "It's mine!" "It's his!"</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· It was my → It was <b>mine</b><br>· It was her → It was <b>hers</b><br>· It was him → It was <b>his</b><br>· Is this your? → Is this <b>yours</b>?<br>· toby's → <b>T</b>oby's</div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>Our class has a lost and found box. Today, I looked in the box. A black cap was in it. It was mine! A green water bottle was in it, too. It was Jiwoo's. It was hers. Can you check the box, too? Maybe something is yours!</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · mine · his · hers 3 / yours 1 &nbsp;·&nbsp; Step 3 · 1 mine 2 his 3 hairband<br><b>Scoring (5 points)</b> &nbsp;① 9+ sentences ② mine / yours / his / hers ③ a question ④ capitals for names ⑤ topic sentence</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P3 · Guide</span></div></section>
+<section class="pg" data-p="4"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 4 · Weekend Favors</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 4 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">Weekend Favors</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">a polite letter (9 sentences)</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">Could you …, please? · Can I …? · Can we …?</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:19px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Weekend Favors <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+Dear Dad,<br>I have some favors this weekend.<br><span class="k k1">Could you</span> take me to the library, please?<br>I need to borrow some books.<br><span class="k k2">Can I</span> invite Toby to our house?<br><span class="k k1">Could you</span> make pizza for us, please?<br><span class="k k2">Can we</span> watch a movie at night?<br>Thank you, Dad! Love, Lumi
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">Could you … please?</span> → blue &nbsp; <span class="k k2">Can I / Can we</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>Could you … please?: <span class="blank" style="min-width:60px"></span></span><span>Can I / Can we: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. Where does Lumi want to go? &nbsp;→ To the <span class="blank" style="min-width:110px"></span>.<br>2. Who does she want to invite? &nbsp;→ She wants to invite <span class="blank" style="min-width:110px"></span>.<br>3. What does she want Dad to make? &nbsp;→ She wants him to make <span class="blank" style="min-width:110px"></span>.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① <b>Dear ~,</b> + why you are writing. ② Polite → <b>Could you …, please?</b> · Ask → <b>Can I / Can we …?</b> ③ <b>Thank you!</b> + <b>Love, ~</b></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P4 · p.1</span></div></section>
+<section class="pg" data-p="4"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 4 · Weekend Favors</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:24px">PLEASE</span></div>
+<div class="bub" style="left:0;top:0"><b>Who? Dear …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>Could you … , please?</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>Why? (I need to …)</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>Can I …?</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>Can we …?</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">Dear</span> … &nbsp; <span class="starter">Could you</span> … &nbsp; <span class="starter">Can I</span> … &nbsp; <span class="starter">Thank you</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">COULD YOU</b><span class="chip">take me to</span><span class="chip">make</span><span class="chip">buy</span><span class="chip">help me with</span><span class="chip">read</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">CAN I</b><span class="chip">invite</span><span class="chip">borrow</span><span class="chip">use</span><span class="chip">stay up late</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">CAN WE</b><span class="chip">watch a movie</span><span class="chip">go to the park</span><span class="chip">play a game</span><span class="chip">bake cookies</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">POLITE</b><span class="chip">please</span><span class="chip">Thank you!</span><span class="chip">Love,</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P4 · p.2</span></div></section>
+<section class="pg" data-p="4"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 4 · Weekend Favors</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>Dear …,</div><div>I have some favors …</div><div>Could you …, please?</div><div>I need to …</div><div>Can I …?</div><div>Thank you! Love, …</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Weekend Favors <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P4 · p.3</span></div></section>
+<section class="pg" data-p="4"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 4 · Weekend Favors</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>Could you + action word<b>, please?</b></div><div><span class="cb"></span>Can I / Can we + action word<b>?</b></div><div><span class="cb"></span><b>Dear ~,</b> and <b>Love, ~</b></div><div><span class="cb"></span>Question marks <b>?</b></div><div><span class="cb"></span>9 sentences</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Decorate your letter!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Decorate your letter!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Read it to a partner. Your partner answers each question: "Sure!" or "Sorry, …"<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P4 · p.4</span></div></section>
+<section class="pg" data-p="4" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 4 · Weekend Favors</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 6–7). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>"Give me your pencil!" vs "Could you give me your pencil, please?" Which is polite?</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle Could you … please? / Can I / Can we.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>Write 2 Could you, 1 Can I, 1 Can we in the bubbles.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Read it to a partner. Your partner answers each question: "Sure!" or "Sorry, …"</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· Could you takes → Could you <b>take</b><br>· Could you take me, please. → please<b>?</b><br>· Can I to invite → Can I <b>invite</b><br>· Do I can → <b>Can I</b><br>· dear dad → <b>D</b>ear <b>D</b>ad</div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>Dear Mom, I have some favors this weekend. Could you take me to the pool, please? I need to practice swimming. Can I invite Seoyun to the pool? Could you buy us some snacks, please? Can we eat dinner at a restaurant? Thank you, Mom! Love, Hajun</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · Could you … please? 2 / Can I / Can we 2 &nbsp;·&nbsp; Step 3 · 1 library 2 Toby 3 pizza<br><b>Scoring (5 points)</b> &nbsp;① letter form ② Could you …, please? ③ Can I / Can we ④ question marks ⑤ 9 sentences</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P4 · Guide</span></div></section>
+<section class="pg" data-p="5"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 5 · How to Plant a Seed</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 5 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">How to Plant a Seed</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">a how-to with 6 steps</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">First / Next / Then / Last + action word</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:19px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">How to Plant a Seed <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+Here is how to plant a seed.<br>You need a pot, soil, and a seed.<br><span class="k k1">First,</span> <span class="k k2">fill</span> the pot with soil.<br><span class="k k1">Next,</span> <span class="k k2">make</span> a small hole.<br><span class="k k1">Then,</span> <span class="k k2">put</span> the seed in the hole.<br><span class="k k2">Cover</span> it with soil.<br><span class="k k1">Last,</span> <span class="k k2">water</span> it every day. Don't give it too much water!<br>Soon, you will see a small plant.
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">First / Next / Then / Last</span> → blue &nbsp; <span class="k k2">action word first</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>First / Next / Then / Last: <span class="blank" style="min-width:60px"></span></span><span>action word first: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. What do you need? &nbsp;→ A pot, soil, and a <span class="blank" style="min-width:110px"></span>.<br>2. What do you do first? &nbsp;→ Fill the pot with <span class="blank" style="min-width:110px"></span>.<br>3. What do you do last? &nbsp;→ <span class="blank" style="min-width:110px"></span> it every day.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① <b>Here is how to …</b> + <b>You need …</b> ② Order word<b>,</b> + action word first (First, fill …). ③ End with what will happen: <b>Soon, you will …</b></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P5 · p.1</span></div></section>
+<section class="pg" data-p="5"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 5 · How to Plant a Seed</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:24px">HOW TO</span></div>
+<div class="bub" style="left:0;top:0"><b>Here is how to …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>You need …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>First, … Next, …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>Then, … Last, …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>Don't … · Soon, …</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">Here is how to</span> … &nbsp; <span class="starter">You need</span> … &nbsp; <span class="starter">First,</span> … &nbsp; <span class="starter">Last,</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">HOW TO</b><span class="chip">plant a seed</span><span class="chip">make a paper boat</span><span class="chip">wash a dog</span><span class="chip">make lemonade</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">ACTION</b><span class="chip">fill</span><span class="chip">make</span><span class="chip">put</span><span class="chip">cover</span><span class="chip">water</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">MORE</b><span class="chip">fold</span><span class="chip">cut</span><span class="chip">mix</span><span class="chip">pour</span><span class="chip">wash</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">ORDER</b><span class="chip">First,</span><span class="chip">Next,</span><span class="chip">Then,</span><span class="chip">Last,</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P5 · p.2</span></div></section>
+<section class="pg" data-p="5"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 5 · How to Plant a Seed</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>Here is how to …</div><div>You need …</div><div>First, …</div><div>Next, …</div><div>Then, …</div><div>Last, … Soon, you will …</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">How to Plant a Seed <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P5 · p.3</span></div></section>
+<section class="pg" data-p="5"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 5 · How to Plant a Seed</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>Order word + comma (<b>First,</b>)</div><div><span class="cb"></span>Each step starts with the <b>action word</b> (fill, make)</div><div><span class="cb"></span>One <b>Don't</b> tip</div><div><span class="cb"></span><b>You need …</b> list with commas</div><div><span class="cb"></span>6 steps</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Draw the steps!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Draw the steps!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Read it. A partner acts out every step!<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P5 · p.4</span></div></section>
+<section class="pg" data-p="5" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 5 · How to Plant a Seed</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 8–10). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>Show a pot and seeds. "What do we do first?"</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle First / Next / Then / Last / action word first.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>Number 6 boxes. Write one action word in each.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Read it. A partner acts out every step!</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· First fill → First<b>,</b> fill<br>· First, you fills → First, <b>fill</b><br>· Next, makes a hole → Next, <b>make</b><br>· Not give too much → <b>Don't</b> give<br>· You need a pot soil and a seed → pot<b>,</b> soil<b>,</b> and</div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>Here is how to make a paper boat. You need a square paper. First, fold the paper in half. Next, fold the corners down. Then, open the bottom. Fold it again. Last, pull the sides out. Don't tear the paper! Soon, you will have a boat.</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · First / Next / Then / Last 4 / action word first 5 &nbsp;·&nbsp; Step 3 · 1 seed 2 soil 3 Water<br><b>Scoring (5 points)</b> &nbsp;① 6 steps ② order word + comma ③ action word first ④ a Don't tip ⑤ You need list</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P5 · Guide</span></div></section>
+<section class="pg" data-p="6"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 6 · Thank You, Coach!</small></div><span class="tag">Day 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.08em">PROJECT 6 · LEVEL 8</div>
+<h1 style="margin:2px 0 4px;font:600 44px Fredoka,sans-serif">Thank You, Coach!</h1>
+<div style="font-size:16px;color:var(--mut)">I will write: <b style="color:var(--ink)">a thank-you letter (9 sentences)</b> &nbsp;·&nbsp; Rules I use: <b style="color:var(--ink)">Thank you for + ~ing · showed me · as … as</b></div></div>
+<div style="display:flex;align-items:flex-end;gap:4px"><img src="img/wir/body_front.png" alt="" style="width:96px;height:120px;object-fit:contain"></div>
+</div>
+<div class="ban"><span class="n">1</span><div><h2>Read Lumi's Writing</h2><p>Read it two times. Read it to a partner.</p></div></div>
+<div class="card cream model" style="font-size:17px">
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Thank You, Coach! <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by Lumi</span></div>
+Dear Coach Kim,<br><span class="k k1">Thank you for teaching</span> me soccer.<br>You are as kind as my dad.<br>You <span class="k k2">showed me</span> how to kick the ball.<br>Now I can kick it far!<br><span class="k k1">Thank you for giving</span> me a medal, too.<br>I will treasure it.<br>I am truly grateful.<br>Love, Lumi
+</div>
+<div>
+<div class="step">Step 2 · Circle! <span class="k k1">Thank you for ~ing</span> → blue &nbsp; <span class="k k2">showed me</span> → orange. How many?</div>
+<div style="display:flex;gap:30px;font-size:18px;font-weight:700"><span>Thank you for ~ing: <span class="blank" style="min-width:60px"></span></span><span>showed me: <span class="blank" style="min-width:60px"></span></span></div>
+</div>
+<div>
+<div class="step">Step 3 · Answer about Lumi's writing.</div>
+<div style="font-size:18px;line-height:2.4">1. What did Lumi learn? &nbsp;→ She learned <span class="blank" style="min-width:110px"></span>.<br>2. What did he show her? &nbsp;→ How to kick the <span class="blank" style="min-width:110px"></span>.<br>3. What did he give her? &nbsp;→ A <span class="blank" style="min-width:110px"></span>.</div>
+</div>
+<div class="card" style="background:var(--purbg);border-color:#D6CCEA;display:flex;gap:14px;align-items:center">
+<img src="img/wir/face_wink.png" alt="" style="width:54px;height:54px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.6"><b style="color:var(--pur)">Writer's Tricks</b><br>① <b>Dear ~,</b> ② <b>Thank you for</b> + ~ing (teaching, giving) + what changed (Now I can …). ③ <b>I am truly grateful.</b> + <b>Love, ~</b></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P6 · p.1</span></div></section>
+<section class="pg" data-p="6"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 6 · Thank You, Coach!</small></div><span class="tag">Day 1</span></div>
+<div class="ban"><span class="n">2</span><div><h2>Plan It</h2><p>Write words, not sentences. Draw if you want!</p></div></div>
+<div class="web">
+<svg class="lines" viewBox="0 0 698 430" preserveAspectRatio="none"><g stroke="#B9C3D1" stroke-width="2" stroke-dasharray="6 6"><line x1="349" y1="215" x2="120" y2="70"/><line x1="349" y1="215" x2="578" y2="70"/><line x1="349" y1="215" x2="120" y2="360"/><line x1="349" y1="215" x2="578" y2="360"/><line x1="349" y1="215" x2="349" y2="380"/></g></svg>
+<div class="me"><span style="font-size:20px">THANK YOU</span></div>
+<div class="bub" style="left:0;top:0"><b>Who? Dear …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:0"><b>Thank you for …ing</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:0;top:255px"><b>You showed me …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="right:0;top:255px"><b>Now I can …</b><div class="l"></div><div class="l"></div></div>
+<div class="bub" style="left:50%;transform:translateX(-50%);top:330px;width:190px;min-height:96px"><b>I will … · I am grateful</b><div class="l"></div></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<div class="step" style="margin:0">Say it first! Tell a partner. Use your plan.</div>
+<div style="font-size:18px;line-height:2"><span class="starter">Dear</span> … &nbsp; <span class="starter">Thank you for</span> … &nbsp; <span class="starter">You showed me</span> … &nbsp; <span class="starter">I am truly grateful.</span> …</div>
+<div style="font-size:15px"><span class="cb"></span>I said it to a partner. &nbsp;&nbsp;<span class="cb"></span>My partner asked me one question.</div>
+</div>
+<div class="card cream">
+<div class="step">Word Help · Pick words you need.</div>
+<div><b style="font-size:13px;color:var(--mut);margin-right:6px">WHO</b><span class="chip">Coach</span><span class="chip">Grandma</span><span class="chip">my aunt</span><span class="chip">the bus driver</span><span class="chip">the librarian</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">THANK YOU FOR</b><span class="chip">teaching me</span><span class="chip">helping me</span><span class="chip">giving me</span><span class="chip">reading to me</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">NOW I CAN</b><span class="chip">kick far</span><span class="chip">swim fast</span><span class="chip">read well</span><span class="chip">tie my shoes</span></div><div><b style="font-size:13px;color:var(--mut);margin-right:6px">FEEL</b><span class="chip">grateful</span><span class="chip">thankful</span><span class="chip">happy</span><span class="chip">proud</span></div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P6 · p.2</span></div></section>
+<section class="pg" data-p="6"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 6 · Thank You, Coach!</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">3</span><div><h2>Write It!</h2><p>Look at your plan. Write 9–10 sentences. Mistakes are OK now.</p></div></div>
+<div style="display:grid;grid-template-columns:170px 1fr;gap:16px;flex:1">
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:700;height:fit-content">
+<div style="font-weight:800;color:var(--teal)">Sentence Starters</div>
+<div>Dear …,</div><div>Thank you for …ing …</div><div>You are as … as …</div><div>You showed me …</div><div>Now I can …!</div><div>I am truly grateful. Love, …</div>
+<img src="img/wir/body_side.png" alt="" style="width:100%;height:120px;object-fit:contain;margin-top:6px">
+</div>
+<div>
+<div style="font:600 20px Fredoka,sans-serif;margin-bottom:4px">Thank You, Coach! <span style="font:700 14px Nunito,sans-serif;color:var(--mut)">by <span class="blank" style="min-width:140px"></span></span></div>
+<div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+</div>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:15px">
+<span><b>Count!</b> I wrote <span class="blank" style="min-width:44px"></span> sentences.</span>
+<span>⭐ Goal: 9 &nbsp;·&nbsp; 🌟 Super: 10+</span>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P6 · p.3</span></div></section>
+<section class="pg" data-p="6"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 6 · Thank You, Coach!</small></div><span class="tag" style="background:var(--orgbg);color:var(--org)">Day 2</span></div>
+<div class="ban"><span class="n" style="background:var(--org)">4</span><div><h2>Check, Fix &amp; Share</h2><p>Check your writing. Fix it. Then make a clean copy.</p></div></div>
+<div class="grid2">
+<div class="card" style="background:var(--orgbg);border-color:#F3D3B8;font-size:15.5px;line-height:2">
+<div style="font-weight:800;color:var(--org)">My Check</div>
+<div><span class="cb"></span>Thank you for + <b>~ing</b> (teaching — not teach)</div><div><span class="cb"></span>showed me / gave me + what</div><div><span class="cb"></span><b>Dear ~,</b> and <b>Love, ~</b></div><div><span class="cb"></span>One <b>as … as</b> sentence</div><div><span class="cb"></span>9 sentences</div>
+</div>
+<div class="card" style="border-style:dashed;border-color:#E8B37F;font-size:15.5px;line-height:1.9">
+<div style="font-weight:800;color:var(--org)">Partner Check</div>
+<div>Partner's name: <span class="blank" style="min-width:110px"></span></div>
+<div>I like this sentence:</div><div class="wl" style="height:34px"></div>
+<div>Color the stars! ☆ ☆ ☆</div>
+</div>
+</div>
+<div>
+<div class="step" style="color:var(--org)">Clean Copy · Write it again with no mistakes. Decorate your letter!</div>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:16px">
+<div class="card" style="height:250px;border-style:dashed;display:flex;align-items:flex-start;justify-content:center;color:var(--mut);font-size:13px;font-weight:700">Decorate your letter!</div>
+<div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+</div>
+<div class="wl"></div><div class="wl"></div>
+</div>
+<div class="card" style="background:var(--tealbg);border-color:#BFE3DC;display:flex;align-items:center;gap:14px">
+<img src="img/wir/face_wow.png" alt="" style="width:50px;height:50px;object-fit:contain">
+<div style="font-size:15.5px;line-height:1.7"><b style="color:var(--teal)">Share it!</b> Read it. Then really give it to the person!<br><span class="cb"></span>I read it to the class. &nbsp;&nbsp;<span class="cb"></span>I answered a question.</div>
+</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P6 · p.4</span></div></section>
+<section class="pg" data-p="6" data-key="1"><div class="hd"><img src="img/wir/face_happy.png" alt=""><div><b>WRITE IT OUT <i>with Lumi</i></b><small>Level 8 · Project 6 · Thank You, Coach!</small></div><span class="tag" style="background:#F3F6FA;color:var(--ink)">For Instructors</span></div>
+<h2 style="margin:0;font:600 28px Fredoka,sans-serif">Lesson Guide · 2 classes (50 min each)</h2>
+<div style="font-size:14px;color:var(--mut);margin-top:-8px">Grammar comes from Write It Right Level 8 (Units 11, 1, 3). No new rules — today we write more.</div>
+<table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 1</th><th>How</th></tr><tr><td>5'</td><td>Warm-up</td><td>"Who helped you this year? How can we thank them?"</td></tr><tr><td>10'</td><td>p.1 Read</td><td>Read twice (you, then echo). Partners read. Circle Thank you for ~ing / showed me.</td></tr><tr><td>10'</td><td>p.1 Answer + Tricks</td><td>Check answers on the board. Point to the Writer's Tricks.</td></tr><tr><td>15'</td><td>p.2 Plan</td><td>Choose a real person. Fill the bubbles with what they did.</td></tr><tr><td>10'</td><td>Say it first</td><td>Pairs tell each other with the starters. Board: 🗣 Speak → Partner Interview.</td></tr></table><table class="tg"><tr><th style="width:62px">Time</th><th style="width:170px">Day 2</th><th>How</th></tr><tr><td>5'</td><td>Review plan</td><td>Students read their plan to a partner in 1 minute.</td></tr><tr><td>15'</td><td>p.3 Write</td><td>Quiet writing. Do not fix spelling yet. Goal: 9 sentences.</td></tr><tr><td>10'</td><td>p.4 Check</td><td>My Check → Partner Check. Fix with a different color pencil.</td></tr><tr><td>12'</td><td>Clean copy</td><td>Write again + draw. Early finishers add 1 more sentence.</td></tr><tr><td>8'</td><td>Share</td><td>Read it. Then really give it to the person!</td></tr></table>
+<div class="grid2">
+<div class="card" style="font-size:14px;line-height:1.7"><b>Common mistakes to watch</b><br>· Thank you for teach → for <b>teaching</b><br>· Thank you to → Thank you <b>for</b><br>· You showed a trick me → showed <b>me a trick</b><br>· as kind than → as kind <b>as</b><br>· dear coach → <b>D</b>ear <b>C</b>oach</div>
+<div class="card cream" style="font-size:14px;line-height:1.7"><b>Sample student writing</b><br>Dear Grandma, Thank you for reading to me every night. You are as warm as the sun. You showed me many stories. Now I can read by myself! Thank you for making my favorite soup, too. I will hug you a lot. I am truly grateful. Love, Yuna</div>
+</div>
+<div class="card" style="font-size:14px;line-height:1.7"><b>Answer key (p.1)</b> &nbsp;Step 2 · Thank you for ~ing 2 / showed me 1 &nbsp;·&nbsp; Step 3 · 1 soccer 2 ball 3 medal<br><b>Scoring (5 points)</b> &nbsp;① letter form ② Thank you for + ~ing ③ showed me + what ④ as … as ⑤ 9 sentences</div>
+<div class="ft"><span>Created by Stella · English Eye Stella Academy</span><span>L8 · P6 · Guide</span></div></section>
+</div><script>document.querySelectorAll('.ub').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ub').forEach(x=>x.classList.toggle('on',x===b));const p=b.dataset.p;document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('hide',p!=='all'&&s.dataset.p!==p));scrollTo(0,0)});document.getElementById('nokey').onchange=e=>document.body.classList.toggle('nokey',e.target.checked);</script></body></html>
