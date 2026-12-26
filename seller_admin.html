@@ -122,7 +122,7 @@ function links(a){view='links';var cur=a;var row=function(lb,f,id){var u=link(f,
 function form(a){view='form';var src=a;var n=!a;a=a||{levels:['1A'],start:today,end:plus1y(today),on:true};var opt=function(x){return ' <span class="muted">· '+x+'</span>'};
   open_('<h2>'+(n?'＋ '+t('새 학원 등록','Add academy'):'✏️ '+esc(a.name))+'</h2>'+
   '<label>'+t('학원명','Academy name')+'</label><input type="text" id="f_name" value="'+esc(a.name)+'" placeholder="'+t('예: 해피영어학원','e.g. Happy English Academy')+'">'+
-  '<label>'+t('구매 레벨','Purchased levels')+'</label><div class="chk">'+['1A','1B'].map(function(l){return '<label><input type="checkbox" value="'+l+'"'+((a.levels||[]).indexOf(l)>=0?' checked':'')+'> PHONICS '+l+'</label>'}).join('')+'</div>'+
+  '<label>'+t('구매 레벨','Purchased levels')+'</label><div class="chk">'+['1A','1B','2A','2B'].map(function(l){return '<label><input type="checkbox" value="'+l+'"'+((a.levels||[]).indexOf(l)>=0?' checked':'')+'> PHONICS '+l+'</label>'}).join('')+'</div>'+
   '<label>'+t('학원 구글 시트 웹앱 주소 (…/exec)','Academy Google Sheet web app URL (…/exec)')+opt(t('나중에 넣어도 돼요','can be added later'))+'</label><input type="url" id="f_api" value="'+esc(a.api)+'">'+
   '<label>'+t('학원 구글 시트 주소','Academy Google Sheet URL')+opt(t('선택','optional'))+'</label><input type="url" id="f_sheet" value="'+esc(a.sheet)+'">'+
   '<div class="row" style="margin-top:0"><div style="flex:1"><label>'+t('시작일','Start date')+'</label><input type="date" id="f_start" value="'+esc(a.start)+'"></div><div style="flex:1"><label>'+t('만료일','End date')+opt(t('비우면 기한 없음','blank = no end date'))+'</label><input type="date" id="f_end" value="'+esc(a.end)+'"></div></div>'+

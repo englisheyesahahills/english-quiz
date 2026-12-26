@@ -39,7 +39,7 @@
   const MemAdapter = { get: k => mem[k], set: (k, v) => { mem[k] = v; return true; }, remove: k => { delete mem[k]; }, keys: () => Object.keys(mem) };
   let adapter = LocalAdapter;
   try { localStorage.setItem('spl:test', '1'); localStorage.removeItem('spl:test'); } catch (e) { adapter = MemAdapter; }
-  SPL.bookId = (() => { try { const b = (new URLSearchParams(location.search).get('book') || '1a').toLowerCase(); return /^1[ab]$/.test(b) ? b : '1a'; } catch (e) { return '1a'; } })();
+  SPL.bookId = (() => { try { const b = (new URLSearchParams(location.search).get('book') || '1a').toLowerCase(); return /^(1[ab]|2[ab])$/.test(b) ? b : '1a'; } catch (e) { return '1a'; } })();
   const P = SPL.bookId === '1a' ? 'spl:' : 'spl' + SPL.bookId + ':';
   SPL.Store = {
     get(k, d) { const v = adapter.get(P + k); return v === undefined ? d : v; },

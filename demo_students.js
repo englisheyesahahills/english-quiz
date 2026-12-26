@@ -1,9 +1,10 @@
 /* SAY & SHINE 체험용 샘플 학생 기록 · 제작: 스텔라원장
-   체험 링크(?k=demo1a / demo1b)에서만 씁니다. 학원 시트 「teacherPull」 응답과 같은 모양이에요.
+   체험 링크(?k=demo1a / demo1b / demo2a / demo2b)에서만 씁니다. 학원 시트 「teacherPull」 응답과 같은 모양이에요.
    날짜는 오늘 기준으로 만들어 언제 열어도 이번 달·지난달 기록이 보여요. */
 window.DEMO_PULL = function (level) {
-  var lv = String(level || '1A').toUpperCase() === '1B' ? '1B' : '1A';
-  var W = lv === '1B' ? ['bag', 'bus', 'cap', 'candy', 'door', 'duck', 'fish', 'goat', 'hat', 'jam', 'kite', 'lion']
+  var lv = String(level || '1A').toUpperCase(); if (['1A', '1B', '2A', '2B'].indexOf(lv) < 0) lv = '1A';
+  var P = lv === '2B' ? 'q3-' : lv === '2A' ? 'q2-' : 'qv-';
+  var W = lv === '2B' ? ['pot', 'hot', 'mop', 'top', 'dog', 'log', 'box', 'fox', 'sock', 'rock', 'job', 'cob'] : lv === '2A' ? ['cat', 'hat', 'fan', 'pan', 'bag', 'tag', 'dad', 'pad', 'cap', 'map', 'ham', 'jam'] : lv === '1B' ? ['bag', 'bus', 'cap', 'candy', 'door', 'duck', 'fish', 'goat', 'hat', 'jam', 'kite', 'lion']
                       : ['ant', 'apple', 'ball', 'bed', 'cat', 'cup', 'dog', 'doll', 'egg', 'elf', 'fan', 'fox'];
   var now = new Date(); now.setHours(12, 0, 0, 0);
   function ds(n) { var d = new Date(now.getTime() - n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -15,12 +16,12 @@ window.DEMO_PULL = function (level) {
     var items = [];
     for (var s = 1; s <= 5; s++) for (var i = 0; i < 4; i++) {
       var bad = miss.some(function (m) { return m[0] === s && m[1] === i; });
-      items.push({ section: s, wordId: 'qv-' + W[i + (s % 2) * 4], max: 5, score: bad ? (s === 2 ? 2 : 0) : 5, auto: s !== 2 && s !== 4 });
+      items.push({ section: s, wordId: P + W[i + (s % 2) * 4], max: 5, score: bad ? (s === 2 ? 2 : 0) : 5, auto: s !== 2 && s !== 4 });
     }
     return { id: id, date: ds(n), status: 'confirmed', submittedAt: now.getTime() - n * 864e5, items: items };
   }
   function words(nLearned, lastAgo) {
-    var o = {}; W.forEach(function (w, i) { o['qv-' + w] = { learned: i < nLearned, lastDay: dn(lastAgo + i % 4) }; }); return o;
+    var o = {}; W.forEach(function (w, i) { o[P + w] = { learned: i < nLearned, lastDay: dn(lastAgo + i % 4) }; }); return o;
   }
   var cls = lv + ' 체험반';
   var S = [
