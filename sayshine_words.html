@@ -38,7 +38,7 @@ fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
  const app=document.getElementById('app');const keys=Object.keys(D);
  const d=D[L];
  if(!d){app.innerHTML='<div class="tip">차시를 골라 주세요.</div>'+keys.map(k=>`<a class="ln" style="text-decoration:none" href="?book=${BOOK}&l=${k}">Unit ${D[k].unit} · Lesson ${D[k].lesson} · ${esc(D[k].title)}</a>`).join('');return}
- document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Song':S.length===1?S.toUpperCase()+S:d.title);
+ document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Look & Say':S.length===1?S.toUpperCase()+S:d.title);
  let h='<div class="tip">👆 그림이나 문장을 누르면 루미가 읽어 줘요. 따라 말해 보세요!</div><button class="all" id="all">▶ 전체 듣기</button>';
  const showW=S!=='song',showC=S===''||S==='song';
  if((S===''||S==='words')&&d.peek){h+=`<div class="let"><div class="lh" style="background:#16264a"><span>👀 Peekaboo · Listen and guess!</span></div><div class="sec" style="padding-top:10px">${d.peek.map(p=>`<div class="pk"><img src="${I}${p.w}.png" alt=""><div><button class="ln" data-a="${p.ca}">${esc(p.c)}</button><button class="ln q" data-a="${p.qa}">${esc(p.q)}</button></div></div>`).join('')}</div></div>`}
@@ -47,7 +47,7 @@ fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
   ${showW?`<div class="g">${x.words.map(w=>`<button class="c" data-a="${w.a}"><img src="${I}${w.w}.png" alt=""><b>${esc(w.t)}</b></button>`).join('')}
   <button class="c bn" data-a="${x.bonus.a}"><img src="${I}${x.bonus.w}.png" alt=""><b>⭐ ${esc(x.bonus.t)}</b><small>Lumi's Bonus Word</small></button></div>
   <div class="sec"><button class="ln" data-a="${x.bonus.sa}">${esc(x.bonus.s)}</button></div>`:''}
-  ${showC?`<div class="sec"><h3>🎵 ${x.k.toUpperCase()}${x.k} Song · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}${(x.qa||[]).length?`<h3>💬 Q &amp; A · 묻고 대답하기</h3>`+x.qa.map(t=>`<button class="ln q" data-a="${t.qa}">Q. ${esc(t.q)}</button><button class="ln" data-a="${t.aa}">A. ${esc(t.a)}</button>`).join(''):''}</div>`:''}</div>`});
+  ${showC?`<div class="sec"><h3>🖼️ ${x.k.toUpperCase()}${x.k} Picture Talk · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}${(x.qa||[]).length?`<h3>💬 Q &amp; A · 묻고 대답하기</h3>`+x.qa.map(t=>`<button class="ln q" data-a="${t.qa}">Q. ${esc(t.q)}</button><button class="ln" data-a="${t.aa}">A. ${esc(t.a)}</button>`).join(''):''}</div>`:''}</div>`});
  h+=`<div class="ft">SAY &amp; SHINE PHONICS ${BOOK.toUpperCase()} · LISTEN &amp; SPEAK<br>흘려듣기 영상·단어 앱은 다니는 학원에서 안내받으세요.<br>펴낸곳 스텔라에듀랩</div>`;
  app.innerHTML=h;
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{play([{a:b.dataset.a,el:b}]);const pk=b.closest('.pk');if(pk&&b.classList.contains('q'))setTimeout(()=>pk.classList.add('show'),1500)});

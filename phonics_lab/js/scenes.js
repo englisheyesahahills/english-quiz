@@ -256,9 +256,9 @@
       }
       if (run.current === id) { setHl(-1); setTurn(null); }
     };
-    const talk = isRead ? [["What do you see?", ls.read[0]], ["Let's read together!", ls.read[ls.read.length - 1]], ["Read it again, louder!", ls.read[1] || ls.read[0]]] : L.qa.map(([q, a]) => [q, a]).concat([["Let's sing it again, louder!", L.chant[2]]]);
-    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => (/^2/.test(SPL.bookId) ? Lt(x).upper : x.toUpperCase() + x) + ' song').concat(ls.read ? ["Let's Read"] : [])} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
-        tools=${html`<${Btn} cls="gold" icon="play" onClick=${() => playAll(false)}>Sing</${Btn}><${Btn} icon="repeat" onClick=${() => playAll(true)}>Echo</${Btn}><${Btn} cls="sm" icon="close" onClick=${() => { run.current++; SPL.Audio.stop(); setHl(-1); setTurn(null); }}>Stop</${Btn}>`}>
+    const talk = isRead ? [["What do you see?", ls.read[0]], ["Let's read together!", ls.read[ls.read.length - 1]], ["Read it again, louder!", ls.read[1] || ls.read[0]]] : L.qa.map(([q, a]) => [q, a]).concat([[SPL.D.scenes.singSay.title === 'Look & Say' ? "Let's read it again, louder!" : "Let's sing it again, louder!", L.chant[2]]]);
+    return html`<${Act} gid="singSay" tabs=${ls.letters.map(x => (/^2/.test(SPL.bookId) ? Lt(x).upper : x.toUpperCase() + x) + (SPL.D.scenes.singSay.title === 'Look & Say' ? ' talk' : ' song')).concat(ls.read ? ["Let's Read"] : [])} tab=${ti} onTab=${setTi} talk=${talk} ko=${letterKo(ls)}
+        tools=${html`<${Btn} cls="gold" icon="play" onClick=${() => playAll(false)}>${SPL.D.scenes.singSay.title === 'Look & Say' ? 'Read' : 'Sing'}</${Btn}><${Btn} icon="repeat" onClick=${() => playAll(true)}>Echo</${Btn}><${Btn} cls="sm" icon="close" onClick=${() => { run.current++; SPL.Audio.stop(); setHl(-1); setTurn(null); }}>Stop</${Btn}>`}>
       <div class="story">
         <div style="height:100%;display:flex;align-items:center;justify-content:center;min-height:0"><div style="width:min(52vh,100%)"><${SPL.Photo} src=${pic} entry=${{ word: lines[2] || lines[0] }} reveal=${true} label=${isRead ? "Let's Read" : L.chant[2]} /></div></div>
         <div style="display:grid;gap:12px;align-content:center">
