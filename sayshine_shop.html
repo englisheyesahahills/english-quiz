@@ -198,14 +198,13 @@ footer .logo{font-family:Lexend,sans-serif;font-weight:800;color:#fff;font-size:
  <div style="margin-top:10px;opacity:.75">© SAY &amp; SHINE · 제작: 스텔라원장 · 이 페이지의 교재·앱·영상의 저작권은 SAY &amp; SHINE에 있습니다.</div>
 </div></footer>
 
+<script src="sayshine_biz.js"></script>
 <script>
 /* ===== 여기만 채우면 됩니다 · 빈 값('')은 화면에 [ ] 칸으로 보여요 ===== */
-var SHOP = {
- 상호:'스텔라에듀랩', 대표자:'김희정', 사업자등록번호:'765-92-01815',
- 통신판매업신고번호:'',  // 신고증이 나오면 번호를 넣으세요. 비어 있으면 화면에 이 칸이 보이지 않아요.
- 주소:'부산광역시 사하구 괴정로 166, 302동 201, 202호 (괴정동, 힐스테이트 사하역)', 전화:'010-5857-9621', 이메일:'sodcowhrqkf1@naver.com', 개인정보보호책임자:'김희정',
+/* 사업자 정보(상호·대표자·사업자등록번호·통신판매업 신고번호·주소·전화·이메일)는 sayshine_biz.js 에서 채워요 */
+var SHOP = Object.assign({}, typeof BIZ==='object'?BIZ:{}, {
  문의링크:'',          // 카카오톡 채널 주소를 넣으면 「문의하기」가 채널로 연결돼요 (예: https://pf.kakao.com/...). 비어 있으면 위 전화번호로 연결돼요.
- 개인정보처리방침링크:'', // 정해지면 주소 · 비어 있으면 아래 링크가 보이지 않아요
+ 개인정보처리방침링크:'sayshine_privacy.html', // 비우면 아래 링크가 보이지 않아요
  이용기간:'',          // 예: '1년'
  환불일수:'',          // 디지털 콘텐츠: 링크 받은 뒤 며칠 안, 사용 기록 없을 때
  세트:[
@@ -214,7 +213,7 @@ var SHOP = {
   { lv:'PHONICS 2A', d:'단모음 a · e · i · UNIT 4', 가격:'', 교재:'', items:['교재 LISTEN & SPEAK · READ & WRITE (학생 1명당)','단어앱 2A','흘려듣기 영상 9편','UNIT TEST (준비 중)','월간 리포트 · 관리 페이지'] },
   { lv:'PHONICS 2B', d:'단모음 o · u + 종합', soon:true, items:['다음 출시 예정'] }
  ]
-};
+});
 /* =================================================================== */
 function B(v){return v?String(v).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]}):'<span class="blank">[ ]</span>'}
 
@@ -245,7 +244,7 @@ document.getElementById('refundbox').innerHTML=
  '<p class="note" style="margin-bottom:0">자세한 내용은 <a href="sayshine_terms.html#a12" target="_blank">이용약관</a> 제12조를 따라요.</p>';
 
 document.getElementById('biz').innerHTML=[
- ['상호',SHOP.상호],['대표자',SHOP.대표자],['사업자등록번호',SHOP.사업자등록번호],['통신판매업 신고번호',SHOP.통신판매업신고번호,1],
+ ['상호',SHOP.상호,1],['대표자',SHOP.대표자],['사업자등록번호',SHOP.사업자등록번호,1],['통신판매업 신고번호',SHOP.통신판매업신고번호,1],
  ['주소',SHOP.주소],['전화',SHOP.전화],['이메일',SHOP.이메일],['개인정보 보호책임자',SHOP.개인정보보호책임자]
 ].filter(function(r){return r[1]||!r[2]}).map(function(r){return '<span>'+r[0]+' : '+B(r[1])+'</span>'}).join(' ');
 
