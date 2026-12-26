@@ -7,6 +7,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#FFF8E7;color:#263553;font-size:15px}
 header{background:#1E2A5A;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
+#shopbar{max-width:900px;margin:10px auto 0;padding:10px 14px;background:#FFF1C2;border:2px solid #FFC83D;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}#shopbar b{flex:1;min-width:180px;color:#1E2A5A}#shopbar a,#shopbar button{font-size:13px}
+@media(max-width:940px){#shopbar{margin:10px 10px 0}}
 header img{width:36px;height:36px;border-radius:50%;background:#fff}header b{font-size:17px}header small{display:block;opacity:.85;font-size:12px}
 header button{margin-left:auto}header button+button{margin-left:6px}header button{white-space:nowrap}
 main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
@@ -36,6 +38,7 @@ pre{white-space:pre-wrap;background:#FFF8E7;border-radius:10px;padding:10px;font
 .stat{display:flex;gap:8px;margin:4px 0 2px}.stat div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 0 #e2d9c8}.stat b{display:block;font-size:20px;color:#1E2A5A}
 </style></head><body>
 <header><img src="vocab_media/img/lumi.png" alt=""><div><b id="ht"></b><small id="hs"></small></div><button class="sm" id="lang"></button><button class="sm" id="out" style="display:none"></button></header>
+<div id="shopbar"></div>
 <main id="m"></main>
 <div class="modal" id="md"><div class="sheet" id="sh"></div></div>
 <div id="toast"></div>
@@ -63,6 +66,7 @@ function payText(p){return LANG==='en'?({'미정':'Not set','입금 완료':'Pai
 function won(n){return n===''||n==null?'':(LANG==='en'?'₩'+Number(n).toLocaleString('en-US'):Number(n).toLocaleString('ko-KR')+'원')}
 function setChrome(){document.documentElement.lang=LANG;document.title=t('판매자 관리 · PHONICS 단어앱 + 흘려듣기','Seller Admin · PHONICS Word App + Listening');
   document.getElementById('ht').textContent=t('판매자 관리','Seller Admin');document.getElementById('hs').textContent=t('SAY & SHINE · PHONICS 단어앱 + 흘려듣기 영상','SAY & SHINE · PHONICS Word App + Listening Videos');
+  var su=new URL('sayshine_shop.html',location.href).href;document.getElementById('shopbar').innerHTML='<b>🏠 '+t('판매 홈페이지 (처음 보시는 원장님께 보내는 링크)','Sales homepage (the link to send to new directors)')+'</b><a class="btn sm" href="'+su+'" target="_blank" style="background:#1E2A5A;color:#fff;border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:700">'+t('열기','Open')+'</a><button class="sm" type="button" onclick="copy(\''+su+'\')">'+t('링크 복사','Copy link')+'</button>';
   document.getElementById('lang').textContent=LANG==='en'?'한국어':'EN';document.getElementById('out').textContent=t('잠금','Lock')}
 function usageLine(a){
   if(!a.api)return '';
