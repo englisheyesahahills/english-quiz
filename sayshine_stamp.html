@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAY & SHINE · 교재 PDF에 학원 이름 넣기</title>
+<!-- 구매 학원 이름을 PDF 모든 쪽에 표시 · 파일은 서버로 보내지 않음 · 제작: 스텔라원장 -->
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#FFF8E7;color:#1f2a44;font-size:16px;line-height:1.65}
+.hero{background:#1E2A5A;color:#fff;text-align:center;padding:26px 18px}.hero b{font-size:clamp(22px,5vw,32px)}.hero b span{color:#FFC83D}.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}.card{background:#fff;border-radius:18px;padding:18px 20px;margin:12px 0;box-shadow:0 3px 0 #e2d9c8}
+label{display:block;font-weight:700;color:#1E2A5A;margin:12px 0 6px}label:first-child{margin-top:0}
+input[type=text],input[type=file]{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfd6e4;border-radius:12px;background:#fff}
+button{border:0;border-radius:999px;padding:13px 24px;font:700 16px "Noto Sans KR",sans-serif;background:#1E2A5A;color:#fff;cursor:pointer;margin-top:16px;width:100%}button:disabled{opacity:.5}
+#msg{margin-top:12px;font-weight:700;min-height:1.6em}#msg.err{color:#c0392b}.small{font-size:14px;color:#5a6378}footer{text-align:center;font-size:12px;color:#7d859a;padding-bottom:26px}</style></head><body>
+<div class="hero"><b>교재 PDF에 <span>학원 이름</span> 넣기</b><p>구매 학원에 PDF를 보내기 전에 한 번씩 만들어 주세요</p></div>
+<main><div class="card">
+<label for="nm">구매 학원 이름</label><input type="text" id="nm" maxlength="30" placeholder="예: 해오름영어학원" autocomplete="off">
+<label for="fl">교재 PDF (여러 개 가능)</label><input type="file" id="fl" accept="application/pdf,.pdf" multiple>
+<button id="go">학원 이름 넣고 저장</button><div id="msg" role="status"></div></div>
+<div class="card small">모든 쪽 가운데에 학원 이름이 흐리게, 맨 아래에 "○○학원 전용 · 복제·공유·재판매 금지"와 만든 날짜가 들어가요.<br>PDF는 이 기기 안에서만 처리하고 어디에도 올리지 않아요.<br>표시를 지우는 것을 완전히 막지는 못하지만, 퍼졌을 때 어느 학원 파일인지 확인하는 데 도움이 돼요.</div></main>
+<footer>SAY &amp; SHINE · 제작: 스텔라원장</footer>
+<script src="pdf-lib.min.js"></script><script>
+var $=function(i){return document.getElementById(i)};
+function msg(t,e){$('msg').textContent=t;$('msg').className=e?'err':''}
+/* 한글 글꼴을 PDF에 넣지 않아도 되도록 글자를 그림으로 만들어 넣습니다 */
+function pic(text,px,color){var c=document.createElement('canvas'),x=c.getContext('2d'),f='700 '+px+'px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+ x.font=f;c.width=Math.ceil(x.measureText(text).width)+8;c.height=Math.ceil(px*1.4);x=c.getContext('2d');x.font=f;x.fillStyle=color;x.textBaseline='middle';x.fillText(text,4,c.height/2);
+ return {url:c.toDataURL('image/png'),r:c.width/c.height}}
+async function stamp(buf,name,day){
+ var P=PDFLib,d=await P.PDFDocument.load(buf),big=pic(name,120,'#1E2A5A'),sm=pic(name+' 전용 · 복제·공유·재판매 금지 · '+day,60,'#1E2A5A');
+ var bi=await d.embedPng(big.url),si=await d.embedPng(sm.url);
+ d.getPages().forEach(function(p){
+  var b=p.getCropBox(),W=b.width,H=b.height,a=Math.PI/6;
+  var w=Math.min(W*.72,H*.09*big.r),h=w/big.r;
+  p.drawImage(bi,{x:b.x+W/2-(w*Math.cos(a)-h*Math.sin(a))/2,y:b.y+H/2-(w*Math.sin(a)+h*Math.cos(a))/2,width:w,height:h,rotate:P.radians(a),opacity:.1});
+  var sh=Math.min(H*.016,W*.7/sm.r),sw=sh*sm.r;
+  p.drawRectangle({x:b.x+(W-sw)/2-4,y:b.y+H*.006,width:sw+8,height:sh,color:P.rgb(1,1,1),opacity:.9});
+  p.drawImage(si,{x:b.x+(W-sw)/2,y:b.y+H*.006,width:sw,height:sh,opacity:.85});
+ });
+ d.setSubject(name+' 전용 · '+day);
+ return d.save();
+}
+$('go').onclick=async function(){
+ var name=$('nm').value.trim(),fs=[].slice.call($('fl').files),go=this;
+ if(!name)return msg('학원 이름을 적어 주세요.',1);if(!fs.length)return msg('PDF를 골라 주세요.',1);
+ go.disabled=true;var n=new Date(),day=n.getFullYear()+'.'+(n.getMonth()+1)+'.'+n.getDate(),ok=0,bad=[];
+ for(var i=0;i<fs.length;i++){msg('만드는 중이에요… ('+(i+1)+'/'+fs.length+')');await new Promise(function(r){setTimeout(r,50)});
+  try{var out=await stamp(await fs[i].arrayBuffer(),name,day),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));
+   a.download=fs[i].name.replace(/\.pdf$/i,'')+'_'+name.replace(/[\\/:*?"<>|]/g,'')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(u){URL.revokeObjectURL(u)},60000,a.href);ok++}
+  catch(e){console.error(e);bad.push(fs[i].name)}}
+ go.disabled=false;
+ bad.length?msg(ok+'개 저장, 실패: '+bad.join(', ')+' (암호가 걸렸거나 PDF가 아닐 수 있어요)',1):msg('저장했어요! '+ok+'개 파일을 열어 확인한 뒤 보내 주세요.');
+};
+</script></body></html>
