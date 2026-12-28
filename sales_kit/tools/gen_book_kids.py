@@ -76,14 +76,14 @@ KCSS += """
 .kcards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:0;border:.5mm dashed #9aa0b4;margin-top:2mm}
 .kcards div{border:.5mm dashed #9aa0b4;text-align:center;padding:2mm;font:800 18pt Andika;color:#16264a}.kcards img{width:34mm;height:34mm;object-fit:contain;display:block;margin:auto}
 .kcards small{display:block;font:700 11pt Lexend;color:#ff6f59}
-.kcon{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}.kcon div{display:flex;align-items:center;gap:3mm;border:.6mm solid #e8dcc0;border-radius:4mm;padding:2mm 4mm;background:#fff;font:700 13pt Andika;color:#16264a}
-.kcon b{font:800 20pt Lexend;color:#ff6f59;width:20mm}.kcon i{margin-left:auto;font:800 12pt Lexend;font-style:normal;background:#16264a;color:#fff;border-radius:50%;width:9mm;height:9mm;display:grid;place-items:center}
-.kht{font:500 10.5pt 'Noto Sans KR',sans-serif;color:#16264a;line-height:1.7}.kht p{margin:1.5mm 0}
+.kcon{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 3mm;margin:2mm 0}.kcon div{display:flex;align-items:center;gap:3mm;border:.6mm solid #e8dcc0;border-radius:4mm;padding:.9mm 4mm;background:#fff;font:700 13pt Andika;color:#16264a}
+.kcon b{font:800 16pt Lexend;color:#ff6f59;width:18mm}.kcon i{margin-left:auto;font:800 12pt Lexend;font-style:normal;background:#16264a;color:#fff;border-radius:50%;width:9mm;height:9mm;display:grid;place-items:center}
+.kht{font:500 10pt 'Noto Sans KR',sans-serif;color:#16264a;line-height:1.55}.kht p{margin:1.2mm 0}
 .kcert{border:1.5mm solid #e7b23c;border-radius:8mm;padding:10mm;text-align:center;margin-top:6mm;background:#fffdf5}
 .kcert h2{font:800 34pt Lexend;color:#16264a;margin:2mm 0}.kcert .lt{font:800 44pt Lexend;color:#ff6f59;letter-spacing:3mm}
 .kcert img{height:70mm}.kcert .nm{font:700 16pt Andika;margin-top:6mm}
 """
-KIDS = {1: dict(letters='abcdef', c='#ff6f59'), 2: dict(letters='ghijkl', c='#2f9be8'), 3: dict(letters='mnopqr', c='#20b486'), 4: dict(letters='stuvwxyz', c='#e0a21f')}
+KIDS = {1: dict(letters='abcdefghijkl', groups=[('abcdef', '#ff6f59'), ('ghijkl', '#2f9be8')], c='#ff6f59'), 2: dict(letters='mnopqrstuvwxyz', groups=[('mnopqr', '#20b486'), ('stuvwxyz', '#e0a21f')], c='#20b486')}
 CUR = {'c': '#ff6f59'}
 WL = {w: k for k in LT for w in LT[k]['words']}
 def qrname_for(k):
@@ -142,19 +142,26 @@ def build_kids(n):
     cfg = KIDS[n]; ls = cfg['letters']; U0, U1 = ls[0].upper(), ls[-1].upper(); CUR['c'] = cfg['c']
     B = Book2('sb'); B.pages.append('__COVER__'); B.pages.append('__TOC__'); toc = []
     sess = 0
-    for i, k in enumerate(ls):
-        if k == 'y': continue
-        if k == 'x':
-            sess += 1; toc.append((sess, 'XxYy', 'fox, yo-yo', len(B.pages) + 1)); kids_xy(B, f'KIDS {n} · Lesson {sess}'); continue
-        sess += 1; toc.append((sess, f"{k.upper()}{k}", ', '.join(disp(w) for w in LT[k]['words'][:2]), len(B.pages) + 1))
-        kids_letter(B, k, f'KIDS {n} · Lesson {sess}', qrname_for(k))
-        if i == 2 and len(ls) == 6:
-            sess += 1; toc.append((sess, 'Review', f"{ls[0].upper()} – {ls[2].upper()}", len(B.pages) + 1)); kids_review(B, ls[:3], f'KIDS {n} · Review', False)
-    sess += 1; toc.append((sess, 'Review', f"{U0} – {U1}", len(B.pages) + 1)); kids_review(B, ls, f'KIDS {n} · Review', True)
+    for gl, gc in cfg['groups']:
+        CUR['c'] = gc
+        for i, k in enumerate(gl):
+            if k == 'y': continue
+            if k == 'x':
+                sess += 1; toc.append((sess, 'XxYy', 'fox, yo-yo', len(B.pages) + 1)); kids_xy(B, f'KIDS {n} · Lesson {sess}'); continue
+            sess += 1; toc.append((sess, f"{k.upper()}{k}", ', '.join(disp(w) for w in LT[k]['words'][:2]), len(B.pages) + 1))
+            kids_letter(B, k, f'KIDS {n} · Lesson {sess}', qrname_for(k))
+            if i == 2 and len(gl) == 6:
+                sess += 1; toc.append((sess, 'Review', f"{gl[0].upper()} – {gl[2].upper()}", len(B.pages) + 1)); kids_review(B, gl[:3], f'KIDS {n} · Review', False)
+        sess += 1; toc.append((sess, 'Review', f"{gl[0].upper()} – {gl[-1].upper()}", len(B.pages) + 1)); kids_review(B, gl, f'KIDS {n} · Review', True)
+    CUR['c'] = cfg['c']
     cw = [w for k in ls for w in LT[k]['words'][:2]]
-    B.page('✂️', 'Word Cards', 'Cut and play!', f"""
+    per = 12 if len(cw) <= 24 else 16
+    cardp = len(B.pages) + 1
+    for j in range(0, len(cw), per):
+        part = cw[j:j + per]
+        B.page('✂️', 'Word Cards', 'Cut and play!', f"""
 <p class='inst'>✂️ Cut out the cards. Play "What's this?" <span class='kr'>카드를 오려서 'What's this?' 놀이를 해요.</span></p>
-<div class='kcards' style='{"grid-template-columns:repeat(4,1fr)" if len(cw) > 12 else ""}'>{''.join(f"<div><img src='{img(w)}'>{disp(w)}<small>{WL[w].upper()}{WL[w]} {snd(WL[w])}</small></div>" for w in cw)}</div>""", "카드를 뒤집어 놓고 하나씩 뽑아 단어를 말해 보세요.", f'KIDS {n} · Cards')
+<div class='kcards' style='{"grid-template-columns:repeat(4,1fr)" if per == 16 else ""}'>{''.join(f"<div><img src='{img(w)}'>{disp(w)}<small>{WL[w].upper()}{WL[w]} {snd(WL[w])}</small></div>" for w in part)}</div>""", "카드를 뒤집어 놓고 하나씩 뽑아 단어를 말해 보세요.", f'KIDS {n} · Cards')
     cert = len(B.pages) + 1
     B.page('🏅', f'I can say {U0} to {U1}!', 'Certificate', f"""
 <div class='kcert'><div class='lt'>{' '.join(k.upper()+k for k in ls)}</div><img src='lumi/b0_s.png'><h2>Great job!</h2>
@@ -166,15 +173,15 @@ def build_kids(n):
 <div class='c2'>© 2026 스텔라에듀랩. 이 책의 내용·그림·캐릭터(루미)를 허락 없이 복제하거나 옮겨 쓸 수 없습니다.<br>잘못된 책은 구입하신 곳에서 바꾸어 드립니다.</div></div></div></section>""")
     con = ''.join(f"<div><b>{t if t not in ('Review','XxYy') else ('★' if t=='Review' else 'Xx Yy')}</b>{('Lesson '+str(s)+' · ') if t!='Review' else 'Review · '}{w}<i>{p}</i></div>" for s, t, w, p in toc)
     B.pages[1] = f"""<section class='page sb'><main style='padding:12mm 13mm'>
-<div class='tth' style='display:flex;align-items:center;gap:4mm'><img src='lumi/b0_s.png' style='height:22mm'><div><h1 style='font:800 28pt Lexend;color:#16264a;margin:0'>Contents</h1><p style='margin:0;font:600 11pt Lexend;color:#ff6f59'>SAY &amp; SHINE PHONICS KIDS {n} · {U0}–{U1} · 8 Lessons</p></div></div>
-<div class='kcon'>{con}<div><b>✂️</b>Word Cards<i>{toc[-1][3]+3}</i></div><div><b>🏅</b>Certificate<i>{cert}</i></div></div>
-<div class='kht' style='margin-top:4mm'><p><b>📘 이 책은</b> 7세 유치부 주 2회(20~30분) 수업용이에요. 한 번에 한 글자씩{' (X·Y는 한 번에)' if n == 4 else ''}, 한 달에 {len(ls)}글자를 배워요.</p>
+<div class='tth' style='display:flex;align-items:center;gap:4mm'><img src='lumi/b0_s.png' style='height:22mm'><div><h1 style='font:800 28pt Lexend;color:#16264a;margin:0'>Contents</h1><p style='margin:0;font:600 11pt Lexend;color:#ff6f59'>SAY &amp; SHINE PHONICS KIDS {n} · {U0}–{U1} · 16 Lessons</p></div></div>
+<div class='kcon'>{con}<div><b>✂️</b>Word Cards<i>{cardp}</i></div><div><b>🏅</b>Certificate<i>{cert}</i></div></div>
+<div class='kht' style='margin-top:4mm'><p><b>📘 이 책은</b> 유치부 주 2회(20~30분) 수업용이에요. 한 번에 한 글자씩{' (X·Y는 한 번에)' if n == 2 else ''}, 두 달(16번 수업)에 {len(ls)}글자를 배워요.</p>
 <p><b>한 글자 수업 3쪽</b>: ① Meet the Letter 소리·입 모양·동작·단어 → ② Listen &amp; Find 첫소리 듣기·글자 찾기 → ③ Look &amp; Say · Trace 그림 보고 말하기·크레용 따라 그리기</p>
 <p><b>🖥️ 전자칠판</b>: 쪽 위의 Board Step 번호는 SAY &amp; SHINE PHONICS 1A 칠판 단계예요. 같은 글자 화면을 열어 함께 써요.</p>
 <p><b>📱 QR</b>: Meet the Letter 쪽 QR을 찍으면 그 글자의 단어와 문장을 루미 목소리로 들을 수 있어요.</p>
-<p><b>🌟 다음 단계</b>: KIDS 1~4를 마치면 초등 SAY &amp; SHINE PHONICS 1A로 이어져요.</p></div></main></section>"""
+<p><b>🌟 다음 단계</b>: KIDS 1~2를 마치면 초등 SAY &amp; SHINE PHONICS 1A로 이어져요.</p></div></main></section>"""
     B.pages[0] = f"""<section class='page cover'><div class='cv sb'>
-<div class='cvt'>SAY &amp; SHINE<br>PHONICS KIDS</div><div class='cvs'>BOOK {n} · {' '.join(k.upper()+k for k in ls)}</div><div class='cvu'>Little Stars · 7세</div><div class='cvtag'>🖍️ Listen · Say · Trace</div>
+<div class='cvt'>SAY &amp; SHINE<br>PHONICS KIDS</div><div class='cvs'>BOOK {n} · {U0} to {U1} · 16 Lessons</div><div class='cvu'>Little Stars · 유치부</div><div class='cvtag'>🖍️ Listen · Say · Trace</div>
 <img class='cvl' style='height:90mm' src='lumi/b0_s.png'>
 <div class='cvn'>Name {row([['b', 110]], 18, 120)}</div>
 <div class='cvm'>전자칠판 SAY &amp; SHINE PHONICS 수업과 함께 쓰는 유치부 교재 · 스텔라에듀랩</div></div></section>"""
