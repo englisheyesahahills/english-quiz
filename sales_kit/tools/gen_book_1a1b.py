@@ -1,3 +1,4 @@
+import os
 import sys, math, random
 from gen2 import *
 import gen2
@@ -254,6 +255,7 @@ def build_book(kind, units=(1,2,3,4,5)):
     prev = f'{LEVEL} · {TOZ}'
     for ls in D['lessons']:
         if ls['unit'] not in units: continue
+        if ls['id'] == 'WRAP' and kind == 'wb' and os.environ.get('NOWRAP'): continue
         name = (f'Wrap-up · {TOZ}' if ls['id'] == 'WRAP' else (f"U{ls['unit']} L{ls['lesson']} · {ls['title']}" if ls['type'] == 'lesson' else f"U{ls['unit']} Review · {ls['title'].replace('Review ', '')}"))
         if kind == 'sb' and len(B.pages) % 2 == 1: gen2.filler(B, prev)
         toc.append((name, len(B.pages) + 1))
