@@ -34,6 +34,7 @@ BLURB[('2A', 'LISTEN & SPEAK')] = ("파닉스는 글자를 외우는 시간이 �
 BLURB[('2A', 'READ & WRITE')] = ("소리를 손으로 확인하는 워크북", "LISTEN & SPEAK에서 읽은 단어 가족을 따라 쓰고, 첫소리를 채우고, 이야기 문장을 쓰며 한 번 더 확인합니다.", ["Write the Family · 끝소리 묶음 쓰기", "Blend & Write · 첫소리 쓰기", "Missing Vowel · 모음 채우기", "Let's Read · Write · 문장 쓰기"])
 BLURB[('2B', 'LISTEN & SPEAK')] = BLURB[('2A', 'LISTEN & SPEAK')]
 BLURB[('2B', 'READ & WRITE')] = BLURB[('2A', 'READ & WRITE')]
+BLURB[('1A', 'LISTEN & SPEAK')] = ("파닉스는 글자를 외우는 시간이 아닙니다.", "아이는 질문을 듣고, 문장으로 대답하며, 소리를 자기 말로 만들어 갑니다. 매 레슨 그림 단어, 첫소리 듣기, 그림 보고 말하기와 다양한 문장 말하기로 소리에서 문장까지 자연스럽게 이어집니다. 쪽마다 QR로 루미 목소리를 들을 수 있어요.", ["Meet the Letter · 소리와 단어 만나기", "Look & Say · 그림 보고 문장 말하기", "Talk Time · 문장으로 대답하기", "📱 QR · 집에서 소리 듣기"])
 SERIES_K = [('K1', 'A–L'), ('K2', 'M–Z')]
 BLURB['LISTEN · SAY · TRACE'] = ("한 번에 한 글자, 소리부터 즐겁게.", "유치부 아이가 주 2회 짧은 수업(두 달 16번)에서 한 글자씩 소리·입 모양·동작으로 만나고, 그림 단어를 말하며, 크레용으로 따라 그립니다. 큰 그림과 짧은 문장, QR 소리 듣기로 집에서도 이어집니다.", ["Meet the Letter · 소리·동작·단어", "Listen & Find · 첫소리 듣고 찾기", "Look & Say · 그림 보고 말하기", "Trace · 크레용으로 따라 그리기"])
 SERIES = [('1A', 'A to Z'), ('1B', 'Consonants'), ('2A', 'Short a·e·i'), ('2B', 'Short o·u'), ('3A', 'Long Vowels'), ('3B', 'Blends')]
