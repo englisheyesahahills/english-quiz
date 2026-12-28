@@ -18,6 +18,8 @@ BOOKS = {
  'stella_phonics_2b_listen_speak': dict(lv='2B', toz='Short o · u', kind='LISTEN & SPEAK', bg='#16264a', acc='#f2b134', title='SAY & SHINE PHONICS 2B 학생책'),
  'stella_phonics_2b_read_write':   dict(lv='2B', toz='Short o · u', kind='READ & WRITE', bg='#14775a', acc='#f2b134', title='SAY & SHINE PHONICS 2B 워크북'),
 }
+for _n, _t in [(1, 'A–F'), (2, 'G–L'), (3, 'M–R'), (4, 'S–Z')]:
+    BOOKS[f'sayshine_kids_{_n}'] = dict(lv=f'K{_n}', label=f'KIDS {_n}', toz=_t, kind='LISTEN · SAY · TRACE', bg='#16264a', acc='#f2b134', title=f'SAY & SHINE PHONICS KIDS {_n}')
 import sys as _s
 if len(_s.argv)>1: BOOKS={k:v for k,v in BOOKS.items() if any(a in k for a in _s.argv[1:])}
 BLURB = {
@@ -32,6 +34,8 @@ BLURB[('2A', 'LISTEN & SPEAK')] = ("파닉스는 글자를 외우는 시간이 �
 BLURB[('2A', 'READ & WRITE')] = ("소리를 손으로 확인하는 워크북", "LISTEN & SPEAK에서 읽은 단어 가족을 따라 쓰고, 첫소리를 채우고, 이야기 문장을 쓰며 한 번 더 확인합니다.", ["Write the Family · 끝소리 묶음 쓰기", "Blend & Write · 첫소리 쓰기", "Missing Vowel · 모음 채우기", "Let's Read · Write · 문장 쓰기"])
 BLURB[('2B', 'LISTEN & SPEAK')] = BLURB[('2A', 'LISTEN & SPEAK')]
 BLURB[('2B', 'READ & WRITE')] = BLURB[('2A', 'READ & WRITE')]
+SERIES_K = [('K1', 'A–F'), ('K2', 'G–L'), ('K3', 'M–R'), ('K4', 'S–Z')]
+BLURB['LISTEN · SAY · TRACE'] = ("한 번에 한 글자, 소리부터 즐겁게.", "유치부 아이가 주 2회 짧은 수업에서 한 글자씩 소리·입 모양·동작으로 만나고, 그림 단어를 말하며, 크레용으로 따라 그립니다. 큰 그림과 짧은 문장, QR 소리 듣기로 집에서도 이어집니다.", ["Meet the Letter · 소리·동작·단어", "Listen & Find · 첫소리 듣고 찾기", "Look & Say · 그림 보고 말하기", "Trace · 크레용으로 따라 그리기"])
 SERIES = [('1A', 'A to Z'), ('1B', 'Consonants'), ('2A', 'Short a·e·i'), ('2B', 'Short o·u'), ('3A', 'Long Vowels'), ('3B', 'Blends')]
 
 def interior(name):
@@ -47,7 +51,7 @@ def interior(name):
         w = fitz.get_text_length(t, fontname='helv', fontsize=size)
         tp.insert_textbox(fitz.Rect(0, y, W, y + size * 2), t, fontsize=size, fontname='kr', align=1, color=color)
     ctext(H * 0.40, 'SAY & SHINE PHONICS', 30)
-    ctext(H * 0.40 + 46, f"LEVEL {meta['lv']} · {meta['toz']} · {meta['kind']}", 13, (0.85, 0.55, 0.1))
+    ctext(H * 0.40 + 46, f"{meta.get('label', 'LEVEL ' + meta['lv'])} · {meta['toz']} · {meta['kind']}", 13, (0.85, 0.55, 0.1))
     ctext(H * 0.88, '제작: 스텔라원장', 10, (0.4, 0.45, 0.55))
     for i in pages:
         p = out.new_page(width=W, height=H)
@@ -68,7 +72,7 @@ def interior(name):
 def cover_html(name, spine):
     m = BOOKS[name]; bl = BLURB.get((m['lv'], m['kind']), BLURB[m['kind']])
     W = 210 * 2 + spine + 2 * BL; H = 297 + 2 * BL
-    ser = ''.join(f'<div class="s{" on" if lv == m["lv"] else ""}"><b>{lv}</b><span>{t}</span></div>' for lv, t in SERIES)
+    ser = ''.join(f'<div class="s{" on" if lv == m["lv"] else ""}"><b>{lv}</b><span>{t}</span></div>' for lv, t in (SERIES_K if m['lv'].startswith('K') else SERIES))
     feats = ''.join(f'<li>{x}</li>' for x in bl[2])
     sp = f'<div class="spine"><div class="st"><b>SAY &amp; SHINE PHONICS</b>&nbsp;&nbsp;{m["lv"]}&nbsp;·&nbsp;{m["kind"]}</div></div>' if spine >= 5 else ''
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -92,7 +96,7 @@ li:before{{content:"";position:absolute;left:0;top:2.2mm;width:3mm;height:3mm;bo
 .spine{{position:absolute;left:{BL + 210}mm;top:0;width:{spine}mm;height:{H}mm;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}}
 .st{{transform:rotate(90deg);white-space:nowrap;font-family:Lex;font-weight:600;font-size:{min(11, spine * 1.45):.1f}pt;letter-spacing:.3mm}}.st b{{font-weight:800}}
 </style></head><body>
-<div class="back"><div class="logo">SAY &amp; SHINE PHONICS</div><div class="sub">LEVEL {m['lv']} · {m['toz']} · {m['kind']}</div>
+<div class="back"><div class="logo">SAY &amp; SHINE PHONICS</div><div class="sub">{m.get('label', 'LEVEL ' + m['lv'])} · {m['toz']} · {m['kind']}</div>
 <h2>{bl[0]}</h2><p>{bl[1]}</p><ul>{feats}</ul>
 <img class="lumi" src="data:image/png;base64,{LUMI}">
 <div class="lab">SERIES</div><div class="series">{ser}</div>
