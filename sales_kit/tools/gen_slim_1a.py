@@ -9,7 +9,7 @@ EXTRA_CSS = """
 .ynm.n2 .yn{grid-template-columns:repeat(2,1fr)}
 """
 def yn_cards(ls, rnd):
-    ks = ls['letters']; per = 3 if len(ks) == 2 else 2
+    ks = ls['letters']; per = 2 if len(ks) == 3 else 3
     pool = []
     for l in D['lessons']:
         if l['type'] == 'lesson': pool += l['words']

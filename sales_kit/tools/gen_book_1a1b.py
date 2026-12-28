@@ -185,9 +185,10 @@ def wb_lesson(B, ls):
 <div class='lread sm'><img src='{IMG}read_{ls['id'].lower()}.jpg'><ol>{''.join(f"<li>{x}</li>" for x in rd)}</ol></div>
 <p class='inst'>✏️ Read. Trace the sentences. Then write by yourself. <span class='kr'>문장을 읽고 따라 쓴 뒤, 아래 줄에 혼자 써요.</span></p>
 <div class='rows'>{''.join(row([['t', x]], 18, 182) + row([['b', 180]], 18, 182) for x in rd[:2])}</div>
-<div class='chk2'>📖 I read it to my family. <span>○ ○ ○</span></div>
-""", "아이가 문장을 소리 내어 읽으면 동그라미를 하나씩 칠해 주세요.", lab)
+{"<div class='chk2'>📖 I read it to my family. <span>○ ○ ○</span></div>" if not os.environ.get('SLIMCHK') else f"<div class='exit'><div class='bh'>✅ Homework Check <span class='kr'>다 했으면 색칠하고 부모님께 사인 받아요.</span></div><div class='ex'>{''.join(f'<div>I wrote <b>{k.upper()} {k}</b> <span>☆☆☆</span></div>' for k in ks)}<div>📖 I read it to my family. <span>☆☆☆</span></div></div><div class='sign'><div>Parent sign<div class='line'></div></div><div>Teacher ⭐ check<div class='stamp'></div></div></div></div>"}
+""", "아이가 문장을 소리 내어 읽으면 별을 칠해 주고, 다 하면 사인해 주세요.", lab)
     # picture + parent check
+    if os.environ.get('SLIMCHK') and ls.get('read'): return
     B.page('', 'My Picture · Check', 'Draw · Write · Sign', f"""
 <p class='inst'>🎨 Draw your favorite word. Write a sentence. <span class='kr'>오늘 배운 단어 중 좋아하는 것을 그리고 문장을 써요.</span></p>
 <div class='draw' style='flex:0 0 86mm'></div>
