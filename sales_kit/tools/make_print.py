@@ -32,6 +32,7 @@ BLURB = {
 }
 BLURB[('2A', 'LISTEN & SPEAK')] = ("파닉스는 글자를 외우는 시간이 아닙니다.", "아이는 첫소리와 끝소리를 붙여 단어를 읽고, 라임을 듣고, 문장으로 대답합니다. 매 레슨 단어 가족, 노래, Let's Read 이야기로 소리에서 문장까지 이어 갑니다.", ["Meet the Word Family · 단어 가족 만나기", "Word Builder · 단어 만들기", "Rhyme Time · 라임 듣기", "Let's Read · 그림 이야기 읽기"])
 BLURB[('2A', 'READ & WRITE')] = ("소리를 손으로 확인하는 워크북", "LISTEN & SPEAK에서 읽은 단어 가족을 따라 쓰고, 첫소리를 채우고, 이야기 문장을 쓰며 한 번 더 확인합니다.", ["Write the Family · 끝소리 묶음 쓰기", "Blend & Write · 첫소리 쓰기", "Missing Vowel · 모음 채우기", "Let's Read · Write · 문장 쓰기"])
+BLURB[('2A', 'LISTEN & SPEAK')] = (BLURB[('2A', 'LISTEN & SPEAK')][0], BLURB[('2A', 'LISTEN & SPEAK')][1].replace('노래', '그림 보고 말하기') + ' 쪽마다 QR로 루미 목소리를 들을 수 있어요.', [x.replace('Sing & Say · 노래로 익히는 문장', 'Look & Say · 그림 보고 문장 말하기') for x in BLURB[('2A', 'LISTEN & SPEAK')][2]])
 BLURB[('2B', 'LISTEN & SPEAK')] = BLURB[('2A', 'LISTEN & SPEAK')]
 BLURB[('2B', 'READ & WRITE')] = BLURB[('2A', 'READ & WRITE')]
 BLURB[('1A', 'LISTEN & SPEAK')] = ("파닉스는 글자를 외우는 시간이 아닙니다.", "아이는 질문을 듣고, 문장으로 대답하며, 소리를 자기 말로 만들어 갑니다. 매 레슨 그림 단어, 첫소리 듣기, 그림 보고 말하기와 다양한 문장 말하기로 소리에서 문장까지 자연스럽게 이어집니다. 쪽마다 QR로 루미 목소리를 들을 수 있어요.", ["Meet the Letter · 소리와 단어 만나기", "Look & Say · 그림 보고 문장 말하기", "Talk Time · 문장으로 대답하기", "📱 QR · 집에서 소리 듣기"])

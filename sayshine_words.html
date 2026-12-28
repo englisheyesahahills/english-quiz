@@ -27,7 +27,7 @@ body{margin:0;background:#fbf5e6;font-family:Lexend,-apple-system,'Noto Sans KR'
 <div class="top"><img src="vocab_media/img/lumi.png" alt=""><div><b>SAY &amp; SHINE PHONICS</b><h1 id="ttl">단어 소리 듣기</h1></div></div>
 <div class="w" id="app"></div>
 <script>
-const P=new URLSearchParams(location.search),BOOK=(P.get('book')||'1a').replace(/[^0-9a-z]/g,''),L=(P.get('l')||'').toLowerCase().replace(/[^0-9a-z]/g,''),S=(P.get('s')||'').toLowerCase().replace(/[^a-z]/g,'');
+const P=new URLSearchParams(location.search),BOOK=(P.get('book')||'1a').replace(/[^0-9a-z]/g,''),L=(P.get('l')||'').toLowerCase().replace(/[^0-9a-z]/g,''),S=(P.get('s')||'').toLowerCase().replace(/[^a-z]/g,''),ONE=S&&S!=='song'&&S!=='words';
 const COL=['#ff6f59','#2f9be8','#20b486'];const A='vocab_media/audio/',I='vocab_media/img/';
 let au=new Audio(),q=[],cur=null,RATE=1;
 function play(list,el){au.pause();q=list.slice();if(cur)cur.classList.remove('on');next();
@@ -39,18 +39,20 @@ fetch('sayshine_words/'+BOOK+'.json').then(r=>r.json()).then(D=>{
  const app=document.getElementById('app');const keys=Object.keys(D);
  const d=D[L];
  if(!d){app.innerHTML='<div class="tip">차시를 골라 주세요.</div>'+keys.map(k=>`<a class="ln" style="text-decoration:none" href="?book=${BOOK}&l=${k}">Unit ${D[k].unit} · Lesson ${D[k].lesson} · ${esc(D[k].title)}</a>`).join('');return}
- document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Look & Say':S.length===1?S.toUpperCase()+S:d.title);
+ document.getElementById('ttl').textContent=`${BOOK.toUpperCase()} · Unit ${d.unit} Lesson ${d.lesson} · `+(S==='song'?'Look & Say':ONE?((d.letters.find(x=>x.k===S)||{}).label||S.toUpperCase()+S):d.title);
  let h='<div class="tip">👆 그림이나 문장을 누르면 루미가 읽어 줘요. 따라 말해 보세요!</div>'+(S==='song'?'<div class="spd"><span>🐢 속도</span>'+[0.6,0.8,1,1.2].map(r=>`<button data-r="${r}" class="${r===1?'on':''}">${r}x</button>`).join('')+'</div>':'')+'<button class="all" id="all">▶ 전체 듣기</button>';
  const showW=S!=='song',showC=S===''||S==='song';
- if((S===''||S==='words')&&d.peek){h+=`<div class="let"><div class="lh" style="background:#16264a"><span>👀 Peekaboo · Listen and guess!</span></div><div class="sec" style="padding-top:10px">${d.peek.map(p=>`<div class="pk"><img src="${I}${p.w}.png" alt=""><div><button class="ln" data-a="${p.ca}">${esc(p.c)}</button><button class="ln q" data-a="${p.qa}">${esc(p.q)}</button></div></div>`).join('')}</div></div>`}
- d.letters.forEach((x,i)=>{const c=COL[i%3];if(S.length===1&&x.k!==S)return;
-  h+=`<div class="let"><div class="lh" style="background:${c}"><div class="big">${x.k.toUpperCase()}${x.k}</div><span>/${esc(x.ipa||'')}/</span></div>
+ if((S===''||S==='words')&&d.peek){h+=`<div class="let"><div class="lh" style="background:#16264a"><span>👀 Peekaboo · Listen and guess!</span></div><div class="sec" style="padding-top:10px">${d.peek.map(p=>`<div class="pk"><img src="${I}${p.w}.png" alt=""><div><button class="ln" data-a="${p.ca}">${esc(p.c)}</button>${p.q?`<button class="ln q" data-a="${p.qa}">${esc(p.q)}</button>`:""}</div></div>`).join('')}</div></div>`}
+ if(d.words&&!d.letters.length&&(S===''||S==='words'))h+=`<div class="let"><div class="g">${d.words.map(w=>`<button class="c" data-a="${w.a}"><img src="${I}${w.w}.png" alt=""><b>${esc(w.t)}</b></button>`).join('')}</div></div>`;
+ d.letters.forEach((x,i)=>{const c=COL[i%3];if(ONE&&x.k!==S)return;
+  h+=`<div class="let"><div class="lh" style="background:${c}"><div class="big">${x.label?esc(x.label):x.k.toUpperCase()+x.k}</div><span>/${esc(x.ipa||'')}/</span></div>
   ${showW?`<div class="g">${x.words.map(w=>`<button class="c" data-a="${w.a}"><img src="${I}${w.w}.png" alt=""><b>${esc(w.t)}</b></button>`).join('')}
-  <button class="c bn" data-a="${x.bonus.a}"><img src="${I}${x.bonus.w}.png" alt=""><b>⭐ ${esc(x.bonus.t)}</b><small>Lumi's Bonus Word</small></button></div>
-  <div class="sec"><button class="ln" data-a="${x.bonus.sa}">${esc(x.bonus.s)}</button></div>`:''}
-  ${showC?`<div class="sec"><h3>🖼️ ${x.k.toUpperCase()}${x.k} Picture Talk · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}${(x.qa||[]).length?`<h3>💬 Q &amp; A · 묻고 대답하기</h3>`+x.qa.map(t=>`<button class="ln q" data-a="${t.qa}">Q. ${esc(t.q)}</button><button class="ln" data-a="${t.aa}">A. ${esc(t.a)}</button>`).join(''):''}</div>`:''}</div>`});
+  ${x.bonus?`<button class="c bn" data-a="${x.bonus.a}"><img src="${I}${x.bonus.w}.png" alt=""><b>⭐ ${esc(x.bonus.t)}</b><small>Lumi's Bonus Word</small></button>`:''}</div>
+  ${x.bonus&&x.bonus.s?`<div class="sec"><button class="ln" data-a="${x.bonus.sa}">${esc(x.bonus.s)}</button></div>`:''}`:''}
+  ${showC?`<div class="sec"><h3>🖼️ ${x.label?esc(x.label):x.k.toUpperCase()+x.k} Picture Talk · 따라 읽기</h3>${x.chant.map(t=>`<button class="ln" data-a="${t.a}">${esc(t.t)}</button>`).join('')}${(x.qa||[]).length?`<h3>💬 Q &amp; A · 묻고 대답하기</h3>`+x.qa.map(t=>`<button class="ln q" data-a="${t.qa}">Q. ${esc(t.q)}</button><button class="ln" data-a="${t.aa}">A. ${esc(t.a)}</button>`).join(''):''}</div>`:''}</div>`});
  h+=`<div class="ft">SAY &amp; SHINE PHONICS ${BOOK.toUpperCase()} · LISTEN &amp; SPEAK<br>흘려듣기 영상·단어 앱은 다니는 학원에서 안내받으세요.<br>펴낸곳 스텔라에듀랩</div>`;
  app.innerHTML=h;
+ app.querySelectorAll('img').forEach(im=>im.onerror=()=>{im.style.visibility='hidden'});
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{play([{a:b.dataset.a,el:b}]);const pk=b.closest('.pk');if(pk&&b.classList.contains('q'))setTimeout(()=>pk.classList.add('show'),1500)});
  app.querySelectorAll('.pk img').forEach(im=>im.onclick=()=>im.parentNode.classList.toggle('show'));
  app.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{RATE=+b.dataset.r;au.playbackRate=RATE;app.querySelectorAll('.spd button').forEach(x=>x.classList.toggle('on',x===b))});
