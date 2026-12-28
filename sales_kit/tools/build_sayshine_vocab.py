@@ -10,14 +10,15 @@ def rep(a,b,n=None):
     s=s.replace(a,b)
 K='window.__KIT'
 # 0) 학원 코드 → 설정
-boot='''<script src="academies.js?v=3"></script><script src="kit_resolve.js?v=2"></script>
+boot='''<script src="academies.js?v=3"></script><script src="kit_resolve.js?v=3"></script>
 <script>/* 판매 학원용 설정 · 제작: 스텔라원장 */
 document.addEventListener('DOMContentLoaded',function(){kitResolve(function(c,why){
 if(!c){document.body.innerHTML=kitStopPage(why);return;}
 var t=[];(c.levels||['1A']).forEach(function(l){l=String(l).toUpperCase();var id=l==='2B'?'qv2b':l==='2A'?'qv2a':l==='1B'?'qv1b':'qv1a';if(t.indexOf(id)<0)t.push(id);});
 window.__KIT={code:String(c.code).replace(/[^a-zA-Z0-9]/g,''),name:c.name||'',api:c.api||'',sheet:c.sheet||'#',title:c.title||'SAY & SHINE VOCABULARY',topics:t};
 document.title=window.__KIT.title+(c.name?' · '+c.name:'');
-var s=document.createElement('script');s.textContent=document.getElementById('kitapp').textContent;document.body.appendChild(s);});});</script>
+var first=true;kitMedia(c.code,function(b){window.__KIT.media=b;if(!first)return;first=false;
+var s=document.createElement('script');s.textContent=document.getElementById('kitapp').textContent;document.body.appendChild(s);});});});</script>
 '''
 rep('<script>"use strict";(()=>{var','\n'+boot+'<script type="text/plain" id="kitapp">"use strict";(()=>{var',1)
 rep('<title>SAY &amp; SHINE VOCABULARY</title>','<title>SAY &amp; SHINE VOCABULARY</title>',1)
@@ -25,6 +26,9 @@ rep('SAY & SHINE VOCABULARY 불러오는 중…','불러오는 중…',1)
 # 1) 서버 주소
 import re
 s,n=re.subn(r'var sr="https://script\.google\.com/macros/s/[^"]*"','var sr='+K+'.api',s); assert n==1
+# 1-2) 그림·소리는 잠긴 주소에서 (kitMedia가 열쇠를 새로 받으면 바로 바뀜)
+rep('fetch(Fs+"manifest.json"','fetch('+K+'.media+"manifest.json"',1)
+rep('$n.has(n)?Fs+n:null','$n.has(n)?'+K+'.media+n:null',1)
 # 2) 저장 키 분리
 rep('"stella_vocab_','('+K+'.code+"_vocab_")+"')
 # 3) 레벨 제한 (Sf 마이그레이션 끝)
